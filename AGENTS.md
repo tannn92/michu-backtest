@@ -65,6 +65,14 @@ Người dùng sẽ mô tả **một chiến lược trading họ tự nghĩ ra*
   - Không dùng high/low của nến hiện tại để ra quyết định cho chính nến đó.
 - Báo cả mặt xấu: tháng lỗ, drawdown, số lần thua liên tiếp dài nhất.
 
+## Windows
+
+Repo chạy được trên Windows.
+- Tạo venv: `py -m venv .venv`, rồi kích hoạt bằng `.venv\Scripts\Activate.ps1`.
+- Dùng PowerShell thì đường dẫn viết bằng `\`, còn trong code Python thì luôn dùng `pathlib`.
+- Windows không có `fork`, nên harness mẫu sẽ tự chạy tuần tự. Nếu muốn chạy song song, dùng `ProcessPoolExecutor` và để code dưới `if __name__ == "__main__":`; worker phải tự nạp dữ liệu, không được dựa vào biến global.
+- Font cho PDF: `C:\Windows\Fonts\arial.ttf` (bold: `arialbd.ttf`, italic: `ariali.ttf`). Hàm `_font()` trong `make_report.py` tự tìm các file này.
+
 ## Lệnh hữu ích
 
 ```bash

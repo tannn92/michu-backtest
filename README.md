@@ -6,17 +6,27 @@ Engine backtest event-driven viết bằng Python, chạy từng nến một và
 
 ## Cài đặt
 
+macOS / Linux:
+
 ```bash
 python3 -m venv .venv && source .venv/bin/activate     # Python ≥ 3.11
 pip install -e ".[dev]"
 pytest -q                                              # ~970 test, vài giây
 ```
 
+Windows (PowerShell). Cần Python ≥ 3.11 từ python.org, khi cài nhớ tick "Add python.exe to PATH":
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1      # nếu bị chặn: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+pip install -e ".[dev]"
+pytest -q
+```
+
 ## Chạy thử vàng 1 phút (ví dụ có sẵn)
 
 ```bash
-hlbot backtest --strategy template_xau --config configs/xau_1m.yaml \
-  --start 2026-11-01 --end 2026-11-30 --ingest --out reports/xau
+hlbot backtest --strategy template_xau --config configs/xau_1m.yaml --start 2026-11-01 --end 2026-11-30 --ingest --out reports/xau
 ```
 
 - `--ingest` tải nến 1 phút **XAUUSDT perp của Binance** (bám sát XAU/USD, không cần API key) vào `data_store/`. Chỉ cần thêm cờ này ở lần chạy đầu cho mỗi khoảng thời gian.

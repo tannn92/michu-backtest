@@ -22,10 +22,21 @@ HERE = Path(__file__).resolve().parent
 RES = HERE.parent
 OUT = HERE / "SMC-protected-low-backtest.pdf"
 
-FD = "/System/Library/Fonts/Supplemental/"
-pdfmetrics.registerFont(TTFont("Arial", FD + "Arial.ttf" if os.path.exists(FD + "Arial.ttf") else FD + "Arial Unicode.ttf"))
-pdfmetrics.registerFont(TTFont("Arial-Bold", FD + "Arial Bold.ttf"))
-pdfmetrics.registerFont(TTFont("Arial-Italic", FD + "Arial Italic.ttf"))
+def _font(*names):
+    """Tìm Arial trên macOS / Windows; Linux dùng DejaVuSans (đủ dấu tiếng Việt)."""
+    dirs = ["/System/Library/Fonts/Supplemental/", "/Library/Fonts/",
+            os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts") + os.sep,
+            "/usr/share/fonts/truetype/dejavu/"]
+    for d in dirs:
+        for n in names:
+            if os.path.exists(d + n):
+                return d + n
+    raise FileNotFoundError(f"không thấy font {names}")
+
+
+pdfmetrics.registerFont(TTFont("Arial", _font("Arial.ttf", "arial.ttf", "Arial Unicode.ttf", "DejaVuSans.ttf")))
+pdfmetrics.registerFont(TTFont("Arial-Bold", _font("Arial Bold.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf")))
+pdfmetrics.registerFont(TTFont("Arial-Italic", _font("Arial Italic.ttf", "ariali.ttf", "DejaVuSans-Oblique.ttf")))
 pdfmetrics.registerFontFamily("Arial", normal="Arial", bold="Arial-Bold", italic="Arial-Italic",
                               boldItalic="Arial-Bold")
 

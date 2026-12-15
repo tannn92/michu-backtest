@@ -14,6 +14,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+
+class _SerialPool:
+    """Windows/không có fork: chạy tuần tự (worker cần biến global đã nạp sẵn)."""
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def map(self, f, it, chunksize=None): return list(map(f, it))
+
+
+def _pool(n):
+    return mp.get_context("fork").Pool(n) if "fork" in mp.get_all_start_methods() else _SerialPool()
+
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
@@ -297,8 +309,7 @@ def main() -> None:
     print(f"VN symbols {len(vn)} · VN30-ever {len(vn30)} · US-D {len(DATA['U-D'])} · US-H {len(DATA['U-H'])}",
           flush=True)
     rows = []
-    ctx = mp.get_context("fork")
-    with ctx.Pool(10) as pool:
+    with _pool(10) as pool:
         for cname in names:
             mk = CONFIGS[cname][0]
             rr = pool.map(run_sym, [(cname, s) for s in DATA[mk]], chunksize=8)

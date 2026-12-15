@@ -14,6 +14,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+
+class _SerialPool:
+    """Windows/không có fork: chạy tuần tự (worker cần biến global đã nạp sẵn)."""
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def map(self, f, it, chunksize=None): return list(map(f, it))
+
+
+def _pool(n):
+    return mp.get_context("fork").Pool(n) if "fork" in mp.get_all_start_methods() else _SerialPool()
+
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import run as C  # noqa: E402
@@ -284,7 +296,7 @@ def main():
         for s, d in list(v.items())[:1]:
             print(m, s, len(d), d.index[0], d.index[-1], flush=True)
     jobs = [(c, s) for c in names for s in DATA[CONFIGS[c][0]]]
-    with mp.get_context("fork").Pool(10) as pool:
+    with _pool(10) as pool:
         rows = [x for r in pool.map(run_inst, jobs, chunksize=1) for x in r]
     T = pd.DataFrame(rows)
     T.to_parquet(HERE / "scratch" / "trades_xau.parquet")
