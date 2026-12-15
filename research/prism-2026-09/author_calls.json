@@ -1,0 +1,60 @@
+{
+ "_note": "Lệnh công khai của tác giả PRISM (@prismtape). PM ghi tay từ post; chấm forward bằng máy chấm của hlbot.signals (TP/SL/timeout). Không phải khuyến nghị.",
+ "calls": [
+  {
+   "id": "prismtape-2026-09-04-btc-long",
+   "posted_utc": "2026-09-04T02:12:02Z",
+   "tweets": [
+    "2095696358808457592",
+    "2096183196295807018",
+    "2100082305796841657",
+    "2100084527452602438"
+   ],
+   "symbol": "BTCUSDT",
+   "tf": "1d/1w",
+   "side": "LONG",
+   "entry_ref": 77500,
+   "entry_note": "vùng 76–78k sau khi 'market rejected trades below 76k' (bar 03–04/09)",
+   "invalidation": "weekly close < 76000",
+   "hard_stop_ref": 74900,
+   "target": 87000,
+   "target_note": "pre-POC (POC ~87k trên profile D3), thoát trước khi delta âm",
+   "status": "CLOSED-TP",
+   "checkpoints": [
+    {
+     "date": "2026-09-19",
+     "price": 80988,
+     "weekly_low_since": 74909,
+     "note": "tuần 14–20/09 chạm 74.909 trong phiên nhưng đang đóng trên 76k → chưa vô hiệu; +4,5% từ entry_ref"
+    },
+    {
+     "date": "2026-10-18",
+     "note": "TP 87.000 chạm 21/09 (high 87.364, Yahoo BTC-USD); đáy từ entry = 74.945 ngày 15/09 — chỉ trên hard_stop_ref 74.900 ~45$ (Binance perp 74.909); không tuần nào đóng <76k. Kết quả ≈ +12,3% (+3,6R theo stop 74.900) — thắng nhưng sát stop trong gang tấc"
+    }
+   ]
+  },
+  {
+   "id": "prismtape-2026-09-23-zec-revert",
+   "posted_utc": "2026-09-23T14:39:00Z",
+   "tweets": [
+    "thread 23/09 21:39 VN (ZECUSDT.P D1)"
+   ],
+   "symbol": "ZECUSDT",
+   "tf": "1d",
+   "side": "SHORT/expect-revert",
+   "entry_ref": 1608.22,
+   "entry_note": "'3 vùng 2sided bất tương xứng, buying vacuum ở vùng trên cùng' → kỳ vọng giá về vùng seller mắc bẫy ~1000",
+   "invalidation": "chưa nêu",
+   "target": 1000,
+   "target_note": "vùng 2sided gần nhất dưới (~1.000)",
+   "status": "OPEN",
+   "checkpoints": [
+    {
+     "date": "2026-10-18",
+     "price": 1140.47,
+     "note": "đi ngược tối đa 1.683,5 (26/09, +4,7%); đáy 1.078 (15/10); hiện 1.140 = −29% từ entry, đã đi ~76% quãng tới 1.000, TP chưa chạm (Yahoo ZEC-USD)"
+    }
+   ]
+  }
+ ]
+}

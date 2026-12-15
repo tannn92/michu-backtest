@@ -1,0 +1,103 @@
+=== H29 AVG-TRADE-SIZE harness (PREREG frozen 2026-08-29) ===
+panel loaded: 678 syms x 2545 days
+
+-- data-quality (trades) --
+coins with constant/near-constant trades (nunique<=2): 0
+members/day: TRAIN ~50, TEST ~50
+ats distribution on member-days (USD/trade):
+  full   : median 334  p10 146  p90 735  (n=112,454)
+  TEST   : median 260  p10 92  p90 558  (n=48,450)
+  largest member-day ats: BTCUSDT 2025-07-10 7,476; BTCUSDT 2025-07-02 7,316; BTCUSDT 2025-07-04 7,315
+
+weekly hold=5 variants (best 2 by TRAIN sharpe): ['A1_ats_level', 'A4_ats_ratio']
+
+-- C1 size-redundancy control --
+mean daily xs-rank-corr(A1_ats_level, C1_size) on TEST: +0.521
+frozen rule |corr|>0.8 -> KILL-REDUNDANT-SIZE: not triggered
+
+=== RESULTS (12 candidate looks + 2 control rows) ===
+        family           alpha direction  hold  train_sharpe  train_ann  test_sharpe  test_ann  test_dd  turn_yr  corr_mom  beta_mkt  resid_sharpe verdict
+h29-trade-size    A1_ats_level         +     1        -0.503    -0.1260        0.788    0.2436  -0.3649     24.5    -0.177    -0.171         0.808    KILL
+h29-trade-size    A1_ats_level         -     1         0.431     0.0723       -0.853   -0.2995  -0.6711     23.5     0.169     0.172        -0.873    KILL
+h29-trade-size      A2_ats_z60         +     1        -0.600    -0.1480       -0.874   -0.2598  -0.6154    236.2     0.213     0.018        -0.929    KILL
+h29-trade-size      A2_ats_z60         -     1        -0.470    -0.1241       -0.307   -0.1291  -0.5958    235.7    -0.221    -0.023        -0.272    KILL
+h29-trade-size  A3_ats_delta20         +     1        -0.405    -0.1096       -0.215   -0.1077  -0.5068     83.0     0.105     0.047        -0.237    KILL
+h29-trade-size  A3_ats_delta20         -     1        -0.110    -0.0499       -0.079   -0.0735  -0.4534     83.3    -0.114    -0.057        -0.059    KILL
+h29-trade-size    A4_ats_ratio         +     1         0.123     0.0054        1.035    0.2931  -0.2316     95.4    -0.147    -0.027         1.063    PASS
+h29-trade-size    A4_ats_ratio         -     1        -0.700    -0.1418       -1.435   -0.3626  -0.7437     95.2     0.139     0.019        -1.465    KILL
+h29-trade-size A1_ats_level_w5         +     5        -0.725    -0.1654        0.922    0.2885  -0.3416     17.2    -0.118    -0.164         0.934    KILL
+h29-trade-size A1_ats_level_w5         -     5         0.563     0.1019       -1.031   -0.3223  -0.6888     16.8     0.113     0.166        -1.043    KILL
+h29-trade-size A4_ats_ratio_w5         +     5        -0.393    -0.0828        0.936    0.2599  -0.2467     57.5    -0.060    -0.021         0.943    KILL
+h29-trade-size A4_ats_ratio_w5         -     5        -0.109    -0.0343       -1.136   -0.3078  -0.6724     57.7     0.053     0.012        -1.142    KILL
+h29-trade-size C1_size_control         +     1        -0.798    -0.1590        0.640    0.1430  -0.2631     39.7     0.006    -0.005         0.645    KILL
+h29-trade-size C1_size_control         -     1         0.760     0.1316       -0.921   -0.2413  -0.6561     37.5     0.003     0.005        -0.923    KILL
+
+multiplicity: 12 candidate looks (4 alphas x 2 dirs + 2 weekly x 2 dirs); control not counted
+
+=== DIAGNOSTICS (candidate TEST sharpe >= 0.8) ===
+
+A4_ats_ratio dir=+ hold=1: TEST +1.03  resid +1.06
+  per-year {2024: np.float64(0.67), 2025: np.float64(0.59), 2026: np.float64(2.05)}
+  crash-strip(top20) -0.145  cost x1.5 TEST +0.927
+  phase halving_band (full pnl):
+      phase   n  sharpe    ann
+H00-06@2020 183    0.71  0.100
+H00-06@2024 183    2.19  0.431
+H06-18@2020 365    0.50  0.096
+H06-18@2024 365    0.92  0.236
+H18-24@2020 183    0.70  0.114
+H18-24@2024 183    0.67  0.195
+H24-36@2020 365   -0.86 -0.135
+H24-36@2024 129    2.50  1.363
+H36-48@2016 246   -0.49 -0.048
+H36-48@2020 343   -1.37 -0.238
+  phase btc_state (full pnl):
+phase    n  sharpe    ann
+ down  807    0.48  0.093
+ side  260   -0.93 -0.268
+   up 1279    0.87  0.173
+
+A1_ats_level_w5 dir=+ hold=5: TEST +0.92  resid +0.93
+  per-year {2024: np.float64(1.52), 2025: np.float64(1.09), 2026: np.float64(0.41)}
+  crash-strip(top20) -0.112  cost x1.5 TEST +0.905
+  phase halving_band (full pnl):
+      phase   n  sharpe    ann
+H00-06@2020 183    0.15  0.010
+H00-06@2024 183    0.63  0.114
+H06-18@2020 365   -0.40 -0.143
+H06-18@2024 365    1.50  0.513
+H18-24@2020 183   -1.05 -0.182
+H18-24@2024 183    0.91  0.351
+H24-36@2020 365   -1.14 -0.193
+H24-36@2024 129    0.47  0.116
+H36-48@2016 246   -0.83 -0.092
+H36-48@2020 343   -0.23 -0.065
+  phase btc_state (full pnl):
+phase    n  sharpe    ann
+ down  807   -0.20 -0.101
+ side  260   -0.95 -0.305
+   up 1279    0.75  0.163
+
+A4_ats_ratio_w5 dir=+ hold=5: TEST +0.94  resid +0.94
+  per-year {2024: np.float64(1.2), 2025: np.float64(0.96), 2026: np.float64(0.8)}
+  crash-strip(top20) -0.29  cost x1.5 TEST +0.872
+  phase halving_band (full pnl):
+      phase   n  sharpe    ann
+H00-06@2020 183    1.49  0.223
+H00-06@2024 183    3.61  0.806
+H06-18@2020 365   -0.07 -0.037
+H06-18@2024 365    0.96  0.259
+H18-24@2020 183   -0.71 -0.140
+H18-24@2024 183    0.39  0.078
+H24-36@2020 365   -0.86 -0.133
+H24-36@2024 129    1.19  0.438
+H36-48@2016 246    0.09  0.004
+H36-48@2020 343   -1.23 -0.211
+  phase btc_state (full pnl):
+phase    n  sharpe    ann
+ down  807    0.02 -0.028
+ side  260   -0.80 -0.227
+   up 1279    0.96  0.188
+
+DSR reference (best TEST look A4_ats_ratio dir=+, n_trials=12+182): DeflatedSharpe(sr_hat=0.05415144636527908, n=969, skew=-1.7682735792053843, kurt=24.562250274792603, n_trials=194, var_across_trials=0.0022534821710253217, sr0=0.13080841839246143, psr_vs_zero=0.9448629623564283, dsr=0.011889989131508072)
+mom7 benchmark: TRAIN +0.15 TEST +0.12

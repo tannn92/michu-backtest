@@ -1,0 +1,7 @@
+NULL CONTROL — 30 zero-information signals per tier, identical book (terc/EW/hold5/median-offset/6.5bps)
+  top30  TRAIN mean -0.339 sd 0.314 p05 -0.81 p95 +0.19 | TEST net mean -0.187 sd 0.240 p05 -0.54 p95 +0.16 | TEST gross mean +0.028 sd 0.241
+         cost drag (gross-net, TEST Sharpe units) = +0.215; expected max |TEST gross Sharpe| over 78 independent noise looks ~ +0.70
+  top50  TRAIN mean -0.429 sd 0.254 p05 -0.76 p95 -0.02 | TEST net mean -0.181 sd 0.338 p05 -0.67 p95 +0.30 | TEST gross mean +0.099 sd 0.333
+         cost drag (gross-net, TEST Sharpe units) = +0.280; expected max |TEST gross Sharpe| over 78 independent noise looks ~ +0.97
+  mid    TRAIN mean -0.485 sd 0.329 p05 -0.98 p95 -0.09 | TEST net mean -0.425 sd 0.373 p05 -0.93 p95 +0.10 | TEST gross mean +0.070 sd 0.372
+         cost drag (gross-net, TEST Sharpe units) = +0.496; expected max |TEST gross Sharpe| over 78 independent noise looks ~ +1.08

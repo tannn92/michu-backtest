@@ -1,0 +1,82 @@
+==============================================================================
+second-listing-2026-08 — HL second-venue listing event study on Binance prices
+==============================================================================
+
+[panel] Binance 684-perp: 678 syms, 2545 calendar days, 2019-09-08 -> 2026-08-26
+[panel] PIT top-50 members/day (2024+): 50.0
+
+[sample] HL coins in coverage.csv          : 176
+[sample] dropped LEFT-CENSORED (first < 2023-03-28): 11
+[sample] dropped no Binance perp           : 5  ['APEX', 'CASHCAT', 'GRAM', 'MNT', 'PURR']
+[sample] dropped <60d Binance history before HL: 107
+[sample] EVENTS surviving S1-S3            : 53
+[sample] event dates 2023-04-03 -> 2026-01-18; distinct listing dates: 38
+[sample] event flow: 1.58 events/month over 33.5 months
+
+------------------------------------------------------------------------------
+[W1_pre_m30_m1]  window [-30,-1]  L=30d  coverage>= 24/30 days
+  REAL      n= 53  median  +27.18%   mean  +44.36%
+  PSEUDO    n= 265 (K<=5/event, 0 events w/o any)  median   -1.32%   mean   +2.15%
+  LIFT      real-median - pseudo-median =  +28.50 pp   randomization p(one-sided) = 0.0000   CLEARS-CONTROL = True
+  DE-CLUSTER (median over 38 distinct listing dates):  +28.79%   mean  +44.17%
+  HALF-1 (early) n= 26 median   +9.10%   HALF-2 (late) n= 27 median  +54.60%   same-sign = True
+  ADV-LOW  n= 26 median  +15.66%   ADV-HIGH n= 27 median  +42.83%   (split at ADV30 median 103,418,613 USDT)
+  BY-YEAR   2023: n=35 med +19.01%  2024: n=12 med +69.29%  2025: n=3 med +102.95%  2026: n=3 med +71.36%
+
+------------------------------------------------------------------------------
+[W2_evt_0_p5]  window [+0,+5]  L=6d  coverage>= 5/6 days
+  REAL      n= 53  median   -2.30%   mean   +6.09%
+  PSEUDO    n= 265 (K<=5/event, 0 events w/o any)  median   -1.22%   mean   +0.23%
+  LIFT      real-median - pseudo-median =   -1.08 pp   randomization p(one-sided) = 0.0785   CLEARS-CONTROL = False
+  DE-CLUSTER (median over 38 distinct listing dates):   -1.19%   mean   +8.73%
+  HALF-1 (early) n= 26 median   -1.64%   HALF-2 (late) n= 27 median   -8.26%   same-sign = True
+  ADV-LOW  n= 26 median   +8.94%   ADV-HIGH n= 27 median   -4.22%   (split at ADV30 median 103,418,613 USDT)
+  BY-YEAR   2023: n=35 med -2.85%  2024: n=12 med +11.75%  2025: n=3 med -17.07%  2026: n=3 med -1.16%
+
+------------------------------------------------------------------------------
+[W3_p6_p30]  window [+6,+30]  L=25d  coverage>= 20/25 days
+  REAL      n= 53  median   -3.87%   mean   +0.54%
+  PSEUDO    n= 265 (K<=5/event, 0 events w/o any)  median   -2.58%   mean   +2.53%
+  LIFT      real-median - pseudo-median =   -1.28 pp   randomization p(one-sided) = 0.1370   CLEARS-CONTROL = False
+  DE-CLUSTER (median over 38 distinct listing dates):   -2.11%   mean   +3.46%
+  HALF-1 (early) n= 26 median   -0.44%   HALF-2 (late) n= 27 median   -7.75%   same-sign = True
+  ADV-LOW  n= 26 median   -0.75%   ADV-HIGH n= 27 median   -4.23%   (split at ADV30 median 103,418,613 USDT)
+  BY-YEAR   2023: n=35 med -4.23%  2024: n=12 med +0.89%  2025: n=3 med -10.92%  2026: n=3 med -25.94%
+
+------------------------------------------------------------------------------
+[W4_p31_p90]  window [+31,+90]  L=60d  coverage>= 48/60 days
+  REAL      n= 53  median   +1.90%   mean   +8.28%
+  PSEUDO    n= 265 (K<=5/event, 0 events w/o any)  median   -4.03%   mean   -0.45%
+  LIFT      real-median - pseudo-median =   +5.93 pp   randomization p(one-sided) = 0.0130   CLEARS-CONTROL = True
+  DE-CLUSTER (median over 38 distinct listing dates):   +6.14%   mean  +10.72%
+  HALF-1 (early) n= 26 median   +8.80%   HALF-2 (late) n= 27 median   -2.81%   same-sign = False
+  ADV-LOW  n= 26 median   +6.22%   ADV-HIGH n= 27 median   +1.77%   (split at ADV30 median 103,418,613 USDT)
+  BY-YEAR   2023: n=35 med +2.21%  2024: n=12 med +1.20%  2025: n=3 med +17.22%  2026: n=3 med -5.82%
+
+==============================================================================
+VERDICT (frozen rule, PREREG §9)
+==============================================================================
+  W2_evt_0_p5: (a)|median|>=2% True [-2.30%]  (b)both-halves-same-sign True  (c)clears-control False  (d)survives-decluster True  => fail
+  W3_p6_p30: (a)|median|>=2% True [-3.87%]  (b)both-halves-same-sign True  (c)clears-control False  (d)survives-decluster True  => fail
+  W4_p31_p90: (a)|median|>=2% False [+1.90%]  (b)both-halves-same-sign False  (c)clears-control True  (d)survives-decluster True  => fail
+
+  VERDICT = NULL
+
+[tradability note] event flow 1.58/month; taker cost 6.5bps/side => ~13bps round trip.
+
+==============================================================================
+POST-RUN VERIFICATION (không phải look mới — kiểm tra kỹ thuật + giải phẫu mẫu)
+==============================================================================
+[verify] CAR script vs tính tay (AR.loc[d0+a : d0+b].sum()) cho 3 event × 4 cửa sổ:
+  PEOPLEUSDT    2024-01-03  W1 -0.2011 / W2 +1.4219 / W3 -0.2829 / W4 +0.0521  OK (khớp tuyệt đối)
+  XRPUSDT       2023-06-17  W1 +0.2718 / W2 -0.0507 / W3 +0.5134 / W4 -0.1617  OK
+  1000FLOKIUSDT 2024-03-11  W1 +2.1532 / W2 -0.1085 / W3 +0.0269 / W4 +0.6699  OK
+[verify] window_series alignment unit-test trên chuỗi tổng hợp: 4/4 cửa sổ khớp
+  tổng tay + đếm coverage đúng; đuôi panel -> NaN (cửa sổ vượt panel bị loại đúng).
+
+[anatomy] 160 coin HL map được sang Binance sau rule left-censoring:
+   74 (46%) n_prior == 0  -> HL list TRƯỚC khi Binance từng trade coin đó (HL = venue ĐẦU)
+   33 (21%) 0 < n_prior < 60 -> Binance mới list <60d trước HL
+   53 (33%) n_prior >= 60 -> MẪU EVENT (median 1.075 ngày lịch sử Binance ~ 3 năm)
+[anatomy] event-date -> halving band (chỉ ĐẾM, không kèm thống kê CAR):
+   H36-48@2020: 39 · H06-18@2024: 5 · H18-24@2024: 5 · H00-06@2024: 2 · H24-36@2020: 2

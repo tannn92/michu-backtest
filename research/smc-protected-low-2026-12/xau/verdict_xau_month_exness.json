@@ -1,0 +1,62 @@
+{
+ "11/2026 k5 LONG BE": {
+  "verdict": "PARKED (n-blocked)",
+  "n": 56,
+  "R": -0.185,
+  "R_ci": [
+   -0.402,
+   0.075
+  ],
+  "lift": -0.065,
+  "lift_ci": [
+   -0.278,
+   0.202
+  ],
+  "lift_sweep": -0.064
+ },
+ "11/2026 k5 LONG NoBE": {
+  "verdict": "PARKED (n-blocked)",
+  "n": 55,
+  "R": -0.226,
+  "R_ci": [
+   -0.468,
+   0.047
+  ],
+  "lift": -0.138,
+  "lift_ci": [
+   -0.382,
+   0.138
+  ],
+  "lift_sweep": 0.012
+ },
+ "11/2026 k5 SHORT BE": {
+  "verdict": "PARKED (n-blocked)",
+  "n": 75,
+  "R": 0.178,
+  "R_ci": [
+   -0.05,
+   0.414
+  ],
+  "lift": 0.153,
+  "lift_ci": [
+   -0.078,
+   0.391
+  ],
+  "lift_sweep": -0.168
+ },
+ "11/2026 k5 SHORT NoBE": {
+  "verdict": "PARKED (n-blocked)",
+  "n": 74,
+  "R": 0.149,
+  "R_ci": [
+   -0.081,
+   0.391
+  ],
+  "lift": 0.122,
+  "lift_ci": [
+   -0.116,
+   0.354
+  ],
+  "lift_sweep": -0.253
+ }
+}

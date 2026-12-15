@@ -1,0 +1,331 @@
+{
+  "campaign": "macro-sweep-2026-09",
+  "stage": "Tier-1 / STAGE-1",
+  "n_windows": 7100,
+  "criteria": {
+    "i_range": {
+      "BTCUSDT": {
+        "event": 1.4749781094618604,
+        "control": 0.48964884023753025,
+        "ratio": 3.012318192658934
+      },
+      "ETHUSDT": {
+        "event": 1.371728841686328,
+        "control": 0.49121310351296,
+        "ratio": 2.792533081622357
+      },
+      "pass": true
+    },
+    "ii_reversal": {
+      "BTCUSDT_H1": {
+        "delta_pp": -9.247566429886872,
+        "ci_lo_pp": -22.659805890227577,
+        "ci_hi_pp": 1.5863449836039982
+      },
+      "BTCUSDT_H2": {
+        "delta_pp": -0.5071036419261543,
+        "ci_lo_pp": -10.333572555001838,
+        "ci_hi_pp": 9.41904985221582
+      },
+      "ETHUSDT_H1": {
+        "delta_pp": -13.653591347487131,
+        "ci_lo_pp": -25.47563123127448,
+        "ci_hi_pp": -2.3707863368367095
+      },
+      "ETHUSDT_H2": {
+        "delta_pp": 1.5106616656650862,
+        "ci_lo_pp": -8.562361772297287,
+        "ci_hi_pp": 11.543122127421517
+      },
+      "BTCUSDT_FULL": {
+        "delta_pp": -4.402311958944588,
+        "ci_lo_pp": -12.454948557783332,
+        "ci_hi_pp": 2.8598233623244447
+      },
+      "BTCUSDT_FULL_H60": {
+        "delta_pp": -6.9060701881706485,
+        "ci_lo_pp": -14.34378432886471,
+        "ci_hi_pp": 0.7184785143339198
+      },
+      "ETHUSDT_FULL": {
+        "delta_pp": -5.438179772471563,
+        "ci_lo_pp": -13.08155838328951,
+        "ci_hi_pp": 2.220522647818285
+      },
+      "ETHUSDT_FULL_H60": {
+        "delta_pp": -6.234529316164522,
+        "ci_lo_pp": -14.287564754475843,
+        "ci_hi_pp": 0.8816538424972749
+      },
+      "pass": false,
+      "full_sample_pass": false,
+      "any_half_pass": false
+    },
+    "iii_book": {
+      "PESS_SPCT_TP1": {
+        "BTCUSDT_H1": {
+          "event_bps_per_window": -20.885250887203167,
+          "control_bps_per_window": -3.9430795067382682,
+          "delta": -16.9421713804649,
+          "fills": 99
+        },
+        "BTCUSDT_H2": {
+          "event_bps_per_window": -13.194564341377758,
+          "control_bps_per_window": -5.048872444125774,
+          "delta": -8.145691897251984,
+          "fills": 149
+        },
+        "BTCUSDT_fills_total": 248,
+        "ETHUSDT_H1": {
+          "event_bps_per_window": -24.71088904451427,
+          "control_bps_per_window": -2.172774623340373,
+          "delta": -22.538114421173898,
+          "fills": 98
+        },
+        "ETHUSDT_H2": {
+          "event_bps_per_window": -15.121025997416105,
+          "control_bps_per_window": -4.208511632696457,
+          "delta": -10.912514364719648,
+          "fills": 152
+        },
+        "ETHUSDT_fills_total": 250,
+        "SOLUSDT_H1": {
+          "event_bps_per_window": -24.240726685868516,
+          "control_bps_per_window": -7.288312415372853,
+          "delta": -16.952414270495662,
+          "fills": 78
+        },
+        "SOLUSDT_H2": {
+          "event_bps_per_window": -23.195951399321107,
+          "control_bps_per_window": -4.408463812459632,
+          "delta": -18.787487586861474,
+          "fills": 153
+        },
+        "SOLUSDT_fills_total": 231,
+        "XRPUSDT_H1": {
+          "event_bps_per_window": -24.531592931951234,
+          "control_bps_per_window": -6.371127657118572,
+          "delta": -18.16046527483266,
+          "fills": 90
+        },
+        "XRPUSDT_H2": {
+          "event_bps_per_window": -16.101027486942534,
+          "control_bps_per_window": -5.664714026755612,
+          "delta": -10.436313460186923,
+          "fills": 144
+        },
+        "XRPUSDT_fills_total": 234,
+        "pass": false
+      },
+      "PESS_SPCT_TP2": {
+        "BTCUSDT_H1": {
+          "event_bps_per_window": -18.21106264242273,
+          "control_bps_per_window": -7.1072111070953925,
+          "delta": -11.103851535327337,
+          "fills": 57
+        },
+        "BTCUSDT_H2": {
+          "event_bps_per_window": -10.868685075425496,
+          "control_bps_per_window": -6.632163535551821,
+          "delta": -4.236521539873675,
+          "fills": 94
+        },
+        "BTCUSDT_fills_total": 151,
+        "ETHUSDT_H1": {
+          "event_bps_per_window": -14.450462924546942,
+          "control_bps_per_window": -3.7547244055876563,
+          "delta": -10.695738518959285,
+          "fills": 56
+        },
+        "ETHUSDT_H2": {
+          "event_bps_per_window": -12.448187632329239,
+          "control_bps_per_window": -6.263054314864485,
+          "delta": -6.185133317464754,
+          "fills": 95
+        },
+        "ETHUSDT_fills_total": 151,
+        "SOLUSDT_H1": {
+          "event_bps_per_window": -17.897886754832594,
+          "control_bps_per_window": -5.6058291830373435,
+          "delta": -12.292057571795251,
+          "fills": 48
+        },
+        "SOLUSDT_H2": {
+          "event_bps_per_window": -7.684128850655723,
+          "control_bps_per_window": -6.6225435471506495,
+          "delta": -1.0615853035050735,
+          "fills": 92
+        },
+        "SOLUSDT_fills_total": 140,
+        "XRPUSDT_H1": {
+          "event_bps_per_window": -13.819518577453024,
+          "control_bps_per_window": 0.08597538024102201,
+          "delta": -13.905493957694047,
+          "fills": 54
+        },
+        "XRPUSDT_H2": {
+          "event_bps_per_window": -8.553935162059718,
+          "control_bps_per_window": -7.459604594766356,
+          "delta": -1.0943305672933619,
+          "fills": 81
+        },
+        "XRPUSDT_fills_total": 135,
+        "pass": false
+      },
+      "PESS_SATR_TP1": {
+        "BTCUSDT_H1": {
+          "event_bps_per_window": -26.98574145749818,
+          "control_bps_per_window": -0.12912976529198944,
+          "delta": -26.85661169220619,
+          "fills": 99
+        },
+        "BTCUSDT_H2": {
+          "event_bps_per_window": -9.719788584627102,
+          "control_bps_per_window": -2.8114011560301395,
+          "delta": -6.908387428596962,
+          "fills": 149
+        },
+        "BTCUSDT_fills_total": 248,
+        "ETHUSDT_H1": {
+          "event_bps_per_window": -29.330990964164506,
+          "control_bps_per_window": -1.4497252743010796,
+          "delta": -27.881265689863426,
+          "fills": 98
+        },
+        "ETHUSDT_H2": {
+          "event_bps_per_window": -11.681792276725703,
+          "control_bps_per_window": -2.358494767579583,
+          "delta": -9.323297509146121,
+          "fills": 152
+        },
+        "ETHUSDT_fills_total": 250,
+        "SOLUSDT_H1": {
+          "event_bps_per_window": -3.849559882351948,
+          "control_bps_per_window": 4.744942929233407,
+          "delta": -8.594502811585354,
+          "fills": 78
+        },
+        "SOLUSDT_H2": {
+          "event_bps_per_window": -15.965723163937549,
+          "control_bps_per_window": -2.6802436628175283,
+          "delta": -13.28547950112002,
+          "fills": 153
+        },
+        "SOLUSDT_fills_total": 231,
+        "XRPUSDT_H1": {
+          "event_bps_per_window": -21.530598951900604,
+          "control_bps_per_window": -7.719885613692342,
+          "delta": -13.810713338208263,
+          "fills": 90
+        },
+        "XRPUSDT_H2": {
+          "event_bps_per_window": -1.0705981314868447,
+          "control_bps_per_window": -4.469774456120011,
+          "delta": 3.3991763246331663,
+          "fills": 144
+        },
+        "XRPUSDT_fills_total": 234,
+        "pass": false
+      },
+      "PESS_SATR_TP2": {
+        "BTCUSDT_H1": {
+          "event_bps_per_window": -22.857678661984448,
+          "control_bps_per_window": 5.02384228042988,
+          "delta": -27.881520942414326,
+          "fills": 57
+        },
+        "BTCUSDT_H2": {
+          "event_bps_per_window": -15.097819440774712,
+          "control_bps_per_window": -5.931082825092567,
+          "delta": -9.166736615682145,
+          "fills": 94
+        },
+        "BTCUSDT_fills_total": 151,
+        "ETHUSDT_H1": {
+          "event_bps_per_window": -17.083196655493918,
+          "control_bps_per_window": -1.631676347650579,
+          "delta": -15.451520307843339,
+          "fills": 56
+        },
+        "ETHUSDT_H2": {
+          "event_bps_per_window": -19.311191734684574,
+          "control_bps_per_window": -5.547639358576991,
+          "delta": -13.763552376107583,
+          "fills": 95
+        },
+        "ETHUSDT_fills_total": 151,
+        "SOLUSDT_H1": {
+          "event_bps_per_window": -20.54177930851956,
+          "control_bps_per_window": 2.4279128171740703,
+          "delta": -22.96969212569363,
+          "fills": 48
+        },
+        "SOLUSDT_H2": {
+          "event_bps_per_window": -18.11504104601353,
+          "control_bps_per_window": -5.092836740900066,
+          "delta": -13.022204305113465,
+          "fills": 92
+        },
+        "SOLUSDT_fills_total": 140,
+        "XRPUSDT_H1": {
+          "event_bps_per_window": -15.52860327242276,
+          "control_bps_per_window": 1.9434925480291676,
+          "delta": -17.472095820451926,
+          "fills": 54
+        },
+        "XRPUSDT_H2": {
+          "event_bps_per_window": -6.9701525227732715,
+          "control_bps_per_window": -10.381968891482453,
+          "delta": 3.4118163687091814,
+          "fills": 81
+        },
+        "XRPUSDT_fills_total": 135,
+        "pass": false
+      },
+      "pass": false
+    },
+    "iv_direction": {
+      "BTCUSDT_rev15_down": {
+        "delta_pp": -2.2211350293542043,
+        "ci_lo_pp": -13.143297455968685,
+        "ci_hi_pp": 6.265807962529263
+      },
+      "BTCUSDT_rev15_up": {
+        "delta_pp": -0.48979591836734726,
+        "ci_lo_pp": -11.82401562319843,
+        "ci_hi_pp": 7.111248607945714
+      },
+      "ETHUSDT_rev15_down": {
+        "delta_pp": 2.9013539651837505,
+        "ci_lo_pp": -9.562547991372695,
+        "ci_hi_pp": 11.188687955747618
+      },
+      "ETHUSDT_rev15_up": {
+        "delta_pp": -0.7838142360260592,
+        "ci_lo_pp": -12.53526875960217,
+        "ci_hi_pp": 6.069022875499127
+      },
+      "pass": false
+    },
+    "v_dsr": {
+      "best_look": "XRPUSDT_PESS_SATR_TP2",
+      "sr_per_event": -0.10151947879053495,
+      "n": 195,
+      "n_trials": 32,
+      "sr0": 0.26698160017254874,
+      "psr_vs_zero": 0.08630251662398736,
+      "dsr": 3.697515146283692e-07,
+      "pass": false,
+      "n_trials_nested_count": 64
+    }
+  },
+  "passes": {
+    "i_range": true,
+    "ii_reversal": false,
+    "iii_book": false,
+    "iv_direction": false,
+    "v_dsr": false
+  },
+  "verdict": "KILL",
+  "kill_type": "1 zero-info-gross"
+}

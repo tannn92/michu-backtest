@@ -1,0 +1,15 @@
+[Unit]
+Description=michu HL forward-collector — L2 book snapshots (top-20, 45s, read-only public data)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/michu
+Environment=PYTHONPATH=/home/ec2-user/michu:/home/ec2-user/michu/research/opus5-sweep-2026-08/hl-forward-collectors
+ExecStart=/home/ec2-user/michu/.venv/bin/python research/opus5-sweep-2026-08/hl-forward-collectors/hl_l2_snap.py --interval 45
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

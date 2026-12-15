@@ -1,0 +1,151 @@
+{
+  "verdict": "KILL",
+  "kill_type": "1+4",
+  "bar_a": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true
+  },
+  "bar_b": {
+    "B1": false,
+    "B2": false,
+    "B3": false,
+    "B4": false
+  },
+  "n_bar_a": 4,
+  "n_bar_b": 0,
+  "primary": {
+    "train_vs_null": 0.22487324191198976,
+    "test_vs_null": 0.10008266434582941,
+    "train_cagr": 0.10893445783426414,
+    "test_cagr": -0.04769480623314737,
+    "test_dd": -0.42042125876553227
+  },
+  "money": {
+    "L1c_train": 0.10893445783426414,
+    "L1c_test": -0.04662431195151173,
+    "L1c_dd_train": -0.3849447820985391,
+    "L1c_dd_test": -0.4204212587655336,
+    "bm1_train": 0.045041674400282616,
+    "bm1_test": 0.12536992819638137,
+    "bm1_dd_train": -0.36863396609654564,
+    "bm1_dd_test": -0.29010924864183896
+  },
+  "null": {
+    "train": [
+      -0.0831058072977934,
+      0.05823745388155256
+    ],
+    "test": [
+      -0.11474357975104343,
+      0.05281039501044248
+    ],
+    "test_strip": [
+      -0.36254605127809575,
+      0.04892576127799271
+    ],
+    "full": [
+      -0.09890948305689282,
+      0.03695242180800202
+    ]
+  },
+  "z_strip": 2.2185478135325827,
+  "price_repro": -1.405940654630657,
+  "dsr": {
+    "4": 0.0014145483760824584,
+    "16": 0.00018453759149694715,
+    "23": 0.00011428483645520293
+  },
+  "ex_2020_21": -0.07544187540612994,
+  "n_events": 3250,
+  "window": {
+    "W0": "2018-05-07",
+    "cut": "2022-06-30",
+    "end": "2026-08-28"
+  },
+  "corrected": {
+    "reason": "frozen null not turnover-matched; see DISCLOSURES D1",
+    "null_n2": {
+      "train": [
+        0.07119417570961982,
+        0.06388037034948749
+      ],
+      "test": [
+        0.008473904178014482,
+        0.0498214167532013
+      ],
+      "test_strip": [
+        -0.22965331617169674,
+        0.047409011743417245
+      ]
+    },
+    "null_n2_x2_70": {
+      "train": [
+        0.042217092307625596,
+        0.06389917924146453
+      ],
+      "test": [
+        -0.0263957877333068,
+        0.04981827341216017
+      ],
+      "test_strip": [
+        -0.2645438636541021,
+        0.04750103499735215
+      ]
+    },
+    "turnover": {
+      "book": 17.82102908484428,
+      "z1": 15.10025578421967,
+      "null_frozen": 85.52125733816041,
+      "null_n2": 18.138110772720538
+    },
+    "bar_a": {
+      "A1": false,
+      "A2": false,
+      "A3": false,
+      "A4": false
+    },
+    "n_bar_a": 0,
+    "verdict": "KILL",
+    "kill_type": 3,
+    "excess_vs_n2": {
+      "train": 0.07057325890457654,
+      "test": -0.023134819583228508
+    },
+    "excess_vs_z1": {
+      "train": 0.08132241706604063,
+      "test": -0.07081792709443699
+    },
+    "z_strip": -0.4037858187479326,
+    "gap_sig_test": -0.03981019653447282,
+    "gap_price_test": 0.05597077377665183,
+    "gap_sig_train": 0.2044863268031215,
+    "gap_price_train": 0.23663101782465956,
+    "price_repro_train": 1.1571972636218695
+  },
+  "verdict_final": "KILL",
+  "kill_type_final": "1+4",
+  "verdict_mechanical_frozen_null": "TRANSFERS-AS-SIGNAL",
+  "bar_a_frozen_null": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4": true
+  },
+  "kill_type_note": "mechanical script assigned 3 because A3 failed first; A3 failing is downstream of A1 (a book with no excess cannot survive a crash-strip). The mechanisms are (1) the reachable drift is TRAIN-only and sign-flips out of sample, and (4) on TRAIN, the only half with a gap, a matched-count pure-price book (mom20) reproduces 116% of it. See FINDINGS.md \u00a70.",
+  "leads": [
+    {
+      "id": "vn-earnings-timeliness (S4 early)",
+      "status": "LEAD - QUARANTINED",
+      "why": "long positive vs announcer basket in BOTH halves at BOTH holds; mirror negative in both; orthogonal to mom20 (+0.036), log mcap (-0.079) and SUE (+0.025); H20 TEST CAGR +15.64% = +3.10pp over VN-Index TR",
+      "blocking": "1 of 16 declared trials; no DSR computed; untested calendar-timing confound"
+    },
+    {
+      "id": "vn-sue-as-quarterly-factor",
+      "status": "LEAD",
+      "why": "statutory-lag cell (event timing destroyed) is the best SUE cell OOS (TEST CAGR +11.19%, -1.34pp vs index) and replicates 2009-2018 (+7.61pp vs the announcer basket, n 453)",
+      "blocking": "different object from PEAD; belongs in a composite fundamentals PREREG"
+    }
+  ]
+}

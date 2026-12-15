@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+
+# Downloaded market data / artifacts (data_store/stock_vn/_meta is tracked on purpose)
+data_store/*
+!data_store/stock_vn/
+data_store/stock_vn/*
+!data_store/stock_vn/_meta/
+*.parquet
+*.duckdb
+*.sqlite
+backtest_reports/
+
+# Secrets — never commit
+.env
+*.key
+*.pem
+
+# Research scratch (bulk downloads)
+research/*/scratch/
+research/*/*/scratch/

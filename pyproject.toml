@@ -1,0 +1,40 @@
+[project]
+name = "hlbot"
+version = "0.0.1"
+description = "michu — honest event-driven backtester for crypto perps and stocks"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2,<3",
+    "numpy>=1.26",
+    "pandas-ta>=0.3.14b0",
+    "pyyaml>=6.0",
+    "pydantic>=2.7",
+    "httpx>=0.27",
+    "requests>=2.31",         # VN data loaders
+    "openpyxl>=3.1",          # ETF xlsx parsers
+    "pyarrow>=16.0",          # parquet store
+    "websockets>=12.0",       # Hyperliquid candle stream (data collector)
+    "rich>=13.7",             # CLI output
+    "typer>=0.12",            # CLI framework
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+hlbot = "hlbot.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

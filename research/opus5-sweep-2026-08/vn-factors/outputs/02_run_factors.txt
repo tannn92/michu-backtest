@@ -1,0 +1,253 @@
+====================================================================================================
+SECTION 1 — panel & universe diagnostics
+====================================================================================================
+pool: 1554 VN equities, 5636 sessions 2004-01-05..2026-08-26
+  of which series END early (delisted / suspended / demoted) = 319 (21%)  <- survivorship control
+monthly rebalances with >= 50 eligible names: 189 (2009-09-30 .. 2026-08-26)
+universe size by year (median):
+   2009:82  2010:67  2011:54  2012:64  2013:62  2014:100  2015:99  2016:100  2017:100  2018:100  2019:100  2020:100  2021:100  2022:100  2023:100  2024:100  2025:100  2026:100
+share of universe members that eventually stop trading: mean 6.4%  (2012 9.6%, 2018 8.8%)
+
+SPLIT  full 2009-09-30 .. 2026-08-26   TRAIN 2009-09-30 .. 2019-11-21   TEST 2019-11-21 .. 2026-08-26
+price-limit locks: limit-UP  4.39% of stock-days, limit-DOWN 3.77%
+
+====================================================================================================
+SECTION 2 — friction ladder (FULL sample, long-only quintile, top-100 universe)
+   each row adds ONE real HOSE friction; the delta is what that friction costs
+====================================================================================================
+
+--- MOM (long leg) ---
+  A gross, same-close fill  CAGR  -0.70%  vol 28.36%  Sharpe +0.12  maxDD -70.07%  turn/yr  7.33
+  B + t+1 close fill        CAGR  -0.80%  vol 28.33%  Sharpe +0.11  maxDD -70.44%  turn/yr  7.30   dCAGR -0.10%
+  C + T+2/T+3 settlement    CAGR  -0.80%  vol 28.33%  Sharpe +0.11  maxDD -70.44%  turn/yr  7.30   dCAGR +0.00%
+  D + -+7% limit locks      CAGR  -1.18%  vol 28.29%  Sharpe +0.10  maxDD -71.02%  turn/yr  7.75   dCAGR -0.37%
+  E + costs 15/25bp = NET   CAGR  -2.69%  vol 28.28%  Sharpe +0.05  maxDD -71.62%  turn/yr  7.74   dCAGR -1.51%
+  EW-UNIV benchmark (net)   CAGR  -1.93%  vol 25.79%  Sharpe +0.05  maxDD -76.77%  turn/yr  3.01
+
+--- REV (long leg) ---
+  A gross, same-close fill  CAGR -19.72%  vol 30.93%  Sharpe -0.55  maxDD -98.39%  turn/yr 77.11
+  B + t+1 close fill        CAGR -16.19%  vol 30.58%  Sharpe -0.42  maxDD -97.20%  turn/yr 76.84   dCAGR +3.53%
+  C + T+2/T+3 settlement    CAGR -16.02%  vol 30.58%  Sharpe -0.42  maxDD -97.09%  turn/yr 76.49   dCAGR +0.17%
+  D + -+7% limit locks      CAGR -17.22%  vol 30.54%  Sharpe -0.47  maxDD -97.63%  turn/yr 77.38   dCAGR -1.21%
+  E + costs 15/25bp = NET   CAGR -29.21%  vol 30.67%  Sharpe -0.97  maxDD -99.77%  turn/yr 77.25   dCAGR -11.99%
+  EW-UNIV benchmark (net)   CAGR  -4.18%  vol 25.96%  Sharpe -0.03  maxDD -82.60%  turn/yr  5.37
+
+--- LOWVOL (long leg) ---
+  A gross, same-close fill  CAGR  +6.98%  vol 17.45%  Sharpe +0.47  maxDD -52.31%  turn/yr  4.52
+  B + t+1 close fill        CAGR  +6.94%  vol 17.43%  Sharpe +0.47  maxDD -52.10%  turn/yr  4.50   dCAGR -0.04%
+  C + T+2/T+3 settlement    CAGR  +6.94%  vol 17.43%  Sharpe +0.47  maxDD -52.10%  turn/yr  4.50   dCAGR +0.00%
+  D + -+7% limit locks      CAGR  +6.82%  vol 17.43%  Sharpe +0.47  maxDD -52.21%  turn/yr  4.70   dCAGR -0.12%
+  E + costs 15/25bp = NET   CAGR  +5.83%  vol 17.42%  Sharpe +0.41  maxDD -53.10%  turn/yr  4.70   dCAGR -0.99%
+  EW-UNIV benchmark (net)   CAGR  -1.93%  vol 25.79%  Sharpe +0.05  maxDD -76.77%  turn/yr  3.01
+
+====================================================================================================
+SECTION 3 — PRIMARY spec, NET, all frictions:  long quintile vs EW-UNIV vs VN-Index
+====================================================================================================
+
+--- MOM ---   turnover/yr 7.74 (bench 3.01)  forced-liquidations 0  blocked buys 263 / sells 896
+  TRAIN  factor   CAGR  -5.15%  vol 27.02%  Sharpe -0.06  maxDD -71.62%
+         EW-UNIV  CAGR  -8.77%  vol 25.46%  Sharpe -0.23  maxDD -75.46%
+         VN-Index CAGR  +5.65%  vol 18.27%  Sharpe +0.39  maxDD -46.05%
+         EXCESS vs EW-UNIV  +3.61%/yr   vs VN-Index -10.80%/yr   dSharpe(EW) +0.17  dMaxDD(EW) +3.84%
+         arithmetic excess  +4.30%/yr  t=+1.27  (geometric-minus-arithmetic gap = concentration/vol drag)
+  TEST   factor   CAGR  +1.12%  vol 30.08%  Sharpe +0.19  maxDD -68.61%
+         EW-UNIV  CAGR  +9.29%  vol 26.27%  Sharpe +0.47  maxDD -63.54%
+         VN-Index CAGR  +9.57%  vol 20.32%  Sharpe +0.55  maxDD -40.34%
+         EXCESS vs EW-UNIV  -8.17%/yr   vs VN-Index  -8.45%/yr   dSharpe(EW) -0.28  dMaxDD(EW) -5.06%
+         arithmetic excess  -6.69%/yr  t=-1.51  (geometric-minus-arithmetic gap = concentration/vol drag)
+  FULL   factor   CAGR  -2.69%  vol 28.28%  Sharpe +0.05  maxDD -71.62%
+         EW-UNIV  CAGR  -1.93%  vol 25.79%  Sharpe +0.05  maxDD -76.77%
+         VN-Index CAGR  +7.20%  vol 19.12%  Sharpe +0.46  maxDD -46.05%
+         EXCESS vs EW-UNIV  -0.76%/yr   vs VN-Index  -9.89%/yr   dSharpe(EW) -0.01  dMaxDD(EW) +5.15%
+         arithmetic excess  -0.10%/yr  t=-0.04  (geometric-minus-arithmetic gap = concentration/vol drag)
+
+--- REV ---   turnover/yr 77.25 (bench 5.37)  forced-liquidations 0  blocked buys 1181 / sells 10535
+  TRAIN  factor   CAGR -35.14%  vol 30.22%  Sharpe -1.28  maxDD -98.92%
+         EW-UNIV  CAGR -11.38%  vol 25.61%  Sharpe -0.34  maxDD -76.90%
+         VN-Index CAGR  +5.43%  vol 18.28%  Sharpe +0.38  maxDD -46.05%
+         EXCESS vs EW-UNIV -23.76%/yr   vs VN-Index -40.57%/yr   dSharpe(EW) -0.94  dMaxDD(EW) -22.02%
+         arithmetic excess -29.89%/yr  t=-7.82  (geometric-minus-arithmetic gap = concentration/vol drag)
+  TEST   factor   CAGR -19.28%  vol 31.32%  Sharpe -0.53  maxDD -82.50%
+         EW-UNIV  CAGR  +7.74%  vol 26.47%  Sharpe +0.42  maxDD -64.24%
+         VN-Index CAGR  +9.57%  vol 20.32%  Sharpe +0.55  maxDD -40.34%
+         EXCESS vs EW-UNIV -27.02%/yr   vs VN-Index -28.85%/yr   dSharpe(EW) -0.94  dMaxDD(EW) -18.27%
+         arithmetic excess -27.45%/yr  t=-5.71  (geometric-minus-arithmetic gap = concentration/vol drag)
+  FULL   factor   CAGR -29.21%  vol 30.67%  Sharpe -0.97  maxDD -99.77%
+         EW-UNIV  CAGR  -4.18%  vol 25.96%  Sharpe -0.03  maxDD -82.60%
+         VN-Index CAGR  +7.07%  vol 19.12%  Sharpe +0.45  maxDD -46.05%
+         EXCESS vs EW-UNIV -25.03%/yr   vs VN-Index -36.28%/yr   dSharpe(EW) -0.94  dMaxDD(EW) -17.16%
+         arithmetic excess -28.91%/yr  t=-9.66  (geometric-minus-arithmetic gap = concentration/vol drag)
+
+--- LOWVOL ---   turnover/yr 4.70 (bench 3.01)  forced-liquidations 0  blocked buys 33 / sells 481
+  TRAIN  factor   CAGR  +1.86%  vol 17.57%  Sharpe +0.19  maxDD -53.10%
+         EW-UNIV  CAGR  -8.77%  vol 25.46%  Sharpe -0.23  maxDD -75.46%
+         VN-Index CAGR  +5.65%  vol 18.27%  Sharpe +0.39  maxDD -46.05%
+         EXCESS vs EW-UNIV +10.63%/yr   vs VN-Index  -3.79%/yr   dSharpe(EW) +0.43  dMaxDD(EW) +22.36%
+         arithmetic excess  +9.31%/yr  t=+2.17  (geometric-minus-arithmetic gap = concentration/vol drag)
+  TEST   factor   CAGR +12.09%  vol 17.20%  Sharpe +0.75  maxDD -36.37%
+         EW-UNIV  CAGR  +9.29%  vol 26.27%  Sharpe +0.47  maxDD -63.54%
+         VN-Index CAGR  +9.57%  vol 20.32%  Sharpe +0.55  maxDD -40.34%
+         EXCESS vs EW-UNIV  +2.80%/yr   vs VN-Index  +2.52%/yr   dSharpe(EW) +0.28  dMaxDD(EW) +27.17%
+         arithmetic excess  +0.54%/yr  t=+0.10  (geometric-minus-arithmetic gap = concentration/vol drag)
+  FULL   factor   CAGR  +5.83%  vol 17.42%  Sharpe +0.41  maxDD -53.10%
+         EW-UNIV  CAGR  -1.93%  vol 25.79%  Sharpe +0.05  maxDD -76.77%
+         VN-Index CAGR  +7.20%  vol 19.12%  Sharpe +0.46  maxDD -46.05%
+         EXCESS vs EW-UNIV  +7.77%/yr   vs VN-Index  -1.37%/yr   dSharpe(EW) +0.36  dMaxDD(EW) +23.67%
+         arithmetic excess  +5.80%/yr  t=+1.71  (geometric-minus-arithmetic gap = concentration/vol drag)
+
+====================================================================================================
+SECTION 4 — calendar-year returns, NET (factor / EW-UNIV / VN-Index / excess)
+====================================================================================================
+
+--- MOM ---
+      factor  EWUNIV  VNIndex  excess  split
+2009  -12.5%  -14.1%   -13.0%   +1.7%  train
+2010  -37.0%  -17.4%    -2.0%  -19.6%  train
+2011  -42.0%  -58.3%   -27.5%  +16.2%  train
+2012  +19.2%  +13.2%   +17.7%   +6.1%  train
+2013  +27.8%  +14.9%   +22.0%  +12.9%  train
+2014   +8.8%  +20.9%    +8.1%  -12.1%  train
+2015   -4.0%   -7.3%    +6.1%   +3.3%  train
+2016   +6.2%  -11.2%   +14.8%  +17.4%  train
+2017  +26.5%  +28.9%   +48.0%   -2.3%  train
+2018  -18.6%  -19.5%    -9.3%   +1.0%  train
+2019   -3.1%   -4.1%    +7.7%   +0.9%  split
+2020  +18.0%  +34.9%   +14.9%  -16.9%   TEST
+2021  +81.3%  +83.7%   +35.7%   -2.4%   TEST
+2022  -58.9%  -52.3%   -32.8%   -6.6%   TEST
+2023  +21.2%  +37.4%   +12.2%  -16.2%   TEST
+2024  +19.5%   +7.4%   +12.1%  +12.1%   TEST
+2025   +6.3%  +15.2%   +40.9%   -8.9%   TEST
+2026  -13.2%   -5.7%    +2.1%   -7.5%   TEST
+  TEST years with positive excess: 1/7 = 14%  (criterion 4 needs >= 55%)
+
+--- REV ---
+      factor  EWUNIV  VNIndex  excess  split
+2009  -13.8%  -16.4%   -14.8%   +2.6%  train
+2010  -33.2%  -19.5%    -2.0%  -13.7%  train
+2011  -66.5%  -58.7%   -27.5%   -7.8%  train
+2012   -2.9%  +10.1%   +17.7%  -13.0%  train
+2013   +9.6%  +14.0%   +22.0%   -4.4%  train
+2014   -5.3%  +19.3%    +8.1%  -24.6%  train
+2015  -33.8%   -8.2%    +6.1%  -25.7%  train
+2016  -65.7%  -18.0%   +14.8%  -47.8%  train
+2017  -37.8%  +20.8%   +48.0%  -58.7%  train
+2018  -37.7%  -21.5%    -9.3%  -16.2%  train
+2019  -31.4%   -5.8%    +7.7%  -25.5%  split
+2020   +7.0%  +33.7%   +14.9%  -26.7%   TEST
+2021  +16.5%  +75.6%   +35.7%  -59.1%   TEST
+2022  -69.0%  -53.4%   -32.8%  -15.6%   TEST
+2023   +2.6%  +36.3%   +12.2%  -33.7%   TEST
+2024  -11.6%   +7.0%   +12.1%  -18.7%   TEST
+2025  -14.0%  +15.9%   +40.9%  -29.9%   TEST
+2026  -12.5%   -5.4%    +2.1%   -7.1%   TEST
+  TEST years with positive excess: 0/7 = 0%  (criterion 4 needs >= 55%)
+
+--- LOWVOL ---
+      factor  EWUNIV  VNIndex  excess  split
+2009  -17.3%  -14.1%   -13.0%   -3.2%  train
+2010  -13.6%  -17.4%    -2.0%   +3.8%  train
+2011  -27.9%  -58.3%   -27.5%  +30.4%  train
+2012  +12.7%  +13.2%   +17.7%   -0.4%  train
+2013  +26.3%  +14.9%   +22.0%  +11.4%  train
+2014   +9.4%  +20.9%    +8.1%  -11.6%  train
+2015   +8.1%   -7.3%    +6.1%  +15.4%  train
+2016   +0.4%  -11.2%   +14.8%  +11.6%  train
+2017  +42.9%  +28.9%   +48.0%  +14.0%  train
+2018  -10.8%  -19.5%    -9.3%   +8.7%  train
+2019   +6.6%   -4.1%    +7.7%  +10.7%  split
+2020  +20.5%  +34.9%   +14.9%  -14.4%   TEST
+2021  +37.7%  +83.7%   +35.7%  -46.0%   TEST
+2022  -29.4%  -52.3%   -32.8%  +22.9%   TEST
+2023  +13.5%  +37.4%   +12.2%  -23.9%   TEST
+2024  +22.3%   +7.4%   +12.1%  +14.9%   TEST
+2025  +23.1%  +15.2%   +40.9%   +7.9%   TEST
+2026   +9.1%   -5.7%    +2.1%  +14.8%   TEST
+  TEST years with positive excess: 4/7 = 57%  (criterion 4 needs >= 55%)
+
+====================================================================================================
+SECTION 5 — pre-registered criteria (evaluated on TEST, NET, primary spec)
+====================================================================================================
+
+--- MOM ---
+  c1 excess/return bar   : FAIL  (TEST excess vs EW-UNIV -8.17%/yr, vs VN-Index -8.45%/yr)
+  c2 Sharpe bar          : FAIL  (dSharpe -0.28)
+  c3 TRAIN/TEST agreement: PASS  (TRAIN excess +3.61%/yr)
+  c5 drawdown bar        : PASS  (dMaxDD -5.06%)
+
+--- REV ---
+  c1 excess/return bar   : FAIL  (TEST excess vs EW-UNIV -27.02%/yr, vs VN-Index -28.85%/yr)
+  c2 Sharpe bar          : FAIL  (dSharpe -0.94)
+  c3 TRAIN/TEST agreement: FAIL  (TRAIN excess -23.76%/yr)
+  c5 drawdown bar        : FAIL  (dMaxDD -18.27%)
+
+--- LOWVOL ---
+  c1 excess/return bar   : PASS  (TEST excess vs EW-UNIV +2.80%/yr, vs VN-Index +2.52%/yr)
+  c2 Sharpe bar          : FAIL  (dSharpe +0.28)
+  c3 TRAIN/TEST agreement: PASS  (TRAIN excess +10.63%/yr)
+  c5 drawdown bar        : PASS  (dMaxDD +27.17%)
+
+====================================================================================================
+SECTION 6 — long/short quintile paper spread (GROSS, untradeable in VN: no borrow)
+====================================================================================================
+  MOM     TRAIN  L-S gross  +9.62%/yr  Sharpe +0.50
+  MOM     TEST   L-S gross  -4.84%/yr  Sharpe -0.24
+  MOM     FULL   L-S gross  +3.80%/yr  Sharpe +0.20
+  REV     TRAIN  L-S gross -21.66%/yr  Sharpe -1.07
+  REV     TEST   L-S gross -11.43%/yr  Sharpe -0.48
+  REV     FULL   L-S gross -17.55%/yr  Sharpe -0.81
+  LOWVOL  TRAIN  L-S gross +28.96%/yr  Sharpe +1.07
+  LOWVOL  TEST   L-S gross  +5.45%/yr  Sharpe +0.20
+  LOWVOL  FULL   L-S gross +19.61%/yr  Sharpe +0.72
+
+====================================================================================================
+SECTION 7 — reversal alpha by HOLDING PERIOD: how much of it T+2 makes unreachable
+====================================================================================================
+  hold  1d  GROSS -14.05%/yr (excess -10.44%) | NET -35.98%/yr  turn/yr 130.3  -- ILLEGAL under T+2 (cannot sell)
+  hold  2d  GROSS -16.07%/yr (excess -12.87%) | NET -36.91%/yr  turn/yr 125.5  -- LEGAL under T+2
+  hold  3d  GROSS -18.79%/yr (excess -15.77%) | NET -35.32%/yr  turn/yr 102.4  -- LEGAL under T+2
+  hold  5d  GROSS -17.94%/yr (excess -15.08%) | NET -31.16%/yr  turn/yr  76.5  -- LEGAL under T+2
+  hold 10d  GROSS -16.72%/yr (excess -14.15%) | NET -23.52%/yr  turn/yr  38.5  -- LEGAL under T+2
+  hold 21d  GROSS -11.55%/yr (excess  -9.64%) | NET -15.16%/yr  turn/yr  19.0  -- LEGAL under T+2
+
+====================================================================================================
+SECTION 8 — declared robustness grid (NET, TEST slice). Verdict stays on PRIMARY.
+====================================================================================================
+
+--- MOM ---   (TEST 2019-11-21..2026-08-26, net excess vs matched EW-UNIV)
+  cut=tercile    CAGR  +2.59%  bench  +9.29%  EXCESS  -6.70%/yr  dSharpe -0.24
+  cut=quintile*  CAGR  +1.12%  bench  +9.29%  EXCESS  -8.17%/yr  dSharpe -0.28
+  cut=decile     CAGR  +2.99%  bench  +9.29%  EXCESS  -6.30%/yr  dSharpe -0.22
+  uni=60         CAGR  -0.53%  bench  +6.26%  EXCESS  -6.79%/yr  dSharpe -0.22
+  uni=100*       CAGR  +1.12%  bench  +9.29%  EXCESS  -8.17%/yr  dSharpe -0.28
+  uni=150        CAGR  +3.14%  bench +10.38%  EXCESS  -7.25%/yr  dSharpe -0.26
+  lb=6-1         CAGR  -0.76%  bench  +9.29%  EXCESS -10.05%/yr  dSharpe -0.34
+  lb=12-1*       CAGR  +1.12%  bench  +9.29%  EXCESS  -8.17%/yr  dSharpe -0.28
+  lb=12-0        CAGR  +1.55%  bench  +9.29%  EXCESS  -7.74%/yr  dSharpe -0.27
+
+--- REV ---   (TEST 2019-11-21..2026-08-26, net excess vs matched EW-UNIV)
+  cut=tercile    CAGR -11.66%  bench  +7.74%  EXCESS -19.39%/yr  dSharpe -0.68
+  cut=quintile*  CAGR -19.28%  bench  +7.74%  EXCESS -27.02%/yr  dSharpe -0.94
+  cut=decile     CAGR -27.35%  bench  +7.74%  EXCESS -35.09%/yr  dSharpe -1.20
+  uni=60         CAGR -16.18%  bench  +5.69%  EXCESS -21.87%/yr  dSharpe -0.73
+  uni=100*       CAGR -19.28%  bench  +7.74%  EXCESS -27.02%/yr  dSharpe -0.94
+  uni=150        CAGR -19.20%  bench  +9.47%  EXCESS -28.67%/yr  dSharpe -1.02
+  win=5*         CAGR -19.28%  bench  +7.74%  EXCESS -27.02%/yr  dSharpe -0.94
+  win=10         CAGR -22.82%  bench  +7.74%  EXCESS -30.55%/yr  dSharpe -1.06
+  win=21         CAGR -10.20%  bench  +7.74%  EXCESS -17.93%/yr  dSharpe -0.60
+
+--- LOWVOL ---   (TEST 2019-11-21..2026-08-26, net excess vs matched EW-UNIV)
+  cut=tercile    CAGR +12.16%  bench  +9.29%  EXCESS  +2.87%/yr  dSharpe +0.22
+  cut=quintile*  CAGR +12.09%  bench  +9.29%  EXCESS  +2.80%/yr  dSharpe +0.28
+  cut=decile     CAGR +12.30%  bench  +9.29%  EXCESS  +3.02%/yr  dSharpe +0.36
+  uni=60         CAGR  +7.04%  bench  +6.26%  EXCESS  +0.78%/yr  dSharpe +0.10
+  uni=100*       CAGR +12.09%  bench  +9.29%  EXCESS  +2.80%/yr  dSharpe +0.28
+  uni=150        CAGR  +9.56%  bench +10.38%  EXCESS  -0.83%/yr  dSharpe +0.13
+  win=63         CAGR +11.71%  bench  +9.29%  EXCESS  +2.42%/yr  dSharpe +0.26
+  win=126*       CAGR +12.09%  bench  +9.29%  EXCESS  +2.80%/yr  dSharpe +0.28
+  win=252        CAGR +10.26%  bench  +9.29%  EXCESS  +0.97%/yr  dSharpe +0.18
+
+--- cost sensitivity (primary spec, TEST excess vs EW-UNIV) ---
+  cost 0.10%/0.20%: MOM -7.90%   REV -23.86%   LOWVOL +2.91%
+  cost 0.15%/0.25%: MOM -8.17%   REV -27.02%   LOWVOL +2.80% *
+  cost 0.20%/0.30%: MOM -8.44%   REV -30.04%   LOWVOL +2.70%

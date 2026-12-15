@@ -1,0 +1,124 @@
+{
+  "verdict": "KILL",
+  "best_arm_A": "A2_voltarget20",
+  "passed_full_bar": [],
+  "passed_P1P2P3": {
+    "A1_trailstop15": false,
+    "A2_voltarget20": false,
+    "A3_navSMA200": false,
+    "B_fin_kept": false,
+    "C_index_monthend": false,
+    "X1_bestA_x_ArmB": false,
+    "X2_bestA_x_indexOverlay": false
+  },
+  "bar": {
+    "A1_trailstop15": {
+      "P": {
+        "P1_test_money": false,
+        "P2_train_money": false,
+        "P3_dd_both_halves": false,
+        "P4_ex_2020_21": false,
+        "P5_cost_x2": false,
+        "P6_zstrip_ge_0": true,
+        "P7_dsr_n20": false,
+        "P8_not_lowvol": true,
+        "P9a_dd_saved_train": false,
+        "P9b_cost_full": false,
+        "P9": false
+      },
+      "z_strip": 1.4392295183466173,
+      "dsr": {
+        "8": 0.01936712842685495,
+        "20": 0.0033432323012795306,
+        "29": 0.001621043084249596
+      },
+      "train_cagr": 0.07740048450480752,
+      "test_cagr": 0.10913291868024122,
+      "full_cagr": 0.09267143686870272,
+      "train_dd": -0.5557098783288501,
+      "test_dd": -0.49410518342175225,
+      "dd_saved_train": -0.20976688585841385,
+      "dd_saved_test": 0.1282507998133906,
+      "cost_full": -0.08853590916934051,
+      "ex_2020_21": -0.15326152879719288
+    },
+    "A2_voltarget20": {
+      "P": {
+        "P1_test_money": false,
+        "P2_train_money": true,
+        "P3_dd_both_halves": false,
+        "P4_ex_2020_21": false,
+        "P5_cost_x2": true,
+        "P6_zstrip_ge_0": true,
+        "P7_dsr_n20": false,
+        "P8_not_lowvol": true,
+        "P9a_dd_saved_train": true,
+        "P9b_cost_full": false,
+        "P9": false
+      },
+      "z_strip": 3.160581698827385,
+      "dsr": {
+        "8": 0.032208169151708654,
+        "20": 0.006318151977882214,
+        "29": 0.0032110804596243714
+      },
+      "train_cagr": 0.15214865742038652,
+      "test_cagr": 0.122537319319167,
+      "full_cagr": 0.1376948405041365,
+      "train_dd": -0.23937416615231621,
+      "test_dd": -0.4202601635555142,
+      "dd_saved_train": 0.10656882631812004,
+      "dd_saved_test": 0.20209581967962864,
+      "cost_full": -0.04351250553390673,
+      "ex_2020_21": -0.061293869976400614
+    },
+    "A3_navSMA200": {
+      "P": {
+        "P1_test_money": true,
+        "P2_train_money": false,
+        "P3_dd_both_halves": false,
+        "P4_ex_2020_21": false,
+        "P5_cost_x2": true,
+        "P6_zstrip_ge_0": true,
+        "P7_dsr_n20": false,
+        "P8_not_lowvol": true,
+        "P9a_dd_saved_train": false,
+        "P9b_cost_full": false,
+        "P9": false
+      },
+      "z_strip": 2.551409208930249,
+      "dsr": {
+        "8": 0.07732202159857371,
+        "20": 0.01927163661023068,
+        "29": 0.010696034873090454
+      },
+      "train_cagr": 0.06571441515525867,
+      "test_cagr": 0.16629946702364107,
+      "full_cagr": 0.11335241869092649,
+      "train_dd": -0.390677443906584,
+      "test_dd": -0.31610948952895235,
+      "dd_saved_train": -0.04473445143614774,
+      "dd_saved_test": 0.3062464937061905,
+      "cost_full": -0.06785492734711673,
+      "ex_2020_21": -0.08065959116895818
+    }
+  },
+  "keep_frac": {
+    "NONFIN": 0.9482481984688171,
+    "ArmB": 0.826306812116213
+  },
+  "crash_strip_z_other": {
+    "L1_composite": 3.7358682879742293,
+    "B_fin_kept": 5.521701204876824,
+    "C_index_monthend": 2.814696904213564,
+    "X1_bestA_x_ArmB": 4.680590312762692
+  },
+  "armC_offset_band": {
+    "primary": 0.7588437117130574,
+    "band": [
+      0.6638672110388129,
+      0.8268533226503082
+    ],
+    "inside": true
+  }
+}

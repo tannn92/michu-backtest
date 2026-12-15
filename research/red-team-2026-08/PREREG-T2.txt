@@ -1,0 +1,46 @@
+PRE-REGISTRATION — RED-TEAM T2: audit "ISOLATED crash tiếp diễn −8.6%/10d"
+Campaign: red-team-2026-08. Frozen 2026-08-30 TRƯỚC mọi phép tính.
+Quyết định bị audit: research/crash-event-2026-08/FINDINGS.md — "ĐÓNG VĨNH VIỄN post-crash
+bounce; ISOLATED median CAR10 = −8.61% (net −8.74%), n=79" → dòng GRAVEYARD "Post-crash bounce".
+
+CƠ CHẾ NGHI NGỜ (3 mũi, khai trước):
+ (a) BENCHMARK TỰ THAM CHIẾU: mkt = EW của member, và coin đang crash NẰM TRONG member.
+     Đồng nhất thức: nếu membership cố định n, CAR_incl = (1 − 1/n)·CAR_excl ⇒ để coin trong
+     rổ LÀM NHỎ |CAR| (bias hướng 0). Dự đoán: loại coin ra sẽ làm số ÂM HƠN ~2% tương đối.
+     Nếu đúng ⇒ XÁC NHẬN (kết luận mạnh lên), phải ghi rõ chứ không im lặng.
+ (b) TRUNCATION / SURVIVORSHIP: event_study.py dùng np.nansum trên cửa sổ t+1..t+10.
+     np.nansum coi NaN = 0 ⇒ coin delist/mất dữ liệu sau crash được ghi car10 tính trên
+     ÍT HƠN 10 ngày, nhưng vẫn vào median như một quan sát "car10" đầy đủ. Hướng bias chưa rõ
+     tiên nghiệm (delisting-anatomy: −142bps/ngày ở 10 ngày cuối ⇒ có thể ÂM hơn; nhưng
+     cắt cụt tổng ⇒ có thể ÍT ÂM hơn). Phải đo, không đoán.
+ (c) DE-CLUSTER: luật code = "bỏ nếu CÓ event THÔ trong 5 ngày trước" (kiểm trên chuỗi ev gốc),
+     nghiêm ngặt hơn luật chained chuẩn ("giữ nếu ≥6 ngày sau event ĐƯỢC GIỮ gần nhất").
+     Luật code giữ ưu tiên event ĐẦU cụm ⇒ có thể thiên về "cú đầu của chuỗi sụp" (tiếp diễn).
+
+RE-ANALYSIS PLAN (đóng băng):
+- Dữ liệu + định nghĩa event + phân loại ISOLATED/SYSTEMIC: Y HỆT bản gốc (không đổi ngưỡng,
+  không đổi horizon: k ∈ {1,2,3,5,10}).
+- V0 REPLICATION GATE (chạy đầu tiên): tái hiện n=403 / ISOLATED=79 / SYSTEMIC=319 /
+  ISOLATED car10 med −0.0861. Nếu KHÔNG khớp ⇒ DỪNG, báo cáo lỗi tái hiện, không diễn giải tiếp.
+- V1 LEAVE-ONE-OUT MARKET: mkt_ex(i,t) = (Σ_{j∈member} ret_j − ret_i·1[i∈member]) /
+  (n_member − 1[i∈member]). CAR tính trên ret_i − mkt_ex(i,·).
+- V2 NO-TRUNCATION: chỉ giữ event có ĐỦ 10 dòng t+1..t+10 trong panel VÀ cả 10 giá trị
+  ret không-NaN. Báo cáo median car10 của tập ĐỦ vs tập BỊ CẮT (complement), kèm n mỗi tập.
+  Thêm: đếm số event có ≥1 NaN trong cửa sổ và số ngày NaN trung bình.
+- V3 DE-CLUSTER CHAINED: giữ event chỉ khi cách event ĐƯỢC GIỮ gần nhất (cùng coin) ≥ 6 ngày.
+- V1+V2 kết hợp (kịch bản "sạch nhất") — đây là con số quyết định verdict.
+- Mọi bảng in n, median, p25, p75, net (= median − 13bps).
+
+LOOK COUNT: 4 variant × 2 type (ISOLATED/SYSTEMIC) × 5 horizon = 40 ô re-analysis
++ 1 bảng split truncated/full. Không thêm điều kiện conditioning mới (không đụng 20 ô
+halving/state/size của bản gốc trừ khi verdict đòi — nếu đụng thì ghi là look phát sinh).
+
+LUẬT VERDICT (đóng băng):
+- DECISION-REVERSED: dưới V1+V2, ISOLATED median car10 net vượt lên trên −1.3% (mất ý nghĩa
+  kinh tế) HOẶC đổi dấu.
+- DECISION-WEAKENED: |median| co lại > 1/3 (tức lên trên −5.74%) ở V1 hoặc V2 hoặc V3;
+  HOẶC chênh lệch median giữa tập ĐỦ và tập BỊ CẮT > 3 điểm % với n ≥ 20 mỗi nhánh
+  (⇒ headline do truncation lái).
+- DECISION-STANDS: còn lại.
+Kỳ vọng a-priori: (a) làm số ÂM HƠN chút ít (xác nhận); (b) là rủi ro thật, chưa rõ hướng;
+(c) nhiều khả năng không đổi nhiều vì ISOLATED theo định nghĩa là ngày BTC yên.

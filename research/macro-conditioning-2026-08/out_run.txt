@@ -1,0 +1,222 @@
+==============================================================================
+macro-conditioning-2026-08 — TEST RUN (single, post-PREREG-freeze)
+==============================================================================
+
+[1] DATA COVERAGE
+  BTC  daily close 2020-07-20..2026-08-25 n=2228  franchise valid from 2020-07-20
+  ETH  daily close 2018-03-06..2026-08-25 n=3095  franchise valid from 2018-03-06
+  SPY  daily close 2016-07-01..2026-06-30 n=2512 (US sessions)
+  QQQ  daily close 2016-07-01..2026-06-30 n=2512 (US sessions)
+  XOM  daily close 2016-07-01..2026-06-30 n=2512 (US sessions)
+  BLOCKED-DATA: UUP(DXY) / GLD(gold) / TLT-IEF(rates) — absent locally, 16 fetch attempts all blocked (see PREREG §4)
+
+  SAMPLE (frozen rule): 2020-07-20 .. 2026-06-30  n=2172 days
+    HALF-1 2020-07-20..2023-12-31: n=1260
+    HALF-2 2024-01-01..2026-06-30: n=912
+
+[2] BASE FRANCHISE (SMA200 long/flat, 6.5bps/switch) over the sample
+  BTC: Sharpe +0.992  ann +39.99%  long-day frac 0.588  switches 51  n=2172
+  ETH: Sharpe +1.179  ann +70.03%  long-day frac 0.567  switches 31  n=2172
+  BLEND 50/50 (descriptive only): Sharpe +1.211 ann +58.36%
+
+[3] REDUNDANCY DIAGNOSTIC — how much does each macro state already know about the franchise's own state?
+  state              side           n  BTC frac-long  ETH frac-long  episodes
+  M1_SPX_trend       risk-on     1771          0.698          0.689        16
+  M1_SPX_trend       risk-off     401          0.102          0.030        15
+  M2_NDX_trend       tech-on     1717          0.716          0.706        11
+  M2_NDX_trend       tech-off     455          0.105          0.042        10
+  M3_ENERGY_trend    energy-up   1648          0.477          0.507        24
+  M3_ENERGY_trend    energy-dn    524          0.939          0.756        24
+  M4_EQVOL_regime    highvol     1045          0.421          0.350        25
+  M4_EQVOL_regime    lowvol      1127          0.744          0.768        24
+  agreement(M1_SPX_trend, BTC-franchise-state) = 0.735
+  agreement(M1_SPX_trend, ETH-franchise-state) = 0.741
+  agreement(M2_NDX_trend, BTC-franchise-state) = 0.754
+  agreement(M2_NDX_trend, ETH-franchise-state) = 0.759
+  agreement(M3_ENERGY_trend, BTC-franchise-state) = 0.377
+  agreement(M3_ENERGY_trend, ETH-franchise-state) = 0.444
+  agreement(M4_EQVOL_regime, BTC-franchise-state) = 0.336
+  agreement(M4_EQVOL_regime, ETH-franchise-state) = 0.289
+
+[4] THE 16 LOOKS — Sharpe in-state vs out-state (frozen test a/b/c)
+  state            side       coin  n_in   Sh_in  Sh_out  D_full    D_h1    D_h2  D_long a b c  verdict
+  M1_SPX_trend     risk-on    BTC   1771  +0.957  +1.896  -0.939  -1.372  +0.611    +nan 1 0 0  KILL-REDUNDANT(type4)
+  M1_SPX_trend     risk-off   BTC    401  +1.896  +0.957  +0.939  +1.372  -0.611    +nan 1 0 0  KILL-REDUNDANT(type4)
+  M1_SPX_trend     risk-on    ETH   1771  +1.214  +2.341  -1.126  -1.017    +nan    +nan 1 0 0  KILL-REDUNDANT(type4)
+  M1_SPX_trend     risk-off   ETH    401  +2.341  +1.214  +1.126  +1.017    +nan    +nan 1 0 0  KILL-REDUNDANT(type4)
+  M2_NDX_trend     tech-on    BTC   1717  +1.028  +1.080  -0.052  -0.984  +2.532    +nan 0 0 0  NULL-NO-SPLIT
+  M2_NDX_trend     tech-off   BTC    455  +1.080  +1.028  +0.052  +0.984  -2.532    +nan 0 0 0  NULL-NO-SPLIT
+  M2_NDX_trend     tech-on    ETH   1717  +1.239  +1.702  -0.464  -0.233    +nan    +nan 0 0 0  NULL-NO-SPLIT
+  M2_NDX_trend     tech-off   ETH    455  +1.702  +1.239  +0.464  +0.233    +nan    +nan 0 0 0  NULL-NO-SPLIT
+  M3_ENERGY_trend  energy-up  BTC   1648  +0.562  +2.284  -1.722  -2.847  -0.570  -1.536 1 1 1  PROMISING-CONDITIONING
+  M3_ENERGY_trend  energy-dn  BTC    524  +2.284  +0.562  +1.722  +2.847  +0.570  +1.536 1 1 1  PROMISING-CONDITIONING
+  M3_ENERGY_trend  energy-up  ETH   1648  +0.892  +2.139  -1.247  -1.786  -0.756  -1.210 1 1 1  PROMISING-CONDITIONING
+  M3_ENERGY_trend  energy-dn  ETH    524  +2.139  +0.892  +1.247  +1.786  +0.756  +1.210 1 1 1  PROMISING-CONDITIONING
+  M4_EQVOL_regime  highvol    BTC   1045  +1.276  +0.779  +0.497  +1.437  -1.295  +1.077 0 0 1  NULL-NO-SPLIT
+  M4_EQVOL_regime  lowvol     BTC   1127  +0.779  +1.276  -0.497  -1.437  +1.295  -1.077 0 0 1  NULL-NO-SPLIT
+  M4_EQVOL_regime  highvol    ETH   1045  +0.389  +1.707  -1.318  -0.913  -2.437  -1.287 1 1 1  PROMISING-CONDITIONING
+  M4_EQVOL_regime  lowvol     ETH   1127  +1.707  +0.389  +1.318  +0.913  +2.437  +1.287 1 1 1  PROMISING-CONDITIONING
+
+[5] LONG-DAYS-ONLY DETAIL (the kill-type-4 test): Sharpe among franchise-LONG days
+  state            side       coin  nL_in nL_out  ShL_in ShL_out  D_long  D_full  shrink
+  M1_SPX_trend     risk-on    BTC    1237     41  +1.153    +nan    +nan  -0.939     nan
+  M1_SPX_trend     risk-off   BTC      41   1237    +nan  +1.153    +nan  +0.939     nan
+  M1_SPX_trend     risk-on    ETH    1220     12  +1.468    +nan    +nan  -1.126     nan
+  M1_SPX_trend     risk-off   ETH      12   1220    +nan  +1.468    +nan  +1.126     nan
+  M2_NDX_trend     tech-on    BTC    1230     48  +1.223    +nan    +nan  -0.052     nan
+  M2_NDX_trend     tech-off   BTC      48   1230    +nan  +1.223    +nan  +0.052     nan
+  M2_NDX_trend     tech-on    ETH    1213     19  +1.479    +nan    +nan  -0.464     nan
+  M2_NDX_trend     tech-off   ETH      19   1213    +nan  +1.479    +nan  +0.464     nan
+  M3_ENERGY_trend  energy-up  BTC     786    492  +0.826  +2.361  -1.536  -1.722    0.89
+  M3_ENERGY_trend  energy-dn  BTC     492    786  +2.361  +0.826  +1.536  +1.722    0.89
+  M3_ENERGY_trend  energy-up  ETH     836    396  +1.258  +2.467  -1.210  -1.247    0.97
+  M3_ENERGY_trend  energy-dn  ETH     396    836  +2.467  +1.258  +1.210  +1.247    0.97
+  M4_EQVOL_regime  highvol    BTC     440    838  +1.985  +0.908  +1.077  +0.497    2.17
+  M4_EQVOL_regime  lowvol     BTC     838    440  +0.908  +1.985  -1.077  -0.497    2.17
+  M4_EQVOL_regime  highvol    ETH     366    866  +0.665  +1.952  -1.287  -1.318    0.98
+  M4_EQVOL_regime  lowvol     ETH     866    366  +1.952  +0.665  +1.287  +1.318    0.98
+
+[6] PHASE BREAKDOWN (lab rule |Sharpe|>=0.7) — base franchise
+  --- BTC franchise, halving_band x btc_state ---
+                   phase   n  sharpe    ann
+    H00-06@2020|btc-<NA> 113    3.43  4.185
+    H00-06@2024|btc-down  33   -4.78 -0.014
+    H00-06@2024|btc-side  55   -6.31 -0.834
+      H00-06@2024|btc-up  95    1.60  0.803
+    H06-18@2020|btc-<NA>  86    5.05 44.169
+    H06-18@2020|btc-down  83   -3.57 -0.771
+    H06-18@2020|btc-side  36  -10.07 -0.988
+      H06-18@2020|btc-up 160    2.56  4.101
+    H06-18@2024|btc-side  53   -8.52 -0.958
+      H06-18@2024|btc-up 306    2.11  1.176
+      H18-24@2020|btc-up  36   -2.57 -0.839
+    H18-24@2024|btc-down 166   -1.48 -0.001
+      H24-36@2020|btc-up 115    2.44  2.146
+    H36-48@2020|btc-side  46   -3.06 -0.494
+      H36-48@2020|btc-up 279    2.53  2.066
+  --- ETH franchise, halving_band x btc_state ---
+                   phase   n  sharpe     ann
+    H00-06@2020|btc-<NA> 113    2.87   6.400
+    H00-06@2024|btc-side  55   -3.36  -0.548
+      H00-06@2024|btc-up  95    0.99   0.502
+    H06-18@2020|btc-<NA>  86    5.33 270.896
+    H06-18@2020|btc-down  83   -3.71  -0.992
+    H06-18@2020|btc-side  36    4.23 110.176
+      H06-18@2020|btc-up 160    4.30  29.372
+    H06-18@2024|btc-side  53   -4.65  -0.644
+      H06-18@2024|btc-up 306    1.37   0.839
+    H18-24@2020|btc-down 120   -3.41  -0.459
+      H18-24@2020|btc-up  36    0.48   0.082
+    H18-24@2024|btc-down 166   -2.54  -0.329
+      H24-36@2020|btc-up 115    1.72   1.228
+    H36-48@2020|btc-side  46   -2.84  -0.440
+      H36-48@2020|btc-up 279    1.59   1.019
+
+[7] PHASE BREAKDOWN by macro side (conditions with |Sh_in|>=0.7 or |D_full|>=0.5)
+  --- M1_SPX_trend x BTC ---
+                   phase   n  sharpe    ann
+     H00-06@2020|risk-on 113    3.43  4.185
+     H00-06@2024|risk-on 183   -0.52 -0.210
+     H06-18@2020|risk-on 365    1.57  1.327
+    H06-18@2024|risk-off  61    0.08 -0.011
+     H06-18@2024|risk-on 304    0.75  0.259
+     H18-24@2020|risk-on 114   -3.24 -0.754
+     H18-24@2024|risk-on 164   -1.35 -0.121
+    H24-36@2020|risk-off 245    2.73  0.618
+     H24-36@2020|risk-on 120    0.08 -0.063
+     H36-48@2020|risk-on 336    2.01  1.243
+  --- M1_SPX_trend x ETH ---
+                   phase   n  sharpe    ann
+     H00-06@2020|risk-on 113    2.87  6.400
+     H00-06@2024|risk-on 183    0.14 -0.027
+     H06-18@2020|risk-on 365    2.57  7.854
+     H06-18@2024|risk-on 304    1.04  0.542
+     H18-24@2020|risk-on 114   -2.21 -0.745
+     H18-24@2024|risk-on 164   -2.42 -0.443
+    H24-36@2020|risk-off 245    2.84  0.523
+     H24-36@2020|risk-on 120   -0.02 -0.131
+     H36-48@2020|risk-on 336    1.23  0.615
+  --- M2_NDX_trend x BTC ---
+                   phase   n  sharpe    ann
+     H00-06@2020|tech-on 113    3.43  4.185
+     H00-06@2024|tech-on 183   -0.52 -0.210
+     H06-18@2020|tech-on 365    1.57  1.327
+    H06-18@2024|tech-off  66   -1.95 -0.461
+     H06-18@2024|tech-on 299    1.08  0.446
+     H18-24@2020|tech-on  77   -3.96 -0.875
+     H18-24@2024|tech-on 164   -1.35 -0.121
+    H24-36@2020|tech-off 264    2.59  0.590
+     H24-36@2020|tech-on 101   -0.01 -0.115
+     H36-48@2020|tech-on 343    2.05  1.269
+  --- M2_NDX_trend x ETH ---
+                   phase   n  sharpe    ann
+     H00-06@2020|tech-on 113    2.87  6.400
+     H00-06@2024|tech-on 183    0.14 -0.027
+     H06-18@2020|tech-on 365    2.57  7.854
+     H06-18@2024|tech-on 299    1.05  0.553
+    H18-24@2020|tech-off 106   -2.49 -0.007
+     H18-24@2020|tech-on  77   -2.67 -0.866
+     H18-24@2024|tech-on 164   -2.42 -0.443
+    H24-36@2020|tech-off 264    2.25  0.502
+     H24-36@2020|tech-on 101   -0.13 -0.189
+     H36-48@2020|tech-on 343    1.26  0.639
+  --- M3_ENERGY_trend x BTC ---
+                    phase   n  sharpe    ann
+    H00-06@2020|energy-dn 113    3.43  4.185
+    H00-06@2024|energy-up 183   -0.52 -0.210
+    H06-18@2020|energy-up 347    1.33  0.974
+    H06-18@2024|energy-dn 206   -0.31 -0.185
+    H06-18@2024|energy-up 159    1.92  1.018
+    H18-24@2020|energy-up 183   -2.55 -0.583
+    H18-24@2024|energy-up 183   -1.27 -0.109
+    H24-36@2020|energy-up 362    1.12  0.340
+    H36-48@2020|energy-dn 184    3.49  3.193
+    H36-48@2020|energy-up 159    0.46  0.115
+  --- M3_ENERGY_trend x ETH ---
+                    phase   n  sharpe    ann
+    H00-06@2020|energy-dn 113    2.87  6.400
+    H00-06@2024|energy-up 183    0.14 -0.027
+    H06-18@2020|energy-up 347    2.29  5.629
+    H06-18@2024|energy-dn 206   -0.17 -0.162
+    H06-18@2024|energy-up 159    2.05  1.878
+    H18-24@2020|energy-up 183   -1.74 -0.573
+    H18-24@2024|energy-up 183   -2.29 -0.408
+    H24-36@2020|energy-up 362    1.00  0.311
+    H36-48@2020|energy-dn 184    2.96  2.743
+    H36-48@2020|energy-up 159   -0.73 -0.370
+  --- M4_EQVOL_regime x BTC ---
+                  phase   n  sharpe    ann
+    H00-06@2020|highvol  76    6.00 15.388
+     H00-06@2020|lowvol  37   -0.97 -0.512
+    H00-06@2024|highvol  69   -3.62 -0.533
+     H00-06@2024|lowvol 114    0.40  0.085
+    H06-18@2020|highvol 116    3.55 12.668
+     H06-18@2020|lowvol 249    0.33  0.020
+    H06-18@2024|highvol 203    0.63  0.195
+     H06-18@2024|lowvol 162    0.73  0.228
+    H18-24@2020|highvol 148   -2.38 -0.484
+     H18-24@2020|lowvol  35   -3.26 -0.830
+    H18-24@2024|highvol 122   -1.56 -0.159
+    H24-36@2020|highvol 276    1.43  0.254
+     H24-36@2020|lowvol  89    1.26  0.709
+     H36-48@2020|lowvol 343    2.05  1.269
+  --- M4_EQVOL_regime x ETH ---
+                  phase   n  sharpe    ann
+    H00-06@2020|highvol  76    3.18  7.037
+     H00-06@2020|lowvol  37    2.39  5.244
+    H00-06@2024|highvol  69   -3.00 -0.321
+     H00-06@2024|lowvol 114    0.61  0.210
+    H06-18@2020|highvol 116    1.92  3.053
+     H06-18@2020|lowvol 249    2.84 11.742
+    H06-18@2024|highvol 203   -0.28 -0.185
+     H06-18@2024|lowvol 162    2.03  1.914
+    H18-24@2020|highvol 148   -2.55 -0.607
+     H18-24@2020|lowvol  35   -0.36 -0.393
+    H18-24@2024|highvol 122   -2.81 -0.544
+    H24-36@2020|highvol 276    1.17  0.216
+     H24-36@2020|lowvol  89    0.92  0.435
+     H36-48@2020|lowvol 343    1.26  0.639
+
+[8] results.csv written: 16 looks
+  verdict counts: {'NULL-NO-SPLIT': 6, 'PROMISING-CONDITIONING': 6, 'KILL-REDUNDANT(type4)': 4}
+  passing (a): 10 / passing (b): 6 / passing (c): 8

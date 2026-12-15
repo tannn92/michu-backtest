@@ -1,0 +1,275 @@
+================================================================================
+PREREG — banding-speed-2026-08
+FROZEN 2026-08-30T15:18Z (written BEFORE any computation on any book)
+Researcher: Execution/Methodology Researcher (opus). Campaign type: METHODOLOGY.
+================================================================================
+
+§0. WHAT THIS CAMPAIGN IS, AND WHAT IT CAN NEVER PRODUCE
+--------------------------------------------------------------------------------
+This is METHODOLOGY research about the lab's COST STRUCTURE, not alpha discovery.
+Its product is a single answer: "when we want to trade slower, which mechanism
+buys the turnover cut most cheaply in net Sharpe — freezing the signal (hold=N)
+or keeping the signal fresh and banding the trades?"
+
+HARD CEILING, declared before running: NO configuration examined here can receive
+candidate status of any kind. Not VALIDATED, not PROMISING, not FORWARD-WATCH,
+not even FORWARD-ONLY. No monitor line may be created from this campaign. No
+config change to any live or paper book follows from it. The ONLY permitted
+output is a recommendation about lab METHOD (which rebalancing mechanism the
+harness should offer as its standard), which the PM/Research Director adjudicates.
+
+Reason for the ceiling: every signal used here is ALREADY-KNOWN and was already
+selected on this data (M7 mom14 chosen as argmax full-sample Sharpe of 8 looks;
+M8 upfrac20 chosen as argmax FULL net Sharpe of 12 looks). Any "improvement"
+found by re-parameterising their execution is selection on top of selection.
+The frontier SHAPE is still informative because it is a RELATIVE statement
+between mechanisms on the same pre-selected book — the selection bias is
+common-mode across arms and largely cancels in the comparison. The LEVELS are
+not; they must never be quoted as evidence for the signals themselves.
+
+§1. QUESTION AND MECHANISM
+--------------------------------------------------------------------------------
+[LIT] Gârleanu & Pedersen (2013, JF) "Dynamic trading with predictable returns
+and transaction costs": with quadratic costs the optimal policy is not "go to the
+target" but "move a constant fraction of the way toward the AIM portfolio each
+period", where the fraction is set by the ratio of alpha decay speed to cost.
+[LIT] Novy-Marx & Velikov (2016, RFS): banding / buy-hold-spread rules decide
+which anomalies survive costs at all.
+
+The lab currently controls trading speed with ONE knob: hold=N (rebalance every
+N days, ffill in between). That knob does two things at once — it cuts turnover
+AND it FREEZES THE SIGNAL for N days, so the position is driven by information
+up to N-1 days stale. A no-trade band does only the first: the signal is
+recomputed EVERY day, and staleness enters only through the deliberate
+hysteresis of not trading small deviations.
+
+HYPOTHESIS (H-F3): for the lab's live-candidate books, at matched turnover a
+band/buffer mechanism delivers net Sharpe >= the hold mechanism, because it does
+not pay the information-staleness cost that hold pays.
+
+WHY IT MIGHT NOT (declared): H28 (weekly-horizon, 0/24) established that for
+high-turnover signals the gain from hold=5 was almost pure COST RELIEF while
+gross Sharpe DECAYED (Dgross<0 in 4/5 of the high-turnover group). If the signals
+here decay that fast, then the hold arm is already "paying" for its turnover cut
+by staling, and banding will fail in a DIFFERENT way: it holds names whose rank
+has drifted, i.e. it deviates the portfolio from the target composition, which
+also costs gross. Either way we learn the SHAPE of the trade-off, which no one
+in this lab has measured.
+
+§2. GRAVEYARD-CHECK
+--------------------------------------------------------------------------------
+Nearest corpses / prior art, and why this is not a repeat:
+- H28 weekly-horizon-2026-08 (0/24 FORWARD-WATCH, CLOSED). H28 varied hold only
+  (1/5/10) on 12 factory signals and decomposed Dnet = Dgross + relief. It proved
+  hold buys relief while gross decays. It could not ask whether relief is
+  obtainable WITHOUT staleness — there was no band mechanism in the harness.
+  This campaign adds exactly that mechanism and re-uses H28's decomposition
+  identity verbatim so the two are directly comparable.
+- AGENDA-v2 §F3 proposed banding as a rescue attempt for 4 gross-positive but
+  net-dead signals (12 looks). This campaign deliberately does NOT do that: no
+  dead signal is being rescued, so there is no "cure a corpse" multiplicity
+  problem. Books are the two live monitors (M7, M8) plus a 2-cycle control.
+- michu-mechanical-pa / rsi2-maker: prior lab lesson that execution assumptions
+  can manufacture edge. Mitigation here: no maker/fill assumption is introduced;
+  every arm pays the same 6.5bps/side taker-equivalent on realised turnover.
+- No banding/no-trade-band/rank-buffer entry exists in registry/GRAVEYARD.md
+  (grepped 2026-08-30: only "XS weekly-horizon" appears as an open frontier).
+
+§3. BOOKS (3) — reconstructed EXACTLY from their own harnesses
+--------------------------------------------------------------------------------
+K1 = M7. Signal mom14 = close.pct_change(14, fill_method=None), direction "+".
+  Panel: research/hl-native-panel-2026-08/scratch/hl_klines_1d/*.json, loader per
+  research/hl-xsmom-2026-08/harness.py load_hl_panel (fields close, qvol; drop
+  coins with <60 rows; asfreq("D")).
+  Universe: PIT top-30 by ADV30 = qvol.rolling(30,min_periods=30).mean().shift(1),
+  eligibility = ret.notna().rolling(60).sum()>=60, member = rank<=30 & ret.notna().
+  Book: tercile L/S on pct-rank among MEMBERS, long rk>=2/3, short rk<=1/3,
+  EW within leg, leg gross +-0.5 => total gross 1.0, positions shift(1).
+  Funding: HL funding daily = sum of the day's hourly rates from
+  data_store/funding/hyperliquid/<coin>/*.parquet, fund_pnl = -(pos*f).sum(axis=1),
+  missing -> 0.
+  Cost: 6.5 bps/side on sum|Dpos|.
+K2 = M8. Signal upfrac20 = per_coin(ret -> (ret>0).astype(float)
+  .rolling(20,min_periods=20).mean()), direction "+", where per_coin compacts each
+  column with dropna() BEFORE rolling and reindexes to the calendar (verbatim
+  research/hl-universe-factors-2026-08/harness.py). ret==0 counts as NOT-up
+  (PREREG-CHECKLIST §5 declaration). Same panel / universe / book / funding /
+  cost as K1.
+K3 = Binance control, 2-cycle robustness. Signal mom14 = close.pct_change(14),
+  direction "+". Panel: alpha_lib.load_panel() canonical 684 USDT-perp
+  (survivorship-free, days with vol>0 & trades>0). Universe: alpha_lib.build_base
+  PIT top-50. Book: alpha_lib.ls_returns semantics, gross 1.0, shift-1, 6.5bps.
+  NO FUNDING (not in the Binance panel) — declared, not an oversight.
+
+Declared: K1/K2 share a panel and a universe, so they are NOT independent books;
+they are two signals on one venue. K3 is the only cross-venue, cross-cycle
+replication. "2 of 3 books" in §7 therefore carries the weakness that 2 of the 3
+live on the same 175-coin HL panel. Stated up front.
+
+§4. PERIODS (frozen, reuse each book's own lab split — no new splits invented)
+--------------------------------------------------------------------------------
+K1, K2: FULL 2023-05-01..end ; HALF-1 2023-05-01..2024-12-31 ;
+        HALF-2 2025-01-01..end.
+K3:     FULL 2021-01-01..end ; HALF-1 2021-01-01..2023-12-31 ;
+        HALF-2 2024-01-01..end.
+Halves are unequal in length; they are the lab's frozen TRAIN/TEST boundaries and
+are reused so that no new split freedom is introduced. Metrics are computed on
+each period independently (turnover reference, Sharpe, DD, holding period).
+
+§5. MECHANISM GRID — 8 CONFIGS PER BOOK (CLOSED)
+--------------------------------------------------------------------------------
+All arms are evaluated DAILY on the same signal, same universe, same cost, same
+gross-1.0 normalisation. Only the rule that decides WHAT TO TRADE differs.
+
+(a) HOLD  — the current lab standard.
+   a01 hold=1 (trade to target every day; this is the shared no-friction baseline
+       and is simultaneously the B=0 / theta=0 limit of arms (b) and (c)).
+   a05 hold=5   a10 hold=10
+   Weights refreshed when (t - offset) % hold == 0, ffill in between
+   (alpha_lib.ls_returns semantics, verbatim).
+   MEDIAN-OFFSET RULE (H28 law, mandatory for hold>1): each metric is the MEDIAN
+   over offsets 0..hold-1, each metric medianed INDEPENDENTLY. Offset range is
+   reported as a diagnostic.
+(b) RANK-BUFFER — hysteresis on tercile membership, signal recomputed daily.
+   ENTER long when rank-pct >= 2/3 ; STAY long while rank-pct >= 2/3 - B ;
+   ENTER short when rank-pct <= 1/3 ; STAY short while rank-pct <= 1/3 + B.
+   b05 B=5pp   b10 B=10pp   b15 B=15pp
+   Legs are EW and each normalised to gross 0.5 (so a buffered leg holding more
+   names holds them smaller; total gross stays 1.0 — equal footing).
+   B<1/6 by construction so long and short bands cannot overlap; asserted in code.
+   FORCE-EXIT: a held name that leaves the PIT universe at t is closed at t
+   (decided on information available at t; position applies to t+1).
+(c) WEIGHT-BAND — partial adjustment on the daily target weights.
+   w_target = the a01 daily tercile weights. Trade name i only if
+   |w_target_it - w_held_i,t-1| > theta * W_full_t, else carry w_held forward.
+   W_full_t = (sum_i |w_target_it|) / (#nonzero w_target_it) = the per-name full
+   weight of the day. If the day has no target names, carry everything forward.
+   c25 theta=25%   c50 theta=50%
+   FORCE-EXIT on universe departure, same rule as (b).
+   No re-normalisation of realised gross (that would touch every name daily and
+   destroy the mechanism). Realised gross is REPORTED per config as a control.
+
+DECLARED MECHANICAL PREDICTION FOR ARM (c) — written before running, derived from
+book construction, not from results: on an EW TERCILE book every entry and every
+exit is an ALL-OR-NOTHING trade of size exactly W_full, so |Dw| = 1.00 * W_full
+which exceeds theta*W_full for any theta<1. Arm (c) therefore CANNOT block
+entries or exits; it can only block the small resize trades caused by leg-size
+changes. PRE-DECLARED CALL: if the measured turnover cut of c25/c50 versus a01 is
+< 10%, arm (c) is DEGENERATE-BY-CONSTRUCTION on tercile books, the finding is
+reported as such, and the frontier answer rests on (a) vs (b). This is a
+prediction the run can falsify, not an excuse written afterwards.
+
+Total: 3 books x 8 configs = 24 LOOKS. Each look reported on FULL/HALF-1/HALF-2
+= 72 reported cells. Directions: DECLARED direction only ("+" for all three
+books) — no mirrors, no direction search. Nothing outside this grid is run.
+
+§6. METRICS (frozen per config x book x period)
+--------------------------------------------------------------------------------
+net_sharpe    = Sharpe of (price + funding - cost*turnover), sqrt(365) annualised
+gross_sharpe  = Sharpe of (price + funding), cost = 0   [funding is a HOLDING cost,
+                not a trading cost, so it stays inside "gross"; K3 has no funding]
+turn_yr       = mean daily sum|Dpos| * 365
+avg_hold_days = mean length of maximal runs of constant non-zero sign in the
+                realised position matrix, over all coins, within the period; runs
+                truncated by period boundaries are counted as-is (declared)
+turn_hold_days= 2 * mean(realised gross) / mean(daily turnover)  [cross-check]
+dd            = min of (equity / cummax - 1) on net pnl within the period
+ann           = net annualised return
+gross_real    = mean of sum|pos| (realised gross exposure; control for arm (c))
+Decomposition versus a01 (H28 identity, per book x period):
+  Dnet = net_sharpe(c) - net_sharpe(a01)
+  Dgross = gross_sharpe(c) - gross_sharpe(a01)
+  relief = Dnet - Dgross   (equals drag(a01) - drag(c), drag = gross - net)
+  turn_ratio = turn_yr(c) / turn_yr(a01)
+
+§7. VERDICT RULE — MECHANICAL, FROZEN
+--------------------------------------------------------------------------------
+Per book k and period p, using only that (k,p) cell's numbers:
+  Hold-frontier value at turnover t:
+     H(t) = max{ net_sharpe(h) : h in {a01,a05,a10} with turn_yr(h) <= t }
+     if that set is empty (t below the cheapest hold point), H(t) = net_sharpe of
+     the hold config with the smallest turn_yr.
+  A banding config c in {b05,b10,b15,c25,c50} DOMINATES at (k,p) iff
+     net_sharpe(c) >= H(turn_yr(c))            [>= equal net Sharpe at its own speed]
+   AND turn_yr(c) <= 0.60 * turn_yr(a01)       [a real turnover cut]
+  BOOK-PASS(k) iff THE SAME config c DOMINATES at (k,HALF-1) AND at (k,HALF-2).
+     ("consistently across both halves" — a config that wins in one half only
+      does not count.)
+VERDICT = BANDING-ADOPTED  iff BOOK-PASS holds for >= 2 of the 3 books.
+          Recommendation is then: add the band mechanism to alpha_lib as the
+          standard speed knob; PM decides adoption.
+VERDICT = NOT-ADOPTED       otherwise. In that case the FINDINGS must state which
+          of the two failure routes occurred (banding could not cut turnover /
+          banding cut turnover but lost more net Sharpe than hold did) and report
+          the frontier shape honestly, including any case where banding is
+          BETTER but not by the frozen bar.
+No other verdict word may be used. No cell may be promoted, monitored or acted on.
+
+§8. HONEST-LOOK ACCOUNTING
+--------------------------------------------------------------------------------
+- 24 looks pre-registered (3 books x 8 configs), declared direction only.
+- Hold configs consume 5 (a05) resp. 10 (a10) offset-evaluations each, aggregated
+  by the median rule fixed HERE, before any number was seen => counted as 1 look
+  each (H28 precedent).
+- 0 additional looks after seeing results. No tuning, no direction flips, no
+  extra band widths, no extra hold values, no book substitutions.
+- DIAGNOSTICS (not looks, no verdict power, declared here): (i) turnover
+  decomposition of a01 into ENTRY/EXIT versus RESIZE components per book — this
+  is a pnl-free property of the weight path and bounds what arm (c) could ever
+  achieve; (ii) offset range for a05/a10; (iii) share of banding-arm turnover
+  caused by forced universe-departure exits; (iv) realised gross per config.
+- Cumulative lab multiplicity ledger (AGENDA v2 §M6, must accumulate, never
+  reset): ~312 sweep-wide before this campaign + 24 here = ~336. No DSR gate is
+  computed because no candidate can be produced (§0); the ledger entry exists so
+  future campaigns inherit the correct n_trials.
+
+§9. KNOWN BIASES AND ASYMMETRIES (declared before running)
+--------------------------------------------------------------------------------
+B1. Panel HL-native is LIFECYCLE-BLIND (0 delistings in-universe;
+    PREREG-CHECKLIST §7) so the long leg of K1/K2 enjoys systematic survivorship
+    bias. It is COMMON-MODE across all 8 arms of a book, so it inflates every
+    level equally and should largely cancel in the between-arm comparison that
+    is this campaign's product. Levels from K1/K2 must not be quoted as signal
+    evidence.
+B2. ASYMMETRIC UNIVERSE-EXIT HANDLING, and it works AGAINST banding: the HOLD arm
+    ffills a stale weight for a name that has left the universe until the next
+    rebalance (alpha_lib semantics, which is what M7/M8 actually do), earning
+    nothing and paying no turnover in the meantime; the BUFFER and WEIGHT-BAND
+    arms force-exit at once and pay the exit cost immediately. The hold arm is
+    left exactly as the incumbent standard because it is the thing being
+    challenged. Diagnostic (iii) quantifies the size of this handicap.
+B3. Hold configs are medianed over offsets; banding configs are deterministic and
+    have no offset freedom. This removes phase-luck from the hold arm, i.e. it
+    makes the incumbent HARDER to beat, not easier.
+B4. K1/K2 cover ~1.3 years of TEST and one halving cycle; K3 covers ~2 cycles.
+    A frontier shape that differs between K1/K2 and K3 cannot be attributed to
+    venue versus cycle with this design. Declared, not resolvable here.
+B5. Cost is a flat 6.5 bps/side. The whole campaign is a statement about the
+    turnover-cost trade-off and therefore SCALES with that constant. A
+    coin-tiered cost model (AGENDA v2 §M1) would move the frontier; the ORDERING
+    of mechanisms at matched turnover is what this campaign claims, and that is
+    invariant to a flat cost multiplier. Not re-run at other cost levels (no
+    extra looks).
+
+§10. EXPECTED FAILURE MODES (pre-declared)
+--------------------------------------------------------------------------------
+F-a. Arm (c) degenerate by construction (see §5) — highest-probability outcome.
+F-b. Rank-buffer cuts turnover far less than hold=5 does, because with ~30
+     members and a tercile cut, rank churn across a 5-15pp band is large; then
+     the buffer arm simply never reaches the 0.60 turnover bar and the verdict is
+     NOT-ADOPTED for a mechanical, not an economic, reason. Must be said plainly
+     if it happens.
+F-c. Buffer preserves gross (as theory predicts) but the preserved gross is worth
+     less than the cost relief hold buys => banding better on gross, worse on
+     net. This is the genuinely interesting outcome and must be reported with
+     the Dgross / relief split rather than collapsed into "no".
+F-d. Half-1 / half-2 disagreement: with 1.3-year halves on K1/K2 the ranking of
+     nearly-tied configs is noise. The "same config in both halves" clause in §7
+     exists precisely to refuse that noise.
+
+§11. REPRODUCTION
+--------------------------------------------------------------------------------
+PYTHONPATH=. .venv/bin/python research/banding-speed-2026-08/banding.py
+Deterministic, no randomness, no seeds. Full stdout -> out_run.txt,
+tables -> results.csv, narrative -> FINDINGS.md. Run ONCE.
+================================================================================

@@ -1,0 +1,23 @@
+EW-UNIV benchmark (gross, lag1)      CAGR  -1.13%  Sharpe +0.09
+
+--- NULL: random quintile drawn fresh at every rebalance (20 seeds) ---
+  mean excess -0.71%/yr  sd 1.15%  t=-2.75  range [-2.44%, +1.94%]
+  no positive bias -> no look-ahead. NOTE the mean is NEGATIVE: a 20-name quintile
+  carries a structural CONCENTRATION/vol-drag handicap vs the 100-name EW benchmark.
+  That handicap is the true zero line for any quintile's excess return.
+
+--- ORACLE: signal = the return actually EARNED over the next hold (close t+1 -> close t+21); must be enormous ---
+  oracle CAGR +340.52%  (plumbing is live)
+
+--- LAG-SHIFT: momentum signal delayed by 1 extra session ---
+  extra lag 0d: CAGR  -0.80%  excess +0.33%/yr
+  extra lag 1d: CAGR  -1.62%  excess -0.48%/yr
+  extra lag 5d: CAGR  -3.70%  excess -2.56%/yr
+
+--- COST MONOTONICITY: net must fall as costs rise ---
+  cost 0.00%/0.00%: CAGR  -1.18%
+  cost 0.15%/0.25%: CAGR  -2.69%
+  cost 0.50%/0.60%: CAGR  -5.28%
+
+--- ACCOUNTING: equity vs an independent weight-based replication (gross) ---
+  daily-return correlation sim vs weight-replication = 0.9983  (mean diff +0.000089/day)

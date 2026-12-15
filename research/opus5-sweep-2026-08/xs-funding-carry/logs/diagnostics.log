@@ -1,0 +1,100 @@
+
+######################################################################################################################
+#  DIAGNOSTICS — TRAIN: 2021-01-01 .. 2023-12-31
+######################################################################################################################
+
+[A] CONTROL SIGNALS — same portfolio machinery, different ranking signal (NET)
+   funding (the hypothesis)           n=1095 ret=  59.82% vol= 31.71% SR=  1.64 DD= -19.53% wD= -8.92% wW= -8.16% skew= 1.20 kurt=   9.3 hit= 50.4% | fundcomp=+14.05% pxcomp= +41.02%
+   trailing 7d RETURN (pure XS reversal) n=1095 ret= -19.34% vol= 42.59% SR= -0.30 DD= -71.05% wD=-12.88% wW=-27.75% skew= 2.64 kurt=  44.9 hit= 50.2% | fundcomp= -0.53% pxcomp=  -6.65%
+   funding ORTHOGONAL to return       n=1095 ret=  57.39% vol= 38.28% SR=  1.36 DD= -23.88% wD= -8.50% wW= -8.05% skew= 7.74 kurt= 145.5 hit= 51.6% | fundcomp=+13.87% pxcomp= +41.62%
+   return ORTHOGONAL to funding       n=1095 ret= -19.93% vol= 45.25% SR= -0.28 DD= -68.68% wD=-13.34% wW=-27.91% skew= 5.10 kurt=  95.1 hit= 48.5% | fundcomp= +0.12% pxcomp=  -7.18%
+
+[B] CRASH-DEPENDENCE (pre-reg criterion 6)
+   full sample                        n=1095 ret=  59.82% vol= 31.71% SR=  1.64 DD= -19.53% wD= -8.92% wW= -8.16% skew= 1.20 kurt=   9.3 hit= 50.4%
+   minus best WEEK                    n=1088 ret=  49.90% vol= 31.03% SR=  1.46 DD= -19.53% wD= -8.92% wW= -8.16% skew= 1.12 kurt=   9.7 hit= 50.4%
+   minus best week + best 1% days     n=1077 ret=  13.44% vol= 26.98% SR=  0.60 DD= -23.75% wD= -8.92% wW=-13.94% skew=-0.24 kurt=   4.7 hit= 49.9%
+
+[C] REALISED NEUTRALITY
+   vs ew   beta=+0.027  corr=+0.078  (ew ann ret=+88.1%)
+   vs btc  beta=+0.007  corr=+0.015  (btc ann ret=+13.0%)
+
+[D] P&L CONCENTRATION
+  P&L share: top1d=8%  top5d=32%  top10d=54%  top20d=88%  (total sum of daily rets=155.6%)
+
+[E] BY CALENDAR YEAR (NET)
+   2021                               n= 365 ret= 182.88% vol= 46.41% SR=  2.47 DD= -18.92% wD= -8.92% wW= -8.16% skew= 0.82 kurt=   4.0 hit= 50.1% | fund=+18.49% px= +99.79%
+   2022                               n= 365 ret=  19.51% vol= 21.48% SR=  0.94 DD= -19.03% wD= -3.68% wW= -4.28% skew= 1.91 kurt=  11.8 hit= 46.8% | fund=+13.81% px=  +9.24%
+   2023                               n= 365 ret=  20.76% vol= 19.79% SR=  1.05 DD= -19.53% wD= -5.29% wW= -6.72% skew=-0.31 kurt=   3.4 hit= 54.2% | fund= +9.86% px= +14.04%
+
+[H] TIMING CONTROL — extra lag between last signal input and execution (NET)
+   signal quality: mean funding spread short-leg minus long-leg = 11.2 bps/day  |  mean XS Spearman(funding, 7d return) = -0.009
+   lag 0d                             n=1095 ret=  59.82% vol= 31.71% SR=  1.64 DD= -19.53% wD= -8.92% wW= -8.16% skew= 1.20 kurt=   9.3 hit= 50.4% | fund=+14.05% px= +41.02%
+   lag 1d                             n=1095 ret=  62.11% vol= 31.86% SR=  1.67 DD= -23.77% wD= -7.22% wW= -8.69% skew= 1.48 kurt=  10.0 hit= 51.3% | fund=+13.08% px= +43.50%
+   lag 3d                             n=1095 ret=  62.04% vol= 31.68% SR=  1.68 DD= -23.09% wD= -7.52% wW=-10.42% skew= 1.67 kurt=  12.5 hit= 52.1% | fund=+12.38% px= +44.05%
+   lag 7d                             n=1095 ret=  30.48% vol= 32.85% SR=  0.97 DD= -22.99% wD=-12.07% wW=-15.78% skew= 0.74 kurt=  10.7 hit= 51.0% | fund=+10.76% px= +24.43%
+
+[G] CARRY-ONLY (funding component minus costs; i.e. if price were truly neutral)
+   funding - costs                    n=1095 ret=  11.46% vol=  0.85% SR= 12.71 DD=  -0.37% wD= -0.21% wW= -0.16% skew= 1.42 kurt=  11.9 hit= 85.7%
+   price component alone              n=1095 ret=  43.42% vol= 31.65% SR=  1.30 DD= -22.07% wD= -9.10% wW= -8.26% skew= 1.16 kurt=   9.3 hit= 49.2%
+
+[F] SURVIVORSHIP-FREE UNIVERSE (delisted coins reinstated)
+   universe columns: 43 -> 68
+   surv-free NET                      n=1095 ret=  48.59% vol= 27.20% SR=  1.59 DD= -21.94% wD= -4.95% wW= -7.41% skew= 1.44 kurt=   9.0 hit= 50.7% | fund=+14.07% px= +32.47%
+   surv-free GROSS                    n=1095 ret=  53.52% vol= 27.22% SR=  1.71 DD= -21.09% wD= -4.95% wW= -7.32% skew= 1.45 kurt=   9.0 hit= 51.1%
+   avg eligible N=43.3 (vs 31.2)  avg K=8.7
+   surv-free minus best wk + 1%       n=1077 ret=  11.49% vol= 23.08% SR=  0.59 DD= -21.94% wD= -4.95% wW= -7.41% skew= 0.15 kurt=   2.2 hit= 50.0%
+     P&L share: top1d=9%  top5d=32%  top10d=55%  top20d=90%  (total sum of daily rets=129.8%)
+   by year:
+      2021                               n= 365 ret= 163.00% vol= 38.48% SR=  2.70 DD= -15.13% wD= -4.95% wW= -7.41% skew= 1.24 kurt=   4.8 hit= 51.5% | fund=+17.81% px= +89.97%
+      2022                               n= 365 ret=  10.56% vol= 19.92% SR=  0.60 DD= -21.94% wD= -3.42% wW= -5.71% skew= 0.78 kurt=   5.0 hit= 50.1% | fund=+16.00% px=  -0.88%
+      2023                               n= 365 ret=  12.84% vol= 18.19% SR=  0.75 DD= -17.80% wD= -3.75% wW= -6.86% skew= 0.02 kurt=   2.0 hit= 50.4% | fund= +8.41% px=  +8.32%
+
+######################################################################################################################
+#  DIAGNOSTICS — TEST (post-ETF): 2024-01-01 .. 2026-08-25
+######################################################################################################################
+
+[A] CONTROL SIGNALS — same portfolio machinery, different ranking signal (NET)
+   funding (the hypothesis)           n= 968 ret=  20.19% vol= 19.29% SR=  1.05 DD= -35.33% wD= -6.20% wW=-13.88% skew=-0.21 kurt=   5.7 hit= 54.3% | fundcomp= +9.05% pxcomp= +14.60%
+   trailing 7d RETURN (pure XS reversal) n= 968 ret= -24.78% vol= 25.50% SR= -0.99 DD= -56.92% wD= -6.92% wW=-18.06% skew= 0.30 kurt=   9.0 hit= 48.3% | fundcomp= -1.08% pxcomp= -18.82%
+   funding ORTHOGONAL to return       n= 968 ret=  24.06% vol= 19.12% SR=  1.22 DD= -31.26% wD= -6.96% wW=-15.61% skew=-0.36 kurt=   6.1 hit= 54.0% | fundcomp= +8.83% pxcomp= +18.03%
+   return ORTHOGONAL to funding       n= 968 ret= -21.73% vol= 25.13% SR= -0.85 DD= -54.64% wD= -7.36% wW=-16.24% skew= 0.29 kurt=   9.4 hit= 50.0% | fundcomp= -1.51% pxcomp= -14.49%
+
+[B] CRASH-DEPENDENCE (pre-reg criterion 6)
+   full sample                        n= 968 ret=  20.19% vol= 19.29% SR=  1.05 DD= -35.33% wD= -6.20% wW=-13.88% skew=-0.21 kurt=   5.7 hit= 54.3%
+   minus best WEEK                    n= 961 ret=  17.88% vol= 19.27% SR=  0.95 DD= -35.33% wD= -6.20% wW=-13.88% skew=-0.21 kurt=   5.8 hit= 54.2%
+   minus best week + best 1% days     n= 951 ret=   2.46% vol= 17.80% SR=  0.23 DD= -40.44% wD= -6.20% wW=-16.15% skew=-1.00 kurt=   4.6 hit= 53.7%
+
+[C] REALISED NEUTRALITY
+   vs ew   beta=-0.020  corr=-0.080  (ew ann ret=-25.5%)
+   vs btc  beta=-0.046  corr=-0.114  (btc ann ret=+24.3%)
+
+[D] P&L CONCENTRATION
+  P&L share: top1d=11%  top5d=44%  top10d=70%  top20d=115%  (total sum of daily rets=53.7%)
+
+[E] BY CALENDAR YEAR (NET)
+   2024                               n= 366 ret=  -5.41% vol= 22.68% SR= -0.13 DD= -35.33% wD= -6.20% wW=-13.88% skew=-0.47 kurt=   5.3 hit= 52.7% | fund= +9.06% px=  -8.72%
+   2025                               n= 365 ret=  43.89% vol= 16.89% SR=  2.24 DD=  -8.61% wD= -3.66% wW= -4.65% skew= 0.61 kurt=   5.3 hit= 55.3% | fund= +7.24% px= +33.88%
+   2026                               n= 237 ret=  31.87% vol= 16.90% SR=  1.72 DD=  -8.77% wD= -4.08% wW= -7.20% skew=-0.19 kurt=   2.7 hit= 55.3% | fund=+11.81% px= +20.92%
+
+[H] TIMING CONTROL — extra lag between last signal input and execution (NET)
+   signal quality: mean funding spread short-leg minus long-leg = 7.2 bps/day  |  mean XS Spearman(funding, 7d return) = +0.066
+   lag 0d                             n= 968 ret=  20.19% vol= 19.29% SR=  1.05 DD= -35.33% wD= -6.20% wW=-13.88% skew=-0.21 kurt=   5.7 hit= 54.3% | fund= +9.05% px= +14.60%
+   lag 1d                             n= 968 ret=  24.48% vol= 18.97% SR=  1.25 DD= -33.35% wD= -7.31% wW=-13.75% skew=-0.51 kurt=   5.2 hit= 53.7% | fund= +8.71% px= +18.33%
+   lag 3d                             n= 968 ret=   7.03% vol= 19.30% SR=  0.45 DD= -37.67% wD= -7.69% wW=-12.67% skew=-0.56 kurt=   5.8 hit= 51.8% | fund= +8.39% px=  +3.58%
+   lag 7d                             n= 968 ret=   4.72% vol= 18.50% SR=  0.34 DD= -34.25% wD= -6.60% wW=-12.29% skew=-0.60 kurt=   4.8 hit= 52.2% | fund= +7.46% px=  +2.25%
+
+[G] CARRY-ONLY (funding component minus costs; i.e. if price were truly neutral)
+   funding - costs                    n= 968 ret=   5.81% vol=  1.01% SR=  5.59 DD=  -1.90% wD= -0.68% wW= -1.37% skew=-2.26 kurt=  48.4 hit= 84.2%
+   price component alone              n= 968 ret=  13.59% vol= 19.25% SR=  0.76 DD= -37.20% wD= -6.29% wW=-14.31% skew=-0.22 kurt=   5.8 hit= 53.4%
+
+[F] SURVIVORSHIP-FREE UNIVERSE (delisted coins reinstated)
+   universe columns: 43 -> 68
+   surv-free NET                      n= 968 ret=  28.17% vol= 21.28% SR=  1.27 DD= -33.18% wD= -8.02% wW=-16.17% skew= 0.27 kurt=  10.8 hit= 53.6% | fund= +9.22% px= +21.23%
+   surv-free GROSS                    n= 968 ret=  32.55% vol= 21.30% SR=  1.43 DD= -32.86% wD= -8.02% wW=-16.14% skew= 0.27 kurt=  10.8 hit= 53.9%
+   avg eligible N=45.7 (vs 42.6)  avg K=9.3
+   surv-free minus best wk + 1%       n= 951 ret=   4.70% vol= 18.61% SR=  0.34 DD= -38.94% wD= -8.02% wW=-16.17% skew=-1.31 kurt=   7.6 hit= 53.0%
+     P&L share: top1d=12%  top5d=43%  top10d=69%  top20d=105%  (total sum of daily rets=71.8%)
+   by year:
+      2024                               n= 366 ret=  11.53% vol= 26.85% SR=  0.54 DD= -33.18% wD= -8.02% wW=-16.17% skew= 0.26 kurt=   9.6 hit= 51.9% | fund= +9.46% px=  +8.31%
+      2025                               n= 365 ret=  44.64% vol= 17.16% SR=  2.24 DD=  -8.61% wD= -3.66% wW= -4.65% skew= 0.64 kurt=   5.2 hit= 54.2% | fund= +7.29% px= +34.39%
+      2026                               n= 237 ret=  31.87% vol= 16.90% SR=  1.72 DD=  -8.77% wD= -4.08% wW= -7.20% skew=-0.19 kurt=   2.7 hit= 55.3% | fund=+11.81% px= +20.92%

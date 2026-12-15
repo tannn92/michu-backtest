@@ -1,0 +1,41 @@
+PRE-REGISTRATION — H08: HL−BINANCE FUNDING SPREAD như tín hiệu THỰC THI ĐƯỢC trên HL-only
+Frozen 2026-08-29 (đêm autonomous) TRƯỚC khi chạy.
+
+BỐI CẢNH GRAVEYARD (bắt buộc đọc): hl-funding-divergence H1 = phenomenon THẬT (HL richer
+hơn Binance 13/14 coin, +1.4-8.9%/yr, half-life 1.4-3.4 ngày) nhưng chưa từng thành sổ.
+Cross-venue carry 2 chân = KHÔNG THỰC THI ĐƯỢC (michu chỉ trade HL) và đã là monitor
+self-gating — CẤM xây lại bản 2 chân. Campaign này CHỈ hỏi: spread có dự đoán được gì
+cho vị thế HL-ONLY (giá + funding nhận/trả trên HL) không?
+
+DATA:
+- Funding HL: data_store/funding/hyperliquid/ (174 coin, per-hour, ~2023-05→; backfill
+  DỞ DANG — bước 1 bắt buộc: báo cáo coverage thật per-coin trước khi chạy; loader
+  hlbot/data/funding.py FundingStore).
+- Funding Binance: cache fapi research/alpha-factory-2026-08/funding-dynamics/scratch/
+  funding/*.json (69 sym, 8h, 2021→2026-08). Map tên: strip USDT.
+- Giá/universe: panel klines_1d Binance làm PROXY return cho HL (khai báo: chênh giá 2
+  venue ≪ chênh funding; sai số chấp nhận ở Tier-1). Universe = giao(coin có funding cả
+  2 venue, PIT top-50 ADV panel).
+- SPLIT (theo coverage HL): TRAIN 2023-05-01..2024-12-31, TEST 2025-01-01..hết. Ngắn +
+  chỉ ~nửa chu kỳ halving mỗi kỳ — khai báo trước: kết quả tối đa là PROMISING, kèm
+  phase-breakdown bắt buộc.
+
+SỔ (mở rộng harness chuẩn — KHAI BÁO: pnl sổ = giá + FUNDING ACCRUAL trên HL):
+pnl_t = Σ w_{t-1} · ret_t − Σ w_{t-1} · funding_HL_daily_t − cost·turnover
+(funding_HL_daily = tổng rate per-hour trong ngày; long trả khi funding dương). Tercile
+L/S EW gross 1.0, cost 6.5bps/side, shift-1, cả 2 chiều = 2 look/alpha.
+
+ALPHAS (đóng băng; spread_ann = (funding_HL − funding_Binance) annualized, mean 24h):
+S1_spread_level  : rank theo spread_ann mean-3d. Prior: SHORT coin HL-rich (thu funding
+                   HL cao + kỳ vọng revert) = chiều "−" của rank cao.
+S2_spread_delta3 : delta(spread_ann mean-1d, 3d). Prior: không.
+S3_hl_fund_level : rank theo funding HL mean-3d (đối chứng — để tách "spread có thông tin
+                   HƠN funding level HL không"; level-XS từng chết trên Binance data, đây
+                   là lần đầu trên funding HL THẬT + có funding-pnl trong sổ).
+Weekly variant (hold 5) cho best-2 theo TRAIN. Look: 3×2 + 2×2 = 10.
+
+GATES: G1 chuẩn (TEST≥1, sign-consistent, |corr_mom|<0.5, |beta|<0.3) + G2: resid_sharpe,
+crash-strip, phase-breakdown (halving_band + btc_state), cost ×1.5, VÀ decomposition
+funding-pnl vs price-pnl (nếu toàn bộ edge = funding-pnl thì đó là carry — so với đối
+chứng S3; nếu S1 ≈ S3 thì spread không có thông tin riêng → KILL redundant).
+DSR tham khảo n_trials=10+158 sweep-wide. KHÔNG thêm alpha/threshold sau khi thấy số.

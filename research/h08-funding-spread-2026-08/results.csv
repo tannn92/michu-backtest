@@ -1,0 +1,11 @@
+family,alpha,direction,hold,train_sharpe,train_ann,test_sharpe,test_ann,test_dd,turn_yr,corr_mom,beta_mkt,resid_sharpe,verdict,fund_pnl_share,price_pnl_share
+h08-funding-spread,S1_spread_level,+,1,0.303,0.0409,-0.601,-0.1119,-0.2575,172.5,0.045,-0.01,-0.603,KILL,-8.722,9.722
+h08-funding-spread,S1_spread_level,-,1,-0.9,-0.1803,-1.049,-0.1855,-0.3806,178.9,-0.066,0.001,-1.048,KILL,-0.908,1.908
+h08-funding-spread,S2_spread_delta3,+,1,-1.064,-0.2085,-1.608,-0.2586,-0.4151,394.6,-0.019,0.025,-1.608,KILL,0.809,0.191
+h08-funding-spread,S2_spread_delta3,-,1,-0.887,-0.1714,-1.447,-0.2428,-0.4282,397.9,0.0,-0.022,-1.447,KILL,-5.186,6.186
+h08-funding-spread,S3_hl_fund_level,+,1,0.078,-0.0039,-0.158,-0.0469,-0.237,133.7,0.069,0.038,-0.16,KILL,-1.707,2.707
+h08-funding-spread,S3_hl_fund_level,-,1,-1.011,-0.202,-0.909,-0.1714,-0.3202,142.0,-0.076,-0.044,-0.908,KILL,-1.147,2.147
+h08-funding-spread,S1_spread_level_w5,+,5,0.216,0.0233,-0.227,-0.0485,-0.2104,76.1,0.259,-0.001,-0.236,KILL,-4.468,5.468
+h08-funding-spread,S1_spread_level_w5,-,5,-0.767,-0.1562,-0.175,-0.0429,-0.3246,79.4,-0.277,-0.007,-0.171,KILL,2.278,-1.278
+h08-funding-spread,S3_hl_fund_level_w5,+,5,0.105,0.0008,-0.518,-0.1021,-0.2816,61.3,0.063,0.014,-0.522,KILL,1.552,-0.552
+h08-funding-spread,S3_hl_fund_level_w5,-,5,-0.501,-0.1162,0.326,0.0445,-0.174,63.2,-0.04,-0.018,0.329,KILL,0.73,0.27

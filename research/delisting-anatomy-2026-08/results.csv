@@ -1,0 +1,79 @@
+section,cell,variant,pool,metric,value,n,note
+§5,n_delisted,buffer7d,binance684,count,158.0,678,sensitivity
+§5,n_delisted,buffer30d,binance684,count,151.0,678,PRIMARY
+§5,n_delisted,buffer60d,binance684,count,148.0,678,sensitivity
+A1,CAR_trailing_120d,-,delisted,median,-0.3238,151,mean=-0.2724 pctneg=0.735
+A1,CAR_trailing_60d,-,delisted,median,-0.1908,151,mean=-0.1811 pctneg=0.682
+A1,CAR_trailing_30d,-,delisted,median,-0.1691,151,mean=-0.1885 pctneg=0.695
+A1,CAR_trailing_10d,-,delisted,median,-0.1421,151,mean=-0.1661 pctneg=0.728
+A2,CARseg_120_60,-,delisted,median,-0.0895,150,pctneg=0.660 bps_per_day=-15
+A2,CARseg_60_30,-,delisted,median,-0.0269,151,pctneg=0.596 bps_per_day=-9
+A2,CARseg_30_10,-,delisted,median,-0.0511,151,pctneg=0.629 bps_per_day=-26
+A2,CARseg_10_0,-,delisted,median,-0.1421,151,pctneg=0.728 bps_per_day=-142
+A3,compound_excess_120d,-,delisted,median,-0.4242,151,
+A3,compound_excess_60d,-,delisted,median,-0.3098,151,
+A3,compound_excess_30d,-,delisted,median,-0.2445,151,
+A3,compound_excess_10d,-,delisted,median,-0.1824,151,
+A4,vdecay_at_D-120,-,delisted,median,0.727,115,pct_below_0.5x=0.426
+A4,vdecay_at_D-60,-,delisted,median,0.614,129,pct_below_0.5x=0.403
+A4,vdecay_at_D-30,-,delisted,median,0.72,137,pct_below_0.5x=0.387
+A4,vdecay_at_D-10,-,delisted,median,0.673,140,pct_below_0.5x=0.407
+B7,delisted_ever_top50,-,delisted,fraction,0.497,151,
+B7,delisted_member_within_180d_of_D,-,delisted,fraction,0.238,151,
+B1,hit_rate_30d_lead,X10,delisted,fraction,0.885,122,hits=108 not_computable=29
+B2,lead_days_median,X10,delisted,days,400.0,108,
+B3,false_positive,X10,survivors_all,fraction,0.2236,408023,
+B4,false_positive,X10,survivors_members,fraction,0.0332,93721,
+B5,fwd30_underperf,X10,all-panel/FULL,pp_per_30d,-0.0091,101785,med_flag=-0.0118 med_unflag=-0.0209
+B5,fwd30_underperf,X10,all-panel/2020-2023,pp_per_30d,-0.0049,13055,med_flag=-0.0158 med_unflag=-0.0207
+B5,fwd30_underperf,X10,all-panel/2024+,pp_per_30d,-0.0102,88730,med_flag=-0.0108 med_unflag=-0.0210
+B6,fwd30_underperf,X10,members/FULL,pp_per_30d,0.0097,3484,med_flag=-0.0346 med_unflag=-0.0248
+B6,fwd30_underperf,X10,members/2020-2023,pp_per_30d,0.0031,2004,med_flag=-0.0341 med_unflag=-0.0310
+B6,fwd30_underperf,X10,members/2024+,pp_per_30d,0.0195,1480,med_flag=-0.0356 med_unflag=-0.0161
+C1,flag_age_overlap,X10,flagged_days,fraction,0.0325,107589,
+C1,fwd30_underperf_age_ge120,X10,all-panel,pp_per_30d,-0.0087,104090,
+C2,fwd30_underperf_T1,X10,all-panel,pp_per_30d,-0.0103,44984,
+C2,fwd30_underperf_T2,X10,all-panel,pp_per_30d,-0.0035,33925,
+C2,fwd30_underperf_T3,X10,all-panel,pp_per_30d,-0.0154,22875,
+C3,fwd30_underperf_H00-06@2024,X10,all-panel,pp_per_30d,-0.0052,10350,
+C3,fwd30_underperf_H06-18@2020,X10,all-panel,pp_per_30d,-0.0823,384,
+C3,fwd30_underperf_H06-18@2024,X10,all-panel,pp_per_30d,0.0006,25759,
+C3,fwd30_underperf_H18-24@2020,X10,all-panel,pp_per_30d,-0.0654,1325,
+C3,fwd30_underperf_H18-24@2024,X10,all-panel,pp_per_30d,-0.0148,34046,
+C3,fwd30_underperf_H24-36@2020,X10,all-panel,pp_per_30d,0.0199,5034,
+C3,fwd30_underperf_H24-36@2024,X10,all-panel,pp_per_30d,-0.018,16122,
+C3,fwd30_underperf_H36-48@2020,X10,all-panel,pp_per_30d,-0.0051,8708,
+B1,hit_rate_30d_lead,X20,delisted,fraction,0.967,122,hits=118 not_computable=29
+B2,lead_days_median,X20,delisted,days,459.0,118,
+B3,false_positive,X20,survivors_all,fraction,0.4416,408023,
+B4,false_positive,X20,survivors_members,fraction,0.1684,93721,
+B5,fwd30_underperf,X20,all-panel/FULL,pp_per_30d,-0.0035,205691,med_flag=-0.0170 med_unflag=-0.0205
+B5,fwd30_underperf,X20,all-panel/2020-2023,pp_per_30d,-0.0057,40759,med_flag=-0.0163 med_unflag=-0.0220
+B5,fwd30_underperf,X20,all-panel/2024+,pp_per_30d,-0.0022,164932,med_flag=-0.0173 med_unflag=-0.0194
+B6,fwd30_underperf,X20,members/FULL,pp_per_30d,0.0084,17266,med_flag=-0.0321 med_unflag=-0.0237
+B6,fwd30_underperf,X20,members/2020-2023,pp_per_30d,0.0055,10092,med_flag=-0.0356 med_unflag=-0.0301
+B6,fwd30_underperf,X20,members/2024+,pp_per_30d,0.0119,7174,med_flag=-0.0264 med_unflag=-0.0146
+C1,flag_age_overlap,X20,flagged_days,fraction,0.0272,214755,
+C1,fwd30_underperf_age_ge120,X20,all-panel,pp_per_30d,-0.0032,208904,
+C2,fwd30_underperf_T1,X20,all-panel,pp_per_30d,-0.0031,86450,
+C2,fwd30_underperf_T2,X20,all-panel,pp_per_30d,-0.0002,70281,
+C2,fwd30_underperf_T3,X20,all-panel,pp_per_30d,-0.0072,48941,
+C3,fwd30_underperf_H00-06@2020,X20,all-panel,pp_per_30d,0.0845,518,
+C3,fwd30_underperf_H00-06@2024,X20,all-panel,pp_per_30d,-0.0019,25283,
+C3,fwd30_underperf_H06-18@2020,X20,all-panel,pp_per_30d,-0.0318,3336,
+C3,fwd30_underperf_H06-18@2024,X20,all-panel,pp_per_30d,0.0108,52607,
+C3,fwd30_underperf_H18-24@2020,X20,all-panel,pp_per_30d,-0.041,5921,
+C3,fwd30_underperf_H18-24@2024,X20,all-panel,pp_per_30d,-0.0131,54252,
+C3,fwd30_underperf_H24-36@2020,X20,all-panel,pp_per_30d,0.0171,15088,
+C3,fwd30_underperf_H24-36@2024,X20,all-panel,pp_per_30d,-0.0219,27109,
+C3,fwd30_underperf_H36-48@2020,X20,all-panel,pp_per_30d,-0.005,21570,
+C4,n_delisted_hl,buffer7d,hl_native,count,0.0,176,
+C4,n_delisted_hl,buffer30d,hl_native,count,0.0,176,
+POSTHOC,flagrate_coinday_delisted_preD30,X10,delisted,fraction,0.1884,79956,like-for-like vs B3
+POSTHOC,flagrate_coinday_survivors,X10,survivors,fraction,0.2236,408023,lift=0.84x
+POSTHOC,everflagged_coinlevel_delisted,X10,delisted>=200bars,fraction,0.8852,122,
+POSTHOC,everflagged_coinlevel_survivors,X10,survivors>=200bars,fraction,0.9498,498,lift=0.93x
+POSTHOC,flagrate_coinday_delisted_preD30,X20,delisted,fraction,0.4044,79956,like-for-like vs B3
+POSTHOC,flagrate_coinday_survivors,X20,survivors,fraction,0.4416,408023,lift=0.92x
+POSTHOC,everflagged_coinlevel_delisted,X20,delisted>=200bars,fraction,0.9672,122,
+POSTHOC,everflagged_coinlevel_survivors,X20,survivors>=200bars,fraction,0.996,498,lift=0.97x

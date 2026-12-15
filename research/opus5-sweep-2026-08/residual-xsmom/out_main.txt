@@ -1,0 +1,29 @@
+panel: 703 symbols x 2064 days (2021-01-01 -> 2026-08-26)
+raw|top50|terc|um            | TRAIN: SR +0.66 t +1.09 ann  +11.9% dd -16.4% | PRE-CRASH: SR +0.99 t +1.40 ann  +21.1% dd -25.6% | CRASH-2026: SR +0.58 t +0.47 ann  +16.3% dd -21.8%
+raw|top50|terc|vm            | TRAIN: SR +0.91 t +1.50 ann   +9.0% dd  -7.3% | PRE-CRASH: SR +1.10 t +1.56 ann  +13.8% dd -13.7% | CRASH-2026: SR +0.36 t +0.29 ann   +7.3% dd -17.0%
+raw|top50|quin|um            | TRAIN: SR +0.64 t +1.05 ann  +15.3% dd -28.5% | PRE-CRASH: SR +1.08 t +1.52 ann  +30.9% dd -31.1% | CRASH-2026: SR +1.56 t +1.26 ann  +62.1% dd -22.0%
+raw|top50|quin|vm            | TRAIN: SR +0.82 t +1.35 ann  +10.6% dd -12.8% | PRE-CRASH: SR +1.11 t +1.56 ann  +17.7% dd -18.0% | CRASH-2026: SR +1.63 t +1.31 ann  +45.1% dd -15.6%
+raw|top100|terc|um           | TRAIN: SR +0.17 t +0.28 ann   +2.3% dd -15.4% | PRE-CRASH: SR +0.39 t +0.55 ann   +7.0% dd -21.1% | CRASH-2026: SR -0.47 t -0.38 ann  -11.6% dd -23.2%
+raw|top100|terc|vm           | TRAIN: SR +0.45 t +0.75 ann   +3.2% dd  -7.4% | PRE-CRASH: SR +0.42 t +0.60 ann   +4.0% dd -11.3% | CRASH-2026: SR -0.55 t -0.45 ann  -10.3% dd -18.6%
+raw|top100|quin|um           | TRAIN: SR +0.08 t +0.12 ann   +1.4% dd -23.0% | PRE-CRASH: SR +0.58 t +0.83 ann  +13.7% dd -21.0% | CRASH-2026: SR +0.10 t +0.08 ann   +3.6% dd -26.0%
+raw|top100|quin|vm           | TRAIN: SR +0.47 t +0.77 ann   +4.4% dd -10.0% | PRE-CRASH: SR +0.60 t +0.85 ann   +7.4% dd -12.1% | CRASH-2026: SR +0.08 t +0.07 ann   +2.3% dd -21.3%
+res_ew|top50|terc|um         | TRAIN: SR +0.57 t +0.95 ann   +9.8% dd -19.1% | PRE-CRASH: SR +0.95 t +1.34 ann  +18.1% dd -21.1% | CRASH-2026: SR +1.45 t +1.18 ann  +41.1% dd -13.4%
+res_ew|top50|terc|vm         | TRAIN: SR +0.79 t +1.31 ann   +7.5% dd  -9.5% | PRE-CRASH: SR +1.00 t +1.42 ann  +10.5% dd -11.7% | CRASH-2026: SR +1.46 t +1.18 ann  +30.3% dd  -9.1%
+res_ew|top50|quin|um         | TRAIN: SR +0.55 t +0.92 ann  +13.7% dd -28.7% | PRE-CRASH: SR +0.81 t +1.14 ann  +22.4% dd -27.7% | CRASH-2026: SR +1.34 t +1.08 ann  +61.5% dd -19.9%
+res_ew|top50|quin|vm         | TRAIN: SR +0.86 t +1.42 ann  +10.9% dd -13.0% | PRE-CRASH: SR +0.84 t +1.19 ann  +12.4% dd -16.9% | CRASH-2026: SR +1.33 t +1.07 ann  +45.4% dd -16.5%
+res_ew|top100|terc|um        | TRAIN: SR -0.00 t -0.00 ann   -0.0% dd -19.2% | PRE-CRASH: SR +0.59 t +0.83 ann   +9.7% dd -13.9% | CRASH-2026: SR +0.18 t +0.14 ann   +4.2% dd -23.0%
+res_ew|top100|terc|vm        | TRAIN: SR +0.27 t +0.44 ann   +1.9% dd  -8.8% | PRE-CRASH: SR +0.55 t +0.78 ann   +4.7% dd  -7.8% | CRASH-2026: SR +0.09 t +0.07 ann   +1.6% dd -19.2%
+res_ew|top100|quin|um        | TRAIN: SR -0.13 t -0.21 ann   -2.4% dd -28.8% | PRE-CRASH: SR +0.80 t +1.14 ann  +17.5% dd -19.6% | CRASH-2026: SR +0.24 t +0.20 ann   +9.2% dd -34.0%
+res_ew|top100|quin|vm        | TRAIN: SR +0.35 t +0.58 ann   +3.2% dd -10.5% | PRE-CRASH: SR +0.67 t +0.95 ann   +8.0% dd -12.1% | CRASH-2026: SR +0.18 t +0.15 ann   +5.5% dd -28.4%
+res_btc|top50|terc|um        | TRAIN: SR +0.38 t +0.62 ann   +6.9% dd -19.7% | PRE-CRASH: SR +0.74 t +1.04 ann  +15.4% dd -24.2% | CRASH-2026: SR +1.69 t +1.37 ann  +45.5% dd -13.1%
+res_btc|top50|terc|vm        | TRAIN: SR +0.53 t +0.88 ann   +7.0% dd -14.1% | PRE-CRASH: SR +0.72 t +1.01 ann  +12.8% dd -19.2% | CRASH-2026: SR +1.48 t +1.20 ann  +38.2% dd -12.9%
+res_btc|top50|quin|um        | TRAIN: SR +0.54 t +0.89 ann  +13.0% dd -27.5% | PRE-CRASH: SR +0.84 t +1.19 ann  +25.0% dd -25.4% | CRASH-2026: SR +1.86 t +1.51 ann  +79.8% dd -20.5%
+res_btc|top50|quin|vm        | TRAIN: SR +0.70 t +1.15 ann  +11.8% dd -15.6% | PRE-CRASH: SR +0.76 t +1.07 ann  +19.4% dd -21.9% | CRASH-2026: SR +1.70 t +1.38 ann  +69.4% dd -20.3%
+res_btc|top100|terc|um       | TRAIN: SR -0.23 t -0.38 ann   -3.0% dd -23.7% | PRE-CRASH: SR +0.53 t +0.75 ann   +9.8% dd -20.6% | CRASH-2026: SR -0.24 t -0.20 ann   -6.0% dd -22.6%
+res_btc|top100|terc|vm       | TRAIN: SR +0.06 t +0.09 ann   +0.5% dd -14.5% | PRE-CRASH: SR +0.55 t +0.77 ann   +8.7% dd -16.9% | CRASH-2026: SR -0.41 t -0.33 ann   -9.6% dd -22.5%
+res_btc|top100|quin|um       | TRAIN: SR -0.25 t -0.42 ann   -4.5% dd -31.0% | PRE-CRASH: SR +0.38 t +0.54 ann   +8.8% dd -22.4% | CRASH-2026: SR +0.03 t +0.02 ann   +1.0% dd -32.6%
+res_btc|top100|quin|vm       | TRAIN: SR -0.07 t -0.12 ann   -0.9% dd -21.9% | PRE-CRASH: SR +0.38 t +0.53 ann   +7.5% dd -17.8% | CRASH-2026: SR -0.13 t -0.11 ann   -4.8% dd -32.2%
+
+2026 decomposition raw|top100|terc|um: total gross -4.6% = factor +3.9% + idio -8.6%  (weeks 34)
+
+2026 decomposition raw|top50|terc|um: total gross +13.6% = factor -4.5% + idio +18.1%  (weeks 34)

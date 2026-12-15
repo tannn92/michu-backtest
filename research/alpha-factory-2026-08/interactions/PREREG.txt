@@ -1,0 +1,53 @@
+PRE-REGISTRATION — alpha-factory researcher #10: DECLARED INTERACTIONS (double-sorts)
+Frozen 2026-08-26 BEFORE any backtest computation. No additions, no sign-flips after
+results. This family is maximally forking-path-prone; the discipline IS the product.
+
+HARNESS (factory standard)
+- Panel: research/opus5-sweep-2026-08/listing-drift/scratch/klines_1d/*.json (684
+  Binance USDT perps, survivorship-free), rows [ts,O,H,L,C,baseVol,quoteVol,trades];
+  keep rows with quoteVol>0 and C>0.
+- Universe(t): PIT top-50 by trailing-30d mean dollar-volume computed through t-1,
+  requiring >=60 prior obs. Positions formed at close t earn t+1 returns (1-day lag).
+- Portfolio: dollar-neutral, gross 1.0 (long leg 0.5 / short leg 0.5, equal weight
+  within leg), daily rebalance. Weekly (5-td) variant for the best 2 conditioned
+  alphas by TRAIN net Sharpe.
+- Costs: 6.5 bps per side on traded notional = 0.00065 x sum|dw| per day.
+- Split: TRAIN 2021-01-01..2023-12-31; TEST 2024-01-01..2026-08-25, run ONCE after
+  the full list below is frozen and TRAIN is computed.
+- Metrics per alpha: TRAIN/TEST net Sharpe (sqrt365), ann return, maxDD (compound),
+  one-way turnover x/yr; TEST corr of daily returns to (a) EW-universe market return,
+  (b) 7d-XS-momentum tercile L/S factor (built once on the same universe); TEST beta
+  to market.
+- PASS bar (mechanical): TEST net Sharpe >= 1.0 AND sign(TRAIN Sharpe)==sign(TEST
+  Sharpe) AND |corr_mom7| < 0.5 AND |beta_mkt| < 0.3.
+- INTERACTION bar (this family only): conditioned version must beat its OWN base
+  unconditioned signal by >= +0.3 TEST net Sharpe, else the conditioning is
+  decoration (KILL as redundant even if it passes the absolute bar).
+
+DOUBLE-SORT MECHANICS (fixed)
+Split the day's 50-coin universe into halves by the conditioner (median split); rank
+the signal WITHIN the selected half only; long its top tercile, short its bottom
+tercile (~8/8 names). Base version: same signal ranked on the full 50, tercile L/S.
+
+SIGNAL DEFINITIONS (all computed on data through day t)
+- mom30 = 30d log return (sum of daily log rets t-29..t)
+- vol20 = std of daily simple rets over 20d
+- volz  = (mean5(dollarVol) - mean60(dollarVol)) / std60(dollarVol)
+- amihud20 = mean over 20d of |ret| / dollarVol
+- beta60 = OLS beta of coin rets on EW-universe rets over 60d
+- updayfrac20 = fraction of up days in last 20d
+- rev5 = past 5d simple return, traded as REVERSAL (long losers / short winners)
+- crashz3 = min over last 3 days of (daily ret / vol20); "crashed" = most negative;
+  traded as BOUNCE (long most-crashed tercile / short least-crashed tercile)
+
+THE FROZEN LIST (6 interactions + their 4 unique bases; nothing else will be scored)
+I1: mom30 WITHIN low-vol20 half            (base B1: mom30 full-universe)
+I2: mom30 WITHIN high-volz half            (base B1)
+I3: rev5 WITHIN high-amihud20 half         (base B2: rev5 full-universe)
+I4: mom30 WITHIN low-beta60 half           (base B1)
+I5: updayfrac20 WITHIN small-|mom30| half  (base B3: updayfrac20 full-universe)
+I6: crashz3-bounce WITHIN high-volz half   (base B4: crashz3-bounce full-universe)
+
+Directions fixed a priori: momentum long-high; reversal long-low(rev5); updayfrac
+long-high; bounce long-low(crashz3). No per-cell sign selection.
+Pool accounting: 6 interactions + 4 bases + 2 weekly variants = 12 scored series.

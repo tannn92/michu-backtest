@@ -1,0 +1,183 @@
+================================================================================
+PRE-REGISTRATION — CAMPAIGN "vn-cost-verify-2026-08"
+Resolving the PARKED kill-type-2 verdict on V1 (VN30F1M overnight-after-up-day)
+by VERIFYING the real all-in transaction cost, then re-running the pre-declared
+cost-ladder axis of campaign `vn30f-suite-2026-08`.
+Researcher: Researcher (opus5).  FROZEN: 2026-08-30, AFTER Task A (web cost
+verification) and BEFORE any Task B computation.  Repo: .
+================================================================================
+
+0. WHAT THIS CAMPAIGN IS AND IS NOT
+--------------------------------------------------------------------------------
+This is NOT a new look.  Parent campaign `vn30f-suite-2026-08` (PREREG sha256
+3f1b04d7af2202bf26604289051f5b843b03643e014ae3ae12e23e58c7739116) declared in its
+§4 that its 0.50-index-point round-trip cost was "an ASSUMPTION, not a verified
+broker schedule", and ran every candidate on a declared cost ladder (x1, x2, and
+for the survivor a full 0 -> 4.0 point sweep).  Its V1 verdict was
+"PARKED — killed-by-cost (type 2)" with the explicit resurrection trigger:
+"VN venue exists AND cost is verified <= ~0.3 pt RT".
+
+This campaign executes exactly one of the two halves of that trigger: VERIFY THE
+COST.  The signal, the data, the return conventions, the roll treatment, the split
+scheme and the statistic definitions are all inherited UNCHANGED from the parent
+PREREG.  Nothing is re-optimised, no parameter is touched, no new hypothesis is
+introduced.  The only thing that moves is the cost number, along the axis the
+parent campaign already declared.
+
+MULTIPLICITY: this adds ZERO new signed looks.  The parent's n_trials = 20 stands.
+Re-running one already-registered look at a corrected input is a data-correction,
+not a new trial.  (Stated so it cannot be laundered into a fresh multiplicity
+budget later.)
+
+CEILING: unchanged from parent = PROMISING, and V1 is additionally capped at
+PARKED / FORWARD-ONLY because it is a peeked replication (parent §0).  This
+campaign can therefore at most move V1 from PARKED to FORWARD-NOTE.  It cannot
+promote it to VALIDATED or to anything with a live implication.
+
+PRACTICAL BLOCKER, DECLARED UP FRONT (must be repeated in FINDINGS whatever the
+numbers say): michu has NO VN execution infrastructure.  There is no VN broker
+account, no VN order path, no VN market-data feed in the running system, and
+`run_from_config` has no VN instrument.  A positive verdict here is a NOTE FOR THE
+HUMAN about a market michu cannot currently trade — it is not a build request and
+not a deployment candidate.
+
+1. TASK A — COST VERIFICATION PROTOCOL (executed before this freeze)
+--------------------------------------------------------------------------------
+Method: <=15 public web requests (WebSearch/WebFetch), 2026-08-30.  Every number
+carries a source URL.  Where sources conflict the RANGE is carried into the cost
+cases rather than a point estimate being chosen.  Any fee that could not be
+verified is reported as UNVERIFIED and handled by the worst case.
+The verified schedule is tabulated in FINDINGS §1 and is frozen into §2 below.
+
+2. VERIFIED COST MODEL (frozen)
+--------------------------------------------------------------------------------
+Contract: VN30F1M, multiplier 100,000 VND per index point (unchanged).
+STRUCTURAL CORRECTION vs the parent PREREG: the parent modelled the WHOLE cost as
+a fixed number of index points.  Verification shows the cost has TWO components
+with different scaling:
+   (a) FIXED VND per contract  -> in index points this is FIXED_VND/100,000, i.e.
+       a fixed POINT cost, i.e. a bps cost that SHRINKS as the index rises;
+   (b) PIT (personal income tax) = 0.1% x settlement_px x multiplier x qty x
+       (IM_ratio / 2) per transfer -> this is PROPORTIONAL TO NOTIONAL, i.e. a
+       CONSTANT bps cost in every era, NOT a fixed point cost.
+Modelling (b) as a fixed point cost (what the parent did) makes the early sample
+far too expensive: in 2017 the index was ~750 and the parent charged the full
+0.50 pt = 6.67 bps, when the proportional part cannot exceed 1.7 bps at any level.
+
+FROZEN COST FUNCTION (round trip = open + close):
+   cost_ret(t) = FIXED_VND_RT / (100,000 * close_t)  +  PIT_RT_frac
+   PIT_RT_frac = 2 * 0.001 * (IM/2) = 0.001 * IM        [IM = VSDC initial margin]
+   IM = 0.17 (VSDC, in force since 2022-12-15)  -> PIT_RT = 1.70 bps, all eras.
+
+THREE FROZEN CASES (FIXED_VND_RT build-up; sources in FINDINGS §1):
+  BEST      broker      0 x2 =      0   (VNDIRECT states commission negotiable to
+                                          0; TCBS iWealth Pro package = 0%)
+            HNX fee 2,700 x2 =  5,400
+            VSDC position-mgmt  2,550 x 1 position-day (V1 holds ONE overnight)
+            margin-asset-mgmt        0   (large account: 0.0024%/mo of margin
+                                          ~= 728 VND/mo per contract, negligible)
+            => FIXED_VND_RT =    7,950
+  MEDIAN    broker  2,000 x2 =  4,000   (VNDIRECT online standard; Pinetree <200
+                                          contracts/day; mid of the 0-5,000 range)
+            HNX fee              5,400
+            VSDC position-mgmt   2,550
+            margin-asset-mgmt        0
+            => FIXED_VND_RT =   11,950
+  WORST     broker  5,000 x2 = 10,000   (SSI top of its 3,000-5,000 range)
+            HNX fee              5,400
+            VSDC position-mgmt   5,100  (2,550 x2 — covers BOTH unresolved
+                                          readings: charged on 2 position-days, or
+                                          charged per matched contract per side)
+            margin-asset-mgmt    9,300  (100,000 VND/month ACCOUNT MINIMUM
+                                          amortised over V1's ~10.75 trades/month
+                                          — the 1-contract-account case)
+            => FIXED_VND_RT =   29,800
+  WORST+TICK (declared 4th case, execution risk, NOT part of the verdict rule):
+            WORST + 1 tick (0.1 pt = 10,000 VND) of adverse auction fill per side
+            => FIXED_VND_RT = 49,800.
+
+DECLARED CONSERVATISMS (all push cost UP, i.e. against the candidate):
+  - PIT is applied over the WHOLE 2017-2026 sample although derivatives PIT was
+    only introduced by Thong tu 25/2018/TT-BTC (mid-2018); the first ~9 months of
+    the sample are charged a tax that did not exist.
+  - IM is held at 17% for the whole sample although it was 13% until 2022-12-15
+    (13% would make PIT 1.30 bps, not 1.70, before that date).
+  - No credit is taken for the fact that a scheduled ATO/ATC single-price auction
+    crossing has no half-spread.
+
+DECLARED UNCERTAINTIES (carried as range, not resolved):
+  U1 Whether the 2,550 VND VSDC line is "position management, per contract per
+     account PER DAY held" (Pinetree, explicit) or "clearing, per matched
+     contract" (DNSE, ambiguous).  For a one-overnight trade both readings give
+     2,550-5,100 VND RT; the range is spanned by BEST/MEDIAN vs WORST.
+  U2 Broker commission is the widest term (0 to 5,000 VND/side across five
+     brokers) and is negotiable; spanned by BEST/MEDIAN/WORST.
+  U3 The margin-asset-management minimum (100,000 VND/account/month) is a
+     size-dependent account fee, not a per-trade fee.  Charged only in WORST.
+
+3. REFERENCE INDEX LEVEL (for the "points per round trip" headline only)
+--------------------------------------------------------------------------------
+Assumed current level: VN30 = 1,793.18 (close 2026-08-12, per search) and
+VN30F1M ~= 1,785 (basis -8.13, 2026-08-13).  The repo's futures store ends
+2026-07-03 at close 2,009.0, so the two are ~11% apart; BOTH are reported.
+This level enters ONLY the presentational "points per RT" table.  It does NOT
+enter the backtest: the harness computes cost_ret(t) from the ACTUAL close of
+each day, so the headline level cannot bias the result.
+
+4. TASK B — WHAT WILL BE RUN (closed list, nothing may be added)
+--------------------------------------------------------------------------------
+The V1 leg of the parent campaign ONLY, from the parent's own machinery
+(`research/vn30f-suite-2026-08/harness.py` functions imported, not copied):
+   L1 overnight LONG after up-day        [the candidate under adjudication]
+   L2 overnight SHORT after down-day     [the mirror, already KILLed type 1]
+   L3 overnight LONG unconditional       [beta baseline, needed for P5]
+under BOTH frozen roll treatments (EXCL-ROLL = primary, ALL-DAYS = sensitivity),
+at the three frozen cost cases + WORST+TICK + the parent's 0.50 pt flat model
+(for reconciliation) + a flat-point ladder 0.00 -> 1.50 pt (the parent's declared
+cost-ladder axis, for comparability).
+V2 / V3 / V4 are NOT re-run.  No new statistic, no new split, no new conditioning.
+
+5. VERDICT RULE (frozen BEFORE any Task B computation)
+--------------------------------------------------------------------------------
+Judged on L1, PRIMARY roll treatment (EXCL-ROLL), PRIMARY Sharpe convention
+(per-trading-day series, flat days = 0.0, x sqrt(252)), FULL sample.
+  R1  PARKED -> FORWARD-NOTE   iff  net Sharpe >= 0.70 at the MEDIAN verified cost
+                                    AND net Sharpe > 0 at the WORST verified cost.
+  R2  -> KILL (type 2 confirmed) iff net Sharpe < 0.30 even at the BEST verified
+                                    cost.
+  R3  otherwise -> STAYS PARKED.
+Reported alongside (never as a substitute for the rule): the parent's original
+P1/P2/P3/P4/P5 gates recomputed at the verified cost, per-calendar-year and
+VNINDEX-trend-state breakdowns (mandatory for |Sharpe| >= 0.7), and the
+break-even round-trip cost.
+FORWARD-NOTE is defined here as: recorded in the registry as a live-market note
+for the human decision-maker, with a forward monitoring trigger, monitor cost $0,
+NO build, NO engine work, NO capital.  It is strictly below FORWARD-ONLY in
+actionability because the parent's peek-cap and the missing-venue blocker both
+still apply.
+
+6. EXPECTED FAILURE MODES (written before running)
+--------------------------------------------------------------------------------
+F1 The verified cost lands close to the assumed 0.50 pt at TODAY's index level
+   (because the parent's PIT guess was nearly right) and the whole change comes
+   from the early sample, where the parent over-charged.  If so the improvement is
+   concentrated in 2017-2021 and the honest read is "the parent's cost model was
+   wrong in the era that no longer exists", which is a WEAKER result than a
+   uniform improvement — it must be reported as such, per-year.
+F2 The cost falls but the Sharpe still misses 0.70 at MEDIAN -> stays PARKED,
+   and the kill-type-2 label is confirmed rather than removed.
+F3 The cost falls enough to clear the bar, but P5 (beats-the-beta) has already
+   been shown to be FADING (+2.01 bps H1 -> +0.21 bps H2).  A cost-driven pass is
+   then a pass on VN30 OVERNIGHT BETA, not on the conditioning.  This must be
+   stated in the verdict regardless of which way R1 lands.
+F4 A fee I could not verify (U1/U3) turns out larger than the WORST case, which
+   would reverse a FORWARD-NOTE.  Mitigation: WORST is deliberately padded and the
+   verdict requires Sharpe > 0 there.
+
+7. DELIVERABLES
+--------------------------------------------------------------------------------
+PREREG.txt (this file, frozen) / v1_cost_rerun.py / out_v1.txt / v1_results.csv /
+FINDINGS.md (verified cost table with source URLs first, then the ladder, then the
+verdict).  TASK B RUNS ONCE.  Any bug fix that changes a number is disclosed with
+before/after.
+================================================================================

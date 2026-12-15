@@ -1,0 +1,33 @@
+PRE-REGISTRATION — higher-moment XS alphas on crypto perps (alpha-factory 2026-08-26)
+FROZEN before any backtest number is computed. Researcher: fable fork (higher-moments desk).
+
+PRIOR ART: XS-lowvol killed on VN stocks only; vol used in-project only as vol-targeting.
+XS moment-ranking on crypto perps untested here. Related graveyard (NOT retested): raw XS
+momentum/reversal, funding-carry.
+
+PANEL (factory standard): 684 Binance USDT-perp daily klines from
+research/opus5-sweep-2026-08/listing-drift/scratch/klines_1d/ (survivorship-free incl.
+delisted); rows kept where volume>0. PIT universe each day = top-50 by trailing-30d mean
+quote-volume, additionally requiring >=61 valid prior returns (signal warmup).
+
+ALPHAS (6, directions frozen a priori; LONG leg = the leg the equity literature favors):
+ A1 skew20   : realized skewness of last 20 returns. LONG low / SHORT high (lottery-avoid).
+ A2 max20    : max daily return in last 20d.        LONG low / SHORT high (MAX factor).
+ A3 ivol20   : idio vol = std of (r - beta*r_mkt) last 20d, beta = rolling 60d OLS vs
+               EW-universe return.                   LONG low / SHORT high.
+ A4 kurt20   : excess kurtosis last 20d.             LONG low / SHORT high.
+ A5 ac1_30   : lag-1 autocorrelation over last 30d.  LONG high / SHORT low (trendiness).
+ A6 dsemi20  : downside semivol / total vol, 20d.    LONG low / SHORT high.
+
+PORTFOLIO: daily XS tercile L/S, EW 0.5/0.5 (gross 1.0, dollar-neutral); signal from data
+through close t, position earns close-to-close return of t+1 (no lookahead); costs
+6.5bps/side on traded notional Sum|dW|. Weekly (5-day) rebalance variant reported for the
+best 2 TEST performers (disclosed post-selection, cost-relief info only, cannot upgrade a
+verdict).
+
+SPLIT: TRAIN 2021-01-01..2023-12-31, TEST 2024-01-01..2026-08-25, run ONCE.
+METRICS: net ann Sharpe (sqrt365), ann ret, maxDD, turnover x/yr, TEST corr to EW-market
+return, TEST corr to plain 7d XS-momentum L/S (same harness), beta vs market.
+PASS (all): TEST net Sharpe >=1.0; TRAIN/TEST same sign; |corr vs 7d-mom| <0.5;
+|beta vs market| <0.3. Everything else = KILL. All 6 reported regardless.
+FORKING PATHS: 6 alphas x 1 spec + 2 weekly variants + 1 momentum reference = 9 runs.

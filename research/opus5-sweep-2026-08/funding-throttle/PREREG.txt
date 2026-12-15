@@ -1,0 +1,45 @@
+PRE-REGISTRATION — Funding-cost-aware throttle on the SMA200 franchise
+Frozen 2026-08-26 BEFORE any backtest run. (.txt: subagent .md guardrail)
+
+HYPOTHESIS
+Funding is treated as a COST on an already-justified long book (NOT an alpha signal —
+directional funding-fade is killed and stays killed). When the trailing funding cost of
+holding the long is extreme, temporarily reducing exposure may recover part of the
+franchise's measured ~18%/yr OOS funding drag without giving up more trend P&L than it
+saves. The null (throttle loses more trend than it saves + churn) is fully plausible.
+
+BASE VEHICLE
+Per-coin SMA200 daily long/flat (close > SMA200 of closes), f=1 units, BTC + ETH
+primary, SOL robustness. Signal at close t -> position effective day t+1 (no lookahead).
+
+THROTTLE VARIANTS (declared grid, equal prior, NO optimization, full grid reported)
+V1: if trailing k-day mean funding, annualized, > T then position *= s (while long).
+    k in {3, 7}; T in {20%/yr, 40%/yr}; s in {0.5, 0}  -> 8 cells/symbol.
+V2: same grid but throttle applies ONLY when ALSO close is within 5% of SMA200
+    (weak-trend & expensive-carry corner)               -> 8 cells/symbol.
+No other variants will be evaluated. A PASS requires a PLATEAU (most cells improve on
+TEST), never one lucky cell.
+
+DATA
+Funding: Binance USD-M fundingRate (fapi), full history to 2026-08-25, fetched to
+scratch/ (store only had BTC/ETH to 2026-07-03, no SOL). Daily funding = sum of the
+day's 8h events (UTC). Trailing metric = mean(daily)*365 through day t inclusive.
+Robustness: HL funding on the 2023-05->2026-07 overlap (venue actually traded).
+Prices: data_store/binance/<SYM>/1d closes.
+
+ACCOUNTING (daily)
+pnl_t = pos_{t-1} * price_ret_t - pos_{t-1} * funding_t - |pos_t - pos_{t-1}| * 6.5e-4
+(4.5bps taker + 2bps slip per side on ALL position changes incl. throttle moves.)
+
+SPLIT
+TRAIN 2021-01-01..2023-12-31. TEST 2024-01-01..2026-08-25, run ONCE.
+
+REPORT
+Per cell & symbol: net Sharpe, total return, maxDD, MAR, funding paid, funding saved vs
+benchmark, gross trend P&L lost vs benchmark, extra churn cost, net delta; per-year
+table for the base and best-cell-only-if-plateau; benchmark = franchise unchanged.
+
+DECISION RULE (frozen)
+ADOPT-CANDIDATE iff on TEST: >=60% of V1 or of V2 cells improve net Sharpe vs benchmark
+on BOTH BTC and ETH, AND the median improving cell cuts funding paid by >=25% while MAR
+does not degrade (>= 0.9x benchmark MAR). Else KILL. SOL confirms direction only.

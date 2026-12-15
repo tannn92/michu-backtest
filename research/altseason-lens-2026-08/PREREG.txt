@@ -1,0 +1,314 @@
+CAMPAIGN: altseason-lens-2026-08
+ROLE:     Alpha Researcher (opus) — michu Alpha Lab
+FROZEN:   2026-08-30, BEFORE any conditional Sharpe / agreement / episode number was
+          computed. Only a DATA INVENTORY preceded this file (file counts, symbol date
+          ranges, NaN-gap counts for BTCUSDT/ETHUSDT — logged in §4). No pnl series was
+          built, no state was evaluated, no slice was taken before this freeze.
+GATE:     G0. The run executes ONCE after this file is frozen.
+CEILING:  DIAGNOSTIC / LENS campaign. Maximum verdict = PHASE-LOCAL (FORWARD-ONLY)
+          LENS-NOTE attached to an EXISTING forward monitor (M7 / M8).
+          NO new candidate. NO franchise-overlay claim (that grave is occupied —
+          see §3). NO config change. NO revival of any corpse.
+
+================================================================================
+1. QUESTION / HYPOTHESIS
+================================================================================
+M7 (HL-universe XS mom14 hold-5) and M8 (HL-universe upfrac20 hold-5) are both
+suspected in FORWARD-MONITORS.md of being "2024-regime bets" ("cả 2 panel âm trước
+2024 — có thể là bet 2024-regime, không phải universe-effect bền").
+
+QUESTION: is the regime they load on identifiable, a-priori, as ALT-SEASON — a state
+in which altcoins outperform BTC? If yes, the two monitors gain a mechanistic
+early-warning variable: a forward reader could know, BEFORE scoring them, which
+regime they are being scored in.
+
+H0 (the null this campaign is built to confirm): NO USABLE LENS. Either
+  (i) the alt-season state is just the franchise's own trend state in a different
+      costume (kill-type-4 echo — the macro-conditioning outcome, agreement 0.74), or
+  (ii) the split is real-looking but rests on 1-2 episodes inside the single 2024-25
+      cycle the HL panel covers, i.e. it re-describes "2024+" rather than explaining it.
+
+H1 (what would have to be true): a state exists whose two sides split M7/M8 pnl by
+>= 0.8 Sharpe, with the SAME SIGN in every >= 30-day episode of the favourable side,
+and which is NOT a franchise echo (agreement <= 0.7).
+
+Note the direction of usefulness: this campaign can only ATTACH A NOTE to a monitor.
+It cannot promote, cannot demote, and cannot make either book tradable.
+
+================================================================================
+2. MECHANISM (Foundation-Analyst field — required)
+================================================================================
+Why could an alt-season state condition these two books at all?
+
+Both M7 and M8 are dollar-neutral tercile L/S books on the HL top-30. A market
+DIRECTION state should NOT mechanically split a dollar-neutral book (that is the
+control built into §8 failure mode 4). What an alt-season state could plausibly carry
+is a DISPERSION / LEADERSHIP-PERSISTENCE mechanism:
+
+  (a) Behavioural / flow channel. Alt-season = retail and rotational capital moving
+      down the cap curve. That flow arrives as sustained, sequential buying in
+      individual names (not one repricing event), which is exactly what a 14-day
+      momentum signal and a 20-day up-day-fraction signal are built to harvest:
+      both are "leadership persists" bets. When capital instead concentrates in BTC
+      (btc-leading), the alt cross-section is dominated by beta-to-BTC, cross-sectional
+      dispersion of idiosyncratic returns compresses, and a leadership signal has less
+      to rank.
+  (b) Microstructure channel. In alt-off regimes HL top-30 flow concentrates in
+      BTC/ETH/SOL; the tail of the top-30 gets thinner and noisier, so the ranking
+      signal degrades (more rank churn per unit of true leadership).
+
+Why it might NOT exist (the H0 mechanism): "alts outperforming BTC" is itself a
+crypto price-cross-section statistic. It rises when BTC's own trend is up and risk
+appetite is high — the same thing the SMA200 franchise filter reads. It is therefore
+a prime candidate to be the franchise state wearing a costume, which is the exact
+kill-type-4 that has already claimed F&G, calendar, breadth/dispersion and macro
+overlays. Redundancy is the a-priori favourite.
+
+================================================================================
+3. GRAVEYARD-CHECK (mandatory)
+================================================================================
+Nearest corpses in registry/GRAVEYARD.md:
+
+  - "Breadth/dispersion overlay" — kill-type 4, "Redundant" (market-internals-research).
+    THIS IS THE CLOSEST GRAVE. It killed breadth/dispersion AS AN OVERLAY ON THE
+    FRANCHISE (a long/flat timing filter for the BTC+ETH SMA200 book).
+  - "Macro-conditioning SPX/NDX cho franchise" — kill-type 4, "Macro-state chỉ nhắc
+    lại state franchise (agreement 0.74)". Same shape: exogenous-looking state,
+    franchise echo.
+  - "F&G / sentiment overlay", "Calendar/seasonality" — kill-type 4, redundant.
+  - "BTC->alt lead-lag" — kill-type 1: "Không có lag: contemporaneous 0.81, placebo
+    lớn hơn". Note: that corpse tested a LEAD-LAG TRADE (does BTC's move predict alt
+    moves at a horizon). This campaign does NOT trade the BTC/alt relation and makes
+    no lead-lag claim; it uses the CONTEMPORANEOUS relative-strength state (which that
+    campaign measured at 0.81 correlation, i.e. a well-measured, real, same-day
+    quantity) purely as a CONDITIONING LABEL for two existing books.
+
+HOW THIS CAMPAIGN DIFFERS — and the honest limit of that claim:
+  DIFFERENT TARGET. Every corpse above conditioned THE FRANCHISE (a directional
+  long/flat BTC/ETH overlay). This campaign conditions the two XS MONITORS M7/M8,
+  dollar-neutral books whose pnl the SMA200 franchise state has never been shown to
+  explain. The franchise is included here only as a CONTROL SERIES (P5) to detect echo.
+  DIFFERENT VERDICT CEILING. The corpses were candidate overlays that would have
+  changed config. This campaign's ceiling is a note in a monitor row.
+  HONEST LIMIT: BTC-dominance / ETHBTC was listed in the foundation scope of the lab
+  but never actually measured, so the specific variable is new; the FAMILY of variables
+  (crypto-internal breadth) is dead as a franchise overlay. Therefore: if this state
+  turns out to split the FRANCHISE (P5) as well, that finding is DEAD ON ARRIVAL and
+  will be reported as a re-confirmation of the existing grave, never as a new lead.
+
+================================================================================
+4. DATA (inventory taken BEFORE this freeze; no derived quantity computed)
+================================================================================
+BINANCE PANEL (survivorship-free, alpha_lib canonical source):
+  research/opus5-sweep-2026-08/listing-drift/scratch/klines_1d/*.json — 684 files,
+  678 usable columns after alpha_lib filters, 2545 daily rows 2019-09-08..2026-08-26.
+  BTCUSDT n=2545 2019-09-08..2026-08-26 ; ETHUSDT n=2465 2019-11-27..2026-08-26.
+  NaN days 2020-01-01 onward: BTCUSDT 0, ETHUSDT 0 (so the ETHBTC ratio has no gaps
+  in the usable window). ETHBTC ratio defined 2019-11-27..2026-08-26, n=2465.
+
+HL-NATIVE PANEL (M7/M8 source):
+  research/hl-native-panel-2026-08/scratch/hl_klines_1d/*.json — 176 files;
+  BTC and ETH each n=1282, 2023-02-26..2026-08-30.
+  HL funding: data_store/funding/hyperliquid/ — 176 coin directories.
+
+CALENDAR MISMATCH (declared): the HL panel ends 2026-08-30, the Binance panel (which
+carries BOTH states) ends 2026-08-26. With the 1-day PIT lag of §5, HL pnl days after
+2026-08-27 have NO state and are DROPPED, not forward-filled. That is <= 3 days.
+
+SURVIVORSHIP CAVEAT (PREREG-CHECKLIST item 7): the HL-native panel is lifecycle-blind
+(0 delistings in universe), so P1/P2 long legs carry systematic survivorship bias and
+their levels are UPPER BOUNDS. This campaign compares two SIDES of the same book, so
+the bias is largely common-mode across the split — but it is NOT zero (bias could be
+regime-dependent) and no level from P1/P2 may be quoted as an achievable Sharpe.
+
+================================================================================
+5. FROZEN DESIGN
+================================================================================
+5.1 SERIES TO SLICE (CLOSED LIST, 5 — no series may be added after the freeze)
+
+  P1 = M7 book. HL panel. Universe = PIT top-30 by ADV30 (30d trailing mean quote-vol,
+       min_periods=30, SHIFT 1) requiring >= 60 days of return history — i.e. the LOCAL
+       build_base of research/hl-xsmom-2026-08/harness.py, used verbatim by import.
+       signal = close.pct_change(14, fill_method=None) ; direction = "+" (declared) ;
+       hold = 5, rebalance offset 0 ; book = that harness's funding-aware book_returns
+       (tercile L/S, leg +-0.5 -> gross 1.0, shift-1 earn, HL funding accrual,
+       cost 6.5 bps/side on turnover). Window: 2023-05-01 .. end of panel.
+  P2 = M8 book. HL panel. Universe = alpha_lib.build_base(top_n=30) as wrapped by
+       research/hl-universe-factors-2026-08/harness.py make_base(). signal =
+       per_coin(ret -> (ret > 0).rolling(20, min_periods=20).mean()) i.e. G3_upfrac20 ;
+       direction "+" ; hold = 5, offset 0 ; that harness's funding-aware book_returns,
+       same cost. Window: 2023-05-01 .. end of panel.
+  P3 = mom14 Binance top-50 (2-cycle context). alpha_lib canonical: build_base(top_n=50),
+       alpha = close.pct_change(14, fill_method=None), direction "+", hold = 5,
+       alpha_lib.ls_returns (no funding — canonical Tier-1 semantics), 6.5 bps/side.
+       Window: full panel (first day the pnl is defined .. 2026-08-26).
+  P4 = REF mom7 Binance. alpha_lib canonical benchmark = Base.mom_pnl, i.e.
+       close.pct_change(7), direction "+", hold = 1, ls_returns, 6.5 bps/side.
+       Window: full panel.
+  P5 = FRANCHISE PROXY / ECHO CONTROL. BTCUSDT close from the Binance panel:
+       sma = rolling(200, min_periods=200).mean() ; s_t = 1 if C_t > sma_t else 0 ;
+       pos_t = s_{t-1} ; ret_t = C_t/C_{t-1} - 1 ;
+       pnl_t = pos_t*ret_t - 6.5e-4*|pos_t - pos_{t-1}| .
+       (Definition copied from research/macro-conditioning-2026-08 PREREG §5 so the two
+       campaigns' franchise numbers are comparable. Single-leg BTC only; the BTC+ETH
+       50/50 live blend is NOT reconstructed — P5 is a control, not a claim.)
+       Window: full panel from first defined day.
+
+  SANITY ANCHORS (declared reproductions of ALREADY-PUBLISHED numbers, not looks):
+    P1 full-window net Sharpe must reproduce hl-xsmom results.csv L2_mom14_h5 "+"
+       sh_full = +1.205 ;
+    P2 full-window net Sharpe must reproduce hl-universe-factors results.csv
+       G3_upfrac20 h5 "+" full_sharpe = +1.519 .
+    Tolerance: |delta| <= 0.02 (pure re-execution, expected bit-identical).
+    If either anchor fails, the reconstruction is WRONG: the campaign reports
+    BLOCKED-RECONSTRUCTION and interprets NOTHING.
+
+5.2 STATE VARIABLES (a-priori, EXACTLY 2, no tuning, no window sweep)
+
+  ST1 ETHBTC-TREND ("alt-on" / "alt-off")
+      ratio_t = close(ETHUSDT)_t / close(BTCUSDT)_t   [Binance panel, same calendar]
+      sma100_t = ratio.rolling(100, min_periods=100).mean()
+      side = "alt-on"  if ratio_t >  sma100_t
+             "alt-off" otherwise (includes the exact-equality tie -> "alt-off";
+                                  PREREG-CHECKLIST item 5, ties go to the non-alt side)
+      No band is applied (deliberately NOT alpha_lib.btc_state's +-5% band: adding a
+      band is a free parameter and this campaign sweeps nothing).
+
+  ST2 ALT-BREADTH ("alts-leading" / "btc-leading")
+      r20 = close.pct_change(20, fill_method=None) on the Binance panel
+      btc20_t = r20[BTCUSDT]_t
+      POOL = PIT top-50 MEMBERS of alpha_lib.build_base(panel, top_n=50) on day t
+             (PREREG-CHECKLIST item 1: statistics are computed on MEMBERS, not the
+             full panel), restricted to members with r20 not NaN.
+             If fewer than 20 such members exist on day t, the state is NA that day.
+      breadth_t = mean over POOL of 1[ r20_i,t > btc20_t ]   (strict >)
+      side = "alts-leading" if breadth_t > 0.5
+             "btc-leading"  otherwise (breadth exactly 0.5 -> "btc-leading")
+      BTCUSDT itself is excluded from POOL when present (a coin cannot beat itself).
+
+5.3 PIT / LAG RULE (frozen)
+  A state computed from data through the close of day t is applied to pnl EARNED on
+  day t+1: state_applied = state.shift(1). The state series is forward-filled with
+  limit=5 days ONLY to bridge missing Binance bars, then shifted, then reindexed onto
+  each pnl series' own index; days that still have no state are DROPPED (no ffill past
+  the end of the Binance panel).
+  DECLARED DEVIATION from phase-lens: alpha_lib.phase_stats aligns labels
+  CONTEMPORANEOUSLY with pnl. This campaign shifts by 1 day instead, because the whole
+  point is a FORWARD early-warning variable — a reader must be able to know the state
+  before the pnl day. This is strictly the more conservative choice.
+
+5.4 SAMPLE / WINDOW RULE
+  Each series is sliced over its OWN window (§5.1) intersected with the days on which
+  the state is defined. No series is truncated to another series' window. Day counts
+  per cell are reported so any window-mismatch reading is visible.
+
+================================================================================
+6. THE ECHO TEST — REPORTED FIRST, BEFORE ANY CONDITIONAL SHARPE IS INTERPRETED
+================================================================================
+(The macro-conditioning lesson, applied as a hard sequencing rule.)
+
+  franchise_state_t = P5's pos_t  (1 = long, 0 = flat; already shift-1)
+  agreement(ST) = mean over the common index of
+       1[ (state == ALT-SIDE  and pos == 1) or (state == BTC-SIDE and pos == 0) ]
+  where ALT-SIDE = "alt-on" / "alts-leading", BTC-SIDE = "alt-off" / "btc-leading".
+
+  Reported on TWO windows:
+    AGR_full = the full Binance-era common window (2-cycle context)
+    AGR_hl   = the HL window 2023-05-01.. (the window in which M7/M8 actually live)
+  The GATE (§7 L3) uses the agreement measured on the SAME window as the series being
+  conditioned — i.e. AGR_hl for M7/M8. Both numbers are always printed.
+
+  IF agreement > 0.7 on the relevant window: the state is declared A FRANCHISE ECHO.
+  The FINDINGS must SAY SO FIRST and STOP INTERPRETING that state's conditional table
+  as an alt-season phenomenon (the numbers are still printed for the record, and are
+  read only as "the franchise state again").
+
+  Supporting redundancy diagnostic printed alongside (not a look): per state-side,
+  the fraction of days on which the franchise is long (frac-long), and the episode
+  count — the table that alone answered the macro campaign.
+
+================================================================================
+7. METRICS AND VERDICT RULE (frozen)
+================================================================================
+7.1 PER CELL (series x state x side), all on NET pnl:
+    n_days ; Sharpe = mean/std*sqrt(365) ; ann = (1+p).prod()^(365/n) - 1 ;
+    n_epi30 = number of contiguous state episodes with >= 30 days of pnl in that
+    series' window ; per-episode Sharpe list ; n_epi_short (episodes < 30 days,
+    reported for context, excluded from the consistency test).
+    A cell with n_days < 60 or zero std is reported as INSUFFICIENT-N and can never
+    contribute to a PASS.
+
+7.2 PER SERIES x STATE:
+    D = Sharpe(ALT-SIDE) - Sharpe(BTC-SIDE)
+    FAVOURABLE SIDE = the side with the higher Sharpe.
+    consistency = (# of that side's >= 30d episodes whose Sharpe has the same sign as
+                   that side's pooled Sharpe) / n_epi30 .
+
+7.3 LENS-NOTE RULE (frozen; applies ONLY to P1 = M7 and P2 = M8):
+    A LENS-NOTE attaches to M7 (or M8) for state ST if and only if ALL THREE hold:
+      (L1) |D| >= 0.8 on that series' window ;
+      (L2) consistency == 1.0 on the favourable side AND n_epi30 >= 2 on that side
+           (with a single episode the test is vacuous -> FAIL, never PASS) ;
+      (L3) agreement(ST) <= 0.7 on that series' window (NOT a franchise echo).
+    Outcome vocabulary (nothing else may be written):
+      LENS-NOTE (PHASE-LOCAL, FORWARD-ONLY)  — all three hold
+      ECHO      — L3 fails (state = franchise state in a costume; kill-type 4 re-confirm)
+      INSUFFICIENT-EPISODES — L1 holds, L2 fails on episode count/consistency
+      NULL      — L1 fails (the state carries no split for that book)
+    P3/P4/P5 can NEVER earn a LENS-NOTE. They exist to answer:
+      P3/P4 — is any split a 2-cycle phenomenon or only a 2024-25 one?
+      P5    — is the split just the franchise? (echo control)
+    NOTHING here promotes, demotes, revives or re-parameterises anything. If a
+    LENS-NOTE attaches, the deliverable is PROPOSED MONITOR TEXT for PM to adjudicate.
+
+================================================================================
+8. MULTIPLICITY BUDGET (declared before the run)
+================================================================================
+  PRIMARY CONDITIONAL LOOKS = 5 series x 2 states x 2 sides = 20. CLOSED.
+  DECLARED DIAGNOSTICS (computed, printed, NOT counted as looks because none can
+  create a PASS and none is a candidate):
+    - 2 sanity anchors (§5.1) — re-execution of published numbers ;
+    - agreement + frac-long + episode-count tables (§6) ;
+    - state base rates and the halving-band composition of each state's days
+      (exposes the "the state is just 2024" confound) ;
+    - corr(P1, P2) on their common window — pays the debt registered in
+      FORWARD-MONITORS.md M8 ("lần chấm đầu phải tính corr(M7,M8) — nghi cùng một bet") ;
+    - for any cell reaching the LENS-NOTE gate: the halving-band split of its episodes.
+  NO parameter is swept (no SMA window other than 100, no breadth threshold other than
+  0.5, no band). If a reader wants a sweep, that is a NEW campaign with a NEW PREREG.
+
+  HONEST MULTIPLICITY STATEMENT (must be repeated in FINDINGS): this lens runs on data
+  already mined by ~200 alpha-factory looks, 544 phase-lens looks, and the M7/M8
+  campaigns themselves. No cell here carries independent statistical value. The ONLY
+  evidentiary value of anything found is its behaviour at FUTURE occurrences.
+
+================================================================================
+9. EXPECTED FAILURE MODES (written before seeing any result)
+================================================================================
+  1. ECHO. ETHBTC-trend and ALT-BREADTH are crypto price-cross-section variables; both
+     plausibly ride the same risk-appetite wave the BTC SMA200 filter reads. Expected
+     agreement 0.5-0.75; if > 0.7 the campaign ends at §6 for that state.
+  2. EPISODE POVERTY. ETHBTC fell for most of 2022-2025; "alt-on" may be a handful of
+     short episodes, so L2 is vacuous and the honest verdict is INSUFFICIENT-EPISODES
+     even if D looks large. This is the single most likely outcome for P1/P2.
+  3. WINDOW POVERTY. P1/P2 have ~3.3 years total (2023-05..2026-08) inside ONE halving
+     cycle. Any split found is at risk of being "2024-25" re-labelled — which is the
+     very suspicion the campaign was opened to test, so a split that coincides exactly
+     with the 2024+ boundary is EVIDENCE FOR the 2024-regime-bet reading, not against it.
+  4. DOLLAR-NEUTRALITY. P1/P2/P3/P4 are dollar-neutral L/S; a pure market-direction
+     state should not split them mechanically. A very large split therefore suggests
+     the state is proxying DISPERSION or VOL, not "alt-season" — the FINDINGS must
+     flag this rather than tell the alt-season story by default.
+  5. BREADTH CHURN. breadth_t sits near 0.5 much of the time, so ST2 may flip often,
+     producing many sub-30-day episodes and few qualifying ones (again -> L2 fails).
+  6. STATE OVERLAP. ST1 and ST2 may agree with each other ~0.8+; then they are ONE
+     look wearing two hats, and the FINDINGS must say so (state-vs-state agreement is
+     printed as a diagnostic for exactly this reason).
+
+================================================================================
+10. DELIVERABLES
+================================================================================
+  PREREG.txt (this file, frozen) ; lens.py ; out_run.txt ; results.csv ; FINDINGS.md.
+  FINDINGS must report, in this order: (1) the echo/agreement numbers, (2) the
+  conditional table, (3) episode consistency, (4) whether any LENS-NOTE attaches to
+  M7/M8, (5) proposed monitor text for PM if and only if one attaches.

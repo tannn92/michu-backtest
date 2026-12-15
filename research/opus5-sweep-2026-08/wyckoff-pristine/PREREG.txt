@@ -1,0 +1,72 @@
+PRE-REGISTRATION — Wyckoff-swing PRISTINE-COIN / EMPTY-SEAT test
+Frozen 2026-08-26 BEFORE any backtest number is computed. Fork of michu PM.
+
+PURPOSE
+Resolve the PARKED verdict of research/wyckoff-swing-prereg.md (arbiter locks 1-10
+inherited UNCHANGED). Two open questions, one structural split answers both:
+ (Q-pristine) does the S1/S2 edge exist on coins the strategy never saw, incl. their
+   earliest life where no SMA200 context exists yet?
+ (Q-redundancy, lock #10) does the edge exist OUTSIDE the SMA200-long zone the live
+   trend-overlay already monetizes (the 42%-flat empty seat)?
+
+DETECTOR / RULES — REUSED VERBATIM, ZERO CHANGES
+research/wyckoff_swing_test.py is imported as a module: indicators(), build_flags(),
+find_setup(), simulate() and ALL frozen constants (RANGE_LOOKBACK=60, WIDTH_MAX=0.45,
+TREND_MAX=0.20, SPRING_UPPER=0.50, TEST 1-5, LPS 1-8, SOS 1.5x spread & 1.5x vol,
+STOP_BUF=0.5 ATR, FEE=6.5bps/side, ENABLE_ADDENDUM=False). No parameter is touched.
+PRIMARY per arbiter locks #1+#9: LONGS-ONLY S1_spring + S2_sos. Shorts still occupy
+position slots in the sequential sim (identical convention to the original campaign's
+reporting) but are excluded from the verdict and reported only as context.
+
+DATA
+Survivorship-free panel: research/opus5-sweep-2026-08/listing-drift/scratch/klines_1d/
+(684 Binance USDT perps, rows [open_ms,o,h,l,c,base_vol,quote_vol,trades]).
+Per symbol: keep rows from the FIRST row with base_vol>0 AND trades>0 (listing-drift
+day-0 convention; kills exchange fake pre-listing candles); interior rows with
+trades==0 are dropped (halt artifacts). BTCUSDT and ETHUSDT are EXCLUDED from the
+verdict cells (the original campaign trained/looked at them; everything else is
+pristine by construction). Delisted coins remain; an open trade at series end
+marks-to-market at the last real close (harness EOD path) — declared, slightly
+optimistic for delistings, direction disclosed.
+
+LIQUIDITY GUARD (declared a priori)
+A trade only counts if at its decision bar t the trailing-30-bar MEDIAN quote_volume
+>= $1,000,000 (causal, uses bars t-30..t-1). PRIMARY = $1M. Robustness leg: $5M.
+No other universe screens.
+
+STRUCTURAL CELLS (the decisive split; assigned at decision bar t, all causal)
+sma = 200-bar causal SMA of close (indicators() sma200, shift(1)); c = close[t].
+ CELL A  (redundancy zone): sma exists AND c > sma.
+ CELL B  (empty seat, DECISIVE): sma is NaN (age < ~200 bars: pristine early life)
+          OR c <= sma (flat/below zone where the overlay holds no position).
+ Sub-cells reported: B1 = sma NaN, B2 = sma exists & c <= sma.
+
+METRICS (per cell and per family, gross AND net)
+n, win rate, PF, expectancy in R (mean R_net), median R_net, sum frac_net,
+per-entry-year table (cohort stability), top-contributor share (largest single trade's
+share of cell P&L), leave-top-coin-out expectancy.
+
+DECISION RULE (frozen; verdict ∈ 3 outcomes)
+ EMPTY-SEAT-LIVES: cell B (pooled S1+S2 longs, $1M guard) has n >= 30, net
+   expectancy > 0 in R, gross PF > 1, survives leave-top-coin-out AND
+   leave-best-family-out (locks #2/#5/#8), and sign holds in >= 2/3 of entry-year
+   cohort thirds. -> production-engine campaign warranted.
+ REDUNDANCY-CONFIRMED-KILL: cell B has n >= 30 and net expectancy <= 0 (or gross
+   PF <= 1) while cell A is positive -> the edge only lives where the overlay
+   already is; PARKED becomes KILLED.
+ STILL-UNDERPOWERED-PARKED: cell B n < 30 (after the guard), or results are
+   sign-unstable across cohorts with n barely >= 30 -> no forcing; stays parked.
+
+FORKING PATHS BUDGET (declared)
+Cells A/B1/B2 x families S1/S2 x {gross,net} on the $1M guard = the primary read.
+Exactly ONE robustness leg ($5M guard). One diagnostic (per-year table). No detector
+parameter variations (they were the ORIGINAL campaign's robustness, not re-run here).
+Anything else that gets computed will be listed as post-hoc in FINDINGS.
+
+CAVEATS DECLARED UP FRONT
+- Binance perp daily, not HL; verdict transfers as an upper bound (taker costs equal).
+- Quote-volume median is a proxy liquidity screen, not order-book depth.
+- The sequential single-position sim means dense-signal periods drop overlapping
+  setups; identical to the original campaign, so comparisons are like-for-like.
+- Cell assignment uses the coin's OWN SMA200 (per-coin overlay analog), which is the
+  correct analog of the live per-coin franchise rule.

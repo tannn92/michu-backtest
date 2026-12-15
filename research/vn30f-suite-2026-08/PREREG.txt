@@ -1,0 +1,246 @@
+================================================================================
+PRE-REGISTRATION — CAMPAIGN "vn30f-suite-2026-08"
+VN30F1M index futures: overnight drift, trend overlay, session decomposition, DOW
+Researcher: Alpha Researcher (opus5).  FROZEN: 2026-08-30, BEFORE any hypothesis
+computation.  Repo: .
+================================================================================
+
+0. DISCLOSURE — WHAT WAS LOOKED AT BEFORE THIS FREEZE
+--------------------------------------------------------------------------------
+Only DATA-QC (hypothesis-neutral), mandated by the task ("inspect what TFs/range
+exist FIRST"). Concretely, pre-freeze I ran:
+  (a) file/row/date coverage, dup-ts, NaN, OHLC-consistency, calendar-gap census
+      for data_store/vn_futures/VN30F1M {1d,1h,15m} and data_store/stock_vn/*;
+  (b) timezone semantics of `ts` (result: ts encodes VN LOCAL wall-clock stored
+      as if UTC — 15m grid 09:00..11:30 & 13:00..14:45 local);
+  (c) daily open/close vs first/last intraday bar (result: daily open == first
+      bar open 695/697, daily close == last bar close 697/697; first bar 09:00,
+      last bar 14:45 -> daily O/C are the true ATO/ATC auction prints);
+  (d) ROLL LOCATION: median |d log(F/VNINDEX)| by trading-day offset from the 3rd
+      Thursday.  Result: offset +1 = 50.9bps vs 32.7bps baseline (mean -15.0bps);
+      offsets -4..0 and +2..+5 are at baseline.  => the continuous-series contract
+      switch happens at the OPEN OF THE FIRST TRADING DAY AFTER the 3rd Thursday.
+NO signed return, no conditional statistic, no P&L, no Sharpe was computed on any
+of the four questions below before this file was written.
+
+PRIOR-ART / PEEKING DISCLOSURE (material — read before believing V1):
+  research/strategy-fable/FINDINGS.md (Campaign 2+3, 2026-07-03) and
+  research/strategy-fable/VN30F-SURVIVOR.md ALREADY ran V1 on this exact dataset
+  and reported: net@2bps IS +5.72bps/exposure-day (t=2.05) / OOS +4.41 (t=2.09),
+  per-calendar-day Sharpe 1.32 IS / 1.36 OOS; decomposition showed most of it is
+  unconditional VN30 overnight beta (uncond Sharpe 0.60/0.43 -> cond 0.98/1.00,
+  incremental only +0.47/+0.68 bps per calendar day); a PRE-REGISTERED SMA50 bear
+  gate FAILED its own criterion.  => V1 IS A REPLICATION OF A SEEN RESULT.  Its
+  verdict ceiling in this campaign is therefore capped at PARKED / FORWARD-ONLY —
+  a successful replication can only prove "not a coding error", it cannot buy back
+  the multiplicity that was already spent.  V2/V3/V4 are fresh on VN30F1M.
+
+1. HYPOTHESES + MECHANISM (Foundation-Analyst field, mandatory)
+--------------------------------------------------------------------------------
+V1  Overnight-after-up-day.  H: VN30F1M overnight return (ATC close_t -> next ATO
+    open_{t+1}) is positive and is LARGER after an up-day than after a down-day.
+    MECHANISM (must be stated before, not after): three candidate channels, all
+    behavioural/microstructural, none requiring new information —
+      (i) RISK-PREMIUM/inventory: VN cash market forbids same-day sale (T+2.5) and
+          has no retail short, so overnight index risk must be warehoused by a
+          small set of participants who demand compensation; futures is the only
+          instrument that can carry it, so the premium shows up in the futures
+          close->open gap rather than in the cash session.
+      (ii) BEHAVIOURAL continuation: VN is a retail-dominated market (>85% of
+          matched volume); orders accumulated after a green session are queued
+          into the next ATO, mechanically lifting the open after up-days.
+      (iii) ARTIFACT (the null we are trying to kill): the "gap" is a stitch/roll
+          artifact of the continuous front-month series, or an auction-price
+          convention artifact of the vendor.
+    Falsifier for (iii) is built in: roll-treatment is a frozen sensitivity, and
+    daily O/C were verified == intraday auction prints (see 0c).
+V2  SMA200 trend overlay (the michu franchise concept #014) on VN30F1M.
+    MECHANISM: TSMOM / risk-managed exposure — the validated claim of #014 is
+    DRAWDOWN REDUCTION at index level, not return. Known boundary from prior art:
+    it holds on indices (BTC,ETH,SPY,QQQ,VNINDEX) and fails on single names
+    (whipsaw). VN30F1M is an INDEX instrument with ~16x lower round-trip cost than
+    the VN cash market -> the strongest available transfer test.
+V3  Overnight vs intraday decomposition (DESCRIPTIVE, no candidate).
+    MECHANISM question it answers: does VN30F1M's drift live in the close->open
+    gap (consistent with V1's channel i/ii) or in the day session?
+V4  Day-of-week on VN30F1M (descriptive + net-of-cost tradeability check).
+    MECHANISM candidates: VN foreign-flow and ETF-rebalance calendar, margin-call
+    cycle (T+2.5 pushes forced sales to a fixed weekday), Monday news-accumulation.
+    Prior is SKEPTICAL (see graveyard-check).
+
+2. GRAVEYARD-CHECK  (registry/GRAVEYARD.md + ALPHA-INDEX.md, read 2026-08-30)
+--------------------------------------------------------------------------------
+| Corpse consulted | Why this campaign is not the same corpse |
+|---|---|
+| "VN momentum / reversal / low-vol" KILL type-1 (opus5-sweep/vn-factors) | Those are VN EQUITY CROSS-SECTIONAL factors on 26 large caps. This campaign is a single-instrument TIME-SERIES study on the index FUTURE. Different instrument, different mechanism, no XS ranking anywhere. |
+| "VN cross-sectional" NULL (strategy-fable Idea 7) | Same: XS equity, survivor-biased 26-name universe. Not used here. |
+| "VN seasonality" (strategy-fable Idea 8) — REAL overnight effect on VNINDEX but UNTRADEABLE (0.4% RT cash cost + T+2.5 forbids next-morning sale) | This is the direct ancestor and it is NOT a corpse: it was killed by EXECUTION, not by signal. VN30F1M removes both blockers (RT cost ~0.03%, no T+2.5, shortable). V1/V3 are exactly the "does it survive when the venue changes" test. |
+| "Calendar/seasonality/presidential" KILL type-4 (crypto) | Crypto, 24/7, no settlement cycle, no auctions, no foreign-ownership calendar. VN has T+2.5 settlement, ATO/ATC auctions, a monthly futures expiry and a foreign-flow calendar. Declared as a genuinely different market; the crypto corpse lowers my prior but does not cover this. |
+| "Session/time-of-day hourly" KILL type-2 (crypto: needed <=3.8bp, cost was 11-18bp) | The kill was a COST wall. VN30F1M RT cost ~2.9bps at 1700 index points and both legs are scheduled auction crossings (no adverse selection, no maker-fill bracket). A 4-6x lower cost wall is the whole point of re-asking here. |
+| "rsi2 maker" KILL type-2 (edge = maker-fill artifact) | Not applicable: every fill in this campaign is an ATO/ATC auction crossing at a published single-price auction. There is no resting-limit/queue assumption anywhere. |
+| trend-overlay #014 VALIDATED (index-level only; single names = coinflip; VNINDEX -45%->-32% DD) | V2 is a TRANSFER test to the futures instrument. Expected to broadly replicate the VNINDEX result; the NEW information is (a) the 16x lower cost regime, (b) whether the roll/basis structure of the continuous series breaks it. Declared in advance so a confirmation is not oversold. |
+| "VN30F1M overnight-after-up-day (11b)" PARKED in ALPHA-INDEX | This IS V1. Declared as a peeked replication, ceiling capped (section 0). |
+| "VN30F1M morning-bleed SHORT" NULL at drift gate (strategy-fable Idea 12) | Not in this campaign's closed list. Not re-opened. |
+
+3. DATA (frozen)
+--------------------------------------------------------------------------------
+D1 data_store/vn_futures/VN30F1M/1d/*.parquet — 2207 rows, 2017-08-10..2026-07-03.
+   Fields ts,open,high,low,close,volume.  ts = VN local wall-clock stored as UTC.
+   Daily open = ATO print (09:00, 6 days 08:45), daily close = ATC print (14:45).
+   Continuous front-month splice; contract switch at open of 1st trading day AFTER
+   the 3rd Thursday (established in 0d).  PIT: a daily bar is fully known at 14:45
+   local of its own date; every signal in this campaign uses only closed bars.
+D2 data_store/vn_futures/VN30F1M/{1h,15m} — 2023-09-11..2026-07-03. USED ONLY for
+   the QC in 0c. No hypothesis in this campaign uses intraday bars.
+D3 data_store/stock_vn/VNINDEX/1d — 4307 rows, 2009-04-01..2026-07-03. Used for
+   (a) the VNINDEX trend-state conditioning column, (b) one declared reference row
+   in V2.  NOTE: a genuine VN30 INDEX series does NOT exist in this repo (only
+   VNINDEX + 26 curated large caps, which are survivorship-biased and are NOT used
+   to synthesise a VN30 proxy).
+STALENESS: all VN stores end 2026-07-03; today is 2026-08-30 => ~2 months missing.
+   Declared, non-blocking (the sample is 8.9 years).
+KNOWN LIMITATION: per-contract (VN30F1M/F2M/...) series are NOT available, so the
+   roll can only be handled by exclusion, not by back-adjustment.
+
+4. COST MODEL (frozen, declared, explicit)
+--------------------------------------------------------------------------------
+Contract multiplier 100,000 VND per index point.  Costs are per-CONTRACT (mostly
+fixed VND), so they are modelled in INDEX POINTS, not in bps:
+  PRIMARY  cost_RT = 0.50 index point per round trip  (= 50,000 VND/contract)
+  x2 SENS  cost_RT = 1.00 index point per round trip
+  one-way (used by V2 switches) = cost_RT / 2.
+Build-up of the 0.50 assumption (ASSUMPTION, not a verified broker schedule —
+stated explicitly per instruction):
+   VSDC/HNX transaction fee    ~2,700 VND/side
+   broker commission           ~2,000-5,000 VND/side
+   VSDC position-management    ~2,550 VND/contract/overnight-day
+   PIT on derivatives 0.1% of taxable transfer value (taken as 0.1% x 10% of
+     notional = 0.01% of notional) ~17,000 VND/side at 1,700 points
+   => ~22,000-25,000 VND/side => ~45,000-50,000 VND RT => ~0.45-0.50 point.
+   The x2 (1.00 point) case covers slippage, a harsher PIT reading, and small size.
+Conversion to return: cost_ret(t) = cost_RT / close_t  (2.9bps at 1700 pts,
+6.7bps at 750 pts in 2017 — i.e. the point model is deliberately HARSHER early).
+Prior art used a flat 2bps RT; this campaign is strictly more conservative.
+
+5. RETURN / STATISTIC CONVENTIONS (frozen — PREREG-CHECKLIST compliance)
+--------------------------------------------------------------------------------
+r_on(t)  = open_{t+1}/close_t - 1        (overnight, attributed to decision day t)
+r_id(t)  = close_t/open_t - 1            (intraday / day session)
+r_cc(t)  = close_t/close_{t-1} - 1       (close-to-close)
+Sharpe   = mean/std of the PER-TRADING-DAY strategy series (flat days = 0.0),
+           annualised x sqrt(252).  This is the PRIMARY reporting convention.
+           Per-EXPOSURE-day mean/t is reported additionally (never as the headline).
+Ann return = geometric: (cumprod(1+r))^(252/n) - 1.  MaxDD on the same cumprod.
+Sign convention: "up day" = close_t > close_{t-1} STRICTLY. Ties (== ) are NOT up
+           and are NOT traded (sign(0) treated as not-up).  Chosen a priori.
+Gap days: the previous trading day is used regardless of holiday length (no
+           calendar-gap filter).
+Missing/NaN: none exist in D1 (verified in QC). No imputation anywhere.
+Pool for any statistic: single instrument, no cross-sectional pool -> checklist
+           item 1 is N/A; declared.
+No look-ahead: every signal uses only bars closed at or before the decision
+           timestamp; the earn bar is strictly after it (shift-1 discipline).
+
+6. SAMPLE SPLITS (frozen)
+--------------------------------------------------------------------------------
+PRIMARY (verdict rule) = TWO HALVES by trading-day count median of the usable
+   overnight sample: HALF1 = first ceil(n/2) obs, HALF2 = remainder.
+SECONDARY (comparability with prior art only, never used to grant a verdict) =
+   IS < 2022-01-01, OOS >= 2022-01-01.
+MANDATORY breakdowns for any look with |Sharpe| >= 0.7 (halving-phase is not
+   meaningful for VN, substitution DECLARED per instruction):
+   (a) per-CALENDAR-YEAR table;
+   (b) VNINDEX-TREND-STATE: state(t) = 1 if VNINDEX close_{t-1} > SMA200(VNINDEX
+       close)_{t-1} else 0 (strictly pre-decision), reported UP vs DOWN state.
+
+7. ROLL TREATMENT (frozen)
+--------------------------------------------------------------------------------
+roll_exit_day := the first trading day strictly after a 3rd Thursday (established
+   in 0d).  The overnight that CROSSES the contract switch is therefore
+   r_on(t) with t = the 3rd Thursday itself (~104 of 2206 obs, 4.7%).
+PRIMARY = EXCLUDE that overnight.  Justification stated in advance: the expiring
+   contract cash-settles at the 3rd-Thursday ATC, so a real trader CANNOT hold it
+   overnight — the spliced return is a data artifact, not a tradeable return.
+DECLARED SENSITIVITY = include all days.
+FROZEN GATE: a V1 candidate must clear the pass-bar under BOTH roll treatments.
+NOTE FOR THE RECORD (found in 0d, before freeze): prior art
+   research/strategy-fable/f11_vn_futures.py:68 excluded `roll.shift(-1)`, i.e.
+   the overnight ENDING on the 3rd-Thursday morning — a CLEAN overnight — and left
+   the contaminated one in. This campaign corrects that; the correction is
+   reported as a finding whichever way the numbers land.
+V2/V3/V4 use the raw continuous series (roll steps are a ~-15bps/month step that
+   is subsequently recovered by basis convergence, so they approximately cancel
+   over multi-month holding); this is DECLARED, not assumed away.
+
+8. CLOSED LIST OF LOOKS (nothing may be added after this line)
+--------------------------------------------------------------------------------
+V1  L1  overnight LONG after up-day                                  [candidate]
+    L2  overnight SHORT after down-day (the mirror)                  [candidate]
+    L3  overnight LONG unconditional (beta baseline)                 [baseline]
+V2  L4  SMA200(daily close) long/flat overlay on VN30F1M             [candidate]
+    L5  buy & hold VN30F1M                                           [benchmark]
+    L6  same overlay on VNINDEX over the futures window              [reference]
+V3  L7  intraday-only LONG (ATO->ATC), unconditional                 [descriptive]
+        (V3 also uses L3 and L5; not double-counted)
+V4  L8..L12  five day-of-week cells of r_cc (Mon..Fri)               [descriptive]
+    L13 best-weekday LONG, net of cost                               [candidate]
+    L14 worst-weekday SHORT, net of cost                             [candidate]
+MULTIPLICITY BUDGET declared honestly: 14 named looks; because L8..L12 are
+two-sided reads and L1/L2/L4/L13/L14 each have a mirror that I could have chosen,
+the effective signed-look budget for any DSR-style statement is n_trials = 20.
+Sensitivities (x2 cost, both roll treatments, both split schemes, per-year,
+trend-state) are ROBUSTNESS ON THE SAME LOOK and are not counted as new looks.
+
+9. PASS-BAR / VERDICT RULES (frozen; from the campaign brief)
+--------------------------------------------------------------------------------
+A CANDIDATE (L1,L2,L4,L13,L14) passes only if ALL of:
+  P1  net Sharpe (primary convention, PRIMARY cost 0.50 pt, PRIMARY roll
+      treatment) >= 1.00 on the FULL sample;
+  P2  SIGN-CONSISTENCY: net Sharpe > 0 in BOTH halves;
+  P3  x2-COST SURVIVAL: at cost_RT = 1.00 pt, net Sharpe >= 0.70 on the full
+      sample AND > 0 in both halves;
+  P4  (V1 only, roll robustness) P1-P3 also hold under the all-days roll
+      treatment;
+  P5  (V1 only, "is it more than beta") the per-CALENDAR-DAY incremental return
+      of the conditional book over the unconditional overnight book (L3) is
+      POSITIVE in BOTH halves.
+V2 is judged on the FRANCHISE claim instead of P1 (a long/flat index overlay is
+   not expected to reach Sharpe 1.0), with a frozen sub-rule:
+  T1  maxDD(overlay) < maxDD(hold) in BOTH halves, AND
+  T2  Sharpe(overlay) >= Sharpe(hold) - 0.10 on the full sample.
+  T1&T2 -> "TRANSFERS"; else "DOES-NOT-TRANSFER".  Either way V2 cannot be
+  promoted above PROMISING and makes no live claim.
+CEILING (campaign-wide): PROMISING.  VN futures execution is NOT built in michu;
+   nothing here can reach VALIDATED / PRODUCTION-CANDIDATE.
+   V1 additionally capped at PARKED / FORWARD-ONLY (peeked replication, section 0).
+FAIL -> KILL or NULL or PARKED, always WITH NUMBERS and a kill-type
+   (1 zero-info-gross / 2 killed-by-costs-or-fill / 3 killed-by-tail /
+    4 redundant-with-franchise-or-beta / 5 self-gating).
+Kill-type + per-year + trend-state breakdown are MANDATORY for every look with
+   |Sharpe| >= 0.7, including kills.
+
+10. EXPECTED FAILURE MODES (written before seeing results)
+--------------------------------------------------------------------------------
+F1  V1 replicates on Sharpe but P5 fails -> "it is the overnight beta, the
+    conditioning only de-risks" (this is what prior art already found; if my
+    numbers say that too, the honest verdict is PARKED-as-beta, not a new alpha).
+F2  V1 dies on the harsher point-cost in the EARLY years (0.5pt = 6.7bps when the
+    index was ~750) -> a cost-regime artifact of prior art's flat-2bps model.
+F3  V1's edge is concentrated in the roll overnight -> would show as a large gap
+    between the two roll treatments. (0d says the roll step is NEGATIVE on
+    average, so the likelier direction is that excluding it HELPS; if excluding it
+    helps a lot, I must say the edge is partly "avoiding a data artifact".)
+F4  V2 replicates VNINDEX (DD down, return down, Sharpe flat) -> confirms the
+    known index-level franchise property, adds no new alpha. Most likely outcome.
+F5  V4 is pure noise: with 5 cells and ~2200 days, a |t|~2 cell is expected by
+    chance; the net-of-cost check should kill it (1 RT/week = ~150bps/yr of cost).
+F6  The whole VN result set is untradeable for michu anyway (no venue), so even a
+    clean PASS ends at PROMISING/PARKED.
+
+11. DELIVERABLES
+--------------------------------------------------------------------------------
+PREREG.txt (this file, frozen) / harness.py / out_run.txt (single TEST run)
+/ results.csv / FINDINGS.md (data-coverage report first).
+TEST RUNS ONCE. Any bug fix that changes a number must be disclosed in FINDINGS
+with the reason and the before/after.
+================================================================================

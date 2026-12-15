@@ -1,0 +1,95 @@
+
+########## BTC  2020-01-01→2026-07-03 n=2376d | funding-day coverage 100.0% | funding mean +11.92%/yr (long pays)
+  sma200  HOLD [nofd]: Sh +0.856  CAGR +39.40%  ret  +768.5%  DD -76.6%  expo 100%  sw/yr  0.2  cost +0.01%/yr  fund +0.00%/yr
+  sma200  HOLD [fund]: Sh +0.660  CAGR +23.72%  ret  +299.5%  DD -78.9%  expo 100%  sw/yr  0.2  cost +0.01%/yr  fund -11.93%/yr
+  sma200  LF   [nofd]: Sh +0.950  CAGR +36.09%  ret  +642.8%  DD -63.8%  expo  54%  sw/yr  8.0  cost +0.52%/yr  fund +0.00%/yr
+  sma200  LF   [fund]: Sh +0.723  CAGR +23.87%  ret  +302.7%  DD -67.8%  expo  54%  sw/yr  8.0  cost +0.52%/yr  fund -9.43%/yr
+  sma200  LS   [nofd]: Sh +0.613  CAGR +20.49%  ret  +236.3%  DD -87.2%  expo  92%  sw/yr  8.0  cost +1.03%/yr  fund +0.00%/yr
+  sma200  LS   [fund]: Sh +0.466  CAGR +11.03%  ret   +97.6%  DD -88.3%  expo  92%  sw/yr  8.0  cost +1.03%/yr  fund -8.19%/yr
+  sma200  SF   [nofd]: Sh -0.148  CAGR -11.46%  ret   -54.7%  DD -69.2%  expo  38%  sw/yr  7.8  cost +0.51%/yr  fund +0.00%/yr
+  sma200  SF   [fund]: Sh -0.114  CAGR -10.37%  ret   -50.9%  DD -67.1%  expo  38%  sw/yr  7.8  cost +0.51%/yr  fund +1.24%/yr
+  wuyx    HOLD [nofd]: Sh +0.856  CAGR +39.40%  ret  +768.5%  DD -76.6%  expo 100%  sw/yr  0.2  cost +0.01%/yr  fund +0.00%/yr
+  wuyx    HOLD [fund]: Sh +0.660  CAGR +23.72%  ret  +299.5%  DD -78.9%  expo 100%  sw/yr  0.2  cost +0.01%/yr  fund -11.93%/yr
+  wuyx    LF   [nofd]: Sh +0.931  CAGR +35.91%  ret  +636.3%  DD -53.9%  expo  58%  sw/yr  7.7  cost +0.50%/yr  fund +0.00%/yr
+  wuyx    LF   [fund]: Sh +0.682  CAGR +22.17%  ret  +267.9%  DD -59.2%  expo  58%  sw/yr  7.7  cost +0.50%/yr  fund -10.68%/yr
+  wuyx    LS   [nofd]: Sh +0.455  CAGR  +9.84%  ret   +84.2%  DD -74.3%  expo 100%  sw/yr  7.7  cost +0.99%/yr  fund +0.00%/yr
+  wuyx    LS   [fund]: Sh +0.300  CAGR  -0.06%  ret    -0.4%  DD -78.9%  expo 100%  sw/yr  7.7  cost +0.99%/yr  fund -9.43%/yr
+  wuyx    SF   [nofd]: Sh -0.278  CAGR -19.18%  ret   -75.0%  DD -87.6%  expo  42%  sw/yr  7.5  cost +0.49%/yr  fund +0.00%/yr
+  wuyx    SF   [fund]: Sh -0.249  CAGR -18.19%  ret   -72.9%  DD -86.8%  expo  42%  sw/yr  7.5  cost +0.49%/yr  fund +1.24%/yr
+  [HL-xcheck LF] 2023-05-12+ : binance-fund Sh +0.693 (fund -6.46%/yr) | HL-fund Sh +0.521 (fund -12.77%/yr)
+  [HL-xcheck SF] 2023-05-12+ : binance-fund Sh -0.179 (fund +0.81%/yr) | HL-fund Sh -0.150 (fund +1.64%/yr)
+
+########## ETH  2020-01-01→2026-07-03 n=2376d | funding-day coverage 100.0% | funding mean +14.17%/yr (long pays)
+  sma200  HOLD [nofd]: Sh +0.904  CAGR +49.07%  ret +1243.6%  DD -79.3%  expo 100%  sw/yr  0.2  cost +0.01%/yr  fund +0.00%/yr
+  sma200  HOLD [fund]: Sh +0.732  CAGR +29.49%  ret  +437.5%  DD -79.9%  expo 100%  sw/yr  0.2  cost +0.01%/yr  fund -14.18%/yr
+  sma200  LF   [nofd]: Sh +1.131  CAGR +62.83%  ret +2286.6%  DD -57.7%  expo  52%  sw/yr  4.9  cost +0.32%/yr  fund +0.00%/yr
+  sma200  LF   [fund]: Sh +0.938  CAGR +45.50%  ret +1047.5%  DD -58.3%  expo  52%  sw/yr  4.9  cost +0.32%/yr  fund -11.35%/yr
+  sma200  LS   [nofd]: Sh +0.959  CAGR +54.86%  ret +1621.2%  DD -65.8%  expo  92%  sw/yr  4.9  cost +0.63%/yr  fund +0.00%/yr
+  sma200  LS   [fund]: Sh +0.821  CAGR +39.55%  ret  +774.5%  DD -66.2%  expo  92%  sw/yr  4.9  cost +0.63%/yr  fund -10.51%/yr
+  sma200  SF   [nofd]: Sh +0.136  CAGR  -4.90%  ret   -27.9%  DD -74.2%  expo  40%  sw/yr  4.8  cost +0.31%/yr  fund +0.00%/yr
+  sma200  SF   [fund]: Sh +0.153  CAGR  -4.09%  ret   -23.8%  DD -73.1%  expo  40%  sw/yr  4.8  cost +0.31%/yr  fund +0.84%/yr
+  wuyx    HOLD [nofd]: Sh +0.904  CAGR +49.07%  ret +1243.6%  DD -79.3%  expo 100%  sw/yr  0.2  cost +0.01%/yr  fund +0.00%/yr
+  wuyx    HOLD [fund]: Sh +0.732  CAGR +29.49%  ret  +437.5%  DD -79.9%  expo 100%  sw/yr  0.2  cost +0.01%/yr  fund -14.18%/yr
+  wuyx    LF   [nofd]: Sh +0.935  CAGR +45.55%  ret +1050.2%  DD -65.7%  expo  55%  sw/yr  6.5  cost +0.42%/yr  fund +0.00%/yr
+  wuyx    LF   [fund]: Sh +0.730  CAGR +28.51%  ret  +411.6%  DD -66.9%  expo  55%  sw/yr  6.5  cost +0.42%/yr  fund -12.56%/yr
+  wuyx    LS   [nofd]: Sh +0.492  CAGR  +5.76%  ret   +44.0%  DD -91.1%  expo 100%  sw/yr  6.5  cost +0.83%/yr  fund +0.00%/yr
+  wuyx    LS   [fund]: Sh +0.359  CAGR  -5.13%  ret   -29.0%  DD -92.0%  expo 100%  sw/yr  6.5  cost +0.83%/yr  fund -10.96%/yr
+  wuyx    SF   [nofd]: Sh -0.302  CAGR -27.33%  ret   -87.5%  DD -91.8%  expo  45%  sw/yr  6.3  cost +0.41%/yr  fund +0.00%/yr
+  wuyx    SF   [fund]: Sh -0.273  CAGR -26.17%  ret   -86.1%  DD -91.0%  expo  45%  sw/yr  6.3  cost +0.41%/yr  fund +1.60%/yr
+  [HL-xcheck LF] 2023-05-12+ : binance-fund Sh +0.472 (fund -6.01%/yr) | HL-fund Sh +0.340 (fund -11.80%/yr)
+  [HL-xcheck SF] 2023-05-12+ : binance-fund Sh +0.176 (fund +1.46%/yr) | HL-fund Sh +0.201 (fund +2.66%/yr)
+
+
+================ T1 DECISION TABLES ================
+
+[A] Phí có phải biến phân biệt LF vs SF không? (cost %/yr)
+  BTC sma200  LF: sw/yr  8.0  cost +0.519%/yr  (Sharpe +0.950)
+  BTC sma200  SF: sw/yr  7.8  cost +0.509%/yr  (Sharpe -0.148)
+  BTC wuyx    LF: sw/yr  7.7  cost +0.499%/yr  (Sharpe +0.931)
+  BTC wuyx    SF: sw/yr  7.5  cost +0.489%/yr  (Sharpe -0.278)
+  ETH sma200  LF: sw/yr  4.9  cost +0.320%/yr  (Sharpe +1.131)
+  ETH sma200  SF: sw/yr  4.8  cost +0.310%/yr  (Sharpe +0.136)
+  ETH wuyx    LF: sw/yr  6.5  cost +0.420%/yr  (Sharpe +0.935)
+  ETH wuyx    SF: sw/yr  6.3  cost +0.410%/yr  (Sharpe -0.302)
+
+[B] Funding thay đổi headline bao nhiêu? (ΔSharpe = ON − OFF)
+  BTC sma200  HOLD: Sharpe +0.856 → +0.660 (Δ-0.196)   CAGR +39.40% → +23.72% (Δ-15.68%)
+  BTC sma200  LF  : Sharpe +0.950 → +0.723 (Δ-0.226)   CAGR +36.09% → +23.87% (Δ-12.22%)
+  BTC sma200  LS  : Sharpe +0.613 → +0.466 (Δ-0.148)   CAGR +20.49% → +11.03% (Δ-9.46%)
+  BTC sma200  SF  : Sharpe -0.148 → -0.114 (Δ+0.034)   CAGR -11.46% → -10.37% (Δ+1.10%)
+  BTC wuyx    HOLD: Sharpe +0.856 → +0.660 (Δ-0.196)   CAGR +39.40% → +23.72% (Δ-15.68%)
+  BTC wuyx    LF  : Sharpe +0.931 → +0.682 (Δ-0.249)   CAGR +35.91% → +22.17% (Δ-13.74%)
+  BTC wuyx    LS  : Sharpe +0.455 → +0.300 (Δ-0.155)   CAGR +9.84% → -0.06% (Δ-9.90%)
+  BTC wuyx    SF  : Sharpe -0.278 → -0.249 (Δ+0.029)   CAGR -19.18% → -18.19% (Δ+0.99%)
+  ETH sma200  HOLD: Sharpe +0.904 → +0.732 (Δ-0.172)   CAGR +49.07% → +29.49% (Δ-19.58%)
+  ETH sma200  LF  : Sharpe +1.131 → +0.938 (Δ-0.193)   CAGR +62.83% → +45.50% (Δ-17.33%)
+  ETH sma200  LS  : Sharpe +0.959 → +0.821 (Δ-0.139)   CAGR +54.86% → +39.55% (Δ-15.30%)
+  ETH sma200  SF  : Sharpe +0.136 → +0.153 (Δ+0.018)   CAGR -4.90% → -4.09% (Δ+0.81%)
+  ETH wuyx    HOLD: Sharpe +0.904 → +0.732 (Δ-0.172)   CAGR +49.07% → +29.49% (Δ-19.58%)
+  ETH wuyx    LF  : Sharpe +0.935 → +0.730 (Δ-0.204)   CAGR +45.55% → +28.51% (Δ-17.04%)
+  ETH wuyx    LS  : Sharpe +0.492 → +0.359 (Δ-0.134)   CAGR +5.76% → -5.13% (Δ-10.89%)
+  ETH wuyx    SF  : Sharpe -0.302 → -0.273 (Δ+0.029)   CAGR -27.33% → -26.17% (Δ+1.16%)
+
+[C] Ô GẤU khai trước (SF vs LF, funding ON, nhãn SHIFT-1)
+  btc_state down        : BTC-LF -1.23(n727)  BTC-SF +0.14(n727)  ETH-LF +0.25(n727)  ETH-SF +0.23(n727)
+  btc_state side        : BTC-LF -0.13(n256)  BTC-SF -1.61(n256)  ETH-LF +0.94(n256)  ETH-SF +1.39(n256)
+  btc_state up          : BTC-LF +1.08(n1193)  BTC-SF -0.96(n1193)  ETH-LF +1.28(n1193)  ETH-SF -0.38(n1193)
+  halving   H00-06@2020 : BTC-LF +2.43(n183)  BTC-SF --  ETH-LF +2.05(n183)  ETH-SF --
+  halving   H00-06@2024 : BTC-LF -0.69(n183)  BTC-SF -1.26(n183)  ETH-LF +0.04(n183)  ETH-SF +0.40(n183)
+  halving   H06-18@2020 : BTC-LF +1.07(n365)  BTC-SF -1.61(n365)  ETH-LF +2.16(n365)  ETH-SF -1.18(n365)
+  halving   H06-18@2024 : BTC-LF +0.51(n365)  BTC-SF -1.56(n365)  ETH-LF +0.90(n365)  ETH-SF -0.28(n365)
+  halving   H18-24@2020 : BTC-LF -2.47(n183)  BTC-SF +1.15(n183)  ETH-LF -1.72(n183)  ETH-SF +1.09(n183)
+  halving   H18-24@2024 : BTC-LF -1.31(n183)  BTC-SF +1.01(n183)  ETH-LF -2.56(n183)  ETH-SF +0.46(n183)
+  halving   H24-36@2020 : BTC-LF +1.04(n365)  BTC-SF +0.54(n365)  ETH-LF +0.84(n365)  ETH-SF +0.07(n365)
+  halving   H24-36@2024 : BTC-LF --  BTC-SF +2.56(n74)  ETH-LF --  ETH-SF +2.53(n74)
+  halving   H36-48@2020 : BTC-LF +1.81(n343)  BTC-SF -0.73(n343)  ETH-LF +1.00(n343)  ETH-SF -0.53(n343)
+
+[D] Rò rỉ nhãn cùng-ngày (btc_state, SF, funding ON): shift1 vs same-day
+  BTC SF down : shift1 +0.14  same-day +1.54  (leak +1.40)
+  BTC SF side : shift1 -1.61  same-day -6.63  (leak -5.02)
+  BTC SF up   : shift1 -0.96  same-day -0.96  (leak +0.00)
+  ETH SF down : shift1 +0.23  same-day +0.97  (leak +0.74)
+  ETH SF side : shift1 +1.39  same-day -0.26  (leak -1.65)
+  ETH SF up   : shift1 -0.38  same-day -1.09  (leak -0.71)
+
+DONE -> t1_results.csv, t1_phase.csv

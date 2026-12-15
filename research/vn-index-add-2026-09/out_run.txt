@@ -1,0 +1,82 @@
+# vn-index-add-2026-09 · mode=test · 2026-09-03T08:00:30Z
+# index_membership.csv sha256 = b6c4e34b22087a246fe3bcfd031ace37cfe505e8faf948f3afc4a7051209da6c
+# PREREG.md sha256 = d70b9c32ce8acefd6fe9908474d75c166eeebd419d1db714a2ac4cd07882969b
+# panel: 1608 mã · 5636 phiên · 2004-01-05..2026-08-28
+[events] n_rows=172  ok=169  no_control=3
+[events] drops: {'gap': 0, 'no_symbol': 1, 'no_effective': 1}
+[window L1a  ] usable=169/169  truncated_by_min_obs=0
+[window L1b  ] usable=168/169  truncated_by_min_obs=1
+[window delay] usable=169/169  truncated_by_min_obs=0
+[window run  ] usable=168/169  truncated_by_min_obs=1
+[window pre  ] usable=169/169  truncated_by_min_obs=0
+[window ann  ] usable=169/169  truncated_by_min_obs=0
+[window eff  ] usable=168/169  truncated_by_min_obs=1
+[window post ] usable=162/169  truncated_by_min_obs=7
+[flag L1a] settlement_forced: 8
+[control] sector_relaxed = 57/169
+[control] ngày mà cả 3 control đều không có return (bị coi = 0): 0 ngày trên toàn bộ cửa sổ L1a
+[placebo] P2 (cluster-shift) B=200 …
+   P2 50/200  (4s)
+   P2 100/200  (7s)
+   P2 150/200  (11s)
+   P2 200/200  (14s)
+   P1 50/200  (17s)
+   P1 100/200  (20s)
+   P1 150/200  (23s)
+   P1 200/200  (26s)
+
+================ BẢNG LOOK (BHAR ròng phí, de-clustered, vs B2) ================
+                look bench  n_events  n_clusters  mean_b2  median_b2  mean_other_bench  t_null_P2   p_P2  book_ann_abn  book_pct_inv
+       01_L1a_ADD_B2    b2        91          42   0.0221     0.0167            0.0124     2.9932 0.0000        0.0567        0.0688
+       02_L1b_ADD_B2    b2        90          41   0.0235     0.0167            0.0137     3.1479 0.0000        0.0595        0.0676
+       03_L1a_ADD_B1    b1        91          42   0.0124     0.0086            0.0221     1.9301 0.0300        0.0307        0.0688
+     04_L1a_ADD_VN30    b2        60          28   0.0175     0.0086            0.0158     2.1740 0.0100        0.0335        0.0434
+05_L1a_ADD_VNDIAMOND    b2        15           8   0.0224     0.0260            0.0046     1.2074 0.1150        0.0388        0.0679
+06_L1a_ADD_VNFINLEAD    b2        16           6   0.0430     0.0220            0.0070     2.0151 0.0400        0.0480        0.0385
+   07_L1a_ADD_preETF    b2        17           8   0.0021    -0.0174           -0.0018     0.5631 0.2700        0.0024        0.0320
+   08_L1a_ADD_ETFera    b2        74          34   0.0268     0.0186            0.0157     2.9947 0.0000        0.0755        0.0825
+   09_L1a_ADD_doseT1    b2        31          17   0.0159     0.0167            0.0078     1.8233 0.0450        0.0182        0.0217
+   10_L1a_ADD_doseT2    b2        29          19   0.0276     0.0254            0.0143     2.4277 0.0200        0.0475        0.0427
+   11_L1a_ADD_doseT3    b2        31          18   0.0159     0.0063            0.0069     1.0510 0.1500        0.0284        0.0713
+        12_Wpost_ADD    b2        87          40  -0.0289    -0.0419           -0.0137    -2.2982 0.0150       -0.0755        0.2137
+         13_Wann_ADD    b2        91          42   0.0217     0.0151            0.0118     4.7295 0.0000        0.0631        0.0334
+         14_Weff_ADD    b2        91          42  -0.0055    -0.0072           -0.0097    -0.5089 0.2750       -0.0180        0.0325
+         15_Wpre_ADD    b2        91          42   0.0282     0.0324            0.0221     1.6895 0.0600        0.0605        0.2170
+        16_Wrun_DROP    b2        78          43  -0.0178    -0.0175           -0.0142    -1.9106 0.0250       -0.0516        0.0699
+       17_Wpost_DROP    b2        75          41  -0.0113    -0.0045            0.0114    -0.7889 0.2300       -0.0316        0.2137
+   18_L1a_ADD_cost15    b2        91          42   0.0201     0.0147            0.0104     2.9932 0.0000        0.0509        0.0688
+    19_L1a_ADD_delay    b2        91          42   0.0179     0.0157            0.0044     2.5038 0.0050        0.0439        0.0625
+ 20_L1a_ADD_doseD2T3    b2        21          14   0.0212     0.0086            0.0192     1.2807 0.0950        0.0462        0.0533
+
+================ BATTERY G2 (look chính 01_L1a_ADD_B2) ================
+(1) mean=+2.2103%  median=+1.6656%  n=91 clusters=42  pos_frac=0.527
+    null P2: mean=-0.1685% sd=0.7947%  t=+2.99
+(c/e) half H1 (2012-2018)        n= 34 cl= 14  mean=+0.5413%
+(c/e) half H2 (2019-2026)        n= 57 cl= 28  mean=+3.0447%
+(c/e) era pre_etf                n= 17 cl=  8  mean=+0.2132% [DẢI CHẾT 7e]
+(c/e) era etf                    n= 74 cl= 34  mean=+2.6802%
+(c/e) date_quality verified      n= 72 cl= 36  mean=+2.8074%
+(c/e) ann observed (article)     n= 76 cl= 37  mean=+2.7868%
+(c/e) basket not derived         n= 82 cl= 39  mean=+2.3250%
+(dose) dose1 T1                 n= 31  mean=+1.5871%
+(dose) dose1 T2                 n= 29  mean=+2.7631%
+(dose) dose1 T3                 n= 31  mean=+1.5881%
+(dose) dose2 T1                 n= 19  mean=+3.9990%
+(dose) dose2 T2                 n= 20  mean=-0.1187%
+(dose) dose2 T3                 n= 21  mean=+2.1206%
+(d) crash-strip top-3: real=+1.5610%  null-strip mean=-0.8092% sd=0.7247%  z=+3.27  [luật 7g]
+(f) jackknife theo cụm: min=+1.9153% max=+2.4179% (n_cụm=42) — đảo dấu? KHÔNG
+(h) volratio E-1: median=1.674 (n=91)  null median=1.026 sd=0.107  z=+6.03  [bar ≥ 1.3]
+(h) volratio E: median=1.184 (n=91)  null median=1.035 sd=0.107  z=+1.40  [bar ≥ 1.3]
+(h-foreign) ADD n=86: median(net_val W_eff / ADV60) = +0.000 · median z vs nền ±250 phiên = -0.06
+(h-foreign) DROP n=71: median(net_val W_eff / ADV60) = +0.000 · median z vs nền ±250 phiên = +0.05
+(h-foreign) event có dữ liệu khối ngoại: 157 (store bắt đầu ~2016-11)
+
+(§13 SỔ TIỀN) span 2012-07-18..2026-07-31  %thời-gian-có-vị-thế=6.9%  n_ngày=3504
+   abnormal book: +5.67%/yr  Sharpe 0.72  maxDD -19.87%
+   raw book (tiền thật của tài khoản): +1.78%/yr  Sharpe 0.22
+   NULL book (P2, zero-line luật 7g): -0.66%/yr  sd 1.97%  -> z=+3.21
+   bps/lệnh (mean BHAR ròng): +221 bps  (luật 7h: R vô nghĩa nếu không kèm tiền)
+(i) DSR n_trials=20: SR_hat=0.0451 sr0=0.0560 PSR0=0.998 **DSR=0.240** (bar 0.95)
+
+[done] 27s

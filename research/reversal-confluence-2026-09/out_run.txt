@@ -1,0 +1,20 @@
+[SOLUSDT 4h] n=13067 cells=224 43.7s
+done SOLUSDT_4h
+[BTCUSDT 4h] n=14796 cells=225 48.4s
+done BTCUSDT_4h
+[ETHUSDT 4h] n=14796 cells=222 48.5s
+done ETHUSDT_4h
+[XRPUSDT 4h] n=14578 cells=224 48.8s
+done XRPUSDT_4h
+[SOLUSDT 1h] n=52265 cells=230 115.3s
+done SOLUSDT_1h
+[XRPUSDT 1h] n=58312 cells=231 122.3s
+done XRPUSDT_1h
+[BTCUSDT 1h] n=59184 cells=231 122.5s
+done BTCUSDT_1h
+[ETHUSDT 1h] n=59184 cells=231 123.5s
+done ETHUSDT_1h
+[ETHUSDT 15m] n=236736 cells=232 383.1s
+done ETHUSDT_15m
+[BTCUSDT 15m] n=236736 cells=232 384.7s
+done BTCUSDT_15m

@@ -1,0 +1,236 @@
+PRE-REGISTRATION — WYCKOFF-COHORTS-2026-08
+Cohort-extension of the PARKED item `research/opus5-sweep-2026-08/wyckoff-pristine/`.
+Frozen 2026-08-30 BEFORE any number of this campaign is computed.
+This is a COHORT-EXTENSION, NOT a redesign. Zero detector parameters are touched.
+
+================================================================================
+0. WHY THIS CAMPAIGN EXISTS (resurrection trigger)
+================================================================================
+GRAVEYARD.md row "Wyckoff daily Spring/SOS | PARKED | Cohort-unstable 1/3;
+pristine-coin test blocked | Hồi sinh khi: Data cung cấp pristine cohort".
+Data has now delivered two pristine cohorts (§3). The trigger condition is met,
+so the parked item is re-judged ONCE against the frozen rule in §7.
+
+The specific prior finding under re-judgment (wyckoff-pristine/FINDINGS.md):
+  "S2-SOS lives ONLY in cell B (+0.55R, PF 1.84, n=150) and dies in A
+   (−0.02R, n=293) ... S2 earns exactly where the overlay is FLAT"
+  — and it failed promotion because cohort sign-stability was 1/3
+  (2020-22 negative, 2023-24 positive, 2025-26 negative).
+
+================================================================================
+1. INHERITED FROZEN DEFINITION (verbatim, cited — nothing is redefined here)
+================================================================================
+DETECTOR: `research/wyckoff_swing_test.py` imported as a module, ZERO edits, exactly
+as `wyckoff-pristine/pristine_test.py` does. Used: indicators(), build_flags(),
+find_setup(), simulate() and ALL frozen constants:
+  RANGE_LOOKBACK=60, VOL_MA=20, ATR_N=20, WIDTH_MAX=0.45, TREND_MAX=0.20,
+  SPRING_UPPER=0.50, TEST 1-5, LPS 1-8, SOS_SPREAD=1.5xATR20, SOS_VOL=1.5xvol_ma,
+  STOP_BUF=0.5xATR20, SMA_N=200, ENABLE_ADDENDUM=False.
+S2-SOS-LONG definition source of truth (frozen 2026-07-02):
+  `research/wyckoff-swing-prereg.md` §"Mechanical definitions" → "S2 — SOS + LPS
+  (Phase-D long)": (1) SOS bar closes > RH with bar range >= 1.5xATR20 and volume
+  >= 1.5xvol_ma; (2) LPS within next 1-8 bars = pullback whose low holds above RH
+  on volume < vol_ma; (3) entry = next bar open after LPS; stop = LPS low − 0.5xATR20;
+  (4) target = entry + (RH − RL), or exit on close back below RH.
+  Code realisation = `wyckoff_swing_test.py:208-218` (find_setup, fam="S2_sos"),
+  ambiguity resolutions A1-A9 in that file's docstring are part of the frozen spec.
+ARBITER LOCKS 1-10 (`wyckoff-swing-prereg.md`) inherited UNCHANGED, in particular
+  #1 primary = S1+S2 (not the addendum), #8 report S2-alone, #9 LONGS-ONLY.
+
+ACCOUNTING (inherited verbatim from the original prereg — NOT re-specified):
+  FEE = (4.5 taker + 2.0 slippage) / 1e4 = 6.5 bps PER SIDE, charged on BOTH sides
+  (`wyckoff_swing_test.py:108`). TAKER, not maker — the original never claimed a
+  maker fill and this campaign does not either. Sizing = full notional per trade,
+  one position at a time per symbol. R = |entry − stop|. Metrics NET (headline) and
+  GROSS (zero-fee discriminator), exactly as the original.
+SEQUENTIAL BOOK: the sim is run WHOLE (S1/S2 longs + S3/S4 shorts all active and
+  occupying the single position slot), then S2_sos longs are FILTERED OUT for the
+  verdict. Identical convention to `pristine_test.py:122`. Running S2 alone would
+  change which setups get taken → that would be a redesign. It is not done.
+
+================================================================================
+2. HYPOTHESIS + MECHANISM (Foundation-Analyst field, required)
+================================================================================
+H: A Wyckoff SOS+LPS breakout-and-hold on daily bars produces positive net
+   expectancy in R on the LONG side, and it does so in the "empty seat" —
+   coins/periods where the coin's own SMA200 trend-overlay holds NO position.
+MECHANISM (why predictability could exist): the SOS bar is a documented supply-
+   absorption event (wide spread + volume >= 1.5x normal closing above a 60-bar
+   range top); the LPS is the retest that fails to bring supply back. In a coin
+   with no established SMA200 uptrend, that transition is the FIRST evidence of a
+   regime change, so it carries information the trend-overlay cannot yet hold. In
+   a coin ALREADY above SMA200 the same event is redundant with the trend the
+   overlay is already monetising — which is exactly the A/B asymmetry observed.
+   Behavioural/microstructure family: range-boundary liquidity absorption.
+FAILURE MODES EXPECTED: (a) the whole effect is a 2023-24 bull-regime artifact
+   (this is what killed it at 1/3 cohorts); (b) young-coin B1 profit is listing-
+   drift beta in disguise, not Wyckoff; (c) n collapses under the liquidity guard
+   on the smaller HL venue; (d) the tail is carried by 1-2 coins.
+
+================================================================================
+3. THE NEW COHORTS (this is the ONLY thing that is new)
+================================================================================
+C0 = OLD cohort, ALREADY PUBLISHED, re-derived (not re-run) from
+     `wyckoff-pristine/per_event_primary.csv` (1,016 primary long events, 682
+     Binance perps, BTCUSDT/ETHUSDT excluded). Published S2-in-B: n=150,
+     PFn 1.84, expRn +0.545 (`wyckoff-pristine/out_run1.txt`). Re-derivation must
+     reproduce those figures EXACTLY or the campaign is aborted and reported as a
+     reproduction failure.
+
+C1 = BINANCE-2024+ PRISTINE LISTINGS. Source panel identical to C0:
+     `research/opus5-sweep-2026-08/listing-drift/scratch/klines_1d/` (684 JSON,
+     rows [open_ms,o,h,l,c,base_vol,quote_vol,trades]).
+     Membership: symbol's FIRST REAL bar (base_vol>0 AND trades>0, the listing-drift
+     day-0 convention) is >= 2024-01-01, AND the symbol has >= 180 real daily bars.
+     BTCUSDT/ETHUSDT excluded (same as C0; they cannot qualify anyway).
+     Loader = `pristine_test.load_panel_symbol` imported verbatim.
+     *** DECLARED NON-INDEPENDENCE (stated BEFORE seeing any number): C1 is a
+     STRICT SUBSET of C0's coin universe and therefore of C0's trade set. It is a
+     coin-age re-slice, NOT independent evidence. Whatever the verdict, FINDINGS
+     must state this and must not present a C1-driven 2/3 as if it were 2
+     independent replications. Cross-check: every C1 event must appear verbatim in
+     `per_event_primary.csv` — this is used as a reproduction test. ***
+
+C2 = HL-NATIVE PANEL (different venue). Source
+     `research/hl-native-panel-2026-08/scratch/hl_klines_1d/` (176 JSON, rows
+     [ts,o,h,l,c,base_vol,qv] where qv = base_vol x close is a DECLARED PROXY for
+     quote volume — HL candles carry no true quote volume; see that panel's
+     PREREG.txt "PHẦN A"). Fetch already dropped n=0 fake candles.
+     Membership: >= 180 daily bars; BTC and ETH excluded (same convention as C0).
+     Loader: rows used as delivered (verified schema-level, before this freeze:
+     0 zero-volume rows in 140,529 rows across 176 files), day-0 = first row.
+     *** DECLARED CAVEAT: a C2 coin's first bar is its HL LISTING day, not the
+     asset's birth. So C2's B1 cell ("SMA200 not yet computable") conflates coin
+     youth with venue-history truncation. Operationally B1 is still the correct
+     analog of the live empty seat (the overlay genuinely cannot hold a position
+     in a coin with <200 bars of history on the venue you trade), but it is NOT a
+     claim about the asset's true early life. ***
+
+================================================================================
+4. CELLS = OVERLAY STATE (inherited verbatim from wyckoff-pristine PREREG §STRUCTURAL CELLS)
+================================================================================
+Assigned at the DECISION bar t = (entry bar − 1), all causal. sma = indicators()
+`sma200` (200-bar SMA of close, .shift(1)); c = close[t].
+  CELL A  = sma exists AND c > sma          → LONG-STATE (overlay already long)
+  CELL B1 = sma is NaN                      → flat-state, overlay cannot exist yet
+  CELL B2 = sma exists AND c <= sma         → flat-state, overlay is out
+  CELL B  = B1 + B2 = "FLAT-STATE" = the empty seat = the DECISIVE cell.
+The cell uses the COIN'S OWN SMA200 (per-coin overlay analog), as in the original.
+
+================================================================================
+5. LIQUIDITY GUARD (inherited; legs declared a priori)
+================================================================================
+A trade counts only if at its decision bar t the trailing-30-bar MEDIAN quote
+volume (causal, bars t-30..t-1, `.rolling(30).median().shift(1)`) >= threshold.
+  PRIMARY / DECISIVE : $1,000,000  (inherited verbatim from wyckoff-pristine)
+  ROBUSTNESS LEG 1   : $5,000,000  (inherited verbatim)
+  ROBUSTNESS LEG 2   : $0 = no guard. Declared HERE, a priori, because HL is a
+                       smaller venue than Binance and the inherited $1M threshold
+                       may cost n on C2. It is CONTEXT ONLY and can NEVER create a
+                       PROMISING verdict — the verdict is decided on the $1M leg.
+For C2 the guard is applied to the qv PROXY (base_vol x close), which is the only
+quote-volume-like quantity HL candles provide. Declared, not hidden.
+
+================================================================================
+6. METRICS (frozen definitions — no metric is chosen after seeing numbers)
+================================================================================
+Per (cohort x cell x family), gross AND net:
+  n, win rate, PF_gross, PF_net (sum of positive frac / |sum of negative frac|),
+  expR_net = mean(R_net), expR_gross = mean(R_gross), median R_net, sum frac_net,
+  top-contributor share (largest single trade's share of the cell's frac_net).
+SHARPE (the task asks for one; the original reported none, so it is DEFINED here
+before computing, and its weakness is declared):
+  sharpe_trade = mean(R_net) / std(R_net)            [per-trade information ratio]
+  sharpe_ann   = sharpe_trade x sqrt(n / years_span) [years_span = (last entry −
+                 first entry).days / 365.25, floored at 0.5]
+  `sharpe_ann` is the number compared against the |Sharpe| >= 0.7 phase-breakdown
+  trigger. DECLARED LIMITATION: trades from different coins overlap in time and are
+  cross-sectionally correlated, so sharpe_ann is OPTIMISTIC (it treats every trade
+  as an independent bet). It is a screening statistic, never a deployment claim.
+PHASE-BREAKDOWN (Lab rule, mandatory for |Sharpe| >= 0.7 — run UNCONDITIONALLY on
+  every cohort's cell B and cell A here, so no selection can enter through it):
+  `alpha_lib.halving_band` and `alpha_lib.btc_state` label each trade by its ENTRY
+  date. `alpha_lib.phase_stats` operates on a DAILY pnl series and therefore does
+  not apply to a trade-event study; the same two label helpers are used with
+  trade-level aggregation (n, expR_net, PF_net) instead. Declared deviation.
+  btc_state is computed from the C0/C1 source panel's BTCUSDT close (the market's
+  state, not the coin's) — it is a MARKET regime label, distinct from the per-coin
+  cell of §4.
+COHORT-YEAR THIRDS: the inherited stability diagnostic (per-entry-year table split
+  into thirds) is reproduced per cohort on cell B.
+LEAVE-TOP-COIN-OUT: inherited, on cell B, per cohort.
+
+================================================================================
+7. FROZEN JUDGMENT RULE (verdict decided ONLY by this; no other path)
+================================================================================
+UNIT OF VERDICT: S2_sos, dir=+1 (long), cell B (flat state), $1M guard, NET.
+A cohort is:
+  POSITIVE      if n >= 30 AND expR_net > 0 AND PF_gross > 1
+  NEGATIVE      if n >= 30 AND (expR_net <= 0 OR PF_gross <= 1)
+  NO-EVIDENCE   if n < 30  (contributes to neither side)
+Cohort-stability count = number of POSITIVE cohorts among {C0, C1, C2}.
+  PROMISING      : stability count >= 2 of 3.
+                   (C0 is already POSITIVE by its published numbers, so this
+                    requires at least one of C1/C2 to be POSITIVE.)
+  KILL           : BOTH C1 and C2 are NEGATIVE.
+  STILL-PARKED   : anything else (i.e. at most 1 positive and not both new
+                   cohorts negative — including the n<30 / no-evidence outcomes).
+No robustness leg, no diagnostic, no family other than S2_sos-long, and no cell
+other than B can change this verdict. If PROMISING is reached, the campaign
+output is a candidate for G2/G3/G4 — it is NOT validated and NOT deployable, and
+the C1 non-independence disclosure of §3 travels with the verdict.
+
+================================================================================
+8. FORKING-PATHS BUDGET (declared; anything else computed = post-hoc, labelled)
+================================================================================
+DECISIVE  : 2 new cohorts x 1 family (S2 long) x 1 cell (B) x $1M = 2 looks.
+            (+ C0 re-derivation = 0 new looks; it is a reproduction of a published
+             number, and the campaign aborts if it does not match.)
+REPORTED CONTEXT (inherited from the original's own report format, NOT new
+            hypotheses): cells A / B1 / B2 per cohort; family S1_spring and the
+            S1+S2 pool per cell; = the same table the original printed.
+ROBUSTNESS: 2 legs ($5M, no-guard) x the same table.
+DIAGNOSTICS: cohort-year thirds (cell B), leave-top-coin-out (cell B),
+            phase-breakdown (halving_band, btc_state) — 3 diagnostics.
+ZERO detector-parameter variations. ZERO new families. ZERO new entry/exit rules.
+TEST IS RUN ONCE. `cohorts.py` is executed a single time; its stdout is
+`out_run.txt` verbatim. If the script crashes, the fix is a mechanical bug fix and
+the re-run is disclosed in FINDINGS with the reason.
+
+================================================================================
+9. GRAVEYARD-CHECK (mandatory, ARCHITECTURE.md §A)
+================================================================================
+Nearest corpses and why this is not a repeat of them:
+- "Mechanical PA x11 (Brooks, Volman, Wyckoff 15m)" kill-type 1 (zero-info gross).
+  DIFFERENT: that was 15m intraday with gross PF ~= 1.0; this is DAILY swing where
+  the original established gross PF > 1 across TRAIN+TEST — the fee x frequency
+  death does not apply and the discriminator is cohort stability, not gross info.
+- "Wyckoff daily Spring/SOS | PARKED" — this IS that item, re-opened by its own
+  declared resurrection condition ("Data cung cấp pristine cohort"). Not a
+  re-litigation of a KILL.
+- "Listing-drift SHORT" (kill-type 3) and the coin-age filter H23: relevant because
+  C1/C2 are young-coin-heavy. Confound acknowledged in §2 failure mode (b) and
+  visible in the B1-vs-B2 split, which is reported separately for exactly this reason.
+- "Compression-breakout TS" (kill-type 1, "expansion symmetric; gate chooses the
+  WORSE breakout"): closest live mechanism-competitor, since SOS is a breakout.
+  DIFFERENT: compression-breakout had no volume/effort condition and no LPS retest;
+  the S2 edge, if any, must come from the absorption+retest structure, not from the
+  breakout per se. If S2-long turns out to be a plain breakout, this corpse says it
+  should be ~zero — which is a genuine prediction this campaign can falsify.
+- "Breadth/dispersion overlay" R1: the original epitaph asked for S2 to be reopened
+  only inside an R1 dispersion-gate lane. This campaign does NOT do that (it has no
+  PIT dispersion activation condition); it answers only the narrower cohort question
+  Data unblocked. If the verdict is PROMISING, the R1 activation requirement from
+  the old epitaph STILL stands as a separate open condition and must be restated.
+
+================================================================================
+10. CAVEATS CARRIED FORWARD (from the inherited prereg, still true)
+================================================================================
+- Binance/HL perp DAILY bars; trades are marked to market at the last close if
+  still open at series end (harness EOD path) — slightly optimistic for delistings.
+- Quote-volume median is a proxy liquidity screen, not order-book depth; on C2 it
+  is a proxy of a proxy (base_vol x close).
+- The one-position-per-symbol sequential sim drops overlapping setups; identical to
+  the original, so cohort comparisons are like-for-like.
+- Tier-1/event-study only. Nothing here is engine-validated (Tier-2) or forward
+  (Tier-3). Mainnet OFF. No config change follows from this campaign.

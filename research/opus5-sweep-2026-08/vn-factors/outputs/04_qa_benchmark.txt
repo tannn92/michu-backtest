@@ -1,0 +1,20 @@
+window 2009-09-30 .. 2026-08-26  (16.7 yr)
+VN-Index (price index)             CAGR  +7.06%
+EW buy&hold, 26 VN30-core survivors CAGR +15.75%   (survivorship-BIASED by construction)
+
+per-name annualised return over its own life (n=1474): median +3.88%  mean +3.31%  share negative 37%
+  quartiles: -5.29% / +3.88% / +11.33%
+
+universe ENTRANTS: median trailing-12m return AT ENTRY +25.4%   vs incumbents +13.7%
+universe ENTRANTS: median FORWARD-12m return after entry -6.5%   <- the screen buys what just ran, then it mean-reverts
+
+EW benchmark under alternative universe screens (gross, lag1):
+  top-100 by 60d turnover  (PRIMARY) CAGR  -1.13%  vol 25.8%  Sharpe +0.09
+  top-100 by 252d turnover           CAGR  -0.45%  vol 25.5%  Sharpe +0.11
+  top-20  by 60d turnover           CAGR  -7.37%  vol 28.4%  Sharpe -0.13
+  top-50  by 60d turnover           CAGR  -4.73%  vol 26.5%  Sharpe -0.05
+  top-200 by 60d turnover           CAGR  -0.87%  vol 25.2%  Sharpe +0.09
+
+sanity: does a size-tilted weighting of the SAME universe recover the index?
+  turnover-weighted top-100          CAGR  -9.36%
+  equal-weighted top-100 (replicate) CAGR  -2.40%  [arithmetic +0.97%, vol 26.0% -> vol drag 3.37%]

@@ -1,0 +1,52 @@
+=== MÔ HÌNH PHÍ HL ===
+impact-spread (ctx 2026-08-26, 176 coin): p10 4.72 p25 10.21 p50 23.84 p75 36.71 p90 48.19 bps
+  đối chiếu C1.3 hlctx: MAJORS 0.27 / MID 6.31 / TAIL 28.49 (p50 theo bucket)
+  BTC 0.127  ETH 0.406  SOL 0.957
+
+--- đối chứng top-of-book (l2 local, 13 coin, KHÔNG phải look) ---
+  coin       impact spr  top-of-book  tob/impact
+  SOL              0.96         0.10        0.11
+  HYPE             2.33         0.12        0.05
+  ZEC              0.53         0.13        0.24
+  BTC              0.13         0.13        1.00
+  ETH              0.41         0.41        1.00
+  ENA             10.25         0.70        0.07
+  XRP              3.12         0.70        0.23
+  TRUMP            7.53         1.76        0.23
+  ZRO              7.24         2.58        0.36
+  FARTCOIN        10.79         2.89        0.27
+  LIT             10.80         3.57        0.33
+  PUMP             8.26         4.13        0.50
+  CASHCAT         35.73         9.74        0.27
+
+=== M7 hl-xsmom L2_mom14_h5 '+' — panel 175 coin ===
+=== M8 hl-universe-factors G3_upfrac20 h5 '+' — panel 175 coin ===
+  M7 C-A: FULL +1.205  A(23-05..24-12) +0.613  B(2025+) +1.843  | ann +28.8%  turn 58.1/yr  cost̄ 6.50bps  drag 3.78%/yr  (fallback 0 coin)
+  M8 C-A: FULL +1.519  TRAIN +0.876  TEST(2025+) +2.137  | ann +33.7%  turn 61.5/yr  cost̄ 6.50bps  drag 4.00%/yr  (fallback 0 coin)
+  M7 C-B: FULL +1.135  A(23-05..24-12) +0.524  B(2025+) +1.794  | ann +26.8%  turn 58.1/yr  cost̄ 9.30bps  drag 5.41%/yr  (fallback 0 coin)
+  M8 C-B: FULL +1.444  TRAIN +0.778  TEST(2025+) +2.082  | ann +31.7%  turn 61.5/yr  cost̄ 9.02bps  drag 5.55%/yr  (fallback 0 coin)
+  M7 C-D: FULL +1.254  A(23-05..24-12) +0.663  B(2025+) +1.892  | ann +30.3%  turn 58.1/yr  cost̄ 4.50bps  drag 2.62%/yr  (fallback 0 coin)
+  M8 C-D: FULL +1.579  TRAIN +0.939  TEST(2025+) +2.193  | ann +35.4%  turn 61.5/yr  cost̄ 4.50bps  drag 2.77%/yr  (fallback 0 coin)
+  M7 C-E: FULL +1.016  A(23-05..24-12) +0.384  B(2025+) +1.696  | ann +23.3%  turn 58.1/yr  cost̄ 14.10bps  drag 8.20%/yr  (fallback 0 coin)
+  M8 C-E: FULL +1.308  TRAIN +0.617  TEST(2025+) +1.972  | ann +28.1%  turn 61.5/yr  cost̄ 13.54bps  drag 8.33%/yr  (fallback 0 coin)
+
+=== C-C: 'một số phẳng nên thay 6.5' = trung bình turnover-weighted của C-B ===
+  M7 C-C (8.46 bps phẳng): FULL +1.156  A(23-05..24-12) +0.564  B(2025+) +1.794  | lệch so với 6.5: +1.96 bps
+  M8 C-C (8.41 bps phẳng): FULL +1.462  TRAIN +0.815  TEST(2025+) +2.083  | lệch so với 6.5: +1.91 bps
+
+=== CẤU TRÚC RỔ: chi phí per-coin của member (trọng số turnover, C-B, TEST) ===
+  M7 top-8 coin theo turnover-share: ENA(4.0%,9.6bps)  kPEPE(3.4%,7.1bps)  FARTCOIN(3.4%,9.9bps)  AAVE(3.4%,6.7bps)  SUI(3.3%,6.2bps)  SOL(3.2%,5.0bps)  HYPE(3.1%,5.7bps)  XRP(3.0%,6.1bps)
+       phân bổ turnover theo cost-bucket: <5bps 12.7%  5-8 42.5%  8-15 37.0%  >=15 7.8%
+  M8 top-8 coin theo turnover-share: AAVE(3.6%,6.7bps)  BNB(3.4%,5.0bps)  AVAX(3.3%,5.9bps)  SUI(3.2%,6.2bps)  TAO(3.1%,7.2bps)  HYPE(3.1%,5.7bps)  SOL(3.1%,5.0bps)  BTC(3.1%,4.6bps)
+       phân bổ turnover theo cost-bucket: <5bps 14.1%  5-8 43.0%  8-15 34.9%  >=15 8.0%
+
+=== KIỂM CHÉO SỐ HỌC (M7: 6.5 -> 9.75 bps làm Sharpe 1.205 -> 1.124 theo bản gốc) ===
+  gradient công bố: ΔSharpe/Δbps = (1.124-1.205)/3.25 = -0.0249/bps
+  C-B đổi cost̄ +2.80 bps -> dự đoán ΔSharpe -0.070, đo được -0.070
+
+=== PHỤ (khuyến nghị T1): rò rỉ nhãn btc_state cùng-ngày trên sổ XS market-neutral ===
+  M7 down : shift1 +0.37  same-day +0.55  leak +0.18
+  M7 side : shift1 -0.07  same-day +0.74  leak +0.80
+  M7 up   : shift1 +2.38  same-day +2.08  leak -0.29
+
+DONE -> t3_results.csv

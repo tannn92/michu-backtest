@@ -1,0 +1,134 @@
+================================================================================================
+R1. DECOMPOSITION IN STABLE UNITS (cumulative block return; share-of-drift is
+    meaningless when total drift ~ 0 — ETH post-ETF total is ~-5%)
+================================================================================================
+  BTC  PRE-ETF   TOTAL=  +462.6%   ASIA=  -21.6%  EU=  +58.8%  US= +139.9%  LATE=  +88.4%
+  BTC  POST-ETF  TOTAL=   +68.7%   ASIA=   +1.4%  EU=  +62.4%  US=  -30.5%  LATE=  +47.5%
+  ETH  PRE-ETF   TOTAL= +1604.6%   ASIA=  -25.2%  EU=  +21.8%  US= +822.4%  LATE= +103.0%
+  ETH  POST-ETF  TOTAL=    -5.0%   ASIA=   +5.2%  EU=  +53.7%  US=  -71.0%  LATE= +102.6%
+
+================================================================================================
+R2. PRE-REGISTERED VARIANT A' — DST-AWARE US_RTH (America/New_York 09:00-16:00)
+    vs the fixed-UTC US block (13-20). If the fixed block only failed because of
+    DST smearing, the DST-aware version should look different. Does it?
+================================================================================================
+  BTC  PRE-ETF   US_RTH(DST-aware): n=1040d mean= +5.78bp ann=  +15.7% t=+0.83 t_NW=+0.85 p_boot=0.4255   | cum(fixed US block)=+139.9%
+  BTC  POST-ETF  US_RTH(DST-aware): n= 684d mean= -5.48bp ann=  -12.9% t=-0.73 t_NW=-0.78 p_boot=0.4145   | cum(fixed US block)=-30.5%
+  ETH  PRE-ETF   US_RTH(DST-aware): n=1040d mean=+12.51bp ann=  +37.0% t=+1.55 t_NW=+1.54 p_boot=0.1321   | cum(fixed US block)=+822.4%
+  ETH  POST-ETF  US_RTH(DST-aware): n= 684d mean=-16.77bp ann=  -34.5% t=-1.67 t_NW=-1.82 p_boot=0.0644   | cum(fixed US block)=-71.0%
+
+================================================================================================
+R3. SIGN-FLIP DIAGNOSIS — is the PRE-ETF 'US carries the drift' result structural,
+    or a 2020-21 bull-market artifact? Leave-one-year-out on the pre-ETF US block.
+================================================================================================
+  BTC pre-ETF US block full-sample t=+1.47
+      drop 2020: n=1094 ann=   +4.6% t=+0.18
+      drop 2021: n=1093 ann=  +46.5% t=+1.75
+      drop 2022: n=1093 ann=  +62.5% t=+2.13
+      drop 2023: n=1094 ann=  +34.9% t=+1.18
+  ETH pre-ETF US block full-sample t=+2.70
+      drop 2020: n=1094 ann=  +47.2% t=+1.28
+      drop 2021: n=1093 ann=  +77.1% t=+2.11
+      drop 2022: n=1093 ann= +144.7% t=+3.18
+      drop 2023: n=1094 ann= +147.2% t=+2.80
+
+================================================================================================
+R4. OUTLIER SENSITIVITY — post-ETF US block (the 'negative US drift' claim)
+================================================================================================
+  BTC n=958  mean= -2.19bp  median= +2.17bp  trim5%= -1.53bp  winsor5%= -2.90bp  %pos=51.5%  t_wins=-0.64
+  ETH n=958  mean= -9.55bp  median= -5.95bp  trim5%=-10.03bp  winsor5%=-10.36bp  %pos=48.2%  t_wins=-1.75
+
+================================================================================================
+R5. THE HOUR-21-UTC BUMP (= NYSE 16:00 EST / 17:00 EDT, the US cash close)
+    Correct family size for the exploratory scan is 24 hours x 2 symbols = 48
+    -> Bonferroni |t| threshold = 3.28 (not 3.08)
+================================================================================================
+  BTC  PRE-ETF   h=21  n= 1461 mean= +4.73bp t=+2.27  p_boot=0.0470
+  BTC  PRE-ETF   h=22  n= 1461 mean= +3.25bp t=+1.81  p_boot=0.0634
+  BTC  PRE-ETF   h=23  n= 1461 mean= -2.72bp t=-1.23  p_boot=0.2198
+  BTC  POST-ETF  h=21  n=  958 mean= +4.20bp t=+2.74  p_boot=0.0046
+  BTC  POST-ETF  h=22  n=  958 mean= +3.26bp t=+2.05  p_boot=0.0478
+  BTC  POST-ETF  h=23  n=  958 mean= -3.09bp t=-2.34  p_boot=0.0124
+  BTC  FULL      h=21  n= 2429 mean= +4.49bp t=+3.22  p_boot=0.0036
+  BTC  FULL      h=22  n= 2429 mean= +3.31bp t=+2.64  p_boot=0.0086
+  BTC  FULL      h=23  n= 2429 mean= -2.81bp t=-1.97  p_boot=0.0510
+
+  ETH  PRE-ETF   h=21  n= 1461 mean= +3.74bp t=+1.53  p_boot=0.1834
+  ETH  PRE-ETF   h=22  n= 1461 mean= +4.25bp t=+1.83  p_boot=0.0454
+  ETH  PRE-ETF   h=23  n= 1461 mean= -1.79bp t=-0.68  p_boot=0.4656
+  ETH  POST-ETF  h=21  n=  958 mean= +7.63bp t=+3.23  p_boot=0.0024
+  ETH  POST-ETF  h=22  n=  958 mean= +4.28bp t=+1.87  p_boot=0.0614
+  ETH  POST-ETF  h=23  n=  958 mean= -3.88bp t=-2.28  p_boot=0.0490
+  ETH  FULL      h=21  n= 2429 mean= +5.47bp t=+3.13  p_boot=0.0030
+  ETH  FULL      h=22  n= 2429 mean= +4.21bp t=+2.53  p_boot=0.0060
+  ETH  FULL      h=23  n= 2429 mean= -2.47bp t=-1.44  p_boot=0.1380
+
+  per-year hour-21 mean (bp) and t:
+    BTC: 2020:+10.3bp(t+2.01)  2021:+13.2bp(t+2.96)  2022: -4.4bp(t-1.11)  2023: -0.2bp(t-0.08)  2024: +5.3bp(t+1.80)  2025: +3.8bp(t+1.58)  2026: +3.0bp(t+1.19)
+    ETH: 2020: +7.3bp(t+1.47)  2021:+17.5bp(t+3.05)  2022: -8.1bp(t-1.52)  2023: -1.8bp(t-0.58)  2024: +9.1bp(t+2.42)  2025: +6.8bp(t+1.59)  2026: +8.5bp(t+2.08)
+
+================================================================================================
+R6. CROSS-SECTIONAL REPLICATION — hour-of-day profile on ALL store coins, POST-ETF.
+    A real market-wide microstructure effect must show up beyond BTC/ETH.
+    CAVEAT: crypto cross-section is ~0.8 correlated -> effective N is small, NOT 43.
+================================================================================================
+    coins with >=1yr post-ETF hourly history: 43  (AAVE, ADA, ALGO, APT, ARB, ATOM, AVAX, AXS, BCH, BNB, BTC, CRV, DOGE, DOT, DYDX, ETC, ETH, FIL, GRT, IMX, INJ, JTO, JUP, LDO, LINK, LTC, NEAR, OP, PEPE, POL, RUNE, SAND, SEI, SNX, SOL, SUI, TIA, UNI, WIF, WLD, XLM, XRP, ZEC)
+    EW basket n=23,000 hourly obs
+      h   blk  basket_bp       t  %coins>0  median_coin_t
+      0  ASIA      -2.23   -0.80       21%          -0.67
+      1  ASIA      -1.40   -0.43       37%          -0.39
+      2  ASIA      +1.64   +0.62       81%          +0.55
+      3  ASIA      +2.89   +1.26       93%          +0.75
+      4  ASIA      +1.70   +0.78       79%          +0.60
+      5  ASIA      +1.33   +0.53       67%          +0.32
+      6  ASIA      -1.91   -0.78        9%          -0.75
+      7  ASIA      +0.90   +0.40       63%          +0.22
+      8    EU      +0.30   +0.11       53%          +0.07
+      9    EU      +2.18   +1.01       86%          +0.79
+     10    EU      -3.32   -1.61        7%          -1.15
+     11    EU      -0.26   -0.12       51%          +0.06
+     12    EU      -0.34   -0.13       42%          -0.03
+     13    US      -5.25   -1.64        7%          -1.36
+     14    US      +1.18   +0.34       65%          +0.31
+     15    US      -0.43   -0.13       51%          +0.00
+     16    US      -1.37   -0.46       30%          -0.56
+     17    US      +1.66   +0.53       84%          +0.52
+     18    US      -3.51   -1.19        7%          -1.05
+     19    US      -1.10   -0.37       33%          -0.26
+     20    US      +1.30   +0.47       79%          +0.28
+     21  LATE      +5.85   +1.84       95%          +1.39
+     22  LATE      +4.07   +1.51       93%          +1.29
+     23  LATE      -3.87   -1.90        0%          -1.36
+
+================================================================================================
+R7. STRATEGIES ON THE 'BEST' BLOCKS — gross vs net (6.5bp/crossing)
+    (favours the hypothesis maximally: uses the block that WON, in-sample)
+================================================================================================
+  BTC  PRE-ETF   LONG_LATE(21-23)  inMkt= 13% sw/yr= 731 feedrag= 47.5%/yr | gross: ret=  +88.4% DD=-30.4% Sh=+0.74 | net: ret=  -71.8% DD=-72.8% Sh=-1.10
+  BTC  PRE-ETF   LONG_H21_ONLY     inMkt=  4% sw/yr= 731 feedrag= 47.5%/yr | gross: ret=  +90.6% DD=-22.6% Sh=+1.13 | net: ret=  -71.5% DD=-73.8% Sh=-1.98
+  BTC  PRE-ETF   LONG_EU+LATE      inMkt= 33% sw/yr=1462 feedrag= 95.0%/yr | gross: ret= +199.1% DD=-47.9% Sh=+0.87 | net: ret=  -93.3% DD=-94.1% Sh=-1.44
+  BTC  POST-ETF  LONG_LATE(21-23)  inMkt= 12% sw/yr= 730 feedrag= 47.4%/yr | gross: ret=  +47.5% DD=-14.7% Sh=+1.05 | net: ret=  -57.6% DD=-60.2% Sh=-2.06
+  BTC  POST-ETF  LONG_H21_ONLY     inMkt=  4% sw/yr= 730 feedrag= 47.4%/yr | gross: ret=  +47.9% DD=-11.0% Sh=+1.68 | net: ret=  -57.4% DD=-58.2% Sh=-3.50
+  BTC  POST-ETF  LONG_EU+LATE      inMkt= 33% sw/yr=1460 feedrag= 94.9%/yr | gross: ret= +139.5% DD=-16.9% Sh=+1.56 | net: ret=  -80.2% DD=-83.7% Sh=-2.56
+  ETH  PRE-ETF   LONG_LATE(21-23)  inMkt= 13% sw/yr= 731 feedrag= 47.5%/yr | gross: ret= +103.0% DD=-47.0% Sh=+0.72 | net: ret=  -69.6% DD=-73.5% Sh=-0.79
+  ETH  PRE-ETF   LONG_H21_ONLY     inMkt=  4% sw/yr= 731 feedrag= 47.5%/yr | gross: ret=  +62.1% DD=-38.0% Sh=+0.76 | net: ret=  -75.8% DD=-75.8% Sh=-1.89
+  ETH  PRE-ETF   LONG_EU+LATE      inMkt= 33% sw/yr=1462 feedrag= 95.0%/yr | gross: ret= +147.2% DD=-59.0% Sh=+0.70 | net: ret=  -94.5% DD=-95.2% Sh=-1.18
+  ETH  POST-ETF  LONG_LATE(21-23)  inMkt= 12% sw/yr= 730 feedrag= 47.4%/yr | gross: ret= +102.6% DD=-16.5% Sh=+1.34 | net: ret=  -41.7% DD=-49.8% Sh=-0.83
+  ETH  POST-ETF  LONG_H21_ONLY     inMkt=  4% sw/yr= 730 feedrag= 47.4%/yr | gross: ret= +102.4% DD=-18.4% Sh=+1.99 | net: ret=  -41.8% DD=-47.6% Sh=-1.40
+  ETH  POST-ETF  LONG_EU+LATE      inMkt= 33% sw/yr=1460 feedrag= 94.9%/yr | gross: ret= +211.4% DD=-23.7% Sh=+1.47 | net: ret=  -74.2% DD=-79.8% Sh=-1.40
+
+================================================================================================
+R8. S4 OVERLAY-HOUR DISPERSION vs THE SAMPLING NOISE OF A SHARPE RATIO
+    SE(Sharpe) ~ sqrt((1+Sh^2/2)/T_years) . If the 24-hour spread << 1 SE, the
+    rebalance hour carries NO information (and the franchise is hour-robust).
+================================================================================================
+  BTC  FULL 2020-2026  T=6.7yr  Sharpe mean=+1.024 sd=0.034 spread=0.124  SE(Sharpe)=0.479  spread/SE=0.26
+  BTC  POST-ETF        T=2.6yr  Sharpe mean=+0.338 sd=0.063 spread=0.234  SE(Sharpe)=0.635  spread/SE=0.37
+  ETH  FULL 2020-2026  T=6.7yr  Sharpe mean=+1.087 sd=0.037 spread=0.130  SE(Sharpe)=0.489  spread/SE=0.26
+  ETH  POST-ETF        T=2.6yr  Sharpe mean=+0.151 sd=0.130 spread=0.465  SE(Sharpe)=0.621  spread/SE=0.75
+
+  cross-check: does the SAME hour win in both symbols / both periods?
+    BTC FULL  best hour=10  worst hour= 6
+    BTC POST  best hour= 1  worst hour=19
+    ETH FULL  best hour=17  worst hour= 4
+    ETH POST  best hour=17  worst hour= 3

@@ -1,0 +1,343 @@
+================================================================================
+PRE-REGISTRATION — CAMPAIGN flush-reversal-2026-08
+Alpha Researcher (opus) · michu Alpha Lab · FROZEN 2026-08-30, BEFORE any forward
+return / edge / conditional mean was computed.
+================================================================================
+Gate G0. Nothing below may change after the first forward-return computation.
+Adding a cell/threshold/horizon after seeing a result = a NEW campaign, not an
+edit here.
+
+--------------------------------------------------------------------------------
+0. WHAT WAS COMPUTED BEFORE FREEZING (full disclosure — data QC only)
+--------------------------------------------------------------------------------
+Only dataset characterisation and REGRESSOR properties. NO forward returns, NO
+conditional means, NO edges, NO pnl:
+ (a) coverage / columns / null counts of data_store/effort/BTCUSDT/{4h,1d} and
+     data_store/binance/BTC/{1h,4h,1d};
+ (b) unconditional base-rates of the trigger conditions (how often the drop event
+     fires; how many events fall in each OI bucket; per-year and per-half counts);
+ (c) distribution quantiles of the OI-response variable;
+ (d) contemporaneous correlations BETWEEN REGRESSORS (OI response vs the event
+     bar's return, vs the 2-bar return, vs the 2-bar volume z) — these are
+     properties of the conditioning variables, never of the response;
+ (e) event clustering counts; grid-alignment checks (4h close == 1h close, unit
+     check that `oi` is base-BTC and `oi_value` = oi x price).
+These pinned four design constraints written into this PREREG: use `oi` not
+`oi_value` (§1), the zero/NaN OI exclusion rule (§1), the 1h anchor for exact 6h
+horizons (§4), and the honest a-priori statement that the 1d grid is UNDERPOWERED
+(§4/§5). They are properties of the regressors, not of the outcome.
+
+--------------------------------------------------------------------------------
+1. DATA — VERIFIED COVERAGE
+--------------------------------------------------------------------------------
+EFFORT STORE (positioning):
+  data_store/effort/BTCUSDT/4h : 78 monthly parquet, 14237 rows,
+      2020-01-01 00:00 -> 2026-06-30 20:00
+  data_store/effort/BTCUSDT/1d : 78 monthly parquet, 2373 rows,
+      2020-01-01 -> 2026-06-30
+  columns: ts, cvd, cvd_delta, oi, oi_value, oi_delta, funding, ls_ratio,
+           taker_ratio
+  non-null 4h: cvd/cvd_delta/funding 14237 (100%); oi/oi_value/oi_delta 12772;
+           ls_ratio 12653; taker_ratio 11998
+  **OI COVERAGE VERIFIED: starts 2020-09-01 00:00, ends 2026-06-30 20:00**
+  (the brief's "OI starts 2020-09; series ends 2026-06-30" is CONFIRMED exactly.)
+PRICE:
+  data_store/binance/BTC/4h : 78 files, 14230 rows, 2020-01-01 -> 2026-06-29 16:00
+  data_store/binance/BTC/1h : 80 files, 58273 rows, 2020-01-01 -> 2026-08-26 08:00
+      (32 bars missing vs a complete 1h grid)
+  data_store/binance/BTC/1d : 80 files, 2429 rows, 2020-01-01 -> 2026-08-25
+JOINED 4h research sample (inner on bar-open ts): 14230 bars; 1 bar missing vs the
+complete 4h grid; of these 12765 carry OI (2020-09-01 -> 2026-06-29 16:00), with 2
+null-OI bars inside the OI span (both on 2024-02-16).
+USABLE 4h rows after the exclusion rule below: **12751**
+      (2020-09-01 04:00 -> 2026-06-29 12:00).
+USABLE 1d rows: 2127 (2020-09-02 -> 2026-06-29).
+
+PROVENANCE / UNITS (hlbot/data/binance_effort.py, read line-by-line):
+ - `oi` = LAST 5-minute `sum_open_interest` reading INSIDE the bar, from Binance
+   USDT-M futures metrics. Bar ts = bar OPEN (floored); the reading is therefore
+   complete at the bar's CLOSE => usable at the close of that bar, NO look-ahead.
+ - `oi` is in BASE units (BTC contracts). Verified: median(oi_value/oi/close) =
+   0.9997 (q05 0.9977, q95 1.0023) => `oi_value` = oi x price and is MECHANICALLY
+   contaminated by the very price drop we condition on. **This campaign uses `oi`
+   ONLY. `oi_value` is banned by construction.** (Declared before any outcome.)
+ - `oi_delta` = bar-over-bar diff of `oi`. Not used directly; §3 rebuilds the
+   2-bar response explicitly.
+ - PRICE is Binance SPOT (api.binance.com /api/v3/klines); OI is the USDT-M PERP.
+   Cross-instrument by necessity (no OI exists for spot). Declared limitation.
+ - 4h close == 1h close at (bar_open + 3h) with max relative difference 0.000e+00
+   over 14223 shared bars => the 1h series is an exact refinement of the 4h grid
+   and can anchor sub-4h horizons without a second price convention.
+
+EXCLUSION RULE (frozen): a bar is usable only if ret, the rolling sigma, and the
+2-bar OI response are all finite. `oi` has 10 exact zeros in the file, which make
+the ratio infinite; those and the 2 null-OI bars are DROPPED (12765 -> 12751 rows,
+14 bars, 0.11%). No interpolation, no fill.
+
+SPLIT (declared now): HALF-1 = 2020-09-01 .. 2023-12-31, HALF-2 = 2024-01-01 ..
+2026-06-29. Boundary = the lab's canonical alpha_lib.TEST start and the ETF
+structural break. Both halves come out of the SAME single run (an event-conditional
+study yields both from one pass); the run happens ONCE after this file is frozen
+and no threshold/horizon/cell is re-tuned afterwards.
+
+--------------------------------------------------------------------------------
+2. MECHANISM (Foundation-Analyst field — why predictability COULD exist)
+--------------------------------------------------------------------------------
+The lab has killed post-drop reversal FOUR times: dump-on-volume reversal,
+sign-patterns down-streak, crash-event post-crash bounce (ISOLATED -8.6%/10d),
+and CVD thrust ("extremes continue", now also on order flow). ALL FOUR conditioned
+on PRICE and/or VOLUME only.
+
+The literature does not disagree with those kills; it disagrees with the
+GENERALISATION drawn from them:
+ - Campbell, Grossman & Wang (1993, QJE): price moves caused by LIQUIDITY DEMAND
+   revert; price moves caused by INFORMATION continue. Volume alone cannot
+   separate the two — it is elevated in both.
+ - Coval & Stafford (2007, JFE): FORCED flow (fire sales) creates price pressure,
+   and that pressure reverses.
+ - Nagel (2012, RFS): the return to supplying liquidity is concentrated in stress
+   states and ~zero outside them.
+The identifying signature of forced flow in a perp market is POSITION DESTRUCTION:
+price falls WHILE open interest collapses (longs liquidated / margin-called; the
+position is closed because it must be, not because someone chose to). Its mirror
+is price falling while OI is FLAT or RISING: that is fresh short initiation or
+informed repositioning — an opinion, i.e. information — and it should CONTINUE.
+
+HYPOTHESIS (directional, declared): forward return after a large 4h down-bar is
+HIGHER when the bar is accompanied by an OI collapse (FLUSH) than when OI survives
+(INTACT). Under the lab's four kills the null is: both cells are indistinguishable
+and both continue down — i.e. dump-continues is a statement about the price move
+itself, not about who caused it.
+
+WHY THIS IS NOT A CORPSE VARIANT: OI is a variable NONE of the four kills had.
+DATA.md records that long OI history "cannot be bought free"; the effort store is
+the one place the lab owns it (BTC, 2020-09 onward). This changes the CONDITIONING
+VARIABLE from a proxy (price+volume) to the quantity the theory actually names
+(positions being forcibly closed). GRAVEYARD's crash-event entry explicitly
+retires "bounce IN GENERAL"; it also explicitly leaves open "liquidation proxy =
+OI drop + trade burst (declared as a proxy)". This campaign is that sentence.
+
+PRIOR HONESTY: 4 independent kills is a strong prior AGAINST. The correlation
+measurements in §0(d) show the OI response is only weakly related to price
+(within events: Pearson 0.275 vs the event bar return, 0.322 vs the 2-bar return,
+rank 0.149/0.149; -0.307 vs 2-bar volume z), so the split is NOT a price split in
+disguise a-priori — but the kill-only price/volume placebos of §7 are mandatory
+regardless, because the CVD campaign's central lesson is that a survivor
+reproducible by a pure-price filter is kill-type 4.
+
+--------------------------------------------------------------------------------
+3. GRAVEYARD-CHECK (mandatory, ARCHITECTURE.md §A)
+--------------------------------------------------------------------------------
+ - dump-on-volume reversal (kill-type 1, alpha-factory/volume-liquidity): condition
+   = price down + volume up, XS daily. No positioning variable. This campaign's
+   INTACT cell is that corpse's population; the FLUSH cell is the population it
+   could not isolate.
+ - sign-patterns down-streak (kill-type 1): condition = sign sequence of returns.
+   Pure price.
+ - crash-event post-crash bounce (kill-type 1, ISOLATED -8.6%/10d; verdict "bounce
+   IN GENERAL is closed"): condition = size of the price move (+ systemic/isolated
+   split from cross-sectional breadth, still price). Its own FINDINGS leaves the
+   OI/liquidation-proxy door open.
+ - jump-response A3 post-crash-bounce (kill-type 3, event lottery, crash-strip
+   -0.42): the tail failure mode this campaign must defend against => crash-strip
+   is in the kill-only battery (§7e).
+ - CVD effort E2 thrust (0/16, family NULL): order flow, not positioning, and the
+   decisive lesson (price-baseline control) is inherited here.
+ - funding-panic contrarian (kill-type 5, trigger vanished): a positioning-adjacent
+   corpse, but its trigger was the FUNDING LEVEL (a price of leverage), not the
+   destruction of positions, and it self-gated out of existence. Base-rates in §0
+   show this campaign's trigger fires in EVERY year (2020..2026), so it is not
+   self-gating.
+No corpse covers "post-drop return conditioned on the open-interest response".
+Campaign is new.
+
+--------------------------------------------------------------------------------
+4. FROZEN DESIGN — CLOSED. No additions.
+--------------------------------------------------------------------------------
+GRID: PRIMARY = 4h. Robustness = 1d (§5, descriptive only, see the n warning).
+
+EVENT (frozen):
+  ret_t   = close_4h[t] / close_4h[t-1] - 1
+  sigma_t = std(ret, 60 bars) SHIFTED 1 bar  (strictly PIT; the event bar's own
+            return is EXCLUDED from its own sigma — declared to avoid the
+            self-inflating-threshold artifact)
+  DROP EVENT: ret_t <= -2 * sigma_t
+  Measured base-rate (pre-freeze): 427 events / 12751 bars = 3.35%, present every
+  year: 2020:23, 2021:76, 2022:76, 2023:59, 2024:71, 2025:73, 2026:49.
+  Non-overlapping clusters: 402 (>=2 bars apart), 329 (>=6), 257 (>=18).
+
+OI RESPONSE (frozen; "the same + next bar" of the brief):
+  dOI = ( oi[t+1] - oi[t-1] ) / oi[t-1]
+  i.e. the OI change accumulated ACROSS the event bar and the following bar,
+  relative to the pre-event OI level. Because oi[t+1] is the last 5-min reading
+  inside bar t+1, dOI is known at the CLOSE of bar t+1 and not before.
+  => THE DECISION POINT IS THE CLOSE OF BAR t+1. All forward returns start there.
+  No look-ahead exists at that anchor.
+
+CELLS (frozen, a-priori thresholds — one primary value + one sensitivity value,
+exactly as the brief requires):
+  FLUSH   : dOI <= -2%     (PRIMARY)     n=177  (HALF-1 111 / HALF-2 66)
+  FLUSH3  : dOI <= -3%     (SENSITIVITY) n=143  (HALF-1  94 / HALF-2 49)
+  INTACT  : dOI >= -0.5%                 n=192  (HALF-1  97 / HALF-2 95)
+  MIDDLE  : -2% < dOI < -0.5%            n=58   (DESCRIPTIVE ONLY, §5)
+  (Counts are pre-freeze base-rates of the CONDITION, not of any outcome.)
+
+OUTCOMES (frozen): forward return from the decision anchor (close of bar t+1),
+measured on the 1h close series (an exact refinement of the 4h grid, verified
+identical), at horizons **6h, 24h, 72h**:
+  fwd_h = close_1h[anchor + h] / close_1h[anchor] - 1
+Using the 1h series is what makes the brief's literal 6h horizon representable
+(6h is not a multiple of 4h). Anchor+horizon availability was checked pre-freeze:
+425/427 events have both the anchor and the +6h point. Events missing an anchor or
+a horizon point are excluded FOR THAT HORIZON and the n is reported per horizon.
+Report per cell: n, n_clusters (non-overlapping at >= horizon bars), MEAN, MEDIAN,
+hit-rate (P(fwd>0)), and the standard deviation.
+
+BASELINES (frozen, both required by the brief):
+  B1 AFTER-DROP UNCONDITIONAL: all 427 drop events, same anchor (close of t+1),
+     same horizons, no OI filter. This is the corpse population — the thing the
+     four prior kills measured.
+  B2 ALL-BARS: every usable bar in the OI span, anchor = that bar's close, same
+     horizons. This is BTC's unconditional drift over the sample.
+
+LOOK BUDGET (honest count, declared BEFORE running; brief allows ~16):
+  4h gap(FLUSH - INTACT)  @ -2%, 3 horizons ............. 3
+  4h gap(FLUSH3 - INTACT) @ -3%, 3 horizons ............. 3
+  4h FLUSH  vs B1, 3 horizons ........................... 3
+  4h INTACT vs B1, 3 horizons ........................... 3
+  1d gap(FLUSH - INTACT), 2 horizons (24h, 72h) ......... 2
+  TOTAL REGISTERED LOOKS = 14   (Bonferroni threshold 0.05/14 = 0.00357)
+  B2 all-bars numbers are reference constants (one per horizon), not directional
+  looks. MIDDLE is descriptive-only. The kill-only battery (§7) can never promote
+  and is therefore not counted, per lab convention.
+
+--------------------------------------------------------------------------------
+5. METRIC + PASS-BAR — FROZEN
+--------------------------------------------------------------------------------
+COSTS: 13.0 bps round trip (the brief's cost figure; = 2 x 6.5 bps/side taker).
+PRIMARY BAR = 2 x costs = **26.0 bps** (the brief's literal "2 x 13bps costs").
+The softer 13.0 bps line is ALSO reported for every gap, as a secondary marker
+only — it can never trigger a verdict. Ambiguity resolved conservatively and
+BEFORE seeing any number, because this campaign challenges a 4x-confirmed kill.
+
+STATISTIC: gap_h = mean(FLUSH fwd_h) - mean(INTACT fwd_h).
+Medians are reported alongside (the brief requires median + mean); the VERDICT is
+adjudicated on the MEAN gap, because a tradable event edge must be a mean, and the
+median is reported to expose skew.
+SIGNIFICANCE: circular block bootstrap over the bar timeline, block length =
+2 x horizon-in-4h-bars, 10 000 resamples, two-sided p on gap_h. Reported with the
+Bonferroni threshold; NOT a stand-alone pass-gate.
+
+VERDICT RULE (frozen, exactly the brief's):
+  **MECHANISM-CONFIRMED** iff ALL of:
+    (V1) gap_h >= +26.0 bps on the FULL sample (directional, as hypothesised);
+    (V2) sign(gap_h) is the SAME in HALF-1 and HALF-2;
+    (V3) n >= 40 per cell (FLUSH and INTACT) on the full sample;
+    (V4) per-half n >= 40 per cell, otherwise (V2) is declared UNDERPOWERED and
+         MECHANISM-CONFIRMED is unavailable (conservative; the pre-freeze counts
+         in §4 already satisfy this, so V4 biases nothing);
+    (V5) the kill-only battery of §7 does not invalidate it.
+  If a gap is <= -26.0 bps with the same sign in both halves and n's satisfied:
+  **MECHANISM-INVERTED** — a reportable finding (forced-flow signature predicts
+  MORE continuation), never a candidate.
+  Otherwise: **INDISTINGUISHABLE** => dump-continues survives its strongest
+  available challenge, and that closure is written plainly in FINDINGS.
+CONSEQUENCE OF CONFIRMATION (frozen, and deliberately limited): if
+MECHANISM-CONFIRMED, FINDINGS may NOTE a Tier-2 event-strategy design sketch. It
+may NOT build it, backtest it, or size it. **NO CELL RECEIVES CANDIDATE STATUS
+UNDER ANY OUTCOME.** Verdict ceiling for the campaign = PROMISING (single asset,
+single venue's OI) — declared limitation, per the brief.
+MANDATORY regardless of outcome: kill-type from the taxonomy (1 zero-info-gross /
+2 killed-by-costs-fill / 3 killed-by-tail / 4 redundant-with-price-momentum /
+5 self-gating) and the halving_band x btc_state phase breakdown for every look
+whose |Sharpe| >= 0.7 (ARCHITECTURE G2c). Because this is an event study rather
+than a book, "Sharpe" is computed for the only pnl object that exists here: the
+per-event return series of a cell, annualised by events/year — reported for every
+cell whose |Sharpe| >= 0.7 under that definition, and the phase breakdown is run
+on the EVENT SET for the primary cells regardless.
+
+1d ROBUSTNESS — HONEST N WARNING, DECLARED IN ADVANCE: on the 1d grid the same
+frozen rules give 61 drop events, of which FLUSH(-2%) = 38 and INTACT = 19. BOTH
+FALL BELOW the n>=40 bar. Therefore the 1d grid is registered as DESCRIPTIVE
+ROBUSTNESS ONLY: it is reported with its true n and labelled **BLOCKED-N** for the
+formal criterion. It can never promote a cell, and its thresholds will NOT be
+loosened to manufacture n (that would be exactly the tuning this PREREG forbids).
+
+--------------------------------------------------------------------------------
+6. EXPECTED FAILURE MODES (declared in advance)
+--------------------------------------------------------------------------------
+ 1. **OI response is partly price in disguise.** Within events, dOI correlates
+    0.275 with the event bar's return and 0.322 with the 2-bar return (rank 0.149).
+    So "big OI drop" is somewhat "big price drop". Handled by the matched-count
+    PRICE PLACEBO (§7b) — mandatory even if the campaign confirms.
+ 2. **Volume twin.** dOI correlates -0.307 with the 2-bar volume z; the FLUSH cell
+    may simply be the high-volume dump cell that dump-on-volume already killed.
+    Handled by the VOLUME PLACEBO (§7c).
+ 3. **Event lottery.** A handful of cascades (2021-05, 2021-12, 2022-06, 2022-11,
+    2024-08, ...) could carry the whole gap. This is exactly how jump-response A3
+    died. Handled by crash-strip (§7e) + mandatory distribution reporting, not just
+    the median.
+ 4. **Overlap.** 427 events -> only 257 non-overlapping clusters at 18 bars (72h);
+    naive t-stats are inflated. Handled by n_clusters + the block bootstrap, and a
+    cluster-deduplicated re-run (§7f).
+ 5. **4h is too coarse for a liquidation cascade.** Real deleveraging resolves in
+    minutes; a 4h/next-4h window may straddle both the flush and its bounce, so a
+    real effect can be partly IN the window and invisible after it. A null here is
+    a null about the 4h horizon, not about the mechanism at 5-minute resolution.
+ 6. **Single venue / cross-instrument.** OI = Binance USDT-M perp only; price =
+    Binance spot; HL and the rest of the market are invisible. A flush concentrated
+    elsewhere is mismeasured. Declared, not fixable with this store.
+ 7. **Single asset.** BTC only => the ceiling is PROMISING by construction, and the
+    XS version of this test is DATA-BLOCKED until the hl_forward/ctx OI panel is
+    deep enough (AGENDA v2 F12 Tier-B).
+ 8. **Regime asymmetry between halves.** HALF-1 is the 2021 leverage-mania +
+    2022 deleveraging bear; HALF-2 is post-ETF with a larger spot/ETF base. A sign
+    flip may be structural rather than statistical — which is why (V2) requires
+    sign agreement rather than magnitude agreement.
+ 9. **Executability, if confirmed.** The reversal window would be hours and entry
+    is at a 4h close after a cascade — the worst possible liquidity moment. Per
+    the rsi2 lesson, no fill claim can be certified from history. This is why the
+    consequence of confirmation is capped at "note a Tier-2 design".
+
+--------------------------------------------------------------------------------
+7. KILL-ONLY BATTERY (run only on a gap that reaches MECHANISM-CONFIRMED; can
+   never promote, therefore not counted in the look budget)
+--------------------------------------------------------------------------------
+ (a) SENSITIVITY AGREEMENT: the -3% threshold must agree in sign with -2%.
+     Disagreement = KILL (threshold-fragile).
+ (b) PRICE PLACEBO (matched count): re-split the SAME 427 drop events by a
+     PURE-PRICE quantity over the SAME window — the 2-bar cumulative return
+     p2 = close[t+1]/close[t-1] - 1 — cutting at the quantile that reproduces the
+     FLUSH count (n=177) for the low leg and the INTACT count (n=192) for the high
+     leg. If the placebo gap reproduces >= 70% of the OI gap => KILL type 4: the
+     split carries no incremental POSITIONING information (the CVD campaign's
+     lesson, applied).
+ (c) VOLUME PLACEBO (matched count): identical, splitting on the 2-bar volume
+     z-score instead. Same 70% rule => KILL type 4 (this is dump-on-volume).
+ (d) COST x1.5 (39.0 bps bar) and ENTRY DELAY +1 bar (anchor at the close of bar
+     t+2, i.e. the trade a real bot would get). Both must survive.
+ (e) CRASH-STRIP: drop the 20 events with the largest |fwd_h| across the two cells;
+     if the gap dies => KILL type 3 (event lottery — the verdict that killed
+     jump-response A3 and XS funding-carry).
+ (f) CLUSTER DEDUPE: recompute the gap keeping only the first event of each
+     non-overlapping cluster (>= horizon bars apart). Sign must hold.
+ (g) PHASE BREAKDOWN: alpha_lib.halving_band x alpha_lib.btc_state on the event
+     set. A gap living in exactly one band or one trend-state is at most
+     PHASE-LOCAL FORWARD-ONLY (never validated from backtest; the sample spans
+     ~1.5 halving cycles).
+ (h) MIDDLE MONOTONICITY (descriptive): the MIDDLE bucket should sit BETWEEN
+     FLUSH and INTACT if the mechanism is real. Non-monotonicity is evidence
+     against, never evidence for.
+
+--------------------------------------------------------------------------------
+8. DELIVERABLES + HARD RULES ACKNOWLEDGED
+--------------------------------------------------------------------------------
+ research/flush-reversal-2026-08/{PREREG.txt, flush_study.py, out_run.txt,
+                                  results.csv, FINDINGS.md}
+ (1) this file is frozen before any forward return is computed; (2) the study runs
+ ONCE; (3) no fabricated numbers — missing data is written BLOCKED-DATA /
+ BLOCKED-N; (4) the researcher runs NO git command; (5) writes are confined to
+ research/flush-reversal-2026-08/; (6) FINDINGS.md written via Bash heredoc;
+ (7) kill-type + phase breakdown as specified in §5; (8) every conditional-return
+ claim is scored against the price-only baselines of §4/§7, per the CVD lesson.
+================================================================================

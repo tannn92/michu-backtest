@@ -1,0 +1,69 @@
+== D6a: the BTC-below-SMA200 episodes in 2021+ (the 'empty seat' occurrences) ==
+   26 flat episodes, total 944 days (median length 3d)
+   2021-12-29 -> 2023-01-13   381d  EW-13 composite: sum-pnl +0.010  sharpe +0.08
+   2025-11-04 -> 2026-08-19   289d  EW-13 composite: sum-pnl +0.205  sharpe +1.30
+   2021-05-22 -> 2021-08-09    80d  EW-13 composite: sum-pnl -0.002  sharpe -0.10
+   2023-08-31 -> 2023-10-16    47d  EW-13 composite: sum-pnl -0.045  sharpe -5.90
+   2024-08-27 -> 2024-09-24    29d  EW-13 composite: sum-pnl -0.033  sharpe -6.29
+   2025-03-29 -> 2025-04-22    25d  EW-13 composite: sum-pnl -0.006  sharpe -0.64
+   2024-08-04 -> 2024-08-23    20d  EW-13 composite: sum-pnl -0.036  sharpe -4.11
+   2024-10-01 -> 2024-10-14    14d  EW-13 composite: sum-pnl -0.047  sharpe -12.62
+   2023-08-18 -> 2023-08-29    12d  EW-13 composite: sum-pnl -0.014  sharpe -9.10
+   2021-09-21 -> 2021-10-01    11d  EW-13 composite: sum-pnl -0.026  sharpe -7.43
+   2024-07-05 -> 2024-07-13     9d  EW-13 composite: sum-pnl -0.002  sharpe -0.41
+   2021-12-18 -> 2021-12-21     4d  EW-13 composite: sum-pnl +0.008  sharpe +nan
+   2025-03-10 -> 2025-03-12     3d  EW-13 composite: sum-pnl -0.013  sharpe +nan
+   2025-03-17 -> 2025-03-19     3d  EW-13 composite: sum-pnl -0.010  sharpe +nan
+   2025-03-21 -> 2025-03-23     3d  EW-13 composite: sum-pnl -0.009  sharpe +nan
+   2021-09-11 -> 2021-09-12     2d  EW-13 composite: sum-pnl +0.007  sharpe +nan
+   2021-08-18 -> 2021-08-19     2d  EW-13 composite: sum-pnl +0.002  sharpe +nan
+   2025-10-18 -> 2025-10-19     2d  EW-13 composite: sum-pnl +0.001  sharpe +nan
+   2021-08-13 -> 2021-08-13     1d  EW-13 composite: sum-pnl +0.001  sharpe +nan
+   2025-10-31 -> 2025-10-31     1d  EW-13 composite: sum-pnl +0.006  sharpe +nan
+   2025-10-23 -> 2025-10-23     1d  EW-13 composite: sum-pnl -0.002  sharpe +nan
+   2021-12-14 -> 2021-12-14     1d  EW-13 composite: sum-pnl +0.002  sharpe +nan
+   2025-03-14 -> 2025-03-14     1d  EW-13 composite: sum-pnl -0.016  sharpe +nan
+   2024-09-26 -> 2024-09-26     1d  EW-13 composite: sum-pnl +0.000  sharpe +nan
+   2021-09-14 -> 2021-09-14     1d  EW-13 composite: sum-pnl -0.003  sharpe +nan
+   2021-05-20 -> 2021-05-20     1d  EW-13 composite: sum-pnl -0.031  sharpe +nan
+
+== D6b: EW-13 composite, flat days split by episode length (POST-HOC) ==
+   composite full-window Sharpe +0.56 | flat -0.14 | long +1.18
+   thr= 30d: SUSTAINED flat sharpe +0.51 (n= 797) | BRIEF flat sharpe -4.35 (n= 147)
+   thr= 60d: SUSTAINED flat sharpe +0.67 (n= 750) | BRIEF flat sharpe -4.41 (n= 194)
+   thr= 90d: SUSTAINED flat sharpe +0.73 (n= 670) | BRIEF flat sharpe -3.27 (n= 274)
+   thr=120d: SUSTAINED flat sharpe +0.73 (n= 670) | BRIEF flat sharpe -3.27 (n= 274)
+
+== D6c: per-series, flat split at 60d (DESCRIPTIVE, no screen applied) ==
+id    sustained    brief     long
+S01       -0.23    +0.46    +0.51
+S02       +0.65    -3.37    +0.59
+S03       +0.21    -4.70    +0.95
+S04       +0.50    -0.92    +0.29
+S05       +0.54    +0.80    +1.00
+S06       +0.40    -1.56    +0.52
+S07       +0.67    -2.68    +0.45
+S08       +0.40    -3.18    +0.73
+S09       -0.59    -1.30    +1.01
+S10       +0.35    -2.73    +0.36
+S11       -0.66    -3.94    -0.80
+S12       +0.40    -3.48    +0.58
+S13       +1.57    -2.43    +1.22
+   sustained-flat Sharpe > long-days Sharpe in 5/13 series
+   n days: sustained 750, brief 194, long 1120
+
+== D6e: the market on sustained vs brief flat days (whipsaw check) ==
+   sustained flat : n= 750  mkt mean -0.00212  |mkt| 0.0325  up-day share 0.49  BTC mean -0.00095
+   brief flat     : n= 194  mkt mean +0.00829  |mkt| 0.0322  up-day share 0.57  BTC mean +0.00589
+   long           : n=1120  mkt mean +0.00100  |mkt| 0.0333  up-day share 0.53  BTC mean +0.00134
+
+== D6d: the confound — flat-day share by year (why flat/long is ~a year split) ==
+   2021: n=365 days, flat share 0.29
+   2022: n=365 days, flat share 1.00
+   2023: n=365 days, flat share 0.20
+   2024: n=366 days, flat share 0.20
+   2025: n=365 days, flat share 0.27
+   2026: n=238 days, flat share 0.97
+   => 2022 and 2026 are ~fully flat, 2021/2023/2024/2025 ~mostly long, so the
+      frozen flat-vs-long contrast is largely a BETWEEN-YEAR (regime-era)
+      contrast with an effective sample of ~6 episodes, not 944 independent days.

@@ -1,0 +1,58 @@
+# Multi-model portfolio config (PM, decision #017).
+# Run many models in parallel; backtest each independently + as a portfolio.
+#   hlbot backtest --portfolio configs/portfolio.yaml      (per-model + portfolio results)
+#   hlbot paper     --portfolio configs/portfolio.yaml --live
+#
+# Top-level keys are SHARED DEFAULTS each model inherits; a model may override any of them.
+
+# --- shared defaults (inherited by every model unless overridden) ---
+data:
+  binance:
+    base_url: https://api.binance.com
+    symbols: { BTC: BTCUSDT, ETH: ETHUSDT, SOL: SOLUSDT }
+  hyperliquid:
+    info_url: https://api.hyperliquid.xyz/info
+    ws_url: wss://api.hyperliquid.xyz/ws
+  store: { backend: parquet, path: data_store/ }
+
+risk:
+  max_leverage: 5
+  risk_per_trade_pct: 0.2          # % of THE MODEL'S allocation per trade
+  max_concurrent_positions: 2
+  stop_loss_pct: 1.0
+  take_profit_pct: 2.0
+
+execution:
+  mode: paper
+  limit_good_bars: 1
+  fees: { taker_bps: 4.5, maker_bps: 1.5 }
+  slippage_bps: 2.0
+  funding: { enabled: false }
+
+# --- the models (each = an independent Engine instance) ---
+models:
+  # NOTE: symbols are DISJOINT across models (live-safety: one symbol per model,
+  # so per-model ledgers don't net at the exchange). Portfolio Guardian still
+  # aggregates across all models.
+  - id: candle-btc                   # validated candidate, BTC leg
+    strategy: candlestick_reversal
+    timeframe: 15m
+    universe: [BTC]
+    params: { rr: 3.0, maker_entry: true }
+    allocation_usd: 5000             # this model's own equity slice (drawdown base)
+
+  - id: candle-eth                   # same edge, ETH leg (separate model)
+    strategy: candlestick_reversal
+    timeframe: 15m
+    universe: [ETH]
+    params: { rr: 3.0, maker_entry: true }
+    allocation_usd: 5000
+
+# --- portfolio-level Guardian (owner directive 2026-07-02: the $200 cap is REMOVED) ---
+# Each model's inner Guardian caps drawdown at 100% of its allocation; the portfolio
+# Guardian caps drawdown at 100% of the TOTAL allocation (no book-wide blow-up).
+# guardian_budget_usd below is a legacy fallback only (not a fixed dollar cap).
+portfolio:
+  guardian_budget_usd: 10000
+  mark_to_market: true
+  on_breach: cancel_close_halt       # breach -> halt + close EVERY model

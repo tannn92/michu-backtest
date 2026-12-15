@@ -1,0 +1,122 @@
+# vn-foreign-index-add-2026-09 · mode=test · 2026-09-05T06:30:20Z
+# foreign_index_events.csv sha256 = d6eebcde90a0ea3425c21f39b8340a0fdfed3022e464c186c704dd84c494aed6
+# PREREG.md sha256 = 2ba3b0c0db49d30029ec1949cc91d449082c7ee428fbff6687865667464a0b68
+[dose] n có dose1 = 70 (bar 24) · n có dose0 = 86 · AUM VNM cuối = 522,239,240 USD
+# panel: 1608 mã · 4351 phiên · 2009-01-02..2026-08-28
+[GATE] ADD PIT FTSE_VIETNAM: 56 (bar ≥ 30) OK
+[GATE] ADD PIT MV_VIETNAM: 61 (bar ≥ 30) OK
+[GATE] bar cuối panel = 2026-08-28 (bar ≥ 2026-08-28) OK
+[GATE] cụm look chính = 35 (bar ≥ 15) OK
+[events] n_rows=751 ok=708 no_control=43
+[events] drops: {'n_raw': 1136, 'forecast': 559, 'v30_excluded': 16, 'no_symbol': 4, 'future_or_bad': 24, 'dedup_primary': 9}
+[events] theo nhóm: PRIM=168, ALLSHARE=136, MSCI=88, FORECAST=148, DOMESTIC=168
+[window L1a  ] usable=706/708 truncated_min_obs=2
+[window L1b  ] usable=708/708 truncated_min_obs=0
+[window ann  ] usable=706/708 truncated_min_obs=2
+[window delay] usable=705/708 truncated_min_obs=3
+[window eff  ] usable=686/708 truncated_min_obs=22
+[window post ] usable=680/708 truncated_min_obs=28
+[window pre  ] usable=708/708 truncated_min_obs=0
+[flag L1a] OUT_OF_PANEL: 2
+[flag L1a] settlement_forced: 9
+[control] sector_relaxed=77/708
+[control] ngày cả 3 control không có return (coi = 0): 0
+[POWER] look chính: n_ADD=99 n_clusters=33 (bar clusters ≥ 15, n_ADD ≥ 40)
+[placebo] P2 cluster-shift B=200 …
+   P2 50/200 (13s)
+   P2 100/200 (25s)
+   P2 150/200 (38s)
+   P2 200/200 (50s)
+   P1 50/200 (62s)
+   P1 100/200 (74s)
+   P1 150/200 (87s)
+   P1 200/200 (99s)
+
+================ BẢNG LOOK (BHAR ròng phí, de-clustered) ================
+                 look  n_events  n_clusters    mean  median  mean_other_bench  t_null_P2   p_P2  book_ann_abn  book_pct_inv
+    P_L1a_ADD_FTSE+MV        99          33 -0.0130  0.0017           -0.0118    -1.1901 0.1050       -0.0404        0.1067
+     S1_ADD_FTSE_only        49          28 -0.0035  0.0024           -0.0059    -0.0836 0.4850       -0.0168        0.1009
+       S2_ADD_MV_only        55          25 -0.0148 -0.0050           -0.0133    -1.3384 0.0950       -0.0387        0.0468
+      S3_ADD_ALLSHARE        79          31  0.0065 -0.0067            0.0075     0.7914 0.2200        0.0171        0.1083
+S3b_ADD_ALLSHARE_only        66          29  0.0162 -0.0002            0.0142     1.7081 0.0450        0.0444        0.1016
+ S4_ADD_MSCI_FRONTIER        63          20  0.0127  0.0121            0.0070     0.9482 0.1600        0.0312        0.1238
+  S5_DROP_FTSE+MV_run        69          28 -0.0307 -0.0254           -0.0260    -2.6358 0.0000       -0.0853        0.0892
+         S6_Wpost_ADD        99          33 -0.0162 -0.0185           -0.0415    -1.3956 0.0800       -0.0676        0.2578
+    S7_forecast_entry       146          40 -0.0091 -0.0126            0.0046    -1.0199 0.1300       -0.0570        0.2658
+   S8_pooled_domestic       189          44 -0.0025  0.0066           -0.0051    -0.0406 0.4850        0.0141        0.1465
+           S9_dose_T1        17           9 -0.0037 -0.0050           -0.0193    -0.0638 0.5100       -0.0056        0.0407
+           S9_dose_T2        17          10 -0.0012  0.0062            0.0057     0.0100 0.5150       -0.0026        0.0343
+           S9_dose_T3        16          13 -0.0053 -0.0057           -0.0022    -0.1889 0.4200       -0.0124        0.0321
+            D1_cost15        99          33 -0.0150 -0.0003           -0.0138    -1.1901 0.1050       -0.0475        0.1067
+          D2_L1b_noT2        99          33 -0.0130  0.0017           -0.0118    -1.1903 0.1050       -0.0404        0.1067
+            D3_delay1        99          33 -0.0133 -0.0039           -0.0130    -1.3318 0.0950       -0.0335        0.0938
+        D4_B1_vnindex        99          33 -0.0118 -0.0004           -0.0130    -1.0818 0.1100       -0.0528        0.1067
+          D5_Wpre_ADD        99          33  0.0184  0.0258            0.0626     1.2480 0.0750        0.0362        0.2924
+          D6_Wann_ADD        99          33  0.0156  0.0136            0.0184     3.9471 0.0000        0.0877        0.0600
+          D7_Weff_ADD        99          33 -0.0192 -0.0129           -0.0190    -2.8866 0.0000       -0.0631        0.0389
+        D8_Wpost_DROP        69          28 -0.0354 -0.0305           -0.0516    -1.7347 0.0500       -0.1050        0.2188
+
+================ BATTERY G2 (look chính P_L1a_ADD_FTSE+MV) ================
+(1) mean=-1.2985% median=+0.1678% n=99 cl=33 pos_frac=0.475
+    null P2 mean=-0.3276% sd=0.8159% t=-1.19
+(c/e) half H1 (<2021-07)       n= 34 cl= 15 mean=-1.8013%
+(c/e) half H2 (>=2021-07)      n= 65 cl= 18 mean=-0.8795%
+(c/e) idx FTSE_VIETNAM         n= 44 cl= 25 mean=-0.5506%
+(c/e) idx MV_VIETNAM           n= 50 cl= 23 mean=-1.4909%
+(c/e) idx FTSE+MV (cả hai)     n=  5 cl=  4 mean=+0.7742%
+(c/e) date_quality verified    n= 63 cl= 22 mean=+0.3556%
+(c) theo năm: 2016:+1.28% 2017:-1.95% 2018:-5.63% 2019:-0.91% 2020:-9.52% 2021:+2.02% 2022:+3.31% 2023:-3.40% 2024:-1.97% 2025:+0.64% 2026:-4.56%
+(dose) dose1 T1     n= 17 mean=-0.3712%
+(dose) dose1 T2     n= 17 mean=-0.1239%
+(dose) dose1 T3     n= 16 mean=-0.5292%
+(dose) dose0 T1     n= 19 mean=-2.8074%
+(dose) dose0 T2     n= 18 mean=+0.4000%
+(dose) dose0 T3     n= 18 mean=-0.9991%
+(d) crash-strip top-3: real=-1.8038% null-strip=-0.8972% sd=0.7687% z=-1.18 [7g]
+(f) jackknife cụm: min=-1.5735% max=-0.9993% (n=33) đảo dấu? KHÔNG
+(g) PRICE-BASELINE (mom126 cao nhất cùng ngày): mean=+0.7212% n=108 → tỷ số/thật = không chấm được (gap ≤ 0)  [bar kill-type 4 ở ≥ 70%]
+(h) volratio(rebalance_session): median=1.829 (n=99) null=1.032 sd=0.098 z=+8.13 [bar ≥ 1.3]
+    volratio half H1 (<2021-07)       n= 34 median=2.039
+    volratio half H2 (>=2021-07)      n= 65 median=1.754
+    volratio idx FTSE_VIETNAM         n= 44 median=1.555
+    volratio idx MV_VIETNAM           n= 50 median=1.837
+    volratio idx FTSE+MV (cả hai)     n=  5 median=3.151
+    volratio(hiệu lực E)      n= 99 median=1.167
+    volratio ALLSHARE                 n= 79 median=1.005
+    volratio MSCI                     n= 63 median=0.964
+    volratio FORECAST                 n=148 median=1.407
+    volratio DOMESTIC                 n= 90 median=1.681
+(j) BRACKET FILL 7i (cùng cặp phiên vào/ra của L1a):
+    close      mean=-1.2985% n=99
+    open       mean=-0.4127% n=99
+    adverse    mean=-4.3081% n=99
+    favorable  mean=+2.5273% n=99
+    phiên bracket suy biến (H=L, phiên lấp): 9/706
+(h-foreign) ADD n=95: median(net_val W_eff / ADV60) = +0.678 · median z vs nền ±250 phiên = +2.37
+(h-foreign) DROP n=62: median(net_val W_eff / ADV60) = -1.952 · median z vs nền ±250 phiên = -1.92
+(h-foreign) event có dữ liệu khối ngoại: 157 (store bắt đầu ~2016-11)
+
+(§13a SỔ TIỀN) span 2016-03-08..2026-06-19 %có-vị-thế=10.7% n_ngày=2549
+   abnormal: -4.04%/yr Sharpe -0.38 maxDD -49.59%
+   raw (tiền thật): -4.01%/yr Sharpe -0.30
+   NULL book P2 (zero-line 7g): -1.22%/yr sd 2.60% → z=-1.09
+   TURNOVER (luật 7k): sổ 9.8 lệnh/yr · null 8.5 lệnh/yr
+   bps/lệnh: -130 bps ròng phí 40 bps
+(§13b XOAY VÒNG vs chỉ số B1): -5.28%/yr · bps/lệnh -118
+(§13c SỔ LỊCH 7l — mua CẢ pool thanh khoản trong đúng cửa sổ đó): mean/lệnh=+0.8834% n_cửa_sổ=110 ann=+1.56%/yr %có-vị-thế=11.5%
+   VN-Index mua-và-giữ cùng kỳ: +12.07%/yr
+(i) DSR n_trials=6 (7j độc lập): SR_hat=-0.0238 sr0=0.0367 PSR0=0.114 **DSR=0.001** (bar 0.95)
+    DSR n_trials=10 (naive): DSR=0.000
+
+================ PASS-BAR §10 (chấm cơ học) ================
+  ❌ 1_sign_t               mean=-1.2985%, t_null=-1.19
+  ❌ 2_economic             -130 bps/lệnh; sổ -4.04%/yr
+  ✅ 3_halves               H1=-1.8013% H2=-0.8795% → cùng dấu
+  ❌ 4_mechanism_placebo    chính=-1.2985% vs All-Share-only=+1.6196%
+  ❌ 5_dose                 T1..T3 = -0.37%/-0.12%/-0.53%, n=50
+  ❌ 6_crash_strip          real=-1.8038% vs null-strip -0.8972%, z=-1.18
+  ❌ 7_dsr                  DSR(n=6)=0.001; DSR(n=10)=0.000; PSR0=0.114
+  ✅ 8_volume               volratio(sR)=1.829, z=+8.13
+  → 2/8 · POWER=OK · VERDICT (cơ học) = KILL
+
+[done] 100s

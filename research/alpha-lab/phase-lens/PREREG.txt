@@ -1,0 +1,52 @@
+PRE-REGISTRATION — PHASE-LENS: soi lại corpse alpha-factory theo chu kỳ halving BTC
+Frozen 2026-08-29 TRƯỚC khi tính bất kỳ số phase-conditional nào. Nguồn gốc: feedback
+user — "model có thể rất tốt trong 1 phase (up/down/sideway theo chu kỳ halving ~4 năm)
+và kém ở phase khác; phán chết trên toàn thời gian dễ bias."
+
+BẢN CHẤT: diagnostic / hypothesis-generation, KHÔNG phải validation. Panel 2019-09→2026-08
+chỉ phủ ~1.3 chu kỳ (halving 2020-05-11, 2024-04-19): mỗi band phase xuất hiện 1-2 lần.
+Phase-conditioning nhân số look lên >1000 → KHÔNG phát hiện nào từ exercise này được phép
+mang verdict cao hơn PHASE-LOCAL (FORWARD-ONLY). Không đổi config, không revive corpse
+bằng backtest.
+
+HARNESS: canonical alpha_lib (PIT top-50 ADV30 shift-1, tercile L/S gross 1.0, 6.5bps).
+Pnl tính full-sample theo declared direction; sanity anchor: TRAIN/TEST Sharpe canonical
+in cạnh số legacy trong results (cùng dấu/cùng cỡ là đạt — ngữ nghĩa khác nhẹ đã biết).
+
+PHASE SCHEMES (đóng băng, từ alpha_lib):
+1. halving_band: H00-06 / H06-18 / H18-24 / H24-36 / H36-48 (tháng 30.4375d), tách theo
+   cycle @2020 / @2024. Động cơ: R2 halving-prior (6-18 tốt, 18-24 âm 3/3 chu kỳ, n=3).
+2. btc_state: up / down / side theo SMA200 BTCUSDT ± 5% (band 0.05 cố định từ đầu).
+
+SUSPECTS (đóng băng — luật cơ học |TRAIN| hoặc |TEST| >= 0.7 từ results.csv đã commit;
+loại kill-type-2-only và kill-type-4 vì regime gate không cứu được costs/redundancy
+(graveyard-regime-review); loại funding-dynamics (loader riêng + kills type-2); B3 = dup
+A1_upfrac20; A2_volofvol type-4 → thay bằng REF_lowvol20; B1_mom30 type-4 → REF_mom7):
+- volume-liquidity: A2_amihud, A3_turnover_trend, A4_divergence, A6_hivol_reversal
+- higher-moments: A3_ivol20
+- ohlc-geometry: A1_clv10, A1_clv10_wk(hold7), A6_nearhigh, A6_nearhigh_wk(hold7),
+  A3_quiet, A5_gap10
+- beta-structure: A1n_BAB_neutral, A2_beta_migration, A3_corr_btc60, A4_corr_instability,
+  A5_idio_share
+- vol-dynamics: A1_volratio_5_60, A5_volmrd, A6_avolcorr
+- sign-patterns: A1_upfrac20, A2_streak, A3_sign_entropy30, A4_upfrac_cond
+- jump-response: A1_jump_freq_30, A2_post_jump_drift, A3_post_crash_bounce,
+  A4_jump_asym_60, A6_jump_cluster_90
+- interactions: B2_rev5rev, B4_crashbounce, I1_mom30_in_lowvol20, I2_mom30_in_hivolz
+- reference factors: REF_mom7 (pct_change 7), REF_lowvol20 (−ts_std(ret,20))
+Công thức lấy đúng theo PREREG/harness gốc của từng family. Tổng 33 signal + 2 ref.
+
+OUTPUT: results_phase.csv — mỗi dòng = signal × scheme × bucket(×cycle/episode):
+n, sharpe, ann; kèm full-sample TRAIN/TEST canonical.
+
+VERDICT RULE (đóng băng): tag PHASE-LOCAL-CANDIDATE (FORWARD-ONLY) khi và chỉ khi tồn tại
+band/state thỏa đủ 4 điều:
+(a) pooled net Sharpe trong band >= +1.0 (declared hoặc mirror direction — mirror tính là
+    look riêng);
+(b) CÙNG DẤU ở mọi occurrence >= 60 ngày của band đó (halving band: cả 2 cycle;
+    btc_state: mọi episode liên tục >= 60 ngày);
+(c) tổng ngày trong band >= 200;
+(d) off-band pooled Sharpe >= −0.5 (chờ ngoài phase không được quá đắt).
+Mỗi candidate: ghi trigger forward (band kế tiếp bắt đầu khi nào / state nào) + tiêu chí
+promote sẽ viết lúc adjudication. Mọi thứ khác giữ nguyên KILL — và FINDINGS ghi rõ những
+corpse có phase-story ĐẸP nhưng rớt rule (để tránh tự lừa bằng chuyện kể).

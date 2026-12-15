@@ -1,0 +1,96 @@
+GRAVEYARD REGIME REVIEW — memo (fork, 2026-08-26)
+Question: were our ~22 kills regime-blind? Does the owner's halving-cycle intuition
+resurrect anything? Evidence read: all opus5-sweep FINDINGS (5), strategy-fable
+FINDINGS+REGIME-DIAGNOSIS+QA-reconcile, wyckoff logs, priceaction REPORT, calendar/
+post-etf/fng/internals/onchain/rsi2/coinbase docs. One new computation: 3-cycle halving
+check on Yahoo BTC 2014-09→2026-08 (adds the complete 2016 cycle the original kill
+lacked). Script: halving_3cycle_check.py, output: out_halving_3cycle.txt. EXPLORATORY.
+
+MULTIPLICITY BUDGET (stated first): ~22 dead strategies x >=4 plausible regime gates
+(cycle-phase, trend-state, vol, dispersion) ~= 90 implicit looks. Any regime-conditioned
+resurrection claim must clear a ~90-look bar: prereg + mechanism + sign-consistency
+across ALL regime instances + forward validation. Nothing below is exempted from this.
+
+== (a) KILLS THAT ARE SAFE (no regime gate can help) ==
+1. Zero-info-gross class — mechanical PA x11 (Brooks/Volman/Wyckoff intraday), RSI
+   divergence (7/8 cells gross PF<1), pairs cointegration, ETH/BTC RV, BTC->alt lead-lag
+   (placebo>signal), XS reversal, XS low-vol. Entry carries no information at ZERO fees;
+   conditioning a zero on a regime yields zero. (Theoretical caveat: pooled-zero could
+   hide +info in phase A / -info in phase B; but the PA selectivity test and the lead-lag
+   per-year tables looked and found nothing. Accept.)
+2. Fill-mechanics class — rsi2-maker, range-edge fade, breakout-retest, cascade deep
+   bids, h21 US-close drift, MR taker. Killed by adverse selection / cost >> per-trade
+   gross. A regime gate changes WHEN you trade, not HOW you fill; per-trade gross stays
+   below cost in every phase measured (bear-window rsi2 was +, but fills were the kill).
+   The unlock is L2 evidence (collector lane), not regimes.
+3. Tail class — listing-drift short (60x squeeze), XS funding-carry (squeeze tail +
+   universe-curation). A regime gate does not bound a +500%/day print. Cohort/per-year
+   tables in both campaigns were ALREADY regime-aware.
+4. Redundant class — F&G momentum (corr 0.56 to trailing return; OOS lagged hold),
+   monthly/DOW seasonality (failed OOS + turnover). Safe.
+5. Self-gating class — funding-panic contrarian (the TRIGGER died: 10 OOS events vs 149
+   IS; it resurrects itself if deep-negative funding returns — keep as a costless
+   standing monitor, not a campaign), x-venue funding carry (decayed to ~0-3%/yr,
+   monitor exists with re-activation threshold).
+
+== (b) GENUINE RESURRECTION CANDIDATES (ranked) ==
+R1. MN XS-momentum + DISPERSION gate — the textbook regime-dependent kill, and the
+   project ALREADY diagnosed it correctly (REGIME-DIAGNOSIS: episodic premium, SR ~+
+   in high-dispersion / ~- in low-dispersion; dispersion gate 2026 -1.79->-0.80, OOS
+   1.27->1.62; QA-corrected honest size ~0.4-0.7). PIT gate = dispersion pctile (DAILY
+   observable, hundreds of effective obs — far better resolved than cycle phase).
+   Action: the weekly monitor already runs; promotion path = paper through one full
+   high-dispersion window. The residual-momentum fork (running) may add a second,
+   complementary fix. NO new backtest needed.
+R2. Halving cycle-phase as a RISK PRIOR on the franchise — the owner's intuition,
+   strengthened by the new 3-cycle check:
+   - Phase profile sign-consistent 3/3 cycles: 6-18mo post-halving best phase in each
+     (2016 +177/+554%, 2020 +270/+18%, 2024 +24/+26%); 18-24mo negative in ALL three
+     (-59/-57/-31%). The old kill's "2024 may be breaking the pattern" is falsified
+     directionally (amplitude decays, ordering holds).
+   - Calendar rule beats SMA200 overlay per-cycle on Sharpe in 3/3 (2.15/1.38/0.82 vs
+     1.58/1.01/0.34) and posn overlap is only 61% — "subsumed by trend" was overstated.
+   - HARD CAP: n=3. Sign test p~0.125/phase. Not deployable as a standalone bet, ever,
+     on this n. The honest form = pre-registered CONDITIONAL SIZING PRIOR on the
+     franchise (e.g., full f in months 6-18 post-halving, half f in 18-24), judged as
+     DD-reduction like vol-targeting, promoted only on forward performance.
+   - Practical timing: we are month ~28 of the 2024 cycle (24-48mo phase, historically
+     mildly +). The next real test of the crash-phase rule is 2028-29. State that
+     plainly: this campaign is cheap but its payoff is mostly a sizing prior for later.
+R3 (flat-phase complement, not a regime gate): Wyckoff daily Spring/SOS remains PARKED-
+   INCONCLUSIVE (not killed) and is the only studied thing that fires in accumulation —
+   i.e., when the franchise is FLAT. New accounting: overlay is flat 42% of days; BTC
+   does +15.8%/yr at 65% vol during those days — we earn 0 there by design. If the owner
+   wants the flat-phase filled, the unblock is the pristine-coin DATA task, not regimes.
+
+== (c) CYCLE-vs-OVERFITTING CONFOUND ==
+Real and acknowledged: the standard TRAIN 2021-23 / TEST 2024+ split nearly coincides
+with halving phases, so "died OOS" and "phase-dependent" are observationally equivalent
+at n=2 cycles. Where it matters: market-internals (its own verdict admits the IS/OOS
+sign-flip is regime-luck — the poster child), funding-carry TRAIN-only price leg, VN
+low-vol flip. Where it does NOT rescue anything: the decisive kills in those campaigns
+were structural (tail, universe-curation, benchmark contamination), which no phase gate
+fixes. Distinguishing evidence = more cycles: the 2014+ fetch used here adds one (BTC
+only); pre-2014 data would add a fourth but quality degrades. Prefer regime variables
+with daily resolution (trend-state/vol/dispersion) over cycle phase: same intuition,
+100x the effective observations.
+
+== (d) PROCESS FINDINGS ==
++ Recent campaigns are regime-aware by default (per-year tables, cohort splits,
+  leave-one-year-out) — the owner's worry applies more to the OLD kills, and those are
+  dominated by the zero-info/fill classes where regimes cannot help.
++ Gap 1: kills never state their TYPE. Adopt the 5-class taxonomy (zero-info / cost-
+  killed / regime-dependent / tail-killed / redundant) as a mandatory FINDINGS field —
+  it makes resurrection logic mechanical instead of vibes.
++ Gap 2: single-split convention doubles as a cycle split. Cheap fix: every future
+  campaign reports per-year rows (most already do) + a months-since-halving row.
++ Gap 3: portfolio lens — research keeps hunting trend-adjacent edges for the 58% of
+  days the franchise is long; the empty seat is the flat 42%. Rank future hypotheses by
+  "does it pay when the franchise is flat?"
+
+== RECOMMENDATION (at most 1-2 campaigns) ==
+1. Zero-cost: keep the dispersion monitor (already live) + funding-panic trigger watch;
+   act on R1 only via forward paper in the next high-dispersion window.
+2. One small pre-registered campaign IF the owner wants it: R2 cycle-phase sizing prior
+   on the franchise (prereg the phase boundaries from lore as-is, judge as DD-reduction,
+   forward-promote only). Skip everything else — no other corpse clears the ~90-look bar.

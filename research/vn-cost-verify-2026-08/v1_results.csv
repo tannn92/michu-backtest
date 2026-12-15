@@ -1,0 +1,13 @@
+look,roll,cost_case,fixed_vnd_rt,avg_cost_bps_rt,n_days,n_exposure,net_bps_exposure_day,t_exposure,net_bps_calendar_day,sharpe,ann_pct,maxdd_pct,sharpe_h1,sharpe_h2,sharpe_x2,P1,P2,P3,P5
+L1,EXCL-ROLL(primary),BEST,7950,2.412,2098,1146,5.983,3.91,3.268,1.351,8.38,-6.24,1.376,1.332,0.808,True,True,True,False
+L1,EXCL-ROLL(primary),MEDIAN,11950,2.77,2098,1146,5.626,3.676,3.073,1.271,7.85,-6.59,1.289,1.259,0.647,True,True,False,False
+L1,EXCL-ROLL(primary),WORST,29800,4.368,2098,1146,4.029,2.633,2.201,0.912,5.51,-8.12,0.898,0.934,-0.076,False,True,False,True
+L1,EXCL-ROLL(primary),WORST+TICK,49800,6.159,2098,1146,2.24,1.464,1.223,0.507,2.94,-11.4,0.458,0.569,-0.886,False,True,False,True
+L2,EXCL-ROLL(primary),MEDIAN,11950,2.77,2098,925,-4.495,-1.948,-1.982,-0.674,-5.13,-41.82,,,,,,,
+L3,EXCL-ROLL(primary),MEDIAN,11950,2.77,2098,2098,2.742,,2.742,0.718,6.66,-25.12,,,,,,,
+L1,ALL-DAYS(sensitivity),BEST,7950,2.412,2205,1201,4.659,2.66,2.537,0.898,6.33,-11.63,0.886,0.936,0.434,False,True,False,True
+L1,ALL-DAYS(sensitivity),MEDIAN,11950,2.77,2205,1201,4.301,2.456,2.343,0.83,5.81,-11.83,0.816,0.868,0.296,False,True,False,True
+L1,ALL-DAYS(sensitivity),WORST,29800,4.367,2205,1201,2.707,1.546,1.475,0.523,3.52,-13.01,0.5,0.566,-0.319,False,True,False,True
+L1,ALL-DAYS(sensitivity),WORST+TICK,49800,6.158,2205,1201,0.921,0.526,0.502,0.178,1.01,-18.49,0.145,0.226,-1.008,False,True,False,True
+L2,ALL-DAYS(sensitivity),MEDIAN,11950,2.77,2205,977,-3.177,-1.338,-1.408,-0.452,-3.78,-36.04,,,,,,,
+L3,ALL-DAYS(sensitivity),MEDIAN,11950,2.77,2205,2205,1.417,,1.417,0.336,3.05,-26.68,,,,,,,

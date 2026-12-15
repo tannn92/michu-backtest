@@ -1,0 +1,38 @@
+==============================================================================
+D0. Panels
+  Binance panel: 678 syms x 2545 days (2019-09-08 -> 2026-08-26)
+  HL panel:      175 coins x 1282 days (2023-02-26 -> 2026-08-30)
+==============================================================================
+D1. HL top-30 ADV -> rank ADV Binance nao? (TIER vs CLIENTELE)
+  [HL-full 2023-05+] n_member_days=34523  no-Binance-rank=642 (1.9%)
+      rank Binance: p25=8 median=19 p75=35 p95=68
+      buckets: <=30=69.3%  31-50=19.1%  51-150=11.5%  >150=0.1%
+  [2024+] n_member_days=29070  no-Binance-rank=627 (2.2%)
+      rank Binance: p25=8 median=19 p75=34 p95=66
+      buckets: <=30=70.3%  31-50=19.0%  51-150=10.7%  >150=0.0%
+  [2025+] n_member_days=18090  no-Binance-rank=318 (1.8%)
+      rank Binance: p25=8 median=18 p75=33 p95=73
+      buckets: <=30=71.8%  31-50=17.4%  51-150=10.7%  >150=0.0%
+==============================================================================
+D2. Tier Binance: members/day + turnover cua thanh vien
+  top30      TRAIN: members/day mean=30.0 min=30  days=1095
+  top30      TEST: members/day mean=30.0 min=30  days=969
+  top30      ADV30 (USDT, 2024+): p10=144,977,921 median=332,253,528 p90=2,424,830,319
+  top50      TRAIN: members/day mean=50.0 min=50  days=1095
+  top50      TEST: members/day mean=50.0 min=50  days=969
+  top50      ADV30 (USDT, 2024+): p10=87,305,590 median=199,876,451 p90=1,020,274,549
+  mid31_150  TRAIN: members/day mean=97.0 min=40  days=1095
+  mid31_150  TEST: members/day mean=120.0 min=120  days=969
+  mid31_150  ADV30 (USDT, 2024+): p10=18,516,694 median=41,929,933 p90=125,034,483
+==============================================================================
+D3. no_spot x tier
+  spot exchangeInfo: FETCHED (3645 symbols) -> cache
+  exchangeInfo: 678 perp -> no_spot=209 (30.8%)
+  spot_first.json: no_spot=228  | agreement |A^B|/|AuB| = 209/228 = 91.7%
+  chi exchangeInfo coi la no_spot (spot delisted?): n=0 []
+  chi spot_first coi la no_spot (spot listed sau?): n=19 ['FLUXUSDT', 'FOGOUSDT', 'FORMUSDT', 'FORTHUSDT', 'FRAXUSDT', 'FRONTUSDT', 'FTMUSDT', 'FTTUSDT', 'FUNUSDT', 'KSMUSDT', 'LAUSDT', 'LAYERUSDT']
+  top30     : member-days no_spot = 5596/61920 (9.0%) | coin duy nhat tung la member = 307 (no_spot 65)
+  top50     : member-days no_spot = 8952/103200 (8.7%) | coin duy nhat tung la member = 424 (no_spot 95)
+  mid31_150 : member-days no_spot = 23482/222492 (10.6%) | coin duy nhat tung la member = 612 (no_spot 171)
+==============================================================================
+DONE descriptive.

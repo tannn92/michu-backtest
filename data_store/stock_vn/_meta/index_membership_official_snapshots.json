@@ -1,0 +1,125 @@
+{
+ "snapshots": [
+  {
+   "index": "VN30",
+   "period": "2022-01",
+   "effective_date": "2022-02-07",
+   "announce_date": "2022-01-17",
+   "symbols": "ACB BID BVH CTG FPT GAS GVR HDB HPG KDH MBB MSN MWG NVL PDR PLX PNJ POW SAB SSI STB TCB TPB VCB VHM VIC VJC VNM VPB VRE",
+   "reserve": "VIB SSB OCB MSB EIB",
+   "source_url": "http://static2.vietstock.vn/vietstock/2022/1/17/20220117_20220117%20CBTT%20-%20Danh%20sach%20thanh%20phan%20HOSE-Index%20thang%201%202022.pdf",
+   "kind": "review"
+  },
+  {
+   "index": "VN30",
+   "period": "2022-07",
+   "effective_date": "2022-08-01",
+   "announce_date": "2022-07-18",
+   "symbols": "ACB BID BVH CTG FPT GAS GVR HDB HPG KDH MBB MSN MWG NVL PDR PLX POW SAB SSI STB TCB TPB VCB VHM VIB VIC VJC VNM VPB VRE",
+   "reserve": "SSB SHB EIB MSB OCB",
+   "source_url": "https://cmsv5.fiingroup.vn/medialib/Crawler/2022/2022-07/2022-07-18/40453_dex-thang-7.2022.pdf",
+   "kind": "review"
+  },
+  {
+   "index": "VN30",
+   "period": "2024-01",
+   "effective_date": "2024-02-05",
+   "announce_date": "2024-01-15",
+   "symbols": "ACB BCM BID BVH CTG FPT GAS GVR HDB HPG MBB MSN MWG PLX POW SAB SHB SSB SSI STB TCB TPB VCB VHM VIB VIC VJC VNM VPB VRE",
+   "reserve": "EIB LPB DGC MSB PNJ",
+   "source_url": "https://static2.vietstock.vn/vietstock/2024/1/15/20240115_20240115_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2024_1.pdf",
+   "kind": "review"
+  },
+  {
+   "index": "VN30",
+   "period": "2025-04",
+   "effective_date": "2025-05-05",
+   "announce_date": "2025-04-16",
+   "symbols": "ACB BCM BID BVH CTG FPT GAS GVR HDB HPG LPB MBB MSN MWG PLX SAB SHB SSB SSI STB TCB TPB VCB VHM VIB VIC VJC VNM VPB VRE",
+   "reserve": "DGC EIB PNJ KDH MSB",
+   "source_url": "https://staticfile.hsx.vn/Uploads/News/88b97ff751554244b186d5c0323a49fe/20250416_20250416%20CBTT%20Cap%20nhat%20thong%20tin%20BCS%20HOSE-Index%20thang%2004.2025.pdf",
+   "kind": "monthly_update"
+  },
+  {
+   "index": "VN30",
+   "period": "2025-10",
+   "effective_date": "2025-11-03",
+   "announce_date": "2025-10-15",
+   "symbols": "ACB BCM BID CTG DGC FPT GAS GVR HDB HPG LPB MBB MSN MWG PLX SAB SHB SSB SSI STB TCB TPB VCB VHM VIB VIC VJC VNM VPB VRE",
+   "reserve": "EIB KDH REE PNJ MSB",
+   "source_url": "https://static2.vietstock.vn/vietstock/2025/10/15/final_20251015_cbtt_cap_nhat_thong_tin_bcs_hose_index_thang_10_2025.pdf",
+   "kind": "quarterly_update"
+  },
+  {
+   "index": "VN30",
+   "period": "2026-01",
+   "effective_date": "2026-02-02",
+   "announce_date": "2026-01-21",
+   "symbols": "ACB BID CTG DGC FPT GAS GVR HDB HPG LPB MBB MSN MWG PLX SAB SHB SSB SSI STB TCB TPB VCB VHM VIB VIC VJC VNM VPB VPL VRE",
+   "reserve": "BSR EIB GEE MSB REE",
+   "source_url": "https://static2.vietstock.vn/vietstock/2026/1/21/21012026_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2026.pdf",
+   "kind": "review"
+  },
+  {
+   "index": "VN30",
+   "period": "2026-04",
+   "effective_date": "2026-05-04",
+   "announce_date": "2026-04-15",
+   "symbols": "ACB BID CTG DGC FPT GAS GVR HDB HPG LPB MBB MSN MWG PLX SAB SHB SSB SSI STB TCB TPB VCB VHM VIB VIC VJC VNM VPB VPL VRE",
+   "reserve": "BSR EIB GEE MSB REE",
+   "source_url": "https://static2.vietstock.vn/vietstock/2026/4/15/15042026_cbtt___cap_nhat_thong_tin_hose_index_thang_4_2026.pdf",
+   "kind": "quarterly_update"
+  },
+  {
+   "index": "VN30",
+   "period": "2026-09-03",
+   "effective_date": "2026-08-03",
+   "announce_date": null,
+   "symbols": "ACB BID BSR CTG FPT GAS GVR HDB HPG LPB MBB MCH MSN MWG SAB SHB SSB SSI STB TCB TCX VCB VHM VIB VIC VJC VNM VPB VPL VRE",
+   "reserve": null,
+   "source_url": "vnstock Listing(source='VCI').symbols_by_group('VN30') 2026-09-03",
+   "kind": "current"
+  },
+  {
+   "index": "VNDIAMOND",
+   "period": "2023-10",
+   "effective_date": "2023-11-06",
+   "announce_date": "2023-10-16",
+   "symbols": "ACB CTG FPT GMD HDB KDH MBB MSB MWG NLG OCB PNJ REE TCB TPB VIB VPB VRE",
+   "reserve": null,
+   "source_url": "https://static2.vietstock.vn/vietstock/2023/10/16/20231016_20231016_cbtt_danh_muc_thanh_phan_chi_so_vndiamond_ky_thang_10_2023.pdf;https://www.bsc.com.vn/tin-tuc/tin-chi-tiet/1077093-hose-cap-nhat-danh-muc-co-phieu-thanh-phan-cua-chi-so-vn-diamond-thang-10-2023-da-cong-bo-ngay-16-10-2023",
+   "kind": "review",
+   "notes": "HOSE first notice 2023-10-16 (PDF, 17 names) was CORRECTED 2023-10-17 adding VRE (18 names) - see thitruongtaichinhtiente 'HOSE lai bat ngo them VRE' + BSC mirror 1077093"
+  },
+  {
+   "index": "VNDIAMOND",
+   "period": "2025-01",
+   "effective_date": "2025-02-03",
+   "announce_date": "2025-01-20",
+   "symbols": "ACB BMP CTG FPT GMD HDB KDH MBB MSB MWG NLG OCB PNJ REE TCB TPB VIB VPB VRE",
+   "reserve": null,
+   "source_url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_diamond.pdf",
+   "kind": "quarterly_update"
+  },
+  {
+   "index": "VN30",
+   "period": "2015-01",
+   "effective_date": "2015-01-26",
+   "announce_date": "2015-01-20",
+   "symbols": "FLC VIC SSI HAG PVD KBC MSN KDC FPT ITA VNM HPG OGC HVG PVT REE CII DPM HCM MBB GMD VCB IJC PPC HSG STB CSM DRC VSH BVH",
+   "reserve": "SJS DIG HT1 EIB VHC",
+   "source_url": "https://static2.vietstock.vn/vietstock/2015/1/20/20150119---vn30.pdf",
+   "kind": "review"
+  },
+  {
+   "index": "VN30",
+   "period": "2017-01",
+   "effective_date": "2017-01-23",
+   "announce_date": "2017-01-16",
+   "symbols": "BID BMP BVH CII CTD CTG DHG DPM FPT GAS GMD HAG HNG HPG HSG ITA KBC KDC MBB MSN MWG NT2 PVD REE SBT SSI STB VCB VIC VNM",
+   "reserve": "PNJ DRC PPC HCM ASM",
+   "source_url": "https://static2.vietstock.vn/vietstock/2017/1/16/20170116_20170116%20-%20CBTT%20danh%20muc%20thanh%20phan%20HOSE-Index%20ky%201%202017.pdf",
+   "kind": "review"
+  }
+ ]
+}

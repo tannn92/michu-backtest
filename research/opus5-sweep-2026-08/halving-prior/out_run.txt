@@ -1,0 +1,60 @@
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+
+=== BTC+ETH 50/50 (PRIMARY) · prior 0.5x ===
+cycle     base Sh  prior Sh  base DD  prior DD  base ret  prior ret   bMAR   pMAR
+C2016        1.09      1.35   -76.7%    -64.7%    582.7%    1079.0%   0.85   1.39
+C2020        1.31      1.43   -51.6%    -49.5%    800.6%    1018.7%   1.45   1.70
+C2024p       0.29      0.41   -30.2%    -30.2%     10.4%      20.5%   0.14   0.27
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+
+=== BTC+ETH 50/50 (PRIMARY) · prior 0.0x ===
+cycle     base Sh  prior Sh  base DD  prior DD  base ret  prior ret   bMAR   pMAR
+C2016        1.09      1.57   -76.7%    -64.7%    582.7%    1805.0%   0.85   1.78
+C2020        1.31      1.54   -51.6%    -49.5%    800.6%    1266.7%   1.45   1.90
+C2024p       0.29      0.52   -30.2%    -30.2%     10.4%      31.1%   0.14   0.40
+
+=== ETH-only · prior 0.5x ===
+cycle     base Sh  prior Sh  base DD  prior DD  base ret  prior ret   bMAR   pMAR
+C2016       -0.64     -0.47   -75.4%    -75.4%    -71.2%     -61.0%  -0.57  -0.46
+C2020        1.32      1.42   -58.3%    -58.3%   1299.3%    1648.8%   1.63   1.83
+C2024p       0.29      0.44   -38.6%    -32.4%      8.9%      26.2%   0.10   0.32
+
+=== ETH-only · prior 0.0x ===
+cycle     base Sh  prior Sh  base DD  prior DD  base ret  prior ret   bMAR   pMAR
+C2016       -0.64     -0.26   -75.4%    -75.4%    -71.2%     -48.7%  -0.57  -0.35
+C2020        1.32      1.50   -58.3%    -58.3%   1299.3%    2032.8%   1.63   2.01
+C2024p       0.29      0.60   -38.6%    -32.4%      8.9%      45.3%   0.10   0.53
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+
+=== majors-5 EW · prior 0.5x ===
+cycle     base Sh  prior Sh  base DD  prior DD  base ret  prior ret   bMAR   pMAR
+C2016        1.18      1.46   -74.4%    -55.9%    710.6%    1298.0%   0.97   1.77
+C2020        1.48      1.59   -52.0%    -52.0%   1453.5%    1824.1%   1.93   2.15
+C2024p       0.41      0.52   -31.6%    -31.6%     21.1%      32.4%   0.27   0.40
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+
+=== majors-5 EW · prior 0.0x ===
+cycle     base Sh  prior Sh  base DD  prior DD  base ret  prior ret   bMAR   pMAR
+C2016        1.18      1.70   -74.4%    -54.0%    710.6%    2149.0%   0.97   2.31
+C2020        1.48      1.69   -52.0%    -52.0%   1453.5%    2244.7%   1.93   2.36
+C2024p       0.41      0.63   -31.6%    -31.6%     21.1%      44.4%   0.27   0.53
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+
+=== BTC-only (aux) · prior 0.5x ===
+cycle     base Sh  prior Sh  base DD  prior DD  base ret  prior ret   bMAR   pMAR
+C2016        1.26      1.51   -70.0%    -55.5%    938.3%    1624.6%   1.20   1.98
+C2020        1.03      1.16   -67.8%    -62.6%    352.7%     462.9%   0.69   0.88
+C2024p       0.22      0.26   -32.5%    -32.5%      4.6%       7.8%   0.06   0.10
+[data] BTC yahoo-vs-binance daily-return corr on overlap: 0.9962 (n=2429)
+
+=== BTC-only (aux) · prior 0.0x ===
+cycle     base Sh  prior Sh  base DD  prior DD  base ret  prior ret   bMAR   pMAR
+C2016        1.26      1.73   -70.0%    -55.5%    938.3%    2595.6%   1.20   2.44
+C2020        1.03      1.27   -67.8%    -62.6%    352.7%     590.5%   0.69   1.01
+C2024p       0.22      0.30   -32.5%    -32.5%      4.6%      11.0%   0.06   0.14
+
+[now] months since 2024 halving: 28.2 -> multiplier 1.0 (band already passed: 2025-10-18 .. 2026-04-19)
+[next binding] ~2029-10-14 .. 2030-04-15 (18-24mo after ~2028-04 halving)

@@ -1,0 +1,97 @@
+row_type,book,config,arm,param,period,net_sharpe,gross_sharpe,ann,dd,turn_yr,avg_hold_days,turn_hold_days,gross_real,d_net,d_gross,relief,turn_ratio,dominates,n_days,note
+LOOK,K1_mom14_HL,a01,HOLD,1.0,FULL,1.208,1.562,0.2901,-0.2815,127.4,5.79,5.73,1.0,0.0,0.0,0.0,1.0,-,1218.0,
+LOOK,K1_mom14_HL,a05,HOLD,5.0,FULL,1.034,1.19,0.2412,-0.3144,57.3,12.85,12.72,1.0,-0.174,-0.373,0.199,0.45,-,1218.0,"offset net-Sharpe [1.205, 1.064, 1.034, 0.691, 0.8] -> median; range [+0.69,+1.21]"
+LOOK,K1_mom14_HL,a10,HOLD,10.0,FULL,0.924,1.045,0.1995,-0.2929,40.9,17.77,17.86,0.9988,-0.284,-0.518,0.234,0.321,-,1218.0,"offset net-Sharpe [1.123, 0.746, 0.833, 0.62, 0.747, 0.962, 0.949, 1.233, 1.132, 0.899] -> median; range [+0.62,+1.23]"
+LOOK,K1_mom14_HL,b05,BUFFER,0.05,FULL,1.087,1.433,0.2487,-0.2888,121.6,6.71,6.0,1.0,-0.121,-0.13,0.009,0.954,"no(H=+1.03,tr=0.95)",1218.0,
+LOOK,K1_mom14_HL,b10,BUFFER,0.1,FULL,1.211,1.521,0.2707,-0.2861,103.7,8.66,7.04,1.0,0.003,-0.041,0.044,0.813,"no(H=+1.03,tr=0.81)",1218.0,
+LOOK,K1_mom14_HL,b15,BUFFER,0.15,FULL,1.152,1.443,0.2475,-0.2715,94.7,9.72,7.71,1.0,-0.056,-0.119,0.063,0.743,"no(H=+1.03,tr=0.74)",1218.0,
+LOOK,K1_mom14_HL,c25,WBAND,0.25,FULL,1.219,1.573,0.2939,-0.2815,127.4,5.79,5.75,1.0037,0.011,0.011,0.0,1.0,"no(H=+1.21,tr=1.00)",1218.0,
+LOOK,K1_mom14_HL,c50,WBAND,0.5,FULL,1.226,1.578,0.2979,-0.2815,127.4,5.79,5.77,1.0064,0.018,0.016,0.003,1.0,"no(H=+1.21,tr=1.00)",1218.0,
+LOOK,K1_mom14_HL,a01,HOLD,1.0,HALF-1,0.507,0.86,0.0984,-0.2815,132.1,5.6,5.53,1.0,0.0,0.0,0.0,1.0,-,611.0,
+LOOK,K1_mom14_HL,a05,HOLD,5.0,HALF-1,0.444,0.599,0.0819,-0.3144,59.8,12.33,12.19,1.0,-0.064,-0.261,0.197,0.453,-,611.0,"offset net-Sharpe [0.613, 0.444, 0.462, 0.166, 0.224] -> median; range [+0.17,+0.61]"
+LOOK,K1_mom14_HL,a10,HOLD,10.0,HALF-1,0.379,0.496,0.0627,-0.2794,41.9,17.21,17.35,0.9975,-0.129,-0.364,0.236,0.318,-,611.0,"offset net-Sharpe [0.714, 0.31, 0.342, -0.015, 0.192, 0.415, 0.599, 1.147, 0.608, 0.257] -> median; range [-0.01,+1.15]"
+LOOK,K1_mom14_HL,b05,BUFFER,0.05,HALF-1,0.346,0.691,0.0556,-0.2888,126.2,6.47,5.79,1.0,-0.161,-0.17,0.008,0.955,"no(H=+0.44,tr=0.96)",611.0,
+LOOK,K1_mom14_HL,b10,BUFFER,0.1,HALF-1,0.479,0.787,0.0872,-0.2861,108.8,8.23,6.71,1.0,-0.028,-0.073,0.045,0.824,"no(H=+0.44,tr=0.82)",611.0,
+LOOK,K1_mom14_HL,b15,BUFFER,0.15,HALF-1,0.438,0.729,0.0753,-0.2715,99.0,9.31,7.37,1.0,-0.069,-0.131,0.062,0.75,"no(H=+0.44,tr=0.75)",611.0,
+LOOK,K1_mom14_HL,c25,WBAND,0.25,HALF-1,0.53,0.883,0.1047,-0.2815,132.1,5.6,5.57,1.0074,0.023,0.022,0.001,1.0,"no(H=+0.51,tr=1.00)",611.0,
+LOOK,K1_mom14_HL,c50,WBAND,0.5,HALF-1,0.552,0.901,0.1116,-0.2815,132.1,5.6,5.6,1.0129,0.045,0.04,0.005,1.0,"no(H=+0.51,tr=1.00)",611.0,
+LOOK,K1_mom14_HL,a01,HOLD,1.0,HALF-2,1.977,2.334,0.5169,-0.1309,122.8,5.91,5.95,1.0,0.0,0.0,0.0,1.0,-,607.0,
+LOOK,K1_mom14_HL,a05,HOLD,5.0,HALF-2,1.668,1.824,0.418,-0.1854,54.5,13.14,13.4,1.0,-0.309,-0.511,0.201,0.444,-,607.0,"offset net-Sharpe [1.843, 1.766, 1.668, 1.262, 1.396] -> median; range [+1.26,+1.84]"
+LOOK,K1_mom14_HL,a10,HOLD,10.0,HALF-2,1.352,1.473,0.3135,-0.2183,39.7,17.88,18.41,1.0,-0.625,-0.861,0.236,0.323,-,607.0,"offset net-Sharpe [1.554, 1.238, 1.353, 1.265, 1.329, 1.554, 1.351, 1.333, 1.702, 1.573] -> median; range [+1.24,+1.70]"
+LOOK,K1_mom14_HL,b05,BUFFER,0.05,HALF-2,1.902,2.25,0.4787,-0.1365,117.0,6.88,6.24,1.0,-0.075,-0.085,0.009,0.953,"no(H=+1.67,tr=0.95)",607.0,
+LOOK,K1_mom14_HL,b10,BUFFER,0.1,HALF-2,2.043,2.356,0.4867,-0.1342,98.4,8.97,7.42,1.0,0.066,0.022,0.044,0.802,"no(H=+1.67,tr=0.80)",607.0,
+LOOK,K1_mom14_HL,b15,BUFFER,0.15,HALF-2,1.948,2.24,0.4488,-0.1383,90.3,9.97,8.08,1.0,-0.03,-0.094,0.065,0.736,"no(H=+1.67,tr=0.74)",607.0,
+LOOK,K1_mom14_HL,c25,WBAND,0.25,HALF-2,1.977,2.334,0.5169,-0.1309,122.8,5.91,5.95,1.0,0.0,0.0,0.0,1.0,"no(H=+1.98,tr=1.00)",607.0,
+LOOK,K1_mom14_HL,c50,WBAND,0.5,HALF-2,1.977,2.334,0.5169,-0.1309,122.8,5.91,5.95,1.0,0.0,0.0,0.0,1.0,"no(H=+1.98,tr=1.00)",607.0,
+LOOK,K2_upfrac20_HL,a01,HOLD,1.0,FULL,1.229,1.742,0.267,-0.2306,166.0,6.71,4.4,1.0,0.0,0.0,0.0,1.0,-,1218.0,
+LOOK,K2_upfrac20_HL,a05,HOLD,5.0,FULL,1.332,1.522,0.2881,-0.1913,61.4,14.62,11.88,1.0,0.103,-0.22,0.323,0.37,-,1218.0,"offset net-Sharpe [1.519, 1.332, 1.271, 1.412, 1.201] -> median; range [+1.20,+1.52]"
+LOOK,K2_upfrac20_HL,a10,HOLD,10.0,FULL,1.37,1.496,0.2994,-0.1685,39.6,20.65,18.36,0.9979,0.141,-0.246,0.387,0.239,-,1218.0,"offset net-Sharpe [1.492, 1.414, 1.337, 1.086, 1.115, 1.357, 1.426, 1.383, 1.58, 1.0] -> median; range [+1.00,+1.58]"
+LOOK,K2_upfrac20_HL,b05,BUFFER,0.05,FULL,1.239,1.66,0.2537,-0.2217,128.5,8.5,5.68,1.0,0.01,-0.081,0.091,0.774,"no(H=+1.37,tr=0.77)",1218.0,
+LOOK,K2_upfrac20_HL,b10,BUFFER,0.1,FULL,1.176,1.508,0.2246,-0.2068,95.7,10.93,7.63,1.0,-0.053,-0.234,0.181,0.576,"no(H=+1.37,tr=0.58)",1218.0,
+LOOK,K2_upfrac20_HL,b15,BUFFER,0.15,FULL,1.328,1.612,0.2552,-0.2008,80.4,12.85,9.08,1.0,0.099,-0.13,0.228,0.485,"no(H=+1.37,tr=0.48)",1218.0,
+LOOK,K2_upfrac20_HL,c25,WBAND,0.25,FULL,1.07,1.521,0.2281,-0.2327,147.9,6.71,4.9,0.9928,-0.159,-0.22,0.062,0.891,"no(H=+1.37,tr=0.89)",1218.0,
+LOOK,K2_upfrac20_HL,c50,WBAND,0.5,FULL,1.177,1.534,0.2629,-0.1955,120.3,6.87,5.84,0.9619,-0.052,-0.207,0.155,0.725,"no(H=+1.37,tr=0.72)",1218.0,
+LOOK,K2_upfrac20_HL,a01,HOLD,1.0,HALF-1,0.587,1.156,0.1027,-0.2306,175.9,6.29,4.15,1.0,0.0,0.0,0.0,1.0,-,611.0,
+LOOK,K2_upfrac20_HL,a05,HOLD,5.0,HALF-1,1.117,1.324,0.2232,-0.1841,62.5,14.12,11.67,1.0,0.531,0.168,0.363,0.356,-,611.0,"offset net-Sharpe [0.876, 0.961, 1.525, 1.625, 1.117] -> median; range [+0.88,+1.62]"
+LOOK,K2_upfrac20_HL,a10,HOLD,10.0,HALF-1,1.02,1.157,0.1956,-0.1561,40.6,19.91,17.91,0.9959,0.433,0.001,0.432,0.231,-,611.0,"offset net-Sharpe [1.482, 1.007, 1.123, 0.827, 0.488, 0.583, 1.032, 1.254, 1.462, 0.963] -> median; range [+0.49,+1.48]"
+LOOK,K2_upfrac20_HL,b05,BUFFER,0.05,HALF-1,0.77,1.244,0.1343,-0.2217,135.4,8.02,5.39,1.0,0.184,0.088,0.096,0.77,"no(H=+1.12,tr=0.77)",611.0,
+LOOK,K2_upfrac20_HL,b10,BUFFER,0.1,HALF-1,0.941,1.305,0.163,-0.2068,99.5,10.41,7.34,1.0,0.354,0.149,0.205,0.566,"no(H=+1.12,tr=0.57)",611.0,
+LOOK,K2_upfrac20_HL,b15,BUFFER,0.15,HALF-1,1.211,1.517,0.2179,-0.2008,82.9,12.32,8.81,1.0,0.625,0.361,0.263,0.471,YES,611.0,
+LOOK,K2_upfrac20_HL,c25,WBAND,0.25,HALF-1,0.588,1.089,0.1044,-0.2327,157.7,6.29,4.6,0.9931,0.001,-0.067,0.068,0.897,"no(H=+1.12,tr=0.90)",611.0,
+LOOK,K2_upfrac20_HL,c50,WBAND,0.5,HALF-1,0.666,1.075,0.1221,-0.1834,128.5,6.46,5.47,0.9636,0.079,-0.081,0.16,0.731,"no(H=+1.12,tr=0.73)",611.0,
+LOOK,K2_upfrac20_HL,a01,HOLD,1.0,HALF-2,1.823,2.284,0.4572,-0.1317,156.1,7.07,4.68,1.0,0.0,0.0,0.0,1.0,-,607.0,
+LOOK,K2_upfrac20_HL,a05,HOLD,5.0,HALF-2,1.279,1.45,0.3074,-0.1552,59.6,14.7,12.24,1.0,-0.544,-0.835,0.291,0.382,-,607.0,"offset net-Sharpe [2.137, 1.678, 1.044, 1.226, 1.279] -> median; range [+1.04,+2.14]"
+LOOK,K2_upfrac20_HL,a10,HOLD,10.0,HALF-2,1.613,1.725,0.3881,-0.1425,38.7,20.68,18.87,1.0,-0.21,-0.559,0.349,0.248,-,607.0,"offset net-Sharpe [1.502, 1.774, 1.533, 1.33, 1.702, 2.079, 1.807, 1.503, 1.692, 1.036] -> median; range [+1.04,+2.08]"
+LOOK,K2_upfrac20_HL,b05,BUFFER,0.05,HALF-2,1.66,2.036,0.3866,-0.1345,121.5,8.87,6.01,1.0,-0.163,-0.248,0.085,0.778,"no(H=+1.61,tr=0.78)",607.0,
+LOOK,K2_upfrac20_HL,b10,BUFFER,0.1,HALF-2,1.392,1.695,0.2899,-0.1503,91.8,11.26,7.95,1.0,-0.431,-0.589,0.158,0.588,"no(H=+1.61,tr=0.59)",607.0,
+LOOK,K2_upfrac20_HL,b15,BUFFER,0.15,HALF-2,1.437,1.701,0.2938,-0.1389,78.0,13.13,9.36,1.0,-0.386,-0.583,0.197,0.5,"no(H=+1.61,tr=0.50)",607.0,
+LOOK,K2_upfrac20_HL,c25,WBAND,0.25,HALF-2,1.52,1.925,0.3666,-0.1653,138.0,7.07,5.25,0.9926,-0.303,-0.36,0.057,0.884,"no(H=+1.61,tr=0.88)",607.0,
+LOOK,K2_upfrac20_HL,c50,WBAND,0.5,HALF-2,1.634,1.948,0.4223,-0.1955,112.0,7.22,6.26,0.9602,-0.189,-0.337,0.148,0.718,"no(H=+1.61,tr=0.72)",607.0,
+LOOK,K3_mom14_BN,a01,HOLD,1.0,FULL,0.398,0.687,0.0773,-0.348,132.2,5.52,5.52,1.0,0.0,0.0,0.0,1.0,-,2064.0,
+LOOK,K3_mom14_BN,a05,HOLD,5.0,FULL,0.402,0.541,0.0767,-0.3314,61.0,11.91,11.96,1.0,0.004,-0.146,0.149,0.462,-,2064.0,"offset net-Sharpe [0.807, 0.064, 0.741, 0.262, 0.402] -> median; range [+0.06,+0.81]"
+LOOK,K3_mom14_BN,a10,HOLD,10.0,FULL,0.305,0.412,0.0471,-0.4403,44.1,16.41,16.54,1.0,-0.093,-0.274,0.182,0.334,-,2064.0,"offset net-Sharpe [0.309, -0.024, 0.324, 0.295, 0.302, 0.817, 0.431, 0.445, 0.181, 0.26] -> median; range [-0.02,+0.82]"
+LOOK,K3_mom14_BN,b05,BUFFER,0.05,FULL,0.433,0.7,0.0858,-0.3803,115.3,7.14,6.33,1.0,0.035,0.013,0.022,0.872,"no(H=+0.40,tr=0.87)",2064.0,
+LOOK,K3_mom14_BN,b10,BUFFER,0.1,FULL,0.432,0.678,0.0842,-0.3467,103.6,8.23,7.04,1.0,0.034,-0.009,0.042,0.784,"no(H=+0.40,tr=0.78)",2064.0,
+LOOK,K3_mom14_BN,b15,BUFFER,0.15,FULL,0.418,0.642,0.0781,-0.3379,89.6,9.87,8.15,1.0,0.02,-0.044,0.065,0.678,"no(H=+0.40,tr=0.68)",2064.0,
+LOOK,K3_mom14_BN,c25,WBAND,0.25,FULL,0.398,0.687,0.0773,-0.348,132.2,5.52,5.52,1.0,0.0,0.0,0.0,1.0,"no(H=+0.40,tr=1.00)",2064.0,
+LOOK,K3_mom14_BN,c50,WBAND,0.5,FULL,0.398,0.687,0.0773,-0.348,132.2,5.52,5.52,1.0,0.0,0.0,0.0,1.0,"no(H=+0.40,tr=1.00)",2064.0,
+LOOK,K3_mom14_BN,a01,HOLD,1.0,HALF-1,0.057,0.38,-0.0197,-0.348,131.2,5.55,5.56,1.0,0.0,0.0,0.0,1.0,-,1095.0,
+LOOK,K3_mom14_BN,a05,HOLD,5.0,HALF-1,0.028,0.179,-0.0271,-0.3209,61.1,11.84,11.94,1.0,-0.03,-0.201,0.172,0.466,-,1095.0,"offset net-Sharpe [0.328, -0.161, 0.547, -0.092, 0.028] -> median; range [-0.16,+0.55]"
+LOOK,K3_mom14_BN,a10,HOLD,10.0,HALF-1,-0.298,-0.182,-0.0987,-0.4021,44.2,16.3,16.53,1.0,-0.356,-0.562,0.206,0.337,-,1095.0,"offset net-Sharpe [-0.567, -0.316, 0.611, 0.368, 0.135, 0.508, -0.28, -0.52, -0.603, -0.551] -> median; range [-0.60,+0.61]"
+LOOK,K3_mom14_BN,b05,BUFFER,0.05,HALF-1,0.016,0.315,-0.0267,-0.3803,114.7,7.15,6.37,1.0,-0.041,-0.065,0.023,0.874,"no(H=+0.03,tr=0.87)",1095.0,
+LOOK,K3_mom14_BN,b10,BUFFER,0.1,HALF-1,0.043,0.316,-0.0191,-0.3467,102.3,8.31,7.14,1.0,-0.014,-0.064,0.05,0.78,"no(H=+0.03,tr=0.78)",1095.0,
+LOOK,K3_mom14_BN,b15,BUFFER,0.15,HALF-1,-0.019,0.23,-0.0307,-0.3379,88.5,9.94,8.24,1.0,-0.076,-0.15,0.074,0.675,"no(H=+0.03,tr=0.67)",1095.0,
+LOOK,K3_mom14_BN,c25,WBAND,0.25,HALF-1,0.057,0.38,-0.0197,-0.348,131.2,5.55,5.56,1.0,0.0,0.0,0.0,1.0,"no(H=+0.06,tr=1.00)",1095.0,
+LOOK,K3_mom14_BN,c50,WBAND,0.5,HALF-1,0.057,0.38,-0.0197,-0.348,131.2,5.55,5.56,1.0,0.0,0.0,0.0,1.0,"no(H=+0.06,tr=1.00)",1095.0,
+LOOK,K3_mom14_BN,a01,HOLD,1.0,HALF-2,0.71,0.972,0.1984,-0.2909,133.3,5.46,5.48,1.0,0.0,0.0,0.0,1.0,-,969.0,
+LOOK,K3_mom14_BN,a05,HOLD,5.0,HALF-2,0.768,0.897,0.2074,-0.2788,60.9,11.84,11.98,1.0,0.057,-0.075,0.132,0.457,-,969.0,"offset net-Sharpe [1.279, 0.285, 0.925, 0.583, 0.768] -> median; range [+0.28,+1.28]"
+LOOK,K3_mom14_BN,a10,HOLD,10.0,HALF-2,0.934,1.03,0.2694,-0.2996,44.2,16.24,16.51,1.0,0.224,0.058,0.166,0.332,-,969.0,"offset net-Sharpe [1.111, 0.252, 0.052, 0.227, 0.475, 1.132, 1.153, 1.302, 0.867, 1.001] -> median; range [+0.05,+1.30]"
+LOOK,K3_mom14_BN,b05,BUFFER,0.05,HALF-2,0.813,1.055,0.2287,-0.2962,116.0,7.07,6.29,1.0,0.103,0.083,0.021,0.87,"no(H=+0.93,tr=0.87)",969.0,
+LOOK,K3_mom14_BN,b10,BUFFER,0.1,HALF-2,0.789,1.014,0.2141,-0.2934,105.1,8.08,6.94,1.0,0.079,0.042,0.037,0.789,"no(H=+0.93,tr=0.79)",969.0,
+LOOK,K3_mom14_BN,b15,BUFFER,0.15,HALF-2,0.819,1.024,0.2158,-0.2746,90.8,9.7,8.04,1.0,0.109,0.052,0.057,0.681,"no(H=+0.93,tr=0.68)",969.0,
+LOOK,K3_mom14_BN,c25,WBAND,0.25,HALF-2,0.71,0.972,0.1984,-0.2909,133.3,5.46,5.48,1.0,0.0,0.0,0.0,1.0,"no(H=+0.93,tr=1.00)",969.0,
+LOOK,K3_mom14_BN,c50,WBAND,0.5,HALF-2,0.71,0.972,0.1984,-0.2909,133.3,5.46,5.48,1.0,0.0,0.0,0.0,1.0,"no(H=+0.93,tr=1.00)",969.0,
+DIAG,K1_mom14_HL,a01,TURN-DECOMP,,FULL,,,,,,,,,,,,0.0033,,,resize_share = ceiling on what theta<1 can cut; entry_exit 424.9 resize 1.4
+DIAG,K1_mom14_HL,a01,TURN-DECOMP,,HALF-1,,,,,,,,,,,,0.0063,,,resize_share = ceiling on what theta<1 can cut; entry_exit 221.0 resize 1.4
+DIAG,K1_mom14_HL,a01,TURN-DECOMP,,HALF-2,,,,,,,,,,,,0.0,,,resize_share = ceiling on what theta<1 can cut; entry_exit 204.3 resize 0.0
+DIAG,K2_upfrac20_HL,a01,TURN-DECOMP,,FULL,,,,,,,,,,,,0.4168,,,resize_share = ceiling on what theta<1 can cut; entry_exit 323.9 resize 231.5
+DIAG,K2_upfrac20_HL,a01,TURN-DECOMP,,HALF-1,,,,,,,,,,,,0.4137,,,resize_share = ceiling on what theta<1 can cut; entry_exit 173.5 resize 122.5
+DIAG,K2_upfrac20_HL,a01,TURN-DECOMP,,HALF-2,,,,,,,,,,,,0.4186,,,resize_share = ceiling on what theta<1 can cut; entry_exit 151.1 resize 108.8
+DIAG,K3_mom14_BN,a01,TURN-DECOMP,,FULL,,,,,,,,,,,,0.0,,,resize_share = ceiling on what theta<1 can cut; entry_exit 748.2 resize 0.0
+DIAG,K3_mom14_BN,a01,TURN-DECOMP,,HALF-1,,,,,,,,,,,,0.0,,,resize_share = ceiling on what theta<1 can cut; entry_exit 394.3 resize 0.0
+DIAG,K3_mom14_BN,a01,TURN-DECOMP,,HALF-2,,,,,,,,,,,,0.0,,,resize_share = ceiling on what theta<1 can cut; entry_exit 354.5 resize 0.0
+DIAG,K1_mom14_HL,b05,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0301,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K1_mom14_HL,b10,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0354,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K1_mom14_HL,b15,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0396,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K1_mom14_HL,c25,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K1_mom14_HL,c50,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K2_upfrac20_HL,b05,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0307,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K2_upfrac20_HL,b10,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0403,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K2_upfrac20_HL,b15,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0471,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K2_upfrac20_HL,c25,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K2_upfrac20_HL,c50,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0004,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K3_mom14_BN,b05,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.04,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K3_mom14_BN,b10,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0444,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K3_mom14_BN,b15,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0506,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K3_mom14_BN,c25,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)
+DIAG,K3_mom14_BN,c50,FORCED-EXIT,,FULL-PATH,,,,,,,,,,,,0.0,,,fraction of this arm's turnover from universe-departure force-exits (PREREG §9 B2)

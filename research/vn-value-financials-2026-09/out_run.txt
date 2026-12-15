@@ -1,0 +1,243 @@
+####################################################################################################
+# vn-value-financials-2026-09 — TEST RUN (single execution)
+# PREREG frozen sha256 0c754c7b3a73e97c9bd32d9a3655f7d992f64c1f6a1581fa50293cafcf9623d8
+# started 2026-09-05T14:18:16.380128+00:00  section=all  seeds=200
+####################################################################################################
+====================================================================================================
+SECTION 0 — DATA GATE (PREREG §3a-bis)
+====================================================================================================
+  [OK ] price store symbol dirs                          1770   want >= 1400
+  [OK ] panel symbols                                    1608   want >= 1500
+  [OK ] panel sessions                                   5636   want >= 5500
+  [OK ] panel last session                         2026-08-28   want == 2026-08-28
+  [OK ] financials dirs                                  1422   want >= 1350
+  [OK ] VNINDEX bars                                     5636   want >= 5000
+  [OK ] VNINDEX first bar                          2004-01-05   want <= 2004-12-31 (2026-09-05 repair)
+  [OK ] VNINDEX last bar                           2026-08-28   want == 2026-08-28
+  [OK ] financials in pool, 1st 2013 rebal                 13   want >= 12
+  [OK ] filled share                                    20.3%   want in [15%, 25%]
+  [OK ] lock UP / DOWN                          1.51% / 1.26%   want both in [1%, 2%]
+
+====================================================================================================
+SECTION 1 — panel, pool, split, window (no signal->return number in this section)
+====================================================================================================
+panel 1608 VN equities · 5636 sessions 2004-01-05..2026-08-28 · series ending early 287 (18%) · index-only sessions dropped at CAL_END = 2
+quarterly PIT top-150 universes 2013+: 54 of 55 quarter-ends (1 have < 50 eligible names market-wide)
+POOL (financials, B/M>0, min 12): 51 rebalances 2013-03-29..2026-08-28, median size 22 [min 12, max 41]
+  kept TRAIN 23/27 (85%)  ·  TEST 28/28 (100%)  ·  skipped overall 7%  (> 25% in a half => INCONCLUSIVE-POWER for that arm)
+  tercile size k_d = max(round(|P_d|/3), 4): median 7 [min 4, max 14]  ·  TRAIN median 6 · TEST median 11
+  LIQUIDITY ARM (min 20): 29 rebalances, TRAIN 3/27, TEST 26/28, median size 33
+
+  per-quarter pool size |P_d| (financials in the PIT top-150 with B/M > 0):
+    2013-03:13 2013-12:12 2014-03:16 2014-06:18 2014-09:17 2014-12:17 2015-03:13 2015-06:15 2015-09:18 2015-12:14 2016-03:13 2016-06:13 2016-09:14 2017-06:16
+    2017-09:17 2017-12:15 2018-03:19 2018-06:17 2018-09:20 2018-12:18 2019-03:21 2019-06:22 2019-09:19 2019-12:17 2020-03:21 2020-06:23 2020-09:18 2020-12:24
+    2021-03:27 2021-06:33 2021-09:33 2021-12:30 2022-03:31 2022-06:30 2022-09:31 2022-12:32 2023-03:31 2023-06:31 2023-09:36 2023-12:34 2024-03:33 2024-06:33
+    2024-09:35 2024-12:35 2025-03:35 2025-06:36 2025-09:41 2025-12:37 2026-03:37 2026-06:36 2026-08:40
+
+  sub-sector mix of the pool by year (bank / broker / insurer):
+    2013:  5.5 /  6.0 /  1.0
+    2014:  6.2 /  9.8 /  1.0
+    2015:  7.2 /  5.8 /  2.0
+    2016:  6.3 /  4.3 /  2.7
+    2017:  8.0 /  6.0 /  2.0
+    2018: 10.5 /  6.2 /  1.8
+    2019: 13.0 /  4.8 /  2.0
+    2020: 13.8 /  6.2 /  1.5
+    2021: 14.8 / 14.5 /  1.5
+    2022: 17.2 / 12.0 /  1.8
+    2023: 17.0 / 14.8 /  1.2
+    2024: 18.8 / 14.2 /  1.0
+    2025: 20.8 / 15.5 /  1.0
+    2026: 22.0 / 14.7 /  1.0
+
+common evaluation window 2013-04-02..2026-08-28 (3348 sessions)  TRAIN 6.5 yr · TEST 6.9 yr  [asserted]
+
+====================================================================================================
+SECTION 2 — NULL N1 (rule 7g/7k): 200 random books drawn from the SAME pool on the
+            SAME dates with the SAME count — turnover-matched by construction
+====================================================================================================
+  N1 excess vs BM-F   TRAIN -0.215% (sd 3.917%)   TEST -1.308% (sd 4.010%)
+  N1 crash-stripped   TRAIN -7.173% (sd 3.887%)   TEST -6.312% (sd 3.867%)
+  N1 turnover 5.45x/yr  vs  book V1 2.43x/yr  vs  BM-F 1.32x/yr   (rule 7k: matched by construction)
+  N1 TEST CAGR distribution: mean +19.14%, p05 +10.50%, p95 +26.44%
+  (rule 7g: a stripped book is read against a STRIPPED null, never against 0)
+
+====================================================================================================
+SECTION 3 — THE MONEY TABLE (rule 7h — 100 trieu VND, net of every friction)
+====================================================================================================
+  cell                            TRAIN CAGR       DD   TEST CAGR       DD Sharpe TE  100tr TRAIN   100tr TEST   100tr FULL
+  V1_bm                              +8.64%   -47.1%    +43.86%   -59.7%     +1.37          171        1,186        2,030
+  V2_bm_resid_roe                    -3.57%   -29.8%    +41.28%   -61.0%     +1.28           79        1,049          829
+  V3_bm_within_subsector             +9.27%   -45.3%    +34.85%   -68.4%     +1.11          178          764        1,357
+  V1_bm|mirror                       +3.38%   -39.5%     +3.59%   -68.0%     +0.27          124          127          158
+  V2_bm_resid_roe|mirror             -1.77%   -23.2%     +2.76%   -68.3%     +0.24           89          120          107
+  V3_bm_within_subsector|mirror      +6.03%   -36.8%     +5.09%   -64.8%     +0.32          146          140          205
+  BM_F_pool                          +9.67%   -37.6%    +21.02%   -63.7%     +0.80          182          366          666
+  BM_I_index                        +12.47%   -26.3%    +11.13%   -39.6%     +0.62          214          205          439
+  BM_L1_VNFINLEAD_EW (PIT)                —        —    +22.30%   -46.7%     +0.90            —          376            —   [from 2020-01-03]
+  BM_L2_FUESSVFL (ETF)                    —        —    +18.52%   -53.2%     +0.73            —          296            —   [from 2020-03-18]
+  VNFINLEAD snapshots used: 15 (14 with an unparseable effective_date dropped)
+
+====================================================================================================
+SECTION 4 — SECTOR vs SELECTION (PREREG §8) — the centrepiece
+====================================================================================================
+  book - BM_I  =  (BM_F - BM_I)   +   (book - BM_F)
+     total          SECTOR BET        SELECTION
+
+  V1_bm
+    TRAIN ann-mean daily: total  -1.16% = sector  -1.13% + selection  -0.04%   (selection share    +3%)
+          CAGR difference: total  -3.83% = sector  -2.80% + selection  -1.03%
+    TEST  ann-mean daily: total +28.25% = sector +10.77% + selection +17.48%   (selection share   +62%)
+          CAGR difference: total +32.73% = sector  +9.89% + selection +22.83%
+
+  V2_bm_resid_roe
+    TRAIN ann-mean daily: total -16.41% = sector  -1.13% + selection -15.29%   (selection share   +93%)
+          CAGR difference: total -16.04% = sector  -2.80% + selection -13.24%
+    TEST  ann-mean daily: total +26.76% = sector +10.77% + selection +15.99%   (selection share   +60%)
+          CAGR difference: total +30.15% = sector  +9.89% + selection +20.26%
+
+  V3_bm_within_subsector
+    TRAIN ann-mean daily: total  -0.91% = sector  -1.13% + selection  +0.21%   (selection share   -23%)
+          CAGR difference: total  -3.20% = sector  -2.80% + selection  -0.40%
+    TEST  ann-mean daily: total +22.24% = sector +10.77% + selection +11.47%   (selection share   +52%)
+          CAGR difference: total +23.72% = sector  +9.89% + selection +13.83%
+
+====================================================================================================
+SECTION 5 — BAR-A (information inside the sector) — PREREG §9
+====================================================================================================
+  B-3 residualisation of V1 = rank-OLS residual of rank(bm) on rank(control) in-pool
+      raw V1 excess vs BM-F: TRAIN -0.04% · TEST +17.48%
+      - logmcap    TEST excess +14.55%   keeps    83%
+      - mom126     TEST excess +16.31%   keeps    93%
+      - mom20      TEST excess +16.82%   keeps    96%
+      - vol126     TEST excess +14.34%   keeps    82%
+      - roe        TEST excess +16.01%   keeps    92%
+      - prov_toi   TEST excess +15.88%   keeps    91%
+      - soe        TEST excess +15.96%   keeps    91%
+      = JOINT (all 7) TEST excess +10.70% (TRAIN -12.50%)  keeps 61%   [A2 bar: >= 50%]
+
+  B-4 / A3 G2(g) PRICE-ONLY baselines, matched count, same pool and dates
+      - mom20      TEST excess vs BM-F  +4.81%   reproduces     27% of V1
+      - mom126     TEST excess vs BM-F  +2.78%   reproduces     16% of V1
+      - mom252_21  TEST excess vs BM-F  -3.52%   reproduces    -20% of V1
+      - lowvol126  TEST excess vs BM-F  -6.94%   reproduces    -40% of V1
+      G2(g) = max ratio 27%   [A3 bar: < 70%]
+
+  A1  TRAIN excess -0.04% vs N1 -0.21% -> z +0.05  (dead zone |dz| < 1 sd: INSIDE)
+      TEST  excess +17.48% vs N1 -1.31% -> z +4.68   [bar z >= 2.0 AND TRAIN outside dead zone]                    -> False
+  A2  joint-residual retention    61%                                             [bar >= 50%]  -> True
+  A3  G2(g) best price book reproduces    27%                                  [bar < 70%]   -> True
+  A4  crash-strip +11.29% vs matched null-strip -6.31% (sd 3.87%) -> z +4.55 [bar >= 0] -> True
+  ==> BAR-A 3/4
+
+  BAR-A criteria on all six declared looks (V1 decides; the rest is mechanism):
+    look                        TRAIN ex      z  dead   TEST ex      z  strip z  A2 keep  A3 G2g
+    V1_bm                         -0.04%  +0.05  True   +17.48%  +4.68    +4.55      61%     27%
+    V2_bm_resid_roe              -15.29%  -3.85 False   +15.99%  +4.31    +4.01      68%     30%
+    V3_bm_within_subsector        +0.21%  +0.11  True   +11.47%  +3.19    +3.16      65%     42%
+    V1_bm|mirror                  -5.32%  -1.30 False   -15.46%  -3.53    -3.65      n/s     n/s
+    V2_bm_resid_roe|mirror       -13.52%  -3.40 False   -16.34%  -3.75    -3.95      n/s     n/s
+    V3_bm_within_subsector|mirror    -2.96%  -0.70  True   -14.20%  -3.22    -3.34      n/s     n/s
+
+====================================================================================================
+SECTION 6 — per-year, ex-2020&21, ex-2023-25 (PREREG §11 B-1/B-2)
+====================================================================================================
+  year      V1 book  BM-F pool  BM-I index   V1-BM_F   V1-BM_I  |P_d|  k_d
+  2013       -0.27%     -2.88%      +0.78%    +2.61%    -1.05%   12.5  4.0
+  2014      +47.70%    +33.35%      +9.73%   +14.35%   +37.98%   17.0  5.8
+  2015      -22.11%     +5.97%      +7.70%   -28.07%   -29.80%   15.0  5.0
+  2016       -8.36%    -10.26%     +16.55%    +1.90%   -24.92%   13.3  4.3
+  2017      +91.37%    +52.55%     +50.25%   +38.82%   +41.12%   16.0  5.3
+  2018      -10.62%     -4.77%      -7.96%    -5.85%    -2.66%   18.5  6.2
+  2019      -11.92%     -0.37%      +9.28%   -11.55%   -21.20%   19.8  6.5
+  2020     +176.40%    +66.87%     +16.60%  +109.53%  +159.79%   21.5  7.2
+  2021     +176.60%   +109.76%     +37.76%   +66.84%  +138.84%   30.8 10.2
+  2022      -44.58%    -50.43%     -31.78%    +5.85%   -12.80%   31.0 10.2
+  2023      +42.35%    +49.17%     +13.87%    -6.82%   +28.48%   33.0 10.8
+  2024      +25.31%    +14.80%     +13.79%   +10.51%   +11.51%   34.0 11.5
+  2025      +66.31%    +28.74%     +42.97%   +37.57%   +23.34%   37.2 12.5
+  2026       +1.38%     -1.91%      +3.66%    +3.29%    -2.29%   37.7 12.3
+  TEST ex-2020&21   excess vs BM-I  +5.90%   vs BM-F  +7.98%
+  TEST ex-2023-25   excess vs BM-I +36.83%   vs BM-F +23.46%
+  TEST ex-2021      excess vs BM-I +20.33%   vs BM-F +15.61%
+
+====================================================================================================
+SECTION 7 — BATTERY (PREREG §11) — downgrade-only
+====================================================================================================
+  B-5 concentration: 37 distinct names ever held, 418 name-slots; top-10 = MBB:46, SHB:46, SHS:27, VIX:26, HDB:22, MSB:20, VND:20, HCM:19, LPB:19, OCB:17
+      drop ['MBB', 'SHB', 'SHS']: excess vs its own BM-F  TRAIN +5.47% (was -0.04%) · TEST +13.12% (was +17.48%)
+  B-8 oracle(+21d) tercile book: TEST CAGR +73.9% vs BM-F +21.0% — the simulator can express a signal
+  B-9 cheat-fill / lag ladder (TEST excess vs BM-F): lag0=+18.27%  lag1=+17.48%  lag2=+16.98%  lag3=+18.00%   monotone-decay True
+  B-10 7i bracket CLOSE (primary)  extra buy +0.00% sell +0.00% -> TEST CAGR +43.86%, excess vs BM-F (same bracket) +17.48%
+  B-10 7i bracket OPEN             extra buy +0.00% sell +0.54% -> TEST CAGR +42.96%, excess vs BM-F (same bracket) +17.17%
+  B-10 7i bracket ADVERSE          extra buy +1.48% sell +1.95% -> TEST CAGR +38.25%, excess vs BM-F (same bracket) +15.47%
+       (gaps measured on the book's own names on its own fill days: high +1.48%, low +1.95%, open -0.54% — a pool-median approximation)
+  B-12/13 long-leg composition by year (bank% / broker% / insurer% · SOE% · median size-rank in pool):
+      2013:   38% /   62% /    0%  ·  SOE   12%  ·  size-rank 0.48
+      2014:   35% /   65% /    0%  ·  SOE   17%  ·  size-rank 0.44
+      2015:   45% /   50% /    5%  ·  SOE   25%  ·  size-rank 0.35
+      2016:   38% /   46% /   15%  ·  SOE   23%  ·  size-rank 0.38
+      2017:   50% /   50% /    0%  ·  SOE   19%  ·  size-rank 0.31
+      2018:   44% /   56% /    0%  ·  SOE   24%  ·  size-rank 0.29
+      2019:   62% /   38% /    0%  ·  SOE   23%  ·  size-rank 0.34
+      2020:   59% /   41% /    0%  ·  SOE   28%  ·  size-rank 0.39
+      2021:   61% /   37% /    2%  ·  SOE   22%  ·  size-rank 0.58
+      2022:   71% /   29% /    0%  ·  SOE   20%  ·  size-rank 0.45
+      2023:   72% /   28% /    0%  ·  SOE   21%  ·  size-rank 0.53
+      2024:   83% /   17% /    0%  ·  SOE   20%  ·  size-rank 0.54
+      2025:   72% /   28% /    0%  ·  SOE   10%  ·  size-rank 0.43
+      2026:   76% /   24% /    0%  ·  SOE    5%  ·  size-rank 0.42
+      pool SOE share for reference: 28%; a size-rank of 0.50 = the pool median (below 0.50 = the book is SMALLER than its pool)
+  B-14 inside the cheapest tercile, BANKS split by prov/TOI (30 rebalances): HIGH provisions TEST CAGR +45.63% vs LOW +25.25%
+  B-17 statutory-lag-for-every-period PIT arm (51 rebalances): excess vs its BM-F TRAIN -0.04% · TEST +18.33%
+  B-18 capacity ADV >= 5 ty VND (35 of 51 rebalances survive): excess vs its BM-F TRAIN -1.78% · TEST +16.11%
+  B-19 rule 7l: within-date coefficient of variation of B/M in the pool = 0.56 (far from 0) -> B/M is NOT a function of the date; the calendar null does not apply
+  B-16 V1 vs the PIT VNFINLEAD EW basket (2020-01-03..): +19.53%/yr
+       V1 vs holding FUESSVFL (2020-03-18..): +21.28%/yr
+       is the SECTOR BET buyable in one ticker? BM-F vs FUESSVFL +4.71%/yr; FUESSVFL vs VN-Index +3.63%/yr (2020-03-18..)
+
+====================================================================================================
+SECTION 8 — DECLARED SENSITIVITY GRID (PREREG §10) — reported in full, selected from NEVER
+====================================================================================================
+  PRIMARY tercile Q top150 min12     TRAIN  +8.64% TEST +43.86% DD  -59.7% | SELECTION TRAIN  -0.04% TEST +17.48% | vs index +28.25% | n 51
+  width: quintile                    TRAIN  +7.54% TEST +42.77% DD  -61.7% | SELECTION TRAIN  -0.93% TEST +17.22% | vs index +27.99% | n 51
+  width: half                        TRAIN +10.57% TEST +38.34% DD  -58.3% | SELECTION TRAIN  +1.36% TEST +13.57% | vs index +24.34% | n 51
+  width: top-5 names                 TRAIN  +6.84% TEST +43.86% DD  -61.7% | SELECTION TRAIN  -1.63% TEST +17.98% | vs index +28.75% | n 51
+  pool: top-100                      TRAIN  +9.01% TEST +44.98% DD  -54.9% | SELECTION TRAIN  +1.62% TEST +17.98% | vs index +29.09% | n 46
+  pool: top-200                      TRAIN  +8.72% TEST +47.91% DD  -60.0% | SELECTION TRAIN  +0.07% TEST +19.00% | vs index +31.01% | n 51
+  min_pool 15                        TRAIN  +4.57% TEST +43.86% DD  -59.7% | SELECTION TRAIN  -0.74% TEST +17.48% | vs index +28.25% | n 44
+  min_pool 20 (LIQ ARM)              TRAIN  -3.56% TEST +44.67% DD  -59.7% | SELECTION TRAIN  -1.09% TEST +17.91% | vs index +28.93% | n 29
+  rebalance MONTHLY                  TRAIN  +7.77% TEST +47.83% DD  -58.7% | SELECTION TRAIN  -0.10% TEST +18.77% | vs index +31.18% | n 150
+  rebalance SEMI-ANNUAL              TRAIN +10.74% TEST +42.07% DD  -59.2% | SELECTION TRAIN  +0.80% TEST +16.51% | vs index +27.12% | n 25
+  cost cheap25                       TRAIN  +8.77% TEST +44.02% DD  -59.7% | SELECTION TRAIN  +0.01% TEST +17.54% | vs index +28.36% | n 51
+  cost exp50                         TRAIN  +8.45% TEST +43.61% DD  -59.8% | SELECTION TRAIN  -0.11% TEST +17.39% | vs index +28.07% | n 51
+  cost x2_70                         TRAIN  +8.18% TEST +43.28% DD  -59.9% | SELECTION TRAIN  -0.22% TEST +17.28% | vs index +27.84% | n 51
+  fill lag 0                         TRAIN  +9.17% TEST +44.98% DD  -58.6% | SELECTION TRAIN  +0.19% TEST +18.09% | vs index +29.04% | n 51
+  fill lag 2                         TRAIN  +8.76% TEST +43.14% DD  -61.5% | SELECTION TRAIN  +0.11% TEST +16.94% | vs index +27.75% | n 51
+  fill lag 3                         TRAIN  +8.24% TEST +44.56% DD  -60.7% | SELECTION TRAIN  +0.07% TEST +17.50% | vs index +28.77% | n 51
+  sub-book: banks only               TRAIN +13.42% TEST +35.51% DD  -54.8% | SELECTION TRAIN  +1.33% TEST +11.01% | vs index +21.79% | n 49
+  sub-book: brokers only             TRAIN  +5.06% TEST +37.25% DD  -81.0% | SELECTION TRAIN  -0.10% TEST +13.66% | vs index +28.09% | n 40
+  sub-book: non-bank financials      TRAIN  +2.34% TEST +29.40% DD  -81.0% | SELECTION TRAIN  -1.29% TEST +12.70% | vs index +21.94% | n 49
+
+====================================================================================================
+SECTION 9 — BAR-B (is it a book?) + DSR (rule 7j)
+====================================================================================================
+  trial daily excess-vs-BM-I Sharpes: +0.1028 -0.0178 +0.0922 -0.0218 +0.0756 -0.0132 +0.1030 +0.0795
+  trial pool = 8 declared INDEPENDENT looks (nested parameter sweeps are NOT counted, rule 7j)
+  V1 daily excess vs BM-I: SR_hat +0.1028  sr0 +0.1024  PSR vs 0 1.000
+  DSR  n=8 0.797 · **n=16 (primary) 0.506** · n=37 0.200   [B4 bar > 0.95]
+  B1 beats BM-F AND BM-I in money in BOTH halves: TRAIN +8.64% vs pool +9.67% / index +12.47% ; TEST +43.86% vs +21.02% / +11.13%   -> False
+  B2 maxDD <= BM-I both halves: TRAIN -47.1% vs -26.3% ; TEST -59.7% vs -39.6%   -> False
+  B3 TEST excess vs BM-I ex-2020&21 +5.90%   -> True
+  B4 DSR(n=16) 0.506   -> False
+  ==> BAR-B 1/4
+
+====================================================================================================
+SECTION 10 — VERDICT (PREREG §9 verdict rule, no discretion)
+====================================================================================================
+  BAR-A 3/4  ·  BAR-B 1/4  ·  TRAIN dead zone True  ·  power ok True
+  ==> VERDICT: KILL
+
+  current_state.csv written for the last rebalance 2026-08-28 (40 pool names)
+
+DONE in 71s

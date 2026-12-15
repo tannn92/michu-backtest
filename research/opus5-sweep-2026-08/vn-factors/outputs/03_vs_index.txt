@@ -1,0 +1,44 @@
+TRAIN 2009-09-30..2019-11-21   TEST 2019-11-21..2026-08-26
+
+=== MOM vs VN-Index (net, all frictions) ===
+  TRAIN  factor CAGR  -5.15% Sh -0.06 DD -71.62% | index CAGR  +5.65% Sh +0.39 DD -46.05%
+         EXCESS -10.80%/yr  dSharpe -0.45  dMaxDD -25.57%  beta +1.20  IR -0.54  TE 16.3%
+  TEST   factor CAGR  +1.12% Sh +0.19 DD -68.61% | index CAGR  +9.57% Sh +0.55 DD -40.34%
+         EXCESS  -8.45%/yr  dSharpe -0.36  dMaxDD -28.27%  beta +1.23  IR -0.32  TE 17.3%
+  FULL   factor CAGR  -2.69% Sh +0.05 DD -71.62% | index CAGR  +7.20% Sh +0.46 DD -46.05%
+         EXCESS  -9.89%/yr  dSharpe -0.41  dMaxDD -25.57%  beta +1.21  IR -0.45  TE 16.7%
+  years beating the index: TRAIN 4/10 (40%)   TEST 4/7 (57%)
+  sign agreement across the split
+
+=== REV vs VN-Index (net, all frictions) ===
+  TRAIN  factor CAGR -35.14% Sh -1.28 DD -98.92% | index CAGR  +5.43% Sh +0.38 DD -46.05%
+         EXCESS -40.57%/yr  dSharpe -1.66  dMaxDD -52.88%  beta +1.25  IR -2.25  TE 20.3%
+  TEST   factor CAGR -19.28% Sh -0.53 DD -82.50% | index CAGR  +9.57% Sh +0.55 DD -40.34%
+         EXCESS -28.85%/yr  dSharpe -1.08  dMaxDD -42.16%  beta +1.27  IR -1.49  TE 18.6%
+  FULL   factor CAGR -29.21% Sh -0.97 DD -99.77% | index CAGR  +7.07% Sh +0.45 DD -46.05%
+         EXCESS -36.28%/yr  dSharpe -1.42  dMaxDD -53.72%  beta +1.26  IR -1.96  TE 19.6%
+  years beating the index: TRAIN 1/10 (10%)   TEST 0/7 (0%)
+  sign agreement across the split
+
+=== LOWVOL vs VN-Index (net, all frictions) ===
+  TRAIN  factor CAGR  +1.86% Sh +0.19 DD -53.10% | index CAGR  +5.65% Sh +0.39 DD -46.05%
+         EXCESS  -3.79%/yr  dSharpe -0.20  dMaxDD  -7.05%  beta +0.86  IR -0.45  TE 8.4%
+  TEST   factor CAGR +12.09% Sh +0.75 DD -36.37% | index CAGR  +9.57% Sh +0.55 DD -40.34%
+         EXCESS  +2.52%/yr  dSharpe +0.20  dMaxDD  +3.97%  beta +0.77  IR +0.20  TE 8.6%
+  FULL   factor CAGR  +5.83% Sh +0.41 DD -53.10% | index CAGR  +7.20% Sh +0.46 DD -46.05%
+         EXCESS  -1.37%/yr  dSharpe -0.05  dMaxDD  -7.05%  beta +0.82  IR -0.19  TE 8.5%
+  years beating the index: TRAIN 3/10 (30%)   TEST 6/7 (86%)
+  *** SIGN FLIP across the split -> non-stationary, not an edge ***
+
+=== LOWVOL composition: a factor, or a handful of names held forever? ===
+  189 rebalances, 176 distinct names ever held, 19 names per rebalance
+  most-held names (share of rebalances present): VNM 85%, FPT 74%, VCB 65%, VIC 58%, DPM 54%, ACB 52%, VPI 48%, KDC 48%, REE 46%, MBB 46%, CTG 44%, VJC 41%
+  the 12 most-held names account for 35% of all holdings-slots
+  month-over-month membership overlap: 83% (so ~17% of the book turns over each month)
+  LOWVOL TRAIN: beta +0.86  CAPM alpha -2.75%/yr  t=-1.09
+  LOWVOL TEST: beta +0.77  CAPM alpha +4.27%/yr  t=+1.54
+
+  NOTE: the index is a PRICE index; these portfolios are dividend-adjusted.
+  Roughly 1.5-2 %/yr of every 'excess' above is that gap, and MORE for LOWVOL
+  (utilities/staples/banks yield above the market). Correcting it makes every
+  number above WORSE for the factor, never better.

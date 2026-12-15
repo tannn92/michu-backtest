@@ -1,0 +1,50 @@
+# Vàng (XAU/USD) khung 1 phút — config mẫu cho backtest bằng engine.
+#
+# Dữ liệu: Binance USDⓈ-M perp XAUUSDT (giá bám sát XAU/USD spot, có từ 12/2025), tải qua
+# fapi.binance.com, không cần API key. Lưu vào data_store/binance/XAU/1m/.
+#
+# Chi phí: mô phỏng spread Exness ≈ $0,14 / oz khứ hồi (0,01 lot = 1 oz; 1 lot = 100 oz).
+# Engine tính phí theo bps mỗi chiều: $0,14 / ~$4.000 ≈ 0,35 bps khứ hồi ≈ 0,18 bps mỗi chiều.
+# Nếu giá vàng khác nhiều hoặc sàn khác (spread/commission khác) thì sửa fees bên dưới.
+# Ví dụ ECN $7/lot commission + spread $0,10: (0,07 + 0,10) / giá × 1e4 / 2 bps mỗi chiều.
+
+universe: [XAU]
+timeframe: 1m
+
+data:
+  binance:
+    base_url: https://fapi.binance.com
+    symbols: { XAU: XAUUSDT }
+  store:
+    backend: parquet
+    path: data_store/
+
+risk:
+  max_leverage: 20
+  risk_per_trade_pct: 1.0       # % vốn rủi ro mỗi lệnh (theo khoảng SL)
+  max_concurrent_positions: 1
+  stop_loss_pct: 0.3            # mặc định nếu chiến lược không tự đặt SL
+  take_profit_pct: 0.6
+
+guardian:
+  max_drawdown_pct: 1.0
+  mark_to_market: true
+  on_breach: cancel_close_halt
+
+execution:
+  mode: backtest
+  fees:
+    taker_bps: 0.18             # ≈ spread Exness $0,14/oz khứ hồi, chia đôi
+    maker_bps: 0.18
+  slippage_bps: 0.0             # spread đã nằm trong fees; tăng lên nếu muốn bảo thủ hơn
+  funding:
+    enabled: false              # CFD Exness có swap qua đêm — không mô phỏng
+
+backtest:
+  starting_equity: 10000.0
+
+strategy:
+  name: template_xau            # CLI --strategy ghi đè tên; params lấy từ đây
+  params:
+    lookback: 20
+    rr: 2.0

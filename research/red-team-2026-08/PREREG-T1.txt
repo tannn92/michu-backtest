@@ -1,0 +1,48 @@
+PRE-REGISTRATION — RED-TEAM T1: audit "vế SHORT là máy đốt tiền ở mọi nơi"
+Campaign: red-team-2026-08 (adversarial auditor, opus). Frozen 2026-08-30 TRƯỚC mọi phép tính.
+Quyết định bị audit: research/wuyx-state-2026-08/FINDINGS.md §Q3 + research/trend_overlay_short_test.py
+  ("SHORT/FLAT −73%..−89% (Sh −0.13..−0.42) ở MỌI coin × TF; LONG/SHORT luôn thua LONG/FLAT").
+
+CƠ CHẾ NGHI NGỜ (tại sao kết luận có thể SAI):
+ (a) Cả hai test tính phí đầy đủ cho SHORT/FLAT — nhưng SF switch xấp xỉ bằng LF
+     (BTC 7.51 vs 7.66 sw/yr) nên phí KHÔNG THỂ là biến phân biệt. Cần chứng minh bằng số
+     (phí %/năm) chứ không phải nói suông — nếu phí thật sự nhỏ thì đây là XÁC NHẬN, ghi rõ.
+ (b) FUNDING BỊ BỎ QUA (khai báo trong PREREG gốc). Trên perp, SHORT NHẬN funding khi rate>0.
+     Binance BTC/ETH: 85-86% print dương, mean ~1.07-1.29e-4/8h ⇒ ~11.7-14.1%/năm.
+     Bỏ funding thiên vị CÓ HỆ THỐNG: phạt short (mất thu nhập) VÀ thưởng long (miễn chi phí).
+     Sai lệch tương đối giữa hai vế ~2× funding rate × time-in-market.
+ (c) 2020-2026 là mẫu net-bull (BTC HOLD +990%). Kết luận full-sample có thể che một công cụ
+     dùng được TRONG PHA GẤU.
+
+RE-ANALYSIS PLAN (đóng băng — không thêm variant sau khi thấy số):
+- Data: y hệt bản gốc — data_store/binance BTC+ETH TF 1d (chỉ daily, để giới hạn look;
+  4h/1h KHÔNG chạy trong T1). Funding: data_store/funding/binance/{BTCUSDT,ETHUSDT},
+  print 8h, cộng thành ngày (sum-of-prints), coverage 2019-09→2026-07-03.
+- CỬA SỔ CHUNG: 2020-01-01 → 2026-07-03 (giới hạn bởi funding store). Baseline price-only
+  ĐƯỢC TÍNH LẠI trên đúng cửa sổ này để so sánh apples-to-apples (không so với số cũ).
+- State: SMA200 (franchise) và wuyx (EMA27/89 hysteresis) — copy nguyên logic, không tuning.
+- Variants: HOLD / LONG-FLAT / LONG-SHORT / SHORT-FLAT × {no-funding, with-funding}.
+- Funding accounting: pnl_fund_t = − pos_t × f_t (pos đã shift-1). Long trả khi f>0, short thu.
+- Cost: giữ nguyên 6.5bps × |Δpos| của bản gốc. BẮT BUỘC báo cáo cost %/năm để chấm (a).
+- Phase: btc_state (SMA200 ±5%) và halving_band. NHÃN ĐIỀU KIỆN SHIFT 1 NGÀY
+  (state biết TRƯỚC khi ăn return) — lệch với mặc định lab (lab dùng nhãn cùng ngày = rò rỉ
+  đồng thời); in CẢ HAI để đo độ lớn rò rỉ.
+- Đối chứng phụ (KHÔNG tính là look): funding HL (data_store/funding/hyperliquid/{BTC,ETH},
+  hourly, 2023-05+) thay cho Binance trên đoạn giao nhau — vì michu giao dịch HL.
+
+LOOK COUNT: 2 coin × 2 state × 4 variant × 2 (fund on/off) = 32 ô đo + bảng phase.
+Đây là RE-ANALYSIS của quyết định đã có, không phải alpha mới; không tín hiệu mới, không grid.
+
+LUẬT VERDICT (đóng băng):
+- DECISION-REVERSED: SHORT/FLAT có funding đạt full-sample net Sharpe > 0 VÀ CAGR > 0 trên CẢ
+  BTC và ETH.
+- DECISION-WEAKENED nếu BẤT KỲ điều nào:
+  (i) tồn tại ô gấu khai trước (btc_state=down HOẶC band H18-24) mà SHORT/FLAT-có-funding
+      Sharpe ≥ +0.5 với n ≥ 100 ngày, cùng dấu trên cả 2 coin, VÀ LONG/FLAT ở đúng ô đó ≤ 0
+      ⇒ full-sample đã che một công cụ pha-gấu dùng được;
+  (ii) việc book funding làm ĐẢO thứ hạng LF-vs-SF, hoặc làm dịch headline Sharpe của chính
+      LONG/FLAT > 0.15 ⇒ phép so sánh gốc thiên vị (kết luận có thể vẫn đúng nhưng bằng
+      chứng đã hỏng).
+- DECISION-STANDS: còn lại. Kỳ vọng a-priori (ghi để trung thực): funding cải thiện SF nhưng
+  KHÔNG đủ lật full-sample; điểm đau thật nằm ở chỗ LF cũng bị funding ăn ~7-8%/năm mà
+  bản gốc không tính.

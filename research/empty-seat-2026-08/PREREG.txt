@@ -1,0 +1,216 @@
+PRE-REGISTRATION — CAMPAIGN "empty-seat-2026-08"
+Alpha Researcher (opus), Alpha Lab. FROZEN 2026-08-30 BEFORE any conditional statistic
+is computed. Meta-study over ALREADY-COMPUTED signals — no new alpha is invented here.
+
+--------------------------------------------------------------------------------------
+0. QUESTION (the "empty seat")
+--------------------------------------------------------------------------------------
+The live franchise (#014 trend-overlay, BTC+ETH SMA200 daily long/flat) is FLAT on
+~42-46% of days. On those days the book earns 0 and the seat is empty. The
+graveyard-regime-review mandated ranking future hypotheses by "does it pay when the
+franchise is FLAT?" — nobody has run that screen systematically over what the Lab has
+ALREADY computed. This campaign runs it once, mechanically, on a closed list.
+
+Answer sought (both outcomes are deliverables):
+  (i) is the empty seat systematically fillable by ANYTHING we already computed, or
+ (ii) is franchise-flatness genuinely uninvestable with the current signal inventory?
+
+MECHANISM (why a flat-day specialist could exist, stated a priori): the franchise is a
+directional beta timer. Its FLAT state is BTC-below-trend = risk-off / high-dispersion /
+deleveraging regimes. Dollar-neutral XS books are structurally uncorrelated to that beta
+and several documented crypto XS effects (low-vol / dispersion / crash-response) are
+argued in the literature to be REGIME-CONDITIONAL, strongest in risk-off. If any such
+mechanism is real in our inventory, its pnl must concentrate in BTC-below-SMA200 days.
+Null: XS pnl is regime-indifferent (or worse in risk-off, because our books are momentum-
+tinted and momentum breaks at regime turns) => the seat cannot be filled from inventory.
+
+--------------------------------------------------------------------------------------
+1. GRAVEYARD-CHECK (mandatory)
+--------------------------------------------------------------------------------------
+Nearest corpses and why this campaign is different:
+- "F&G / sentiment overlay", "Breadth/dispersion overlay", "Funding-throttle overlay"
+  (kill-type 4, redundant-with-franchise): those tried to BUILD a new overlay/timing
+  signal. This campaign builds NOTHING; it re-slices existing pnl by an existing state.
+- "phase-lens diagnostic" (544 conditional looks, closed 2026-08-30): sliced the same
+  pnl by halving-band x btc_state. THIS IS THE CLOSEST PRIOR WORK. Difference: phase-lens
+  conditioned on the 3-state btc_state (up/side/down with a +/-5% band) inside a
+  halving-band cross, producing 544 cells and, by its own FINDINGS, only ~4-6 independent
+  stories. Here the conditioner is exactly ONE binary, exactly the franchise's own live
+  decision rule (close <= SMA200, no band, no halving cross), and the object of interest
+  is the FILL-THE-SEAT question, not a phase map. Consequence I accept up front: phase-
+  lens has already looked at overlapping data, so nothing found here is statistically
+  independent of it — see multiplicity ceiling (section 6).
+- "R1 dispersion-gate xsmom", "M2/M3 monitors": those are already FORWARD-ONLY monitors
+  on conditional stories. This campaign may only SUGGEST an addition of the same kind.
+- All 9 factory series screened here are ALREADY IN THE GRAVEYARD (0/N KILL families).
+  This campaign does NOT resurrect them and cannot: see section 6.
+
+--------------------------------------------------------------------------------------
+2. UNIVERSE OF SCREENED SERIES — CLOSED LIST, 13 SERIES
+--------------------------------------------------------------------------------------
+(a) 9 factory series = each alpha-factory family's best-by-|TEST| alpha, reimplemented
+    from that family's frozen PREREG through the canonical Tier-1 harness
+    (research/alpha-lab/alpha_lib.py: 684-perp survivorship-free panel, PIT top-50 ADV30
+    shift-1, >=60d return history, tercile L/S EW gross 1.0 dollar-neutral, signal
+    through close t earns t+1, 6.5bps/side, hold=1). Direction listed = the direction of
+    that alpha's best TEST look in the family's results.csv.
+
+  S01 volume-liquidity / A4_divergence          dir +   TEST(family) +0.95
+      = sign(pct_change(close,5)) * (ts_mean(qvol,5)-ts_mean(qvol,60))/ts_std(qvol,60)
+  S02 ohlc-geometry  / A1_clv10                 dir +   TEST(family) +0.71
+      = ts_mean((C-L)/(H-L) where H>L, 10, min_periods=8)
+  S03 ohlc-geometry  / A6_nearhigh              dir +   TEST(family) +0.87
+      = -(ts_max(H,10,min_periods=8) - C)/C
+  S04 sign-patterns  / A1_upfrac20              dir +   TEST(family) +1.041
+      = per-coin real-day rolling 20d fraction of up days (sign(0) counts as NOT up)
+  S05 jump-response  / A3_post_crash_bounce     dir +   TEST(family) +1.172
+      = mean over down-jump events s in [t-90,t-4] of mean(ret_{s+1..s+3}), >=2 events
+        (jump: |ret| > 2*ts_std(ret,60).shift(1)); implemented exactly as the family
+        harness (r3 realigned to s+3, .shift(1), rolling(87,min_periods=2).mean())
+  S06 beta-structure / A3_corr_btc60            dir +   TEST(family) +0.904
+      = rolling 60d (min_periods 40) corr of coin ret to BTCUSDT ret
+  S07 higher-moments / A3_ivol20                dir -   TEST(family) +0.857 at declared
+      = ts_std(ret - beta60*mkt, 20); DECLARED DIRECTION IS LONG-LOW, so the traded
+        series is the oriented signal (-ivol20) evaluated at "+" == family's single row
+  S08 vol-dynamics   / A2_volofvol              dir -   TEST(family) +1.15 at declared
+      = ts_std(ts_std(ret,5), 30); DECLARED LONG-LOW, traded series = (-volofvol) at "+"
+  S09 interactions   / I1_mom30_in_lowvol20     dir +   TEST(family) +0.53
+      = ts_sum(log1p(ret),30) masked to the low half of ts_std(ret,20) ranked among
+        that day's PIT members (median split on pct-rank <= 0.5)
+
+(b) 3 reference factors, same harness, hold=1:
+  S10 REF_mom7    = pct_change(close,7)          dir +   (Lab benchmark, == base.mom_pnl)
+  S11 REF_mom1    = pct_change(close,1)          dir +   (H22 neutralization set member)
+  S12 REF_lowvol20= -ts_std(ret,20)              dir +   (long low vol; oriented signal)
+
+(c) 1 stored series, used VERBATIM, no recomputation:
+  S13 registry/pnl/ohlc-geometry__A1_clv10_wk.csv (the Lab's only FORWARD-ONLY survivor).
+
+TOTAL = 13 series. Nothing may be added after the first conditional number is printed.
+
+DECLARED SEMANTIC DEVIATIONS from the original family harnesses (accepted for
+comparability; the point of this campaign is one harness for all 13, and every one of
+these 9 alphas is already dead, so exact reproduction of a dead number is not the goal):
+  - S01/S02/S03/S06/S07/S08 were originally run on legacy harnesses whose universe was
+    top-50 ADV30 WITHOUT the strict 1-day shift and/or without the 60d-history gate;
+    here all use alpha_lib.build_base (shift-1 PIT, 60d history). Numbers will differ in
+    the 2nd decimal; SIGN and order of magnitude are expected to match.
+  - S07: market leg for beta uses alpha_lib base.mkt (EW of PIT MEMBERS) per
+    PREREG-CHECKLIST rule 1, not the original all-column mean.
+  - S08: no return clipping (the original clipped ret to [-0.95, 5.0]).
+  - S13 keeps its legacy semantics entirely (non-shift-1 ADV universe, zero-filled gap
+    days, weekly hold, delay-1 cost alignment). It is therefore NOT strictly comparable
+    to S01-S12; it is included because the brief names it and because it is the only
+    live-ish candidate the Lab owns. Flagged in every output row.
+  - pct_change everywhere with fill_method=None.
+
+--------------------------------------------------------------------------------------
+3. THE FLAT-MASK (one mask, declared before use)
+--------------------------------------------------------------------------------------
+BTCUSDT close from the same 684-panel; SMA200 = rolling(200, min_periods=200) on the
+daily calendar (asfreq('D') as in alpha_lib.load_panel).
+  franchise_flat(day d decided) := close_d <= SMA200_d      (exactly configs/
+  trend_overlay_1d.yaml: "hold 100% long while close > SMA(sma_len), else flat")
+POINT-IN-TIME ALIGNMENT (declared, load-bearing): alpha_lib pnl at index t is the return
+EARNED on day t from weights set at close t-1. The franchise's state DURING day t is
+likewise decided at close t-1. Therefore
+  mask_t := franchise_flat_{t-1}   (i.e. the boolean series .shift(1))
+so the conditioning is implementable, not hindsight.
+
+PRE-FREEZE DATA FACTS (mask only; computed before freezing because section 3 requires
+stating them; no alpha statistic was computed): over 2021-01-01..2026-08-26 (n=2064
+calendar days) BTC-flat = 45.7% of days (H1 2021-2023: 49.6%; H2 2024+: 41.4%).
+ETH-below-its-own-SMA200 = 48.1% and agrees with the BTC mask on 86.8% of days
+(H1 89.7%, H2 83.6%).
+
+APPROXIMATION DECLARED: the live book is BTC+ETH 50/50, each leg with its own SMA200,
+so the true book has three states (both-long / one-long / both-flat). The BTC-only mask
+is a binary proxy for "franchise flat", correct on 86.8% of days. Consequences accepted:
+this screen answers "does X pay when BTC is below trend", which is the intended economic
+question but not bit-identical to "the book holds zero".
+
+--------------------------------------------------------------------------------------
+4. STATISTICS COMPUTED (frozen)
+--------------------------------------------------------------------------------------
+Window: 2021-01-01 .. end of panel (2026-08-26) for every series. Halves:
+  H1 = 2021-01-01..2023-12-31 ; H2 = 2024-01-01..end.
+For each of the 13 series, for buckets {flat, long, full} x {full-window, H1, H2}:
+  net Sharpe = mean/std * sqrt(365) over the days IN the bucket, ann return
+  ((1+p).prod()^(365/n) - 1), and n days.
+Sharpe is reported NaN for any bucket with n < 50 days or zero variance
+(alpha_lib.stats convention).
+NOTE ON BUCKET SHARPE (declared, so it is not over-read): a bucket Sharpe is computed on
+a NON-CONTIGUOUS subset of days. It is a conditional-mean/vol statistic, NOT the Sharpe
+of a tradable equity curve that only trades in that state (which would also pay entry/
+exit costs at every regime switch). Any hit must be read as "signal concentration", and
+its tradable version is a separate, later question.
+CONTROL (not selectable, cannot be a candidate): the EW PIT-universe market return
+(base.mkt) is reported on the same buckets as an anchor for what beta does in each state.
+
+--------------------------------------------------------------------------------------
+5. THE SCREEN (frozen, mechanical) — "FLAT-PAYER"
+--------------------------------------------------------------------------------------
+A series is a FLAT-PAYER candidate iff ALL THREE hold:
+  (C1) flat-days net Sharpe over the FULL window >= 1.0
+  (C2) sign(flat-days Sharpe in H1) == sign(flat-days Sharpe in H2)
+       (a half with n < 50 flat days, or NaN Sharpe, FAILS C2 — cannot confirm)
+  (C3) flat-days Sharpe > long-days Sharpe over the FULL window
+       (SPECIALIZATION, not general strength — this is the whole point of the screen)
+Anything else = NOT a flat-payer. No thresholds are tuned after seeing results.
+
+DECLARED CONFIRMATORY ROBUSTNESS (applies ONLY to series that pass C1-C3; it can only
+downgrade a hit, never create one, and is declared now so it is not post-hoc):
+  R-a: recompute flat-days Sharpe with the mask built from ETH close vs its own SMA200.
+  R-b: recompute with the both-flat mask (BTC flat AND ETH flat).
+  A hit that flips sign or drops below 0.5 under R-a or R-b is downgraded to "mask-
+  fragile" in FINDINGS and carries that caveat into any monitor suggestion.
+
+--------------------------------------------------------------------------------------
+6. MULTIPLICITY BUDGET AND CEILING (the honest part)
+--------------------------------------------------------------------------------------
+Budget: 13 series x 1 mask = 13 screen looks. Each look reports flat AND long buckets, so
+26 conditional Sharpes are printed; the halves add 26 more sub-estimates. All are
+declared and all are reported.
+CONTAMINATION, stated up front:
+  - Every one of the 13 series was computed on THIS data before; 9 of them were SELECTED
+    by their family's |TEST| Sharpe, i.e. selected by looking at the second half of the
+    very sample this screen re-slices. There is no OOS left in this campaign.
+  - phase-lens already ran 544 conditional looks on overlapping (btc_state) slices of
+    several of these same pnl series.
+Therefore the CEILING of this campaign is fixed BEFORE running:
+  * NO new candidate may be created. NO alpha may be resurrected from the graveyard.
+  * NO config change, no sizing change, no Tier-2 work is authorised by any result here.
+  * The maximum deliverable for a hit is: (1) a FORWARD-ONLY note appended to the
+    EXISTING registry entry of that series, and (2) at most one suggested addition to
+    FORWARD-MONITORS.md, at $0, to be adjudicated by PM — phrased as "conditional
+    concentration observed in-sample; only future occurrences can carry evidence".
+  * A NULL result (no hit) is a first-class deliverable and closes the "just re-slice
+    what we have" direction of the empty-seat question.
+No DSR is quoted as a pass/fail here: with selection-on-TEST already inside the series
+list, a DSR on top would be a false precision. If a hit occurs, DSR is reported for
+information with the number of trials stated as >= 13 + the originating family's budget.
+
+--------------------------------------------------------------------------------------
+7. EXPECTED FAILURE MODES (a priori)
+--------------------------------------------------------------------------------------
+F1 Most-likely outcome: flat-day Sharpes cluster near the full-sample Sharpes with no
+   specialization => the seat is not fillable from inventory (answer (ii)).
+F2 A "hit" that is really a half-sample artifact: the BTC-flat fraction differs between
+   halves (49.6% vs 41.4%) and 2022 (deep bear, almost all flat) dominates the H1 flat
+   bucket => C2 is the guard, and any hit must be inspected per-year.
+F3 Sign-flip series (family TRAIN and TEST disagreed for most of these 9) can show a big
+   flat-day Sharpe purely because one regime happens to line up with the good half.
+F4 Mask-collinearity: a series that is structurally short-beta (e.g. S06 corr_btc60,
+   S12 lowvol20) will look good on flat days simply because flat days are down days.
+   This is NOT alpha, it is the franchise's own exposure re-labelled — such a hit is
+   reported as kill-type 4 (redundant-with-franchise) regardless of its Sharpe.
+   DECLARED DIAGNOSTIC for any hit: beta of the series to base.mkt inside flat days.
+F5 The S13 legacy-semantics series is not comparable; a hit there needs its own caveat.
+
+--------------------------------------------------------------------------------------
+8. DELIVERABLES
+--------------------------------------------------------------------------------------
+screen.py (imports alpha_lib, no copy-paste harness), out_run.txt (full stdout),
+results.csv (one row per series: bucket Sharpes/ann/n, halves, screen verdict),
+FINDINGS.md (13-row table, hits + caveats, and the explicit answer to (i)/(ii)).
+TEST-equivalent slicing is run ONCE, after this file is written.

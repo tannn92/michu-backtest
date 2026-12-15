@@ -1,0 +1,220 @@
+PRE-REGISTRATION — CAMPAIGN second-listing-2026-08
+Frozen 2026-08-30 TRƯỚC MỌI PHÉP TÍNH TRÊN RETURN. Alpha Lab G0.
+Researcher: Alpha Researcher (opus5 fork). Family: event-study / demand-curve.
+
+================================================================================
+1. HYPOTHESIS
+================================================================================
+Khi Hyperliquid list perp cho một coin ĐÃ TRADE TRÊN BINANCE từ trước (sự kiện
+"thêm venue", KHÔNG phải sự kiện "tài sản mới ra đời"), việc mở thêm một kênh cầu
+mới tạo ra hiệu ứng GIÁ quanh ngày list, đo được TRÊN GIÁ BINANCE, dù không có
+thông tin cơ bản mới nào.
+
+Dấu dự đoán (khai báo trước): DƯƠNG quanh event ([0,+5]) nếu cầu mới chi phối;
+nhưng test là HAI CHIỀU (pass-bar dùng |median CAR|) vì migration thanh khoản
+có thể đi kèm áp lực bán/arb hai chiều.
+
+================================================================================
+2. MECHANISM (Foundation Analyst — bắt buộc)
+================================================================================
+[LIT] Shleifer (1986, JF) "Do demand curves for stocks slope down?" và Harris &
+Gurel (1986, JF): thêm cổ phiếu vào index tạo áp lực cầu và hiệu ứng giá DÙ KHÔNG
+CÓ THÔNG TIN MỚI. Nếu đường cầu dốc xuống (không co giãn hoàn hảo), một kênh cầu
+mới (venue mới có sẵn user base) dịch chuyển giá cân bằng.
+Cơ chế cụ thể ở đây: HL list perp = mở kênh cầu mới cho tài sản đã có giá tham
+chiếu ở Binance. Nếu hai venue arbitrage hoàn hảo và cung co giãn vô hạn (perp
+tạo được tuỳ ý, không giới hạn số "cổ phiếu"), hiệu ứng phải bằng 0 — đó chính
+là lý do phép thử này CÓ Ý NGHĨA: perp là hợp đồng, KHÔNG có nguồn cung cố định,
+nên demand-curve effect ở perp là câu hỏi thực nghiệm chứ không hiển nhiên.
+[SPEC] phần "HL listing cụ thể" là suy luận, chưa có paper.
+Kênh có thể tạo hiệu ứng thật kể cả với perp: (a) hedging của market maker HL
+phải mua/bán SPOT hoặc perp Binance để cân delta khi dòng lệnh HL lệch một phía;
+(b) attention/tin tức niêm yết (behavioral); (c) migration thanh khoản làm đổi
+cấu trúc giá tham chiếu.
+Nếu hiệu ứng = 0 thì đó vẫn là kết quả có giá trị: xác nhận perp có cung co giãn
+(khác equity index-add) → đóng cả hướng "venue-add demand curve" cho Lab.
+
+================================================================================
+3. GRAVEYARD-CHECK (bắt buộc, ARCHITECTURE §A)
+================================================================================
+Corpse gần nhất — `opus5-sweep-2026-08/listing-drift` (registry/GRAVEYARD.md dòng
+"Listing-drift SHORT", kill-type 3): sự kiện = coin LẦN ĐẦU được list perp trên
+Binance; drift excess ÂM ~−14.9% qua 120 ngày; chân SHORT bị giết bởi right tail
+(COAI 60x squeeze); filter coin-age<120d được validate và giữ lại (H23).
+Chiến dịch NÀY khác ở 3 điểm căn bản:
+ (a) SỰ KIỆN KHÁC: venue THỨ HAI cho tài sản ĐÃ ĐANG TRADE (yêu cầu cứng: ≥60
+     ngày lịch sử Binance TRƯỚC ngày HL list) — không phải tài sản mới sinh ra;
+ (b) DẤU DỰ ĐOÁN NGƯỢC (cầu mới → drift dương ngắn hạn), nên không phải biến thể
+     của listing-drift;
+ (c) HORIZON NGẮN HƠN: cửa sổ ngày quanh event, không phải drift 120 ngày; và đo
+     trên GIÁ BINACE (sàn cũ) chứ không phải trên giá sàn mới.
+Corpse liên quan khác: `crash-event-2026-08` (event-study, "dump continues") —
+khác vì đó là event nội sinh do giá, còn đây là event NGOẠI SINH do sàn quyết định.
+`hl-universe-factors-2026-08` — khác vì đó là XS factor, đây là event-study.
+
+KNOWN-PRIOR / KHAI BÁO PEEK (trung thực): `hl-native-panel-2026-08` FINDINGS T3 đã
+báo CAR[0,120] trên GIÁ HL vs EW panel HL cho n=163 listing HL: median −25.8%.
+Tôi ĐÃ ĐỌC số này trước khi viết PREREG. Nó KHÔNG phải mẫu của campaign này (T3
+gộp cả coin "mới sinh" — đúng cơ chế listing-drift; ở đây những coin đó bị loại
+bởi rule ≥60d Binance-trước-event), đo trên venue khác và benchmark khác, horizon
+120d chứ không phải cửa sổ ngắn. Vì đã peek theo hướng ÂM ở horizon dài, pass-bar
+được giữ HAI CHIỀU và verdict không được diễn giải lại sau khi thấy số.
+
+================================================================================
+4. DỮ LIỆU (PIT + survivorship khai báo đầy đủ)
+================================================================================
+EVENT DATES (HL listing): `research/hl-native-panel-2026-08/coverage.csv`, cột
+`first` = ngày candle THẬT đầu tiên (n>0) của coin trên HL. Panel HL bắt đầu
+2023-02-26.
+  RULE LEFT-CENSORING (đóng băng): chỉ nhận event có first >= 2023-03-28
+  (= panel-start + 30 ngày). Coin có first sớm hơn là bị CẮT TRÁI (đã list từ
+  trước khi HL có data) → LOẠI. (Đã đếm trước khi chạy return: 11 coin bị loại
+  — APE ARB ATOM AVAX BNB BTC DYDX ETH LTC OP SOL; còn 165.)
+
+GIÁ: panel Binance 684 USDT-perp daily, survivorship-free (146 coin delisted
+in-sample), qua `alpha_lib.load_panel()` + `build_base()` (chỉ giữ ngày
+volume>0 & trades>0; index = calendar daily `asfreq('D')`).
+
+MAP HL coin -> Binance symbol (đóng băng, cơ học):
+  quy tắc 1: <COIN>USDT nếu tồn tại;
+  quy tắc 2: coin có tiền tố 'k' (HL = 1000x): bỏ 'k', thử 1000<COIN>USDT trước,
+             sau đó <COIN>USDT  → kBONK/kFLOKI/kLUNC/kPEPE/kSHIB -> 1000*USDT;
+             kNEIRO -> NEIROUSDT (KHAI BÁO: Binance có cả NEIROETHUSDT; luật
+             ưu tiên tên trần; return bất biến với hệ số scale nên rủi ro chỉ là
+             nhận nhầm token, 1/165 event).
+  không map được -> LOẠI (APEX, CASHCAT, MNT, PURR = không có perp Binance;
+  đúng tinh thần "đã trade nơi khác" nên loại là đúng thiết kế).
+
+BENCHMARK (market adjustment): EW return của universe PIT top-50 theo ADV30
+(shift-1) = `alpha_lib.Base.mkt`. POOL = MEMBERS (PIT top-50), theo mặc định Lab
+(PREREG-CHECKLIST mục 1). KHÔNG loại coin event ra khỏi benchmark khi nó là
+member (trọng số ~2%, khai báo để QA repro khớp).
+
+SURVIVORSHIP CAVEAT (PREREG-CHECKLIST mục 7 — BẮT BUỘC): universe HL lấy từ coin
+ĐANG SỐNG trên HL hôm nay → coin đã bị HL delist KHÔNG có trong mẫu event ⇒ mẫu
+thiên lệch về phía coin "sống sót". Mọi kết quả DƯƠNG hậu-event phải được đọc là
+TRẦN TRÊN. (Panel Binance thì survivorship-free, nên bias đến từ danh sách event,
+không đến từ giá.)
+
+================================================================================
+5. THIẾT KẾ ĐÓNG BĂNG (event study)
+================================================================================
+Day 0 = D_i = ngày HL list (UTC date). Return Binance ngày t:
+  r_i,t = close_t/close_{t-1} - 1   (simple, KHÔNG log — CAR cộng được).
+Abnormal return: ar_i,t = r_i,t - mkt_t.
+CAR cửa sổ [a,b]:  CAR_i[a,b] = SUM_{t=D_i+a}^{D_i+b} ar_i,t  (bỏ ngày NaN).
+
+CỬA SỔ (đóng băng, 4 cửa sổ, calendar days):
+  W1 = [-30, -1]   (TRƯỚC event — dùng để đo confound anticipation/selection)
+  W2 = [  0, +5]
+  W3 = [ +6, +30]
+  W4 = [+31, +90]
+Ngày 0 (return của chính ngày HL list trên Binance) NẰM TRONG W2 — khai báo rõ.
+
+ĐIỀU KIỆN VÀO MẪU (per-event, per-window):
+  S1. D_i >= 2023-03-28 (rule left-censoring §4).
+  S2. Map được sang Binance symbol có trong panel 684.
+  S3. Có >= 60 close Binance non-NaN NGHIÊM NGẶT TRƯỚC D_i ("đã trade ≥60d").
+  S4. (per-window) Cửa sổ nằm trọn trong panel: D_i+b <= ngày cuối panel Binance;
+      VÀ tỉ lệ ngày có return non-NaN trong cửa sổ >= 80%.
+  ⇒ n báo cáo RIÊNG TỪNG CỬA SỔ (n giảm dần ở W4 vì event gần đây thiếu hậu-data).
+  Ngày thiếu dữ liệu (gap/delist giữa chừng): LOẠI KHỎI TỔNG (không fill 0),
+  đã được S4 chặn ở mức 80%.
+
+THỐNG KÊ BÁO CÁO mỗi cửa sổ: n, median CAR, mean CAR (median là thống kê CHÍNH —
+mẫu event có right tail nặng, bài học listing-drift), + robustness clustered (§7).
+
+================================================================================
+6. CONTROL: PSEUDO-EVENT (luật lift — đóng băng)
+================================================================================
+Với MỖI event thật i vào mẫu của cửa sổ W, sinh K=5 pseudo-event CÙNG COIN:
+  ngày t hợp lệ nếu |t - D_i| >= 180 ngày, thoả S3 (>=60 close trước t) và S4
+  (cửa sổ trọn + >=80% non-NaN) đúng như event thật.
+  Rút ngẫu nhiên KHÔNG hoàn lại từ tập hợp lệ (nếu <K thì lấy hết).
+  RNG: numpy default_rng(SEED=20260830), duyệt event theo thứ tự (coin, D_i) sort.
+Pseudo cho biết "một cửa sổ NGẪU NHIÊN của chính coin đó trông thế nào" ⇒ trừ được
+drift nền/beta còn sót của coin.
+
+TEST NGẪU NHIÊN HOÁ (đóng băng): B=2000 replicate; mỗi replicate, với MỖI event
+thật i trong mẫu cửa sổ, lấy ngẫu nhiên 1 trong các pseudo-CAR của chính coin i,
+rồi tính median ⇒ phân phối null của median (giữ nguyên thành phần coin của mẫu
+thật). p một phía = tỉ lệ replicate có median >= median thật (nếu median thật > 0)
+hoặc <= median thật (nếu < 0). Seed như trên.
+
+"CLEARS THE PSEUDO-EVENT CONTROL" (định nghĩa cứng, đóng băng):
+  p_one_sided < 0.05  VÀ  sign(median_real - median_pseudo) == sign(median_real)
+  VÀ |median_real - median_pseudo| >= 1.0 điểm phần trăm.
+
+================================================================================
+7. SPLITS ĐÃ KHAI BÁO + ROBUSTNESS
+================================================================================
+SPLIT A — ADV tier tại event: ADV30 = trung bình qvol Binance 30 ngày kết thúc
+  tại D_i-1 (yêu cầu >=20 ngày non-NaN); chia tại MEDIAN của mẫu event từng cửa sổ
+  ⇒ LOW / HIGH. Báo median CAR mỗi tier.
+SPLIT B — THỜI GIAN: (i) hai NỬA theo thứ tự thời gian của event (cắt tại median
+  D_i) — đây là "both halves" trong pass-bar; (ii) bảng theo NĂM (mô tả).
+ROBUSTNESS DE-CLUSTER (F6 failure-mode (i) — event HL đến theo đợt): median cấp
+  NGÀY LIST = với mỗi ngày list riêng biệt lấy median CAR của các coin list ngày
+  đó, rồi lấy median qua các ngày. Báo kèm mọi cửa sổ.
+  DÙNG NHƯ KILL-TRIGGER MỘT CHIỀU (không làm tăng multiplicity vì chỉ có thể
+  GIẾT, không thể cứu): nếu kết quả cấp-event PASS nhưng median cấp-NGÀY đổi dấu
+  hoặc |median| < 1.0 điểm phần trăm ⇒ hạ verdict xuống NULL (clustering artifact).
+Bảng theo năm cũng CHỈ được dùng một chiều (mô tả/giết), không cứu.
+
+================================================================================
+8. LOOK BUDGET (multiplicity — đóng băng, 16 look)
+================================================================================
+  L1-L4   : CAR thật, 4 cửa sổ (mỗi cửa sổ 1 look, gồm median+mean+n)
+  L5-L8   : CAR pseudo + p ngẫu nhiên hoá, 4 cửa sổ
+  L9-L12  : split NỬA-THỜI-GIAN (so 2 nửa), 1 look/cửa sổ
+  L13-L16 : split ADV tier (so LOW vs HIGH), 1 look/cửa sổ
+Robustness de-cluster + bảng năm: một chiều (chỉ giết) ⇒ không tính vào budget.
+KHÔNG thêm cửa sổ, KHÔNG thêm split, KHÔNG đổi benchmark sau khi thấy số.
+Thêm bất cứ gì = CAMPAIGN MỚI.
+
+================================================================================
+9. PASS-BAR / VERDICT (đóng băng — copy nguyên văn nhiệm vụ)
+================================================================================
+PHENOMENON-REAL  ⟺  TẤT CẢ:
+  (a) |median CAR| >= 2.0 điểm phần trăm ở ÍT NHẤT MỘT cửa sổ HẬU-EVENT
+      (W2/W3/W4 — W1 là confound-check, KHÔNG đủ tư cách);
+  (b) CÙNG DẤU ở CẢ HAI NỬA thời gian của mẫu event (ở chính cửa sổ đó);
+  (c) CLEARS pseudo-event control theo định nghĩa cứng §6 (ở chính cửa sổ đó);
+  (d) KHÔNG bị kill-trigger de-cluster §7.
+NGƯỢC LẠI: NULL.
+TRẦN VERDICT (đóng băng): kể cả PHENOMENON-REAL, verdict cao nhất là
+FORWARD-ONLY (dòng event tiếp diễn — HL list coin mới hàng tháng; mẫu lịch sử
+nhỏ + survivorship trên danh sách event ⇒ không thể validated bằng backtest).
+TRADABILITY chỉ được viết như GHI CHÚ (tần suất event/tháng, chi phí 6.5bps/side
+⇒ ~13bps khứ hồi, cỡ hiệu ứng so với chi phí) — KHÔNG cấp verdict giao dịch.
+
+CÂU HỎI CONFOUND (bắt buộc trả lời thẳng, dù verdict là gì):
+  "Giá Binance có CHẠY TRƯỚC ngày HL list không?" = so W1 thật vs W1 pseudo.
+  Nếu W1 thật >> pseudo ⇒ HL list thứ ĐANG PUMP (endogeneity/selection), và mọi
+  hiệu ứng hậu-event phải đọc dưới ánh sáng đó.
+
+================================================================================
+10. EXPECTED FAILURE MODES + kill-type dự kiến
+================================================================================
+ (i)   Event clustering ⇒ n hiệu dụng ≪ n danh nghĩa (đã có robustness §7).
+ (ii)  Survivorship trên danh sách event ⇒ thiên lệch DƯƠNG hậu-event (§4).
+ (iii) kill-type 3: vài event to gánh hết ⇒ dùng MEDIAN làm thống kê chính.
+ (iv)  Endogeneity "HL list coin đang hot" ⇒ W1 đo thẳng (§9).
+ (v)   kill-type 1 (kỳ vọng chính): perp có cung co giãn ⇒ demand-curve effect = 0.
+ (vi)  Sai lệch map coin (kNEIRO) ⇒ ảnh hưởng tối đa 1 event.
+Kill-type dự kiến nếu chết: 1 (zero-info) hoặc 3 (tail).
+
+================================================================================
+11. QUY ƯỚC KỸ THUẬT (PREREG-CHECKLIST — khai báo hết để QA repro bit-exact)
+================================================================================
+ - Pool thống kê XS/benchmark: MEMBERS (PIT top-50), không phải full panel.
+ - CAR = TỔNG return đơn abnormal theo ngày (không compound, không log).
+ - Ngày return NaN: loại khỏi tổng; ngưỡng coverage 80% (S4).
+ - sign(0): nếu median đúng bằng 0 ⇒ coi là KHÔNG cùng dấu (fail (b)).
+ - Cửa sổ tính theo CALENDAR days (index panel là daily calendar), không phải
+   trading days.
+ - Không có bước "chọn best-N": mọi cửa sổ đều báo cáo.
+ - TEST chạy MỘT LẦN. Không sửa code sau khi thấy số (trừ lỗi kỹ thuật rõ ràng,
+   phải ghi vào FINDINGS).
+ - Deliverables: PREREG.txt (file này), listing_study.py, out_run.txt, results.csv,
+   FINDINGS.md.

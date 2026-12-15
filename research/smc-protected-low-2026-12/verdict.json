@@ -1,0 +1,526 @@
+{
+ "verdict": {
+  "primary LONG": {
+   "verdict": "KILL",
+   "n": 2209,
+   "R": 0.047,
+   "lift_rand": 0.021,
+   "lift_rand_ci": [
+    -0.041,
+    0.081
+   ],
+   "test_R": -0.107,
+   "test_lift": -0.083,
+   "lift_sweep": -0.004,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "c5": false
+   }
+  },
+  "primary SHORT": {
+   "verdict": "KILL",
+   "n": 1818,
+   "R": -0.17,
+   "lift_rand": -0.231,
+   "lift_rand_ci": [
+    -0.292,
+    -0.167
+   ],
+   "test_R": 0.005,
+   "test_lift": -0.157,
+   "lift_sweep": -0.093,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "c5": false
+   }
+  },
+  "k3 LONG": {
+   "verdict": "KILL",
+   "n": 3386,
+   "R": 0.056,
+   "lift_rand": 0.051,
+   "lift_rand_ci": [
+    0.011,
+    0.094
+   ],
+   "test_R": -0.125,
+   "test_lift": -0.082,
+   "lift_sweep": -0.024,
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": false,
+    "c4": true,
+    "c5": false
+   }
+  },
+  "k3 SHORT": {
+   "verdict": "KILL",
+   "n": 3040,
+   "R": -0.15,
+   "lift_rand": -0.211,
+   "lift_rand_ci": [
+    -0.257,
+    -0.164
+   ],
+   "test_R": 0.01,
+   "test_lift": -0.136,
+   "lift_sweep": -0.095,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "c5": false
+   }
+  },
+  "k8 LONG": {
+   "verdict": "KILL",
+   "n": 1296,
+   "R": 0.045,
+   "lift_rand": -0.006,
+   "lift_rand_ci": [
+    -0.09,
+    0.08
+   ],
+   "test_R": -0.046,
+   "test_lift": -0.056,
+   "lift_sweep": 0.082,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "c5": true
+   }
+  },
+  "k8 SHORT": {
+   "verdict": "KILL",
+   "n": 1007,
+   "R": -0.265,
+   "lift_rand": -0.349,
+   "lift_rand_ci": [
+    -0.433,
+    -0.265
+   ],
+   "test_R": -0.115,
+   "test_lift": -0.324,
+   "lift_sweep": -0.121,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "c5": false
+   }
+  },
+  "F-D LONG": {
+   "verdict": "KILL",
+   "n": 458,
+   "R": 0.047,
+   "lift_rand": -0.089,
+   "lift_rand_ci": [
+    -0.197,
+    0.024
+   ],
+   "test_R": -0.018,
+   "test_lift": -0.084,
+   "lift_sweep": 0.004,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": false,
+    "c5": true
+   }
+  },
+  "F-D SHORT": {
+   "verdict": "KILL",
+   "n": 499,
+   "R": -0.001,
+   "lift_rand": -0.096,
+   "lift_rand_ci": [
+    -0.21,
+    0.025
+   ],
+   "test_R": 0.055,
+   "test_lift": -0.23,
+   "lift_sweep": 0.011,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": false,
+    "c5": true
+   }
+  },
+  "F-H LONG": {
+   "verdict": "KILL",
+   "n": 1235,
+   "R": -0.031,
+   "lift_rand": -0.003,
+   "lift_rand_ci": [
+    -0.058,
+    0.06
+   ],
+   "test_R": -0.062,
+   "test_lift": -0.028,
+   "lift_sweep": -0.109,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "c5": false
+   }
+  },
+  "F-H SHORT": {
+   "verdict": "KILL",
+   "n": 1150,
+   "R": -0.138,
+   "lift_rand": -0.159,
+   "lift_rand_ci": [
+    -0.23,
+    -0.081
+   ],
+   "test_R": -0.128,
+   "test_lift": -0.167,
+   "lift_sweep": -0.022,
+   "checks": {
+    "c1": false,
+    "c2": false,
+    "c3": false,
+    "c4": true,
+    "c5": false
+   }
+  }
+ },
+ "counts": {
+  "primary": {
+   "LONG": {
+    "P": 28446,
+    "bos": 10939,
+    "setups": 25131,
+    "precross": 277,
+    "nofill": 20916,
+    "fills": 2209,
+    "overlap_skip": 1729
+   },
+   "SHORT": {
+    "P": 27429,
+    "bos": 11233,
+    "setups": 37447,
+    "precross": 95,
+    "nofill": 34887,
+    "fills": 1818,
+    "overlap_skip": 647
+   }
+  },
+  "nosweep": {
+   "LONG": {
+    "P": 31952,
+    "bos": 17186,
+    "setups": 26197,
+    "precross": 418,
+    "nofill": 21481,
+    "fills": 2041,
+    "overlap_skip": 2257
+   },
+   "SHORT": {
+    "P": 31117,
+    "bos": 16822,
+    "setups": 40820,
+    "precross": 132,
+    "nofill": 37720,
+    "fills": 1852,
+    "overlap_skip": 1116
+   }
+  },
+  "fib0.5": {
+   "LONG": {
+    "P": 28446,
+    "bos": 10939,
+    "setups": 18480,
+    "precross": 622,
+    "nofill": 13673,
+    "fills": 1823,
+    "overlap_skip": 2362
+   },
+   "SHORT": {
+    "P": 27429,
+    "bos": 11233,
+    "setups": 35552,
+    "precross": 186,
+    "nofill": 32483,
+    "fills": 1783,
+    "overlap_skip": 1100
+   }
+  },
+  "fib0.618": {
+   "LONG": {
+    "P": 28446,
+    "bos": 10939,
+    "setups": 22970,
+    "precross": 408,
+    "nofill": 18296,
+    "fills": 2147,
+    "overlap_skip": 2119
+   },
+   "SHORT": {
+    "P": 27429,
+    "bos": 11233,
+    "setups": 36976,
+    "precross": 132,
+    "nofill": 34073,
+    "fills": 1889,
+    "overlap_skip": 882
+   }
+  },
+  "fib0.79": {
+   "LONG": {
+    "P": 28446,
+    "bos": 10939,
+    "setups": 25861,
+    "precross": 162,
+    "nofill": 22356,
+    "fills": 2109,
+    "overlap_skip": 1234
+   },
+   "SHORT": {
+    "P": 27429,
+    "bos": 11233,
+    "setups": 35977,
+    "precross": 50,
+    "nofill": 33670,
+    "fills": 1753,
+    "overlap_skip": 504
+   }
+  },
+  "ob_off": {
+   "LONG": {
+    "P": 28446,
+    "bos": 10939,
+    "setups": 32554,
+    "precross": 387,
+    "nofill": 26607,
+    "fills": 2940,
+    "overlap_skip": 2620
+   },
+   "SHORT": {
+    "P": 27429,
+    "bos": 11233,
+    "setups": 49593,
+    "precross": 164,
+    "nofill": 45526,
+    "fills": 2698,
+    "overlap_skip": 1205
+   }
+  },
+  "U_off": {
+   "LONG": {
+    "P": 28446,
+    "bos": 10939,
+    "setups": 31731,
+    "precross": 803,
+    "nofill": 24817,
+    "fills": 3438,
+    "overlap_skip": 2673
+   },
+   "SHORT": {
+    "P": 27429,
+    "bos": 11233,
+    "setups": 42634,
+    "precross": 380,
+    "nofill": 38178,
+    "fills": 3006,
+    "overlap_skip": 1070
+   }
+  },
+  "touch": {
+   "LONG": {
+    "P": 28446,
+    "bos": 10939,
+    "setups": 25131,
+    "precross": 277,
+    "nofill": 20916,
+    "fills": 2209,
+    "overlap_skip": 1729
+   },
+   "SHORT": {
+    "P": 27429,
+    "bos": 11233,
+    "setups": 37447,
+    "precross": 95,
+    "nofill": 34887,
+    "fills": 1818,
+    "overlap_skip": 647
+   }
+  },
+  "k3": {
+   "LONG": {
+    "P": 44587,
+    "bos": 16997,
+    "setups": 45258,
+    "precross": 405,
+    "nofill": 38016,
+    "fills": 3386,
+    "overlap_skip": 3451
+   },
+   "SHORT": {
+    "P": 42594,
+    "bos": 17160,
+    "setups": 60471,
+    "precross": 137,
+    "nofill": 55780,
+    "fills": 3040,
+    "overlap_skip": 1514
+   }
+  },
+  "k8": {
+   "LONG": {
+    "P": 18671,
+    "bos": 6679,
+    "setups": 13204,
+    "precross": 203,
+    "nofill": 10954,
+    "fills": 1296,
+    "overlap_skip": 751
+   },
+   "SHORT": {
+    "P": 17551,
+    "bos": 6928,
+    "setups": 22120,
+    "precross": 51,
+    "nofill": 20812,
+    "fills": 1007,
+    "overlap_skip": 250
+   }
+  },
+  "nosweep_k3": {
+   "LONG": {
+    "P": 49901,
+    "bos": 26235,
+    "setups": 45321,
+    "precross": 578,
+    "nofill": 37532,
+    "fills": 3198,
+    "overlap_skip": 4013
+   },
+   "SHORT": {
+    "P": 47973,
+    "bos": 25606,
+    "setups": 66815,
+    "precross": 191,
+    "nofill": 61388,
+    "fills": 3036,
+    "overlap_skip": 2200
+   }
+  },
+  "nosweep_k8": {
+   "LONG": {
+    "P": 20859,
+    "bos": 11000,
+    "setups": 15749,
+    "precross": 343,
+    "nofill": 12958,
+    "fills": 1264,
+    "overlap_skip": 1184
+   },
+   "SHORT": {
+    "P": 19740,
+    "bos": 10686,
+    "setups": 23791,
+    "precross": 80,
+    "nofill": 22104,
+    "fills": 1066,
+    "overlap_skip": 541
+   }
+  },
+  "F-D": {
+   "LONG": {
+    "P": 7989,
+    "bos": 2774,
+    "setups": 3621,
+    "precross": 66,
+    "nofill": 2576,
+    "fills": 458,
+    "overlap_skip": 521
+   },
+   "SHORT": {
+    "P": 6767,
+    "bos": 2928,
+    "setups": 9193,
+    "precross": 15,
+    "nofill": 8494,
+    "fills": 499,
+    "overlap_skip": 185
+   }
+  },
+  "F-D_nosweep": {
+   "LONG": {
+    "P": 8614,
+    "bos": 4144,
+    "setups": 3710,
+    "precross": 116,
+    "nofill": 2643,
+    "fills": 377,
+    "overlap_skip": 574
+   },
+   "SHORT": {
+    "P": 8471,
+    "bos": 4787,
+    "setups": 9506,
+    "precross": 44,
+    "nofill": 8531,
+    "fills": 561,
+    "overlap_skip": 370
+   }
+  },
+  "F-H": {
+   "LONG": {
+    "P": 17318,
+    "bos": 6631,
+    "setups": 33847,
+    "precross": 139,
+    "nofill": 31713,
+    "fills": 1235,
+    "overlap_skip": 760
+   },
+   "SHORT": {
+    "P": 17234,
+    "bos": 6598,
+    "setups": 18641,
+    "precross": 89,
+    "nofill": 16899,
+    "fills": 1150,
+    "overlap_skip": 503
+   }
+  },
+  "F-H_nosweep": {
+   "LONG": {
+    "P": 19376,
+    "bos": 10347,
+    "setups": 33075,
+    "precross": 184,
+    "nofill": 30600,
+    "fills": 1256,
+    "overlap_skip": 1035
+   },
+   "SHORT": {
+    "P": 18762,
+    "bos": 9964,
+    "setups": 18610,
+    "precross": 133,
+    "nofill": 16611,
+    "fills": 1120,
+    "overlap_skip": 746
+   }
+  }
+ }
+}

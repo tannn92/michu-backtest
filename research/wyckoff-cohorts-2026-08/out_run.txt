@@ -1,0 +1,251 @@
+====================================================================================================
+WYCKOFF-COHORTS-2026-08 — inherited frozen daily S2-SOS-long on 2 new cohorts
+detector: research/wyckoff_swing_test.py (zero edits) | fees 6.5bps/side TAKER both sides
+verdict unit: S2_sos dir=+1, cell B (flat state), $1M guard, NET  [PREREG §7]
+====================================================================================================
+
+####################################################################################################
+# C0 — OLD PUBLISHED COHORT (682 Binance perps, re-derived)
+####################################################################################################
+[C0 cohort] re-derived from per_event_primary.csv: 1016 primary long events (682 Binance perps, published 2026-08-26)
+
+  ===== C0 :: liquidity guard $1M PRIMARY: n=967 =====
+    cell A  :: S1_spring             n=  53 win=0.43 PFg= 3.49 PFn= 3.41 expRg=+0.964 expRn=+0.952 medRn=-0.195 sumfrac=  +6.04 top%=  10 ShT=+0.419 ShA=+1.31
+    cell A  :: S2_sos                n= 293 win=0.22 PFg= 1.00 PFn= 0.97 expRg=+0.000 expRn=-0.024 medRn=-1.017 sumfrac=  +0.18 top%= 182 ShT=-0.012 ShA=-0.08
+    cell A  :: S1+S2 pool            n= 346 win=0.25 PFg= 1.21 PFn= 1.17 expRg=+0.148 expRn=+0.126 medRn=-1.015 sumfrac=  +6.23 top%=  10 ShT=+0.061 ShA=+0.46
+    cell B1 :: S1_spring             n=  41 win=0.24 PFg= 1.23 PFn= 1.20 expRg=+0.112 expRn=+0.100 medRn=-0.311 sumfrac=  +0.93 top%=  57 ShT=+0.063 ShA=+0.16
+    cell B1 :: S2_sos                n=  44 win=0.32 PFg= 1.63 PFn= 1.58 expRg=+0.420 expRn=+0.393 medRn=-1.011 sumfrac=  +0.77 top%=  45 ShT=+0.179 ShA=+0.48
+    cell B1 :: S1+S2 pool            n=  85 win=0.28 PFg= 1.47 PFn= 1.43 expRg=+0.271 expRn=+0.252 medRn=-0.852 sumfrac=  +1.70 top%=  31 ShT=+0.131 ShA=+0.48
+    cell B2 :: S1_spring             n= 430 win=0.18 PFg= 0.89 PFn= 0.87 expRg=-0.059 expRn=-0.075 medRn=-0.582 sumfrac=  -0.61 top%= nan ShT=-0.047 ShA=-0.40
+    cell B2 :: S2_sos                n= 106 win=0.35 PFg= 2.02 PFn= 1.96 expRg=+0.632 expRn=+0.609 medRn=-1.017 sumfrac=  +3.69 top%=   9 ShT=+0.251 ShA=+1.29
+    cell B2 :: S1+S2 pool            n= 536 win=0.22 PFg= 1.14 PFn= 1.10 expRg=+0.078 expRn=+0.060 medRn=-0.621 sumfrac=  +3.09 top%=  18 ShT=+0.033 ShA=+0.32
+    cell B  :: S1_spring             n= 471 win=0.19 PFg= 0.92 PFn= 0.89 expRg=-0.044 expRn=-0.060 medRn=-0.579 sumfrac=  +0.32 top%= 176 ShT=-0.037 ShA=-0.32
+    cell B  :: S2_sos                n= 150 win=0.34 PFg= 1.90 PFn= 1.84 expRg=+0.570 expRn=+0.545 medRn=-1.013 sumfrac=  +4.47 top%=   8 ShT=+0.232 ShA=+1.15
+    cell B  :: S1+S2 pool            n= 621 win=0.23 PFg= 1.18 PFn= 1.15 expRg=+0.104 expRn=+0.086 medRn=-0.629 sumfrac=  +4.79 top%=  12 ShT=+0.047 ShA=+0.47
+      B/S2 minus top coin (APEUSDT)  n= 148 win=0.33 PFg= 1.85 PFn= 1.79 expRg=+0.544 expRn=+0.520 medRn=-1.014 sumfrac=  +3.93 top%=   9 ShT=+0.220 ShA=+1.08
+      B/S2 years 2020-2022           n=  12 win=0.25 PFg= 0.89 PFn= 0.86 expRg=-0.078 expRn=-0.102 medRn=-1.016 sumfrac=  +0.08 top%= 351 ShT=-0.062 ShA=-0.14
+      B/S2 years 2023-2024           n=  82 win=0.37 PFg= 2.22 PFn= 2.16 expRg=+0.763 expRn=+0.741 medRn=-1.014 sumfrac=  +3.24 top%=  11 ShT=+0.302 ShA=+1.99
+      B/S2 years 2025-2026           n=  56 win=0.32 PFg= 1.68 PFn= 1.61 expRg=+0.427 expRn=+0.397 medRn=-1.012 sumfrac=  +1.15 top%=  28 ShT=+0.171 ShA=+1.13
+    -- phase-breakdown [C0 cell B :: S2_sos] halving_band x btc_state --
+       halving_band=H00-06@2020    n=   5 PFg= 2.03 PFn= 1.96 expRn=+0.591 ShA=+0.84
+       halving_band=H06-18@2020    n=   3 PFg= 0.99 PFn= 0.95 expRn=-0.027 ShA=-0.03
+       halving_band=H06-18@2024    n=  24 PFg= 1.72 PFn= 1.65 expRn=+0.461 ShA=+0.96
+       halving_band=H18-24@2024    n=   9 PFg= 1.12 PFn= 1.08 expRn=+0.066 ShA=+0.13
+       halving_band=H24-36@2020    n=  27 PFg= 2.66 PFn= 2.58 expRn=+1.018 ShA=+2.59
+       halving_band=H24-36@2024    n=  32 PFg= 2.31 PFn= 2.23 expRn=+0.651 ShA=+2.16
+       halving_band=H36-48@2020    n=  50 PFg= 1.59 PFn= 1.55 expRn=+0.379 ShA=+1.78
+       btc_state=down           n=  26 PFg= 1.67 PFn= 1.63 expRn=+0.426 ShA=+0.49
+       btc_state=side           n=  15 PFg= 1.42 PFn= 1.37 expRn=+0.286 ShA=+0.25
+       btc_state=up             n= 109 PFg= 2.04 PFn= 1.97 expRn=+0.610 ShA=+1.10
+    -- phase-breakdown [C0 cell A :: S2_sos] halving_band x btc_state --
+       halving_band=H00-06@2020    n=   4 PFg= 0.00 PFn= 0.00 expRn=-1.023 ShA=-1516.05
+       halving_band=H00-06@2024    n=   3 PFg= 0.00 PFn= 0.00 expRn=-1.033 ShA=-150.05
+       halving_band=H06-18@2020    n=   5 PFg= 1.55 PFn= 1.52 expRn=+0.422 ShA=+0.34
+       halving_band=H06-18@2024    n=  79 PFg= 2.21 PFn= 2.15 expRn=+0.726 ShA=+2.77
+       halving_band=H18-24@2020    n=   1 PFg= 0.00 PFn= 0.00 expRn=-1.016 ShA=+nan
+       halving_band=H18-24@2024    n=   5 PFg= 0.72 PFn= 0.68 expRn=-0.201 ShA=-0.55
+       halving_band=H24-36@2020    n=  32 PFg= 0.54 PFn= 0.52 expRn=-0.430 ShA=-1.56
+       halving_band=H24-36@2024    n=  33 PFg= 0.33 PFn= 0.32 expRn=-0.505 ShA=-3.56
+       halving_band=H36-48@2020    n= 131 PFg= 0.78 PFn= 0.76 expRn=-0.204 ShA=-1.41
+       btc_state=down           n=  26 PFg= 0.81 PFn= 0.78 expRn=-0.166 ShA=-0.24
+       btc_state=side           n=  15 PFg= 0.87 PFn= 0.83 expRn=-0.148 ShA=-0.15
+       btc_state=up             n= 252 PFg= 1.03 PFn= 1.00 expRn=-0.002 ShA=-0.01
+
+  ===== C0 :: liquidity guard $5M robust: n=717 =====
+    cell A  :: S1_spring             n=  46 win=0.39 PFg= 2.92 PFn= 2.86 expRg=+0.814 expRn=+0.803 medRn=-0.302 sumfrac=  +4.64 top%=  13 ShT=+0.359 ShA=+1.05
+    cell A  :: S2_sos                n= 240 win=0.21 PFg= 0.97 PFn= 0.94 expRg=-0.025 expRn=-0.049 medRn=-1.018 sumfrac=  -0.38 top%= nan ShT=-0.024 ShA=-0.15
+    cell A  :: S1+S2 pool            n= 286 win=0.24 PFg= 1.15 PFn= 1.12 expRg=+0.110 expRn=+0.088 medRn=-1.016 sumfrac=  +4.26 top%=  14 ShT=+0.042 ShA=+0.29
+    cell B1 :: S1_spring             n=  26 win=0.31 PFg= 1.31 PFn= 1.28 expRg=+0.151 expRn=+0.140 medRn=-0.416 sumfrac=  +0.88 top%=  50 ShT=+0.091 ShA=+0.19
+    cell B1 :: S2_sos                n=  37 win=0.30 PFg= 1.57 PFn= 1.51 expRg=+0.388 expRn=+0.359 medRn=-1.012 sumfrac=  +0.44 top%=  80 ShT=+0.159 ShA=+0.39
+    cell B1 :: S1+S2 pool            n=  63 win=0.30 PFg= 1.48 PFn= 1.43 expRg=+0.291 expRn=+0.269 medRn=-1.009 sumfrac=  +1.31 top%=  33 ShT=+0.136 ShA=+0.43
+    cell B2 :: S1_spring             n= 289 win=0.19 PFg= 0.96 PFn= 0.94 expRg=-0.020 expRn=-0.036 medRn=-0.583 sumfrac=  +1.05 top%=  54 ShT=-0.022 ShA=-0.16
+    cell B2 :: S2_sos                n=  79 win=0.38 PFg= 2.52 PFn= 2.44 expRg=+0.908 expRn=+0.884 medRn=-1.017 sumfrac=  +4.20 top%=   8 ShT=+0.341 ShA=+1.51
+    cell B2 :: S1+S2 pool            n= 368 win=0.23 PFg= 1.32 PFn= 1.28 expRg=+0.179 expRn=+0.161 medRn=-0.615 sumfrac=  +5.25 top%=  11 ShT=+0.084 ShA=+0.67
+    cell B  :: S1_spring             n= 315 win=0.20 PFg= 0.99 PFn= 0.96 expRg=-0.006 expRn=-0.022 medRn=-0.583 sumfrac=  +1.92 top%=  29 ShT=-0.013 ShA=-0.09
+    cell B  :: S2_sos                n= 116 win=0.35 PFg= 2.19 PFn= 2.12 expRg=+0.742 expRn=+0.716 medRn=-1.014 sumfrac=  +4.63 top%=   7 ShT=+0.287 ShA=+1.25
+    cell B  :: S1+S2 pool            n= 431 win=0.24 PFg= 1.34 PFn= 1.30 expRg=+0.196 expRn=+0.177 medRn=-0.633 sumfrac=  +6.56 top%=   9 ShT=+0.092 ShA=+0.76
+      B/S2 minus top coin (APEUSDT)  n= 114 win=0.34 PFg= 2.12 PFn= 2.05 expRg=+0.712 expRn=+0.686 medRn=-1.015 sumfrac=  +4.10 top%=   8 ShT=+0.274 ShA=+1.18
+      B/S2 years 2020-2022           n=  11 win=0.18 PFg= 0.70 PFn= 0.68 expRg=-0.239 expRn=-0.264 medRn=-1.017 sumfrac=  -0.10 top%= nan ShT=-0.162 ShA=-0.35
+      B/S2 years 2023-2024           n=  74 win=0.39 PFg= 2.47 PFn= 2.41 expRg=+0.886 expRn=+0.865 medRn=-1.013 sumfrac=  +3.48 top%=  10 ShT=+0.346 ShA=+2.16
+      B/S2 years 2025-2026           n=  31 win=0.32 PFg= 2.21 PFn= 2.10 expRg=+0.749 expRn=+0.710 medRn=-1.019 sumfrac=  +1.25 top%=  26 ShT=+0.263 ShA=+1.29
+
+  ===== C0 :: liquidity guard no-guard context: n=1016 =====
+    cell A  :: S1_spring             n=  53 win=0.43 PFg= 3.49 PFn= 3.41 expRg=+0.964 expRn=+0.952 medRn=-0.195 sumfrac=  +6.04 top%=  10 ShT=+0.419 ShA=+1.31
+    cell A  :: S2_sos                n= 301 win=0.23 PFg= 1.05 PFn= 1.02 expRg=+0.040 expRn=+0.017 medRn=-1.016 sumfrac=  +0.82 top%=  41 ShT=+0.008 ShA=+0.06
+    cell A  :: S1+S2 pool            n= 354 win=0.26 PFg= 1.26 PFn= 1.22 expRg=+0.179 expRn=+0.157 medRn=-1.014 sumfrac=  +6.86 top%=   9 ShT=+0.075 ShA=+0.57
+    cell B1 :: S1_spring             n=  42 win=0.24 PFg= 1.17 PFn= 1.08 expRg=+0.085 expRn=+0.045 medRn=-0.412 sumfrac=  +0.93 top%=  57 ShT=+0.028 ShA=+0.07
+    cell B1 :: S2_sos                n=  45 win=0.33 PFg= 1.68 PFn= 1.62 expRg=+0.441 expRn=+0.415 medRn=-1.011 sumfrac=  +0.93 top%=  37 ShT=+0.190 ShA=+0.52
+    cell B1 :: S1+S2 pool            n=  87 win=0.29 PFg= 1.47 PFn= 1.39 expRg=+0.269 expRn=+0.236 medRn=-0.852 sumfrac=  +1.86 top%=  29 ShT=+0.123 ShA=+0.46
+    cell B2 :: S1_spring             n= 452 win=0.18 PFg= 0.88 PFn= 0.85 expRg=-0.069 expRn=-0.086 medRn=-0.578 sumfrac=  -0.75 top%= nan ShT=-0.054 ShA=-0.48
+    cell B2 :: S2_sos                n= 123 win=0.33 PFg= 1.75 PFn= 1.70 expRg=+0.483 expRn=+0.458 medRn=-1.017 sumfrac=  +3.60 top%=   9 ShT=+0.198 ShA=+1.09
+    cell B2 :: S1+S2 pool            n= 575 win=0.21 PFg= 1.09 PFn= 1.05 expRg=+0.049 expRn=+0.031 medRn=-0.624 sumfrac=  +2.85 top%=  20 ShT=+0.017 ShA=+0.17
+    cell B  :: S1_spring             n= 494 win=0.19 PFg= 0.90 PFn= 0.87 expRg=-0.056 expRn=-0.075 medRn=-0.573 sumfrac=  +0.18 top%= 315 ShT=-0.047 ShA=-0.42
+    cell B  :: S2_sos                n= 168 win=0.33 PFg= 1.73 PFn= 1.68 expRg=+0.472 expRn=+0.447 medRn=-1.014 sumfrac=  +4.53 top%=   8 ShT=+0.196 ShA=+1.03
+    cell B  :: S1+S2 pool            n= 662 win=0.22 PFg= 1.14 PFn= 1.10 expRg=+0.078 expRn=+0.058 medRn=-0.630 sumfrac=  +4.70 top%=  12 ShT=+0.032 ShA=+0.33
+      B/S2 minus top coin (APEUSDT)  n= 166 win=0.32 PFg= 1.69 PFn= 1.63 expRg=+0.448 expRn=+0.422 medRn=-1.014 sumfrac=  +3.99 top%=   9 ShT=+0.185 ShA=+0.97
+      B/S2 years 2020-2022           n=  12 win=0.25 PFg= 0.89 PFn= 0.86 expRg=-0.078 expRn=-0.102 medRn=-1.016 sumfrac=  +0.08 top%= 351 ShT=-0.062 ShA=-0.14
+      B/S2 years 2023-2024           n=  82 win=0.37 PFg= 2.22 PFn= 2.16 expRg=+0.763 expRn=+0.741 medRn=-1.014 sumfrac=  +3.24 top%=  11 ShT=+0.302 ShA=+1.99
+      B/S2 years 2025-2026           n=  74 win=0.30 PFg= 1.37 PFn= 1.31 expRg=+0.239 expRn=+0.209 medRn=-1.013 sumfrac=  +1.20 top%=  27 ShT=+0.098 ShA=+0.74
+
+  [C0 REPRODUCTION CHECK vs published out_run1.txt (n=150, PFn 1.84, expRn +0.545)] -> MATCH
+
+####################################################################################################
+# C1 — BINANCE 2024+ PRISTINE LISTINGS (>=180 bars)
+####################################################################################################
+[C1 cohort] 682 symbols scanned, 384 qualify (first bar >= 2024-01-01 and >= 180 bars), 222 produced trades, 490 raw trades (all families/sides)
+[C1 primary] longs-only S1+S2 raw n=197
+[C1 nested-cohort check] events not found verbatim in C0 event file: 0/197
+
+  ===== C1 :: liquidity guard $1M PRIMARY: n=166 =====
+    cell A  :: S1_spring             n=   4 win=0.25 PFg= 0.39 PFn= 0.38 expRg=-0.261 expRn=-0.270 medRn=-0.368 sumfrac=  +0.20 top%= 224 ShT=-0.390 ShA=-0.90
+    cell A  :: S2_sos                n=  29 win=0.17 PFg= 0.62 PFn= 0.60 expRg=-0.289 expRn=-0.312 medRn=-1.014 sumfrac=  -0.65 top%= nan ShT=-0.187 ShA=-0.76
+    cell A  :: S1+S2 pool            n=  33 win=0.18 PFg= 0.60 PFn= 0.58 expRg=-0.285 expRn=-0.307 medRn=-1.013 sumfrac=  -0.45 top%= nan ShT=-0.195 ShA=-0.85
+    cell B1 :: S1_spring             n=  21 win=0.19 PFg= 1.23 PFn= 1.20 expRg=+0.101 expRn=+0.090 medRn=-0.299 sumfrac=  +0.34 top%= 154 ShT=+0.056 ShA=+0.20
+    cell B1 :: S2_sos                n=  18 win=0.44 PFg= 3.17 PFn= 3.04 expRg=+1.205 expRn=+1.169 medRn=-1.008 sumfrac=  +1.31 top%=  26 ShT=+0.442 ShA=+1.58
+    cell B1 :: S1+S2 pool            n=  39 win=0.31 PFg= 2.24 PFn= 2.17 expRg=+0.610 expRn=+0.588 medRn=-0.311 sumfrac=  +1.66 top%=  32 ShT=+0.269 ShA=+1.32
+    cell B2 :: S1_spring             n=  80 win=0.19 PFg= 0.72 PFn= 0.70 expRg=-0.148 expRn=-0.162 medRn=-0.547 sumfrac=  -1.36 top%= nan ShT=-0.109 ShA=-0.83
+    cell B2 :: S2_sos                n=  14 win=0.21 PFg= 0.98 PFn= 0.95 expRg=-0.016 expRn=-0.037 medRn=-1.012 sumfrac=  -0.30 top%= nan ShT=-0.017 ShA=-0.08
+    cell B2 :: S1+S2 pool            n=  94 win=0.19 PFg= 0.77 PFn= 0.75 expRg=-0.128 expRn=-0.144 medRn=-0.659 sumfrac=  -1.66 top%= nan ShT=-0.090 ShA=-0.75
+    cell B  :: S1_spring             n= 101 win=0.19 PFg= 0.81 PFn= 0.79 expRg=-0.096 expRn=-0.110 medRn=-0.506 sumfrac=  -1.02 top%= nan ShT=-0.073 ShA=-0.55
+    cell B  :: S2_sos                n=  32 win=0.34 PFg= 2.08 PFn= 2.00 expRg=+0.671 expRn=+0.641 medRn=-1.011 sumfrac=  +1.02 top%=  34 ShT=+0.260 ShA=+1.10
+    cell B  :: S1+S2 pool            n= 133 win=0.23 PFg= 1.16 PFn= 1.13 expRg=+0.088 expRn=+0.071 medRn=-0.620 sumfrac=  -0.00 top%= nan ShT=+0.039 ShA=+0.34
+      B/S2 minus top coin (SYSUSDT)  n=  31 win=0.32 PFg= 1.85 PFn= 1.78 expRg=+0.547 expRn=+0.518 medRn=-1.011 sumfrac=  +0.67 top%=  51 ShT=+0.215 ShA=+0.90
+      B/S2 years 2024-2024           n=   8 win=0.50 PFg= 3.79 PFn= 3.71 expRg=+1.394 expRn=+1.378 medRn=+0.942 sumfrac=  +0.90 top%=  38 ShT=+0.530 ShA=+2.12
+      B/S2 years 2025-2025           n=   8 win=0.38 PFg= 2.64 PFn= 2.46 expRg=+1.023 expRn=+0.963 medRn=-1.011 sumfrac=  +0.19 top%= 168 ShT=+0.325 ShA=+1.30
+      B/S2 years 2026-2026           n=  16 win=0.25 PFg= 1.19 PFn= 1.16 expRg=+0.133 expRn=+0.112 medRn=-1.012 sumfrac=  -0.07 top%= nan ShT=+0.052 ShA=+0.27
+    -- phase-breakdown [C1 cell B :: S2_sos] halving_band x btc_state --
+       halving_band=H06-18@2024    n=  16 PFg= 3.15 PFn= 3.01 expRn=+1.170 ShA=+1.83
+       halving_band=H18-24@2024    n=   4 PFg= 1.11 PFn= 1.08 expRn=+0.064 ShA=+0.08
+       halving_band=H24-36@2024    n=  12 PFg= 1.22 PFn= 1.19 expRn=+0.129 ShA=+0.28
+       btc_state=down           n=   9 PFg= 1.41 PFn= 1.38 expRn=+0.286 ShA=+0.47
+       btc_state=side           n=   6 PFg= 0.84 PFn= 0.81 expRn=-0.141 ShA=-0.26
+       btc_state=up             n=  17 PFg= 3.16 PFn= 3.02 expRn=+1.105 ShA=+1.30
+    -- phase-breakdown [C1 cell A :: S2_sos] halving_band x btc_state --
+       halving_band=H06-18@2024    n=  13 PFg= 0.47 PFn= 0.46 expRn=-0.513 ShA=-1.08
+       halving_band=H18-24@2024    n=   3 PFg= 2.16 PFn= 1.93 expRn=+0.345 ShA=+0.67
+       halving_band=H24-36@2024    n=  13 PFg= 0.64 PFn= 0.62 expRn=-0.263 ShA=-0.81
+       btc_state=down           n=  11 PFg= 1.02 PFn= 0.98 expRn=-0.014 ShA=-0.03
+       btc_state=side           n=   2 PFg= 0.00 PFn= 0.00 expRn=-1.023 ShA=-264.71
+       btc_state=up             n=  16 PFg= 0.49 PFn= 0.48 expRn=-0.428 ShA=-0.78
+
+  ===== C1 :: liquidity guard $5M robust: n=65 =====
+    cell A  :: S1_spring             n=   2 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-0.356 expRn=-0.368 medRn=-0.368 sumfrac=  -0.07 top%= nan ShT=-4.107 ShA=-8.21
+    cell A  :: S2_sos                n=  12 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-1.000 expRn=-1.026 medRn=-1.018 sumfrac=  -0.86 top%= nan ShT=-36.347 ShA=-104.62
+    cell A  :: S1+S2 pool            n=  14 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-0.908 expRn=-0.932 medRn=-1.017 sumfrac=  -0.93 top%= nan ShT=-3.858 ShA=-12.00
+    cell B1 :: S1_spring             n=   8 win=0.25 PFg= 1.08 PFn= 1.06 expRg=+0.034 expRn=+0.024 medRn=-0.188 sumfrac=  +0.17 top%= 193 ShT=+0.019 ShA=+0.07
+    cell B1 :: S2_sos                n=  14 win=0.43 PFg= 3.16 PFn= 3.01 expRg=+1.232 expRn=+1.191 medRn=-1.008 sumfrac=  +0.97 top%=  36 ShT=+0.427 ShA=+1.69
+    cell B1 :: S1+S2 pool            n=  22 win=0.36 PFg= 2.54 PFn= 2.44 expRg=+0.796 expRn=+0.766 medRn=-0.610 sumfrac=  +1.13 top%=  31 ShT=+0.322 ShA=+1.28
+    cell B2 :: S1_spring             n=  27 win=0.11 PFg= 0.85 PFn= 0.83 expRg=-0.090 expRn=-0.104 medRn=-0.744 sumfrac=  -1.24 top%= nan ShT=-0.053 ShA=-0.25
+    cell B2 :: S2_sos                n=   2 win=0.50 PFg= 6.03 PFn= 5.77 expRg=+2.515 expRn=+2.478 medRn=+2.478 sumfrac=  +0.24 top%= 114 ShT=+0.498 ShA=+1.00
+    cell B2 :: S1+S2 pool            n=  29 win=0.14 PFg= 1.15 PFn= 1.12 expRg=+0.089 expRn=+0.074 medRn=-0.744 sumfrac=  -1.00 top%= nan ShT=+0.033 ShA=+0.16
+    cell B  :: S1_spring             n=  35 win=0.14 PFg= 0.89 PFn= 0.87 expRg=-0.062 expRn=-0.075 medRn=-0.691 sumfrac=  -1.07 top%= nan ShT=-0.041 ShA=-0.22
+    cell B  :: S2_sos                n=  16 win=0.44 PFg= 3.48 PFn= 3.32 expRg=+1.393 expRn=+1.352 medRn=-1.008 sumfrac=  +1.20 top%=  29 ShT=+0.461 ShA=+1.54
+    cell B  :: S1+S2 pool            n=  51 win=0.24 PFg= 1.70 PFn= 1.64 expRg=+0.394 expRn=+0.373 medRn=-0.744 sumfrac=  +0.13 top%= 291 ShT=+0.162 ShA=+0.88
+      B/S2 minus top coin (SYSUSDT)  n=  15 win=0.40 PFg= 2.98 PFn= 2.84 expRg=+1.186 expRn=+1.144 medRn=-1.010 sumfrac=  +0.86 top%=  40 ShT=+0.393 ShA=+1.27
+      B/S2 years 2024-2024           n=   8 win=0.50 PFg= 3.79 PFn= 3.71 expRg=+1.394 expRn=+1.378 medRn=+0.942 sumfrac=  +0.90 top%=  38 ShT=+0.530 ShA=+2.12
+      B/S2 years 2025-2025           n=   6 win=0.33 PFg= 2.52 PFn= 2.33 expRg=+1.016 expRn=+0.942 medRn=-1.013 sumfrac=  +0.06 top%= 517 ShT=+0.289 ShA=+1.00
+      B/S2 years 2026-2026           n=   2 win=0.50 PFg= 6.03 PFn= 5.77 expRg=+2.515 expRn=+2.478 medRn=+2.478 sumfrac=  +0.24 top%= 114 ShT=+0.498 ShA=+1.00
+
+  ===== C1 :: liquidity guard no-guard context: n=197 =====
+    cell A  :: S1_spring             n=   4 win=0.25 PFg= 0.39 PFn= 0.38 expRg=-0.261 expRn=-0.270 medRn=-0.368 sumfrac=  +0.20 top%= 224 ShT=-0.390 ShA=-0.90
+    cell A  :: S2_sos                n=  34 win=0.24 PFg= 1.03 PFn= 1.00 expRg=+0.023 expRn=+0.000 medRn=-1.013 sumfrac=  -0.15 top%= nan ShT=+0.000 ShA=+0.00
+    cell A  :: S1+S2 pool            n=  38 win=0.24 PFg= 0.99 PFn= 0.96 expRg=-0.007 expRn=-0.028 medRn=-1.010 sumfrac=  +0.05 top%= 864 ShT=-0.015 ShA=-0.07
+    cell B1 :: S1_spring             n=  21 win=0.19 PFg= 1.23 PFn= 1.20 expRg=+0.101 expRn=+0.090 medRn=-0.299 sumfrac=  +0.34 top%= 154 ShT=+0.056 ShA=+0.20
+    cell B1 :: S2_sos                n=  19 win=0.47 PFg= 3.30 PFn= 3.17 expRg=+1.213 expRn=+1.179 medRn=-1.006 sumfrac=  +1.47 top%=  24 ShT=+0.458 ShA=+1.67
+    cell B1 :: S1+S2 pool            n=  40 win=0.33 PFg= 2.32 PFn= 2.24 expRg=+0.629 expRn=+0.607 medRn=-0.305 sumfrac=  +1.81 top%=  29 ShT=+0.280 ShA=+1.40
+    cell B2 :: S1_spring             n=  97 win=0.20 PFg= 0.71 PFn= 0.69 expRg=-0.148 expRn=-0.162 medRn=-0.506 sumfrac=  -1.30 top%= nan ShT=-0.115 ShA=-0.97
+    cell B2 :: S2_sos                n=  22 win=0.23 PFg= 0.96 PFn= 0.93 expRg=-0.026 expRn=-0.047 medRn=-1.010 sumfrac=  -0.07 top%= nan ShT=-0.025 ShA=-0.15
+    cell B2 :: S1+S2 pool            n= 119 win=0.20 PFg= 0.77 PFn= 0.75 expRg=-0.125 expRn=-0.141 medRn=-0.582 sumfrac=  -1.38 top%= nan ShT=-0.094 ShA=-0.87
+    cell B  :: S1_spring             n= 118 win=0.19 PFg= 0.79 PFn= 0.77 expRg=-0.103 expRn=-0.117 medRn=-0.477 sumfrac=  -0.96 top%= nan ShT=-0.081 ShA=-0.66
+    cell B  :: S2_sos                n=  41 win=0.34 PFg= 1.90 PFn= 1.83 expRg=+0.548 expRn=+0.521 medRn=-1.008 sumfrac=  +1.40 top%=  25 ShT=+0.227 ShA=+1.09
+    cell B  :: S1+S2 pool            n= 159 win=0.23 PFg= 1.12 PFn= 1.09 expRg=+0.065 expRn=+0.047 medRn=-0.547 sumfrac=  +0.44 top%= 121 ShT=+0.027 ShA=+0.26
+      B/S2 minus top coin (SYSUSDT)  n=  40 win=0.33 PFg= 1.72 PFn= 1.66 expRg=+0.450 expRn=+0.422 medRn=-1.009 sumfrac=  +1.05 top%=  33 ShT=+0.189 ShA=+0.90
+      B/S2 years 2024-2024           n=   8 win=0.50 PFg= 3.79 PFn= 3.71 expRg=+1.394 expRn=+1.378 medRn=+0.942 sumfrac=  +0.90 top%=  38 ShT=+0.530 ShA=+2.12
+      B/S2 years 2025-2025           n=   8 win=0.38 PFg= 2.64 PFn= 2.46 expRg=+1.023 expRn=+0.963 medRn=-1.011 sumfrac=  +0.19 top%= 168 ShT=+0.325 ShA=+1.30
+      B/S2 years 2026-2026           n=  25 win=0.28 PFg= 1.20 PFn= 1.16 expRg=+0.126 expRn=+0.105 medRn=-1.008 sumfrac=  +0.30 top%= 106 ShT=+0.054 ShA=+0.35
+
+####################################################################################################
+# C2 — HL-NATIVE PANEL (>=180 bars, BTC/ETH excluded)
+####################################################################################################
+[C2 cohort] 174 symbols scanned, 171 qualify (>= 180 bars), 144 produced trades, 591 raw trades (all families/sides)
+[C2 primary] longs-only S1+S2 raw n=274
+
+  ===== C2 :: liquidity guard $1M PRIMARY: n=114 =====
+    cell A  :: S1_spring             n=  16 win=0.44 PFg= 4.11 PFn= 4.02 expRg=+1.133 expRn=+1.119 medRn=-0.152 sumfrac=  +1.80 top%=  31 ShT=+0.419 ShA=+1.07
+    cell A  :: S2_sos                n=  38 win=0.26 PFg= 0.81 PFn= 0.78 expRg=-0.133 expRn=-0.156 medRn=-1.014 sumfrac=  -0.39 top%= nan ShT=-0.092 ShA=-0.34
+    cell A  :: S1+S2 pool            n=  54 win=0.31 PFg= 1.40 PFn= 1.36 expRg=+0.242 expRn=+0.222 medRn=-1.008 sumfrac=  +1.41 top%=  39 ShT=+0.106 ShA=+0.47
+    cell B1 :: S1_spring             n=   5 win=0.60 PFg= 7.36 PFn= 7.10 expRg=+1.346 expRn=+1.331 medRn=+1.031 sumfrac=  +0.75 top%=  61 ShT=+0.575 ShA=+0.83
+    cell B1 :: S2_sos                n=   6 win=0.17 PFg= 0.41 PFn= 0.39 expRg=-0.492 expRn=-0.523 medRn=-1.016 sumfrac=  -0.10 top%= nan ShT=-0.417 ShA=-0.74
+    cell B1 :: S1+S2 pool            n=  11 win=0.36 PFg= 1.62 PFn= 1.56 expRg=+0.343 expRn=+0.320 medRn=-0.640 sumfrac=  +0.65 top%=  71 ShT=+0.163 ShA=+0.35
+    cell B2 :: S1_spring             n=  44 win=0.20 PFg= 1.31 PFn= 1.27 expRg=+0.140 expRn=+0.124 medRn=-0.464 sumfrac=  +0.28 top%= 189 ShT=+0.067 ShA=+0.28
+    cell B2 :: S2_sos                n=   5 win=0.20 PFg= 0.45 PFn= 0.44 expRg=-0.438 expRn=-0.457 medRn=-1.020 sumfrac=  +0.01 top%=2285 ShT=-0.362 ShA=-0.72
+    cell B2 :: S1+S2 pool            n=  49 win=0.20 PFg= 1.17 PFn= 1.13 expRg=+0.081 expRn=+0.064 medRn=-0.513 sumfrac=  +0.29 top%= 181 ShT=+0.036 ShA=+0.15
+    cell B  :: S1_spring             n=  49 win=0.24 PFg= 1.62 PFn= 1.56 expRg=+0.263 expRn=+0.247 medRn=-0.437 sumfrac=  +1.03 top%=  51 ShT=+0.129 ShA=+0.50
+    cell B  :: S2_sos                n=  11 win=0.18 PFg= 0.43 PFn= 0.41 expRg=-0.468 expRn=-0.493 medRn=-1.016 sumfrac=  -0.09 top%= nan ShT=-0.413 ShA=-0.82
+    cell B  :: S1+S2 pool            n=  60 win=0.23 PFg= 1.26 PFn= 1.22 expRg=+0.129 expRn=+0.111 medRn=-0.524 sumfrac=  +0.94 top%=  56 ShT=+0.061 ShA=+0.26
+      B/S2 minus top coin (FET)      n=  10 win=0.10 PFg= 0.20 PFn= 0.19 expRg=-0.719 expRn=-0.746 medRn=-1.018 sumfrac=  -0.35 top%= nan ShT=-0.833 ShA=-1.58
+      B/S2 years 2023-2024           n=   5 win=0.20 PFg= 0.51 PFn= 0.50 expRg=-0.391 expRn=-0.407 medRn=-1.016 sumfrac=  -0.08 top%= nan ShT=-0.298 ShA=-0.94
+      B/S2 years 2025-2025           n=   2 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-1.000 expRn=-1.069 medRn=-1.069 sumfrac=  -0.05 top%= nan ShT=-20.867 ShA=-41.73
+      B/S2 years 2026-2026           n=   4 win=0.25 PFg= 0.60 PFn= 0.59 expRg=-0.297 expRn=-0.314 medRn=-1.017 sumfrac=  +0.05 top%= 509 ShT=-0.222 ShA=-0.63
+    -- phase-breakdown [C2 cell B :: S2_sos] halving_band x btc_state --
+       halving_band=H06-18@2024    n=   2 PFg= 0.00 PFn= 0.00 expRn=-1.069 ShA=-41.73
+       halving_band=H24-36@2024    n=   4 PFg= 0.60 PFn= 0.59 expRn=-0.314 ShA=-0.63
+       halving_band=H36-48@2020    n=   5 PFg= 0.51 PFn= 0.50 expRn=-0.407 ShA=-0.94
+       btc_state=up             n=  11 PFg= 0.43 PFn= 0.41 expRn=-0.493 ShA=-0.82
+    -- phase-breakdown [C2 cell A :: S2_sos] halving_band x btc_state --
+       halving_band=H00-06@2024    n=   2 PFg= 0.00 PFn= 0.00 expRn=-1.036 ShA=-83.72
+       halving_band=H06-18@2024    n=  17 PFg= 1.00 PFn= 0.97 expRn=-0.025 ShA=-0.05
+       halving_band=H24-36@2024    n=  10 PFg= 0.15 PFn= 0.13 expRn=-0.505 ShA=-3.74
+       halving_band=H36-48@2020    n=   9 PFg= 1.35 PFn= 1.31 expRn=+0.178 ShA=+0.48
+       btc_state=down           n=   1 PFg= 0.00 PFn= 0.00 expRn=-1.033 ShA=+nan
+       btc_state=side           n=   2 PFg= 0.00 PFn= 0.00 expRn=-1.024 ShA=-241.30
+       btc_state=up             n=  35 PFg= 0.91 PFn= 0.88 expRn=-0.082 ShA=-0.17
+
+  ===== C2 :: liquidity guard $5M robust: n=34 =====
+    cell A  :: S1_spring             n=   5 win=0.20 PFg= 1.31 PFn= 1.29 expRg=+0.183 expRn=+0.174 medRn=-0.745 sumfrac=  +0.03 top%=1478 ShT=+0.084 ShA=+0.15
+    cell A  :: S2_sos                n=  10 win=0.20 PFg= 0.75 PFn= 0.72 expRg=-0.172 expRn=-0.199 medRn=-1.020 sumfrac=  -0.22 top%= nan ShT=-0.104 ShA=-0.21
+    cell A  :: S1+S2 pool            n=  15 win=0.20 PFg= 0.92 PFn= 0.89 expRg=-0.054 expRn=-0.075 medRn=-1.006 sumfrac=  -0.19 top%= nan ShT=-0.040 ShA=-0.10
+    cell B1 :: S1_spring             n=   1 win=1.00 PFg=  inf PFn=  inf expRg=+1.037 expRn=+1.031 medRn=+1.031 sumfrac=  +0.26 top%= 100 ShT=+nan ShA=+nan
+    cell B1 :: S2_sos                n=   1 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-1.000 expRn=-1.106 medRn=-1.106 sumfrac=  -0.01 top%= nan ShT=+nan ShA=+nan
+    cell B1 :: S1+S2 pool            n=   2 win=0.50 PFg= 1.04 PFn= 0.93 expRg=+0.019 expRn=-0.037 medRn=-0.037 sumfrac=  +0.24 top%= 106 ShT=-0.025 ShA=-0.05
+    cell B2 :: S1_spring             n=  16 win=0.19 PFg= 0.87 PFn= 0.84 expRg=-0.055 expRn=-0.071 medRn=-0.354 sumfrac=  +0.12 top%= 397 ShT=-0.058 ShA=-0.16
+    cell B2 :: S2_sos                n=   1 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-1.000 expRn=-1.021 medRn=-1.021 sumfrac=  -0.06 top%= nan ShT=+nan ShA=+nan
+    cell B2 :: S1+S2 pool            n=  17 win=0.18 PFg= 0.76 PFn= 0.73 expRg=-0.110 expRn=-0.127 medRn=-0.426 sumfrac=  +0.06 top%= 772 ShT=-0.105 ShA=-0.29
+    cell B  :: S1_spring             n=  17 win=0.24 PFg= 1.02 PFn= 0.99 expRg=+0.010 expRn=-0.006 medRn=-0.283 sumfrac=  +0.38 top%= 129 ShT=-0.005 ShA=-0.01
+    cell B  :: S2_sos                n=   2 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-1.000 expRn=-1.063 medRn=-1.063 sumfrac=  -0.07 top%= nan ShT=-17.889 ShA=-26.78
+    cell B  :: S1+S2 pool            n=  19 win=0.21 PFg= 0.79 PFn= 0.76 expRg=-0.097 expRn=-0.117 medRn=-0.426 sumfrac=  +0.31 top%= 160 ShT=-0.098 ShA=-0.29
+      B/S2 minus top coin (PAXG)     n=   1 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-1.000 expRn=-1.021 medRn=-1.021 sumfrac=  -0.06 top%= nan ShT=+nan ShA=+nan
+      B/S2 years 2025-2025           n=   1 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-1.000 expRn=-1.106 medRn=-1.106 sumfrac=  -0.01 top%= nan ShT=+nan ShA=+nan
+      B/S2 years 2026-2026           n=   1 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-1.000 expRn=-1.021 medRn=-1.021 sumfrac=  -0.06 top%= nan ShT=+nan ShA=+nan
+
+  ===== C2 :: liquidity guard no-guard context: n=274 =====
+    cell A  :: S1_spring             n=  21 win=0.38 PFg= 2.83 PFn= 2.78 expRg=+0.740 expRn=+0.728 medRn=-0.201 sumfrac=  +1.25 top%=  44 ShT=+0.300 ShA=+0.88
+    cell A  :: S2_sos                n=  71 win=0.34 PFg= 1.16 PFn= 1.12 expRg=+0.095 expRn=+0.073 medRn=-1.013 sumfrac=  +0.73 top%=  44 ShT=+0.043 ShA=+0.22
+    cell A  :: S1+S2 pool            n=  92 win=0.35 PFg= 1.44 PFn= 1.39 expRg=+0.243 expRn=+0.223 medRn=-0.748 sumfrac=  +1.98 top%=  28 ShT=+0.118 ShA=+0.68
+    cell B1 :: S1_spring             n=  10 win=0.30 PFg= 1.82 PFn= 1.77 expRg=+0.351 expRn=+0.336 medRn=-0.305 sumfrac=  +0.40 top%= 115 ShT=+0.177 ShA=+0.31
+    cell B1 :: S2_sos                n=  19 win=0.37 PFg= 3.19 PFn= 3.07 expRg=+1.383 expRn=+1.349 medRn=-1.016 sumfrac=  +0.76 top%=  36 ShT=+0.370 ShA=+1.01
+    cell B1 :: S1+S2 pool            n=  29 win=0.34 PFg= 2.83 PFn= 2.73 expRg=+1.027 expRn=+1.000 medRn=-1.007 sumfrac=  +1.17 top%=  40 ShT=+0.317 ShA=+0.95
+    cell B2 :: S1_spring             n= 116 win=0.18 PFg= 1.03 PFn= 1.00 expRg=+0.017 expRn=-0.000 medRn=-0.577 sumfrac=  -1.01 top%= nan ShT=-0.000 ShA=-0.00
+    cell B2 :: S2_sos                n=  37 win=0.35 PFg= 1.92 PFn= 1.86 expRg=+0.546 expRn=+0.522 medRn=-1.009 sumfrac=  +1.29 top%=  25 ShT=+0.219 ShA=+1.00
+    cell B2 :: S1+S2 pool            n= 153 win=0.22 PFg= 1.27 PFn= 1.23 expRg=+0.145 expRn=+0.126 medRn=-0.604 sumfrac=  +0.27 top%= 193 ShT=+0.065 ShA=+0.47
+    cell B  :: S1_spring             n= 126 win=0.19 PFg= 1.09 PFn= 1.05 expRg=+0.043 expRn=+0.027 medRn=-0.573 sumfrac=  -0.61 top%= nan ShT=+0.015 ShA=+0.09
+    cell B  :: S2_sos                n=  56 win=0.36 PFg= 2.37 PFn= 2.29 expRg=+0.830 expRn=+0.803 medRn=-1.013 sumfrac=  +2.05 top%=  16 ShT=+0.280 ShA=+1.24
+    cell B  :: S1+S2 pool            n= 182 win=0.24 PFg= 1.53 PFn= 1.48 expRg=+0.285 expRn=+0.265 medRn=-0.611 sumfrac=  +1.44 top%=  37 ShT=+0.121 ShA=+0.91
+      B/S2 minus top coin (INJ)      n=  53 win=0.32 PFg= 1.74 PFn= 1.68 expRg=+0.472 expRn=+0.445 medRn=-1.015 sumfrac=  +1.37 top%=  24 ShT=+0.181 ShA=+0.78
+      B/S2 years 2023-2024           n=  16 win=0.38 PFg= 3.30 PFn= 3.20 expRg=+1.438 expRn=+1.409 medRn=-1.015 sumfrac=  +0.60 top%=  44 ShT=+0.378 ShA=+1.45
+      B/S2 years 2025-2025           n=   4 win=0.00 PFg= 0.00 PFn= 0.00 expRg=-0.933 expRn=-0.981 medRn=-1.033 sumfrac=  -0.14 top%= nan ShT=-6.254 ShA=-17.69
+      B/S2 years 2026-2026           n=  36 win=0.39 PFg= 2.34 PFn= 2.27 expRg=+0.755 expRn=+0.732 medRn=-0.885 sumfrac=  +1.59 top%=  21 ShT=+0.288 ShA=+2.21
+
+====================================================================================================
+FROZEN JUDGMENT RULE (PREREG §7) — unit: S2_sos long, cell B, $1M guard, NET
+====================================================================================================
+  C0: n= 150 expRn=+0.545 PFg=1.90 PFn=1.84 ShA=+1.15 -> POSITIVE
+  C1: n=  32 expRn=+0.641 PFg=2.08 PFn=2.00 ShA=+1.10 -> POSITIVE
+  C2: n=  11 expRn=-0.493 PFg=0.43 PFn=0.41 ShA=-0.82 -> NO-EVIDENCE
+
+  cohort-stability count = 2/3  (positive: ['C0', 'C1'])
+  both new cohorts NEGATIVE = False
+  VERDICT = PROMISING
+
+[write] ./research/wyckoff-cohorts-2026-08/results.csv rows=108
+[write] ./research/wyckoff-cohorts-2026-08/per_event_new_cohorts.csv rows=471

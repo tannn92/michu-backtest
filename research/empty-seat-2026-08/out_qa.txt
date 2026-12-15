@@ -1,0 +1,25 @@
+== QA1: exact-zero pnl days in 2021+ (empty book would fake a bucket) ==
+   S01: zeros    0 (flat   0 / long   0)
+   S02: zeros    0 (flat   0 / long   0)
+   S03: zeros    0 (flat   0 / long   0)
+   S04: zeros    0 (flat   0 / long   0)
+   S05: zeros   19 (flat   1 / long  18)
+   S06: zeros    0 (flat   0 / long   0)
+   S07: zeros    0 (flat   0 / long   0)
+   S08: zeros    0 (flat   0 / long   0)
+   S09: zeros    0 (flat   0 / long   0)
+   S10: zeros    0 (flat   0 / long   0)
+   S11: zeros    0 (flat   0 / long   0)
+   S12: zeros    0 (flat   0 / long   0)
+
+== QA2: PLACEBO — circular rotation of the mask, 200 draws (seed 7) ==
+   observed mean flat-minus-long Sharpe gap : -0.647
+   rotation null (same episode structure, wrong dates): mean +0.020  sd 0.422  n=200
+   P(null <= observed) = 0.055   => z ~ -1.58
+   READ: the 13/13 unanimity is much cheaper than it looks (only ~5.5
+   effective series, D3). This is a real but NOT overwhelming effect.
+
+== QA3: mask sanity against the franchise's own pnl (BTC SMA200 long/flat) ==
+   franchise flat: sharpe +nan  n=944  sum-pnl +0.000   <- must be exactly 0 by construction
+   franchise long: sharpe +0.87  n=1120  sum-pnl +1.505
+   franchise full: sharpe +0.64  n=2064  sum-pnl +1.505

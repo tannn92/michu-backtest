@@ -1,0 +1,355 @@
+==============================================================================
+CAMPAIGN vn30f-suite-2026-08 — TEST RUN (single execution)
+PREREG sha256 3f1b04d7af2202bf26604289051f5b843b03643e014ae3ae12e23e58c7739116
+==============================================================================
+
+### A. DATA COVERAGE ###
+  VN30F1M 1d  : files=108 rows=  2207 2017-08-10 00:00:00 -> 2026-07-03 00:00:00  dup_ts=0 nan=0
+  VN30F1M 1h  : files= 35 rows=  3490 2023-09-11 09:00:00 -> 2026-07-03 14:00:00  dup_ts=0 nan=0
+  VN30F1M 15m : files= 35 rows= 12603 2023-09-11 09:00:00 -> 2026-07-03 14:45:00  dup_ts=0 nan=0
+  VNINDEX 1d  : files=208 rows=  4307 2009-04-01 00:00:00 -> 2026-07-03 00:00:00
+  VNINDEX 1h  : files= 35 rows=  3163 2023-09-11 10:00:00 -> 2026-07-03 14:00:00
+  VNINDEX 15m : files= 35 rows= 12453 2023-09-11 09:15:00 -> 2026-07-03 14:45:00
+  VNINDEX 5m  : files= 35 rows= 33483 2023-09-11 09:15:00 -> 2026-07-03 14:45:00
+  VN30 INDEX series: ABSENT in repo (only VNINDEX + 26 curated large caps).
+  VN30F1M daily rows/yr: {2017: 101, 2018: 250, 2019: 250, 2020: 252, 2021: 249, 2022: 247, 2023: 237, 2024: 250, 2025: 249, 2026: 122}
+  QC 1d: dup_ts=0 nan=0 ohlc_violations=0 zero_vol_days=0
+  STALENESS: futures + VNINDEX both end 2026-07-03 (today 2026-08-30 -> ~2 months missing).
+
+  ROLL: 107 monthly expiry days detected (last trading day <= 3rd Thursday). Contaminated overnight = r_on(expiry_day); 107 of 2206 obs (4.9%).
+  VNINDEX trend-state available for 2207 of 2207 futures days.
+
+==============================================================================
+### V1 OVERNIGHT-AFTER-UP-DAY  [EXCL-ROLL(primary)] ###
+==============================================================================
+
+[L1] overnight LONG after up-day   (roll=EXCL-ROLL(primary), candidate)
+    n_days=2098 n_exposure=1146  net/exposure-day=3.922bps t=2.564  net/calendar-day=2.142bps
+    SHARPE=0.888  ann=5.35%  maxDD=-8.56%  | halves 0.815 / 0.98
+    x2 cost: SHARPE=-0.125 halves -0.287 / 0.065
+    P1(Sh>=1.0)=False  P2(sign-consistent)=True  P3(x2 cost)=False
+    -- per-year (MANDATORY for |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+       dt                                    
+       2017   95       5.578   4.497    5.421
+       2018  238       1.068   0.451    2.404
+       2019  238       0.144   0.101    0.282
+       2020  240       3.199   0.740    7.374
+       2021  237       2.746   1.615    6.631
+       2022  235       0.125   0.051    0.119
+       2023  225       3.267   1.785    7.525
+       2024  238      -0.029  -0.021   -0.122
+       2025  237       2.857   1.578    6.900
+       2026  115       7.154   1.833    8.336
+    -- VNINDEX trend-state breakdown --
+                      n  bps_calday  sharpe  cum_pct
+       VNI_UP(>SMA200)  1389.0       2.103   1.145   33.131
+       VNI_DOWN          709.0       2.219   0.680   15.935
+
+[L2] overnight SHORT after down-day (mirror)   (roll=EXCL-ROLL(primary), candidate)
+    n_days=2098 n_exposure=925  net/exposure-day=-6.209bps t=-2.691  net/calendar-day=-2.737bps
+    SHARPE=-0.931  ann=-6.92%  maxDD=-46.75%  | halves -0.799 / -1.074
+    x2 cost: SHARPE=-1.597 halves -1.539 / -1.662
+    P1(Sh>=1.0)=False  P2(sign-consistent)=False  P3(x2 cost)=False
+    -- per-year (MANDATORY for |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+       dt                                    
+       2017   95      -1.546  -1.830   -1.466
+       2018  238      -1.220  -0.338   -3.236
+       2019  238      -2.949  -1.852   -6.848
+       2020  240      -1.003  -0.227   -2.942
+       2021  237      -4.984  -2.093  -11.293
+       2022  235      -1.262  -0.425   -3.172
+       2023  225      -5.879  -3.728  -12.455
+       2024  238      -2.742  -2.069   -6.368
+       2025  237      -3.489  -0.883   -8.371
+       2026  115      -0.724  -0.192   -1.031
+    -- VNINDEX trend-state breakdown --
+                      n  bps_calday  sharpe  cum_pct
+       VNI_UP(>SMA200)  1389.0      -3.035  -1.397  -34.941
+       VNI_DOWN          709.0      -2.153  -0.533  -15.403
+
+[L3] overnight LONG unconditional (beta baseline)   (roll=EXCL-ROLL(primary), baseline)
+    n_days=2098 n_exposure=2098  net/exposure-day=1.035bps t=nan  net/calendar-day=1.035bps
+    SHARPE=0.271  ann=2.17%  maxDD=-31.73%  | halves 0.029 / 0.543
+    x2 cost: SHARPE=-0.901 halves -1.263 / -0.499
+    P1(Sh>=1.0)=False  P2(sign-consistent)=True  P3(x2 cost)=False
+
+  -- P5 incremental vs unconditional overnight (per calendar day, net primary cost) --
+     HALF1: cond=+2.124bps  uncond=+0.116bps  INCREMENTAL=+2.008bps
+     HALF2: cond=+2.160bps  uncond=+1.954bps  INCREMENTAL=+0.206bps
+     FULL: cond=+2.142bps  uncond=+1.035bps  INCREMENTAL=+1.107bps
+     P5 (incremental > 0 in BOTH halves) = True
+
+  -- gross reference (no cost) --
+     after UP-day   overnight gross = +8.395bps n=1146
+     after DOWN-day overnight gross = +1.723bps n=925
+     unconditional  overnight gross = +5.512bps n=2098
+     up-minus-down overnight diff   = +6.672bps  Welch t=+2.409
+     avg RT cost in this sample = 4.477bps (min 2.39 max 8.64)
+
+  -- legacy split IS<2022 / OOS>=2022 (comparability only) --
+     L1 IS : Sharpe=0.819 net/exposure-day=+3.857bps t=+1.671 n_exp=580
+     L1 OOS: Sharpe=0.975 net/exposure-day=+3.988bps t=+1.993 n_exp=566
+
+==============================================================================
+### V3 OVERNIGHT vs INTRADAY DECOMPOSITION  [EXCL-ROLL(primary)] ###
+==============================================================================
+
+[L7] intraday-only LONG (ATO->ATC) unconditional   (roll=EXCL-ROLL(primary), descriptive)
+    n_days=2098 n_exposure=2098  net/exposure-day=-3.794bps t=nan  net/calendar-day=-3.794bps
+    SHARPE=-0.454  ann=-11.12%  maxDD=-73.8%  | halves -0.253 / -0.672
+    x2 cost: SHARPE=-0.989 halves -0.851 / -1.14
+    P1(Sh>=1.0)=False  P2(sign-consistent)=False  P3(x2 cost)=False
+
+  -- GROSS decomposition (no cost), same day set --
+          overnight(ATC->ATO)  intraday(ATO->ATC)
+     mean_bps                 5.51                0.68
+     std_bps                 60.59              132.72
+     t                        4.17                0.24
+     cum_pct                205.70               -4.08
+
+==============================================================================
+### V1 OVERNIGHT-AFTER-UP-DAY  [ALL-DAYS(sensitivity)] ###
+==============================================================================
+
+[L1] overnight LONG after up-day   (roll=ALL-DAYS(sensitivity), candidate)
+    n_days=2205 n_exposure=1201  net/exposure-day=2.603bps t=1.487  net/calendar-day=1.418bps
+    SHARPE=0.503  ann=3.37%  maxDD=-13.87%  | halves 0.433 / 0.608
+    x2 cost: SHARPE=-0.36 halves -0.455 / -0.24
+    P1(Sh>=1.0)=False  P2(sign-consistent)=True  P3(x2 cost)=False
+    -- per-year (MANDATORY for |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+       dt                                    
+       2017  100       6.326   4.687    6.504
+       2018  250       2.274   0.901    5.638
+       2019  250      -0.317  -0.173   -0.893
+       2020  252      -0.722  -0.132   -2.756
+       2021  249       2.393   1.138    5.991
+       2022  247      -3.113  -1.095   -7.634
+       2023  237       3.452   1.733    8.396
+       2024  250       1.645   1.057    4.118
+       2025  249       1.440   0.736    3.526
+       2026  121       6.378   1.664    7.783
+    -- VNINDEX trend-state breakdown --
+                      n  bps_calday  sharpe  cum_pct
+       VNI_UP(>SMA200)  1459.0       2.021   0.993   33.278
+       VNI_DOWN          746.0       0.238   0.061    0.304
+
+[L2] overnight SHORT after down-day (mirror)   (roll=ALL-DAYS(sensitivity), candidate)
+    n_days=2205 n_exposure=977  net/exposure-day=-4.896bps t=-2.062  net/calendar-day=-2.169bps
+    SHARPE=-0.696  ann=-5.61%  maxDD=-42.08%  | halves -0.829 / -0.565
+    x2 cost: SHARPE=-1.331 halves -1.568 / -1.097
+    P1(Sh>=1.0)=False  P2(sign-consistent)=False  P3(x2 cost)=False
+    -- per-year (MANDATORY for |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+       dt                                    
+       2017  100      -2.296  -1.899   -2.288
+       2018  250      -1.236  -0.334   -3.454
+       2019  250      -3.230  -1.732   -7.859
+       2020  252      -0.776  -0.178   -2.518
+       2021  249      -5.287  -2.262  -12.487
+       2022  247      -1.033  -0.353   -2.777
+       2023  237       0.233   0.068    0.215
+       2024  250      -2.978  -2.102   -7.235
+       2025  249      -3.779  -0.974   -9.415
+       2026  121      -0.325  -0.085   -0.608
+    -- VNINDEX trend-state breakdown --
+                      n  bps_calday  sharpe  cum_pct
+       VNI_UP(>SMA200)  1459.0      -2.574  -1.018  -32.101
+       VNI_DOWN          746.0      -1.378  -0.343  -11.130
+
+[L3] overnight LONG unconditional (beta baseline)   (roll=ALL-DAYS(sensitivity), baseline)
+    n_days=2205 n_exposure=2205  net/exposure-day=-0.288bps t=nan  net/calendar-day=-0.288bps
+    SHARPE=-0.068  ann=-1.29%  maxDD=-36.21%  | halves -0.127 / -0.002
+    x2 cost: SHARPE=-1.129 halves -1.293 / -0.948
+    P1(Sh>=1.0)=False  P2(sign-consistent)=False  P3(x2 cost)=False
+
+  -- P5 incremental vs unconditional overnight (per calendar day, net primary cost) --
+     HALF1: cond=+1.384bps  uncond=-0.568bps  INCREMENTAL=+1.952bps
+     HALF2: cond=+1.452bps  uncond=-0.009bps  INCREMENTAL=+1.460bps
+     FULL: cond=+1.418bps  uncond=-0.288bps  INCREMENTAL=+1.706bps
+     P5 (incremental > 0 in BOTH halves) = True
+
+  -- gross reference (no cost) --
+     after UP-day   overnight gross = +7.069bps n=1201
+     after DOWN-day overnight gross = +0.403bps n=977
+     unconditional  overnight gross = +4.187bps n=2205
+     up-minus-down overnight diff   = +6.665bps  Welch t=+2.259
+     avg RT cost in this sample = 4.476bps (min 2.39 max 8.64)
+
+  -- legacy split IS<2022 / OOS>=2022 (comparability only) --
+     L1 IS : Sharpe=0.436 net/exposure-day=+2.542bps t=+0.911 n_exp=604
+     L1 OOS: Sharpe=0.604 net/exposure-day=+2.665bps t=+1.265 n_exp=597
+
+==============================================================================
+### V2 SMA200 LONG/FLAT TREND OVERLAY on VN30F1M ###
+==============================================================================
+  evaluation window (post SMA200 warm-up): 2017-08-11 -> 2026-07-03  n=2206
+  switches=63 (7.2/yr)  time-in-market=53.4%
+
+[L4] SMA200 long/flat overlay on VN30F1M   (roll=raw-continuous, candidate)
+    n_days=2206 n_exposure=1178  net/exposure-day=6.235bps t=1.64  net/calendar-day=3.298bps
+    SHARPE=0.549  ann=7.41%  maxDD=-27.99%  | halves 0.639 / 0.456
+    x2 cost: SHARPE=0.538 halves 0.627 / 0.446
+    P1(Sh>=1.0)=False  P2(sign-consistent)=True  P3(x2 cost)=False
+    -- per-year (MANDATORY for |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+       dt                                    
+       2017  100       0.000     NaN    0.000
+       2018  250       0.569   0.240    1.253
+       2019  250      -3.178  -1.408   -7.786
+       2020  252       4.107   0.638    9.399
+       2021  249      15.453   1.457   41.803
+       2022  247      -1.699  -0.586   -4.359
+       2023  237      -1.379  -0.282   -3.906
+       2024  250       6.525   1.134   16.496
+       2025  249      14.972   1.889   42.299
+       2026  122     -12.856  -1.738  -15.247
+    -- VNINDEX trend-state breakdown --
+                      n  bps_calday  sharpe  cum_pct
+       VNI_UP(>SMA200)  1460.0       6.078   0.867  121.725
+       VNI_DOWN          746.0      -2.143  -0.665  -15.648
+
+[L5] buy & hold VN30F1M (benchmark)   (roll=raw-continuous, benchmark)
+    n_days=2206 n_exposure=2206  net/exposure-day=5.612bps t=nan  net/calendar-day=5.612bps
+    SHARPE=0.597  ann=11.98%  maxDD=-50.89%  | halves 0.793 / 0.379
+    x2 cost: SHARPE=0.597 halves 0.793 / 0.379
+    P1(Sh>=1.0)=False  P2(sign-consistent)=True  P3(x2 cost)=False
+
+[L6] SMA200 overlay on VNINDEX, same window (reference)   (roll=n/a, reference)
+    n_days=2206 n_exposure=1460  net/exposure-day=7.773bps t=2.706  net/calendar-day=5.12bps
+    SHARPE=0.91  ann=12.62%  maxDD=-25.7%  | halves 1.15 / 0.651
+    x2 cost: SHARPE=0.901 halves 1.142 / 0.641
+    P1(Sh>=1.0)=False  P2(sign-consistent)=True  P3(x2 cost)=True
+    -- per-year (MANDATORY for |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+       dt                                    
+       2017  100      24.389   5.378   27.257
+       2018  250      -0.974  -0.142   -3.841
+       2019  250      -1.208  -0.327   -3.390
+       2020  252       8.577   2.587   23.684
+       2021  249      12.845   1.534   34.652
+       2022  247      -2.404  -0.665   -6.146
+       2023  237       2.809   0.753    6.438
+       2024  250       2.297   0.451    5.047
+       2025  249      12.507   1.814   34.477
+       2026  122       2.306   0.294    1.886
+    -- VNINDEX trend-state breakdown --
+                      n  bps_calday  sharpe  cum_pct
+       VNI_UP(>SMA200)  1460.0       7.773   1.124  184.608
+       VNI_DOWN          746.0      -0.072  -2.857   -0.535
+
+  [ref] VNINDEX buy&hold same window: Sharpe=0.643 ann=11.20% maxDD=-45.26%
+
+  -- V2 FROZEN SUB-RULE --
+     maxDD halves overlay -27.99% / -19.69%  vs hold -50.89% / -42.07%   -> T1=True
+     Sharpe overlay 0.549 vs hold 0.597 (bar = hold-0.10) -> T2=True
+     VERDICT V2 = TRANSFERS
+
+==============================================================================
+### V4 DAY-OF-WEEK on VN30F1M (close-to-close) ###
+==============================================================================
+  roll-crossing close-to-close returns: n=107, weekday mix={'Fri': 91, 'Mon': 15, 'Wed': 1}
+
+  -- RAW (incl. roll-crossing bars) --
+       n  mean_bps      t  sharpe_ann52
+     Mon  434   -20.179 -2.311        -0.800
+     Tue  447    19.249  2.890         0.986
+     Wed  446    26.756  4.565         1.559
+     Thu  446    -5.462 -0.788        -0.269
+     Fri  433     7.012  1.018         0.353
+     half-split means:
+     H1_bps  H2_bps
+     Mon  -6.038 -34.191
+     Tue  13.946  24.528
+     Wed  18.557  34.809
+     Thu  -9.516  -1.479
+     Fri  22.018  -8.777
+
+  -- ROLL-CROSSING EXCLUDED (sensitivity) --
+       n  mean_bps      t  sharpe_ann52
+     Mon  419   -17.350 -1.985        -0.699
+     Tue  447    19.249  2.890         0.986
+     Wed  445    26.208  4.481         1.532
+     Thu  446    -5.462 -0.788        -0.269
+     Fri  342    12.732  1.843         0.718
+     half-split means:
+     H1_bps  H2_bps
+     Mon  -6.038 -29.387
+     Tue  13.946  24.528
+     Wed  17.412  34.809
+     Thu  -9.516  -1.479
+     Fri  27.124  -1.493
+
+  best weekday = Wed (+26.76bps), worst = Mon (-20.18bps)
+
+[L13] best-weekday LONG (Wed), net of cost   (roll=raw-continuous, candidate)
+    n_days=2206 n_exposure=446  net/exposure-day=22.284bps t=3.802  net/calendar-day=4.505bps
+    SHARPE=1.27  ann=11.58%  maxDD=-14.81%  | halves 0.727 / 1.86
+    x2 cost: SHARPE=1.019 halves 0.445 / 1.645
+    P1(Sh>=1.0)=True  P2(sign-consistent)=True  P3(x2 cost)=True
+    -- per-year (MANDATORY for |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+       dt                                    
+       2017  100       7.228   3.368    7.431
+       2018  250      -3.828  -0.908   -9.634
+       2019  250       0.567   0.333    1.336
+       2020  252       5.189   1.166   13.253
+       2021  249       7.233   1.742   19.086
+       2022  247       5.167   1.263   13.034
+       2023  237       4.796   1.439   11.665
+       2024  250       4.252   1.471   10.923
+       2025  249       5.386   2.187   14.134
+       2026  122      17.258   3.866   23.047
+    -- VNINDEX trend-state breakdown --
+                      n  bps_calday  sharpe  cum_pct
+       VNI_UP(>SMA200)  1460.0       4.732   1.484   95.829
+       VNI_DOWN          746.0       4.062   0.975   33.217
+
+[L14] worst-weekday SHORT (Mon), net of cost   (roll=raw-continuous, candidate)
+    n_days=2206 n_exposure=434  net/exposure-day=15.703bps t=1.798  net/calendar-day=3.089bps
+    SHARPE=0.606  ann=7.22%  maxDD=-20.48%  | halves 0.03 / 1.307
+    x2 cost: SHARPE=0.434 halves -0.154 / 1.15
+    P1(Sh>=1.0)=False  P2(sign-consistent)=True  P3(x2 cost)=False
+    -- per-year (MANDATORY for |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+       dt                                    
+       2017  100      -9.807  -2.376   -9.538
+       2018  250       2.436   0.414    5.140
+       2019  250      -3.392  -1.216   -8.356
+       2020  252       4.798   0.621   10.771
+       2021  249       0.766   0.149    1.097
+       2022  247      21.145   3.661   66.800
+       2023  237       0.455   0.101    0.482
+       2024  250       3.296   1.090    8.280
+       2025  249      -3.576  -0.857   -9.013
+       2026  122      11.236   2.125   14.209
+    -- VNINDEX trend-state breakdown --
+                      n  bps_calday  sharpe  cum_pct
+       VNI_UP(>SMA200)  1460.0       0.367   0.081    1.665
+       VNI_DOWN          746.0       8.418   1.388   81.066
+
+==============================================================================
+### RESULTS TABLE (results.csv) ###
+==============================================================================
+question look                                        description        kind        roll_treatment  cost_pts_rt  n_days  n_exposure  net_bps_exposure_day  t_exposure  net_bps_calendar_day  sharpe  ann_pct  maxdd_pct  sharpe_h1  sharpe_h2  sharpe_x2cost  sharpe_x2_h1  sharpe_x2_h2  P1_sharpe_ge_1  P2_sign_consistent  P3_x2cost_survives P5_beats_beta_both_halves T1_dd_reduced_both_halves T2_sharpe_not_degraded
+      V1   L1                        overnight LONG after up-day   candidate    EXCL-ROLL(primary)          0.5    2098        1146                 3.922       2.564                 2.142   0.888     5.35      -8.56      0.815      0.980         -0.125        -0.287         0.065           False                True               False                      True                       NaN                    NaN
+      V1   L2            overnight SHORT after down-day (mirror)   candidate    EXCL-ROLL(primary)          0.5    2098         925                -6.209      -2.691                -2.737  -0.931    -6.92     -46.75     -0.799     -1.074         -1.597        -1.539        -1.662           False               False               False                       NaN                       NaN                    NaN
+   V1/V3   L3       overnight LONG unconditional (beta baseline)    baseline    EXCL-ROLL(primary)          0.5    2098        2098                 1.035         NaN                 1.035   0.271     2.17     -31.73      0.029      0.543         -0.901        -1.263        -0.499           False                True               False                       NaN                       NaN                    NaN
+      V3   L7        intraday-only LONG (ATO->ATC) unconditional descriptive    EXCL-ROLL(primary)          0.5    2098        2098                -3.794         NaN                -3.794  -0.454   -11.12     -73.80     -0.253     -0.672         -0.989        -0.851        -1.140           False               False               False                       NaN                       NaN                    NaN
+      V1   L1                        overnight LONG after up-day   candidate ALL-DAYS(sensitivity)          0.5    2205        1201                 2.603       1.487                 1.418   0.503     3.37     -13.87      0.433      0.608         -0.360        -0.455        -0.240           False                True               False                      True                       NaN                    NaN
+      V1   L2            overnight SHORT after down-day (mirror)   candidate ALL-DAYS(sensitivity)          0.5    2205         977                -4.896      -2.062                -2.169  -0.696    -5.61     -42.08     -0.829     -0.565         -1.331        -1.568        -1.097           False               False               False                       NaN                       NaN                    NaN
+   V1/V3   L3       overnight LONG unconditional (beta baseline)    baseline ALL-DAYS(sensitivity)          0.5    2205        2205                -0.288         NaN                -0.288  -0.068    -1.29     -36.21     -0.127     -0.002         -1.129        -1.293        -0.948           False               False               False                       NaN                       NaN                    NaN
+      V2   L4                SMA200 long/flat overlay on VN30F1M   candidate        raw-continuous          0.5    2206        1178                 6.235       1.640                 3.298   0.549     7.41     -27.99      0.639      0.456          0.538         0.627         0.446           False                True               False                       NaN                      True                   True
+      V2   L5                     buy & hold VN30F1M (benchmark)   benchmark        raw-continuous          0.5    2206        2206                 5.612         NaN                 5.612   0.597    11.98     -50.89      0.793      0.379          0.597         0.793         0.379           False                True               False                       NaN                       NaN                    NaN
+      V2   L6 SMA200 overlay on VNINDEX, same window (reference)   reference                   n/a          0.5    2206        1460                 7.773       2.706                 5.120   0.910    12.62     -25.70      1.150      0.651          0.901         1.142         0.641           False                True                True                       NaN                       NaN                    NaN
+      V4   L8                          DOW cell Mon (gross r_cc) descriptive        raw-continuous          0.0    2206         434               -20.179      -2.311                -3.970  -0.778      NaN     -67.26        NaN        NaN            NaN           NaN           NaN           False               False               False                       NaN                       NaN                    NaN
+      V4   L9                          DOW cell Tue (gross r_cc) descriptive        raw-continuous          0.0    2206         447                19.249       2.890                 3.900   0.971      NaN     -10.29        NaN        NaN            NaN           NaN           NaN           False               False               False                       NaN                       NaN                    NaN
+      V4  L10                          DOW cell Wed (gross r_cc) descriptive        raw-continuous          0.0    2206         446                26.756       4.565                 5.409   1.516      NaN     -12.66        NaN        NaN            NaN           NaN           NaN           False               False               False                       NaN                       NaN                    NaN
+      V4  L11                          DOW cell Thu (gross r_cc) descriptive        raw-continuous          0.0    2206         446                -5.462      -0.788                -1.104  -0.266      NaN     -36.25        NaN        NaN            NaN           NaN           NaN           False               False               False                       NaN                       NaN                    NaN
+      V4  L12                          DOW cell Fri (gross r_cc) descriptive        raw-continuous          0.0    2206         433                 7.012       1.018                 1.376   0.344      NaN     -25.76        NaN        NaN            NaN           NaN           NaN           False               False               False                       NaN                       NaN                    NaN
+      V4  L13               best-weekday LONG (Wed), net of cost   candidate        raw-continuous          0.5    2206         446                22.284       3.802                 4.505   1.270    11.58     -14.81      0.727      1.860          1.019         0.445         1.645            True                True                True                       NaN                       NaN                    NaN
+      V4  L14             worst-weekday SHORT (Mon), net of cost   candidate        raw-continuous          0.5    2206         434                15.703       1.798                 3.089   0.606     7.22     -20.48      0.030      1.307          0.434        -0.154         1.150           False                True               False                       NaN                       NaN                    NaN
+
+written: ./research/vn30f-suite-2026-08/results.csv

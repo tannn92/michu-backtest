@@ -1,0 +1,32 @@
+PRE-REGISTRATION — OHLC-geometry XS alphas (alpha-factory 2026-08, fork researcher)
+FROZEN before any backtest runs. Time budget ~40min.
+
+DISTINCTION FROM GRAVEYARD: the killed "mechanical PA" work was single-asset
+pattern-matched ENTRY signals (zero-info gross). This family is CROSS-SECTIONAL
+ranking of bar-shape STATISTICS (relative, dollar-neutral). If any alpha's TEST
+pnl correlates |rho|>=0.5 with plain 7d XS momentum, it is re-derived momentum ->
+KILL regardless of Sharpe.
+
+HARNESS (factory standard):
+- Panel: 684 Binance USDT-perp daily klines (listing-drift scratch, survivorship-
+  free), rows with volume>0 only. Universe: PIT top-50 by trailing-30d mean QUOTE
+  volume (ADV), recomputed daily, >=30 obs required.
+- Portfolio: daily XS tercile long-top/short-bottom, equal-weight, 0.5/0.5 gross
+  (dollar-neutral). Signal from data through day t -> earns close(t)->close(t+1).
+- Costs 6.5bps/side on turnover sum|w_t - w_{t-1}| (weight drift ignored, declared).
+- Delisted/missing next-day return -> position pnl 0, weight dropped (declared).
+- TRAIN 2021-01-01..2023-12-31, TEST 2024-01-01..2026-08-25, run ONCE after this
+  file is frozen. Weekly-rebalance variant only for the best 2 by TEST Sharpe.
+- PASS = TEST net Sharpe >= 1.0 AND TRAIN net Sharpe > 0 (sign-consistent, declared
+  sign) AND |corr(pnl, 7d-XS-mom pnl)| < 0.5 AND |beta vs EW-market| < 0.3.
+
+ALPHAS + DECLARED SIGNS (long = high signal):
+A1 clv10      = 10d mean (C-L)/(H-L)                 LONG high (closes near top = pressure)
+A2 ushadow10  = -[10d mean (H-max(O,C))/(H-L)]       LONG low upper-wick
+A3 rangestate = -[5d mean (H-L)/C / 60d mean (H-L)/C] LONG quiet (anti-lottery)
+A4 body10     = 10d mean |C-O|/(H-L)                 LONG high conviction bodies
+A5 gap10      = 10d mean (O_t-C_{t-1})/C_{t-1}       LONG high; FIRST check gaps!=0
+                (24/7 market: if |gap| ~ 0, declare untestable data-fact, no forcing)
+A6 nearhigh   = -(max10(H)-C)/C                      LONG near recent highs
+Total declared looks: 6 alphas x 2 splits + 2 weekly variants + 2 controls. No
+post-hoc alphas, no threshold tuning, terciles only.

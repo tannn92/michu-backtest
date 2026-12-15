@@ -1,0 +1,230 @@
+CAMPAIGN: hl-ctx-foundation-2026-08
+ROLE: Alpha/Foundation Researcher (opus) — michu Alpha Lab
+FROZEN: 2026-08-30, TRƯỚC khi tính bất kỳ thống kê C1-C5 nào.
+LOẠI: DESCRIPTIVE / DATA-SEMANTICS / DESIGN-SPEC. KHÔNG có return-prediction claim.
+SUBJECT: ctx stream (premium / basis / OI microdynamics) — KHÔNG PHẢI funding-direction.
+
+=====================================================================
+0. TUYÊN BỐ PHẠM VI (đọc trước mọi con số)
+=====================================================================
+Campaign này KHÔNG test alpha. Sản phẩm là:
+  (a) semantics + chất lượng của stream ctx (premium, OI, impact px, dayNtlVlm),
+  (b) trả lời câu hỏi CƠ HỌC: "premium có bậc tự do nào ngoài funding không?",
+  (c) DESIGN SPEC + yêu cầu độ sâu dữ liệu cho H12 (OI-shock → returns) và
+      H13 (premium oscillation) — hai hypothesis đang BLOCKED-DATA.
+
+CẤM tuyệt đối trong campaign này:
+  - Bất kỳ số nào dạng "signal X dự báo return Y" (Sharpe, IC, forward hit-rate,
+    PnL, CAR). Dữ liệu ctx local sâu ~2 phút; mọi con số như vậy = nhiễu,
+    vi phạm §6 ARCHITECTURE (KHÔNG BỊA SỐ).
+  - Ngoại suy không ghi rõ giả định.
+  - Chạm vào box Tokyo (<server>). Chỉ dùng dữ liệu LOCAL.
+Mọi quan hệ đo trong campaign = CONTEMPORANEOUS, MECHANICAL (định danh/công
+thức), hoặc mô tả phân phối tĩnh.
+
+=====================================================================
+0b. TIẾT LỘ PRE-FREEZE (trung thực về những gì đã nhìn)
+=====================================================================
+Trước khi đóng băng file này tôi đã làm KIỂM KÊ DATA-DICTIONARY (không phải đo
+hiện tượng):
+  - schema + số dòng + số timestamp của ctx parquet; đọc 3 dòng mẫu đầu tiên;
+  - schema + cadence của data_store/open_interest/hyperliquid (15 phút) và
+    data_store/funding/hyperliquid (1 giờ); số dòng 1 file mỗi loại;
+  - shape của l2/ và trades/ local.
+Từ 3 dòng mẫu ctx tôi có MỘT quan sát cấu trúc đã dẫn tới C1.1: premium của BTC
+(−0.000064) rất gần −(oracle_px − impact_ask)/oracle_px = −5/78697 = −6.35e-5, và
+premium == 0.0 chính xác ở 2 coin còn lại. C1.1 vì thế là giả thuyết ĐÃ CÓ GỢI Ý
+từ 3 dòng dữ liệu — ghi nhận công khai; nó là câu hỏi định danh cơ học
+(deterministic identity), không phải câu hỏi thống kê, nên rủi ro forking-path
+bằng 0: hoặc công thức khớp mọi dòng, hoặc không.
+KHÔNG có thống kê phân phối / tương quan / return nào được tính trước khi đóng băng.
+
+=====================================================================
+1. DỮ LIỆU (kiểm kê local, xác nhận trước khi đóng băng)
+=====================================================================
+D1 — ctx snapshot store (ĐỐI TƯỢNG CHÍNH)
+  PATH: data_store/hl_forward/ctx/all/20260826.parquet
+  CỘT (verified): ts:int64(ms), coin:str, funding:float, open_interest:float,
+     premium:float, oracle_px:float, mark_px:float, mid_px:float,
+     day_ntl_vlm:float, impact_bid:float, impact_ask:float, max_leverage:int,
+     _key:str ("<ts>:<coin>")
+  THỰC TẾ LOCAL: 352 dòng = 2 poll × 176 coin.
+     ts1 = 1787740861468, ts2 = 1787740985728, Δ = 124260 ms = 124.26 s.
+  => Đây là smoke-test `--once` chạy local 2026-08-26 (README collectors), KHÔNG
+     phải stream nhiều ngày trên box. data_store/ KHÔNG được rsync (README bước 1).
+  HỆ QUẢ ĐÓNG BĂNG: mọi thứ cần chuỗi thời gian (rank autocorrelation theo GIỜ,
+     phân phối ΔOI 5-phút, cross-tab OI-burst × premium-move, cơ học funding
+     hourly từ chính ctx) là BLOCKED-DATA trên D1. Khai báo NGAY TẠI ĐÂY, cấm
+     "cố nặn ra số" sau khi thấy dữ liệu.
+
+D2 — HL funding store (hỗ trợ C3)
+  PATH: data_store/funding/hyperliquid/<COIN>/YYYYMM.parquet — cột ts, rate.
+  176 thư mục coin; cadence 1 giờ (verified BTC 202608: 688 dòng, Δts ≈ 3.6e6 ms).
+  Đây là funding ĐÃ THỰC HIỆN (realized print), khác object với ctx.funding.
+
+D3 — HL open-interest store (hỗ trợ C2 / hiệu chuẩn C5)
+  PATH: data_store/open_interest/hyperliquid/<COIN>/{202606,202607}.parquet
+  Cột ts, oi, oi_value. 9 coin (AAVE BTC ETH JTO NEAR SOL WLD XRP ZEC).
+  Cadence 15 PHÚT (verified Δts ≈ 900.4e3 ms) — KHÁC cadence ctx (5 phút) và
+  KHÁC thời kỳ (2026-06/07 vs 2026-08). Dùng DUY NHẤT làm PRIOR HIỆU CHUẨN cho
+  power analysis C5, phải dán nhãn như vậy ở mọi bảng.
+
+D4 — L2 snapshot local (hỗ trợ C1.6)
+  data_store/hl_forward/l2/<COIN>/20260826.parquet — 13 coin × 1 dòng × 122 cột
+  (ts, coin, {bid,ask}_{px,sz,n}_0..19). ts lệch ctx vài giây (quét tuần tự).
+
+D5 — trades local: BTC/ETH/SOL, ~60s, 432 print. Chỉ dùng để đối chiếu giá nếu cần.
+
+=====================================================================
+2. KẾ HOẠCH ĐO — C1..C5 (ĐÓNG BĂNG, danh sách đóng)
+=====================================================================
+
+C1 — CẤU TRÚC PREMIUM
+  C1.1 IDENTITY TEST (cơ học, không thống kê). Giả thuyết công thức:
+        P_hat = ( max(impact_bid − oracle_px, 0) − max(oracle_px − impact_ask, 0) )
+                / oracle_px
+       So với cột `premium` trên toàn bộ 352 dòng. Báo: max|err|, median|err|,
+       số dòng khớp trong 1e-9 / trong sai số làm tròn của cột lưu.
+       So thêm 2 công thức đối chứng (để loại trừ trùng hợp):
+         Q1 = (mark_px − oracle_px)/oracle_px
+         Q2 = (mid_px  − oracle_px)/oracle_px
+       KẾT LUẬN 1 trong 3: IDENTITY-CONFIRMED / IDENTITY-REJECTED / UNRESOLVED.
+  C1.2 BUCKET định nghĩa TRƯỚC khi nhìn số (theo day_ntl_vlm của poll ĐẦU TIÊN):
+         MAJORS = {BTC, ETH, SOL} (cố định theo tên, không theo rank)
+         MID    = rank 4..40 theo day_ntl_vlm giảm dần (loại 3 coin MAJORS)
+         TAIL   = phần còn lại
+       Với mỗi bucket: n coin, tỉ lệ premium == 0.0 chính xác, phân phối |premium|
+       tại p50/p75/p90/p95/max (đơn vị bps), cân bằng dấu (share dương/âm/zero).
+  C1.3 IMPACT SPREAD: s = (impact_ask − impact_bid)/mid_px (bps). Quantile
+       p10/p25/p50/p75/p90/max theo bucket. Đếm vi phạm impact_ask < impact_bid.
+  C1.4 BASIS: b_mark_mid = (mark_px − mid_px)/mid_px, b_mark_orc =
+       (mark_px − oracle_px)/oracle_px, b_mid_orc = (mid_px − oracle_px)/oracle_px
+       (bps). Quantile theo bucket. Mục đích: mark, mid, oracle KHÁC nhau bao nhiêu
+       và cái nào là "giá thật" cho nghiên cứu return.
+  C1.5 PERSISTENCE Δ=124.26s (KHÔNG PHẢI hourly): Spearman rank-corr giữa poll-1 và
+       poll-2 cho: premium, |premium|, impact spread, open_interest, mark_px.
+       Kèm n và CI bootstrap 95% (B=10000). Ghi rõ: đây là MỘT cặp quan sát ở MỘT
+       thời điểm; hourly persistence = BLOCKED-DATA.
+  C1.6 CROSS-STORE: với 13 coin có L2, dựng lại impact price bằng cách "đi sổ"
+       (walk book) tìm notional N sao cho VWAP mua/bán khớp impact_ask/impact_bid.
+       Báo N ước lượng per coin (USD) + độ khớp. Mục đích: biết impact px đại diện
+       cho size nào => H12/H13 dùng nó có ý nghĩa kinh tế gì. Nếu ts lệch làm hỏng
+       phép so: ghi UNRESOLVED, không ép.
+
+C2 — OI MICRO-DYNAMICS
+  C2.1 (D1) ΔOI trong 124.26 s: r = (OI2 − OI1)/OI1 cho 176 coin. Quantile,
+       tỉ lệ đúng bằng 0, min/max, theo bucket C1.2. n=176 CROSS-SECTION, MỘT
+       khoảng thời gian => point-estimate, cấm gọi là "phân phối 5-phút".
+  C2.2 (D3, PRIOR HIỆU CHUẨN — dán nhãn ở mọi dòng) ΔOI 15 phút, 9 coin,
+       2026-06/07: per coin σ của r, kurtosis, quantile |r|, tỉ lệ |r| > 3σ
+       (σ ước rolling-full-sample, ghi rõ là in-sample), autocorrelation lag-1
+       của |r| (đo clustering), và trung bình số "burst" (|r|>3σ) mỗi ngày.
+       => con số nuôi trực tiếp C5 (power analysis H12).
+  C2.3 Co-occurrence OI-burst × premium-move: BLOCKED-DATA. D1 chỉ có 1 khoảng;
+       D3 KHÔNG có cột premium. Ghi BLOCKED, nêu chính xác dữ liệu cần.
+
+C3 — CƠ HỌC FUNDING ↔ PREMIUM (câu hỏi trung tâm của campaign)
+  C3.1 ĐƠN VỊ: ctx.funding và D2.rate có cùng đơn vị/nghĩa không? So sánh
+       cross-section ctx.funding (2026-08-26) với các print D2 quanh cùng giờ cho
+       các coin có mặt ở cả hai. Báo phân phối tỉ số và kết luận SAME-UNITS /
+       DIFFERENT-UNITS / UNRESOLVED. (Đây là bẫy chất lượng dữ liệu: nếu khác đơn
+       vị mà researcher trộn hai nguồn thì mọi carry number sai theo hệ số.)
+  C3.2 SATURATION TEST trên D2 (toàn lịch sử, tất cả coin có dữ liệu):
+       - phân phối rate; xác định giá trị MODE bằng THỰC NGHIỆM (không giả định
+         hằng số 1.25e-5 từ trí nhớ);
+       - tỉ lệ coin-hour nằm ĐÚNG tại mode (trong 1e-9 và trong sai số làm tròn);
+       - số giá trị phân biệt của rate mỗi coin-tháng (đo bậc tự do thực tế);
+       - tỉ lệ coin-hour |rate| >= ngưỡng bão hoà nếu quan sát được clamp.
+       Diễn giải cơ học: HL công bố funding = premium + clamp(interest − premium,
+       ±cap). Nếu số liệu cho thấy một khối lượng lớn coin-hour nằm ĐÚNG tại một
+       hằng số, thì trên vùng đó funding là hàm HẰNG của premium => premium mang
+       thông tin mà funding KHÔNG THỂ mang. Đây là kết luận CƠ HỌC, không phải
+       kết luận alpha.
+  C3.3 BẬC TỰ DO: so entropy/số giá trị phân biệt của rate (D2, per coin-tháng)
+       với tính liên tục của premium (D1 cross-section: số giá trị phân biệt,
+       tỉ lệ zero). Báo dạng bảng đối chiếu, KHÔNG suy ra dự báo.
+  C3.4 KẾT LUẬN C3 chỉ được viết ở 1 trong 3 dạng:
+       (i)  PREMIUM ⊋ FUNDING (premium có DOF ngoài funding — nêu vùng nào),
+       (ii) PREMIUM ≡ FUNDING (re-encoding, H13 nên ĐÓNG trước khi tốn look),
+       (iii) UNRESOLVED + dữ liệu còn thiếu.
+
+C4 — DATA QUALITY
+  C4.1 Coverage: số coin/poll, tập coin có ổn định giữa 2 poll không (set diff),
+       NULL mỗi cột, giá <= 0, impact_ask < impact_bid, OI < 0, max_leverage phân bố.
+  C4.2 day_ntl_vlm sanity: tổng toàn universe (USD), top-15 coin, share top-3 /
+       top-10; kiểm tra tính đơn điệu giữa 2 poll (day_ntl_vlm là cộng dồn trong
+       ngày => phải KHÔNG GIẢM; số coin vi phạm = dấu hiệu reset/lỗi).
+       So bậc độ lớn với volume HL công khai đã biết — chỉ ORDER-OF-MAGNITUDE,
+       KHÔNG fetch mạng, ghi rõ là đối chiếu định tính.
+  C4.3 Local-vs-box gap: ghi chính xác cái gì có local, cái gì nằm trên box.
+  C4.4 Timestamp semantics: ts là thời điểm CLIENT nhận poll (một ts chung cho cả
+       universe), không có exchange-ts per coin => hệ quả cho leakage: mọi field
+       ctx là "as-of poll", dùng ở bar boundary phải shift. Ghi rõ trong DATA.md-speak.
+
+C5 — SPEC + POWER ANALYSIS cho H12 và H13 (DELIVERABLE CHÍNH)
+  Với MỖI hypothesis, viết đủ 6 mục:
+    (a) hypothesis wording pre-registerable (điều kiện, direction, universe, horizon)
+    (b) MECHANISM (bắt buộc theo ARCHITECTURE §A Foundation Analyst)
+    (c) features chính xác: công thức, cửa sổ, đơn vị, nguồn cột
+    (d) độ sâu dữ liệu tối thiểu (SỐ NGÀY ctx) + MỌI giả định dùng để suy ra
+    (e) pass-bar + neutralization set + kill-mode dự kiến
+    (f) GRAVEYARD-CHECK riêng + confound đã biết
+  Công thức power dùng (khai báo trước):
+    - Event-study (H12): n_events cần = ((z_{1−a/2} + z_{1−b}) / d)^2 với d =
+      effect size per event (đơn vị: return chuẩn hoá theo σ của horizon đó).
+      Báo bảng d ∈ {0.05, 0.10, 0.20, 0.30}, a ∈ {0.05, 0.05/m}, power 0.80.
+      Số ngày D = n_events / (events_per_day), events_per_day ước từ C2.2 (PRIOR
+      15-phút) quy đổi sang cadence 5 phút bằng giả định ghi rõ.
+    - Panel/XS (H13): n_obs cần = ((z+z)/d)^2 với d = per-period IC-Sharpe; số
+      ngày D = n_obs / (n_coin × periods_per_day), nêu rõ giả định độc lập và
+      hệ số hiệu chỉnh cho tự tương quan (design effect 1 + 2*sum(rho_k)).
+  Kịch bản TRUNG TÍNH khai báo TRƯỚC (số chính báo cáo): d = 0.10, power 0.80,
+  a = 0.05 có Bonferroni theo m = số look của family, design effect từ C1.5/C2.2.
+
+=====================================================================
+3. TIÊU CHÍ BÁO CÁO (đóng băng — chống kể chuyện sau khi thấy số)
+=====================================================================
+- Mọi tỉ lệ kèm n; mọi ước lượng có phân phối kèm CI bootstrap 95% khi n cho phép.
+- Mục nào không đủ dữ liệu: ghi "BLOCKED-DATA (cần: ...)" hoặc "UNRESOLVED (n=...)".
+  CẤM diễn giải xu hướng từ point-estimate không có CI tách khỏi null.
+- Mọi bảng dựa trên D3 phải mang nhãn "PRIOR HIỆU CHUẨN — cadence 15 phút,
+  2026-06/07, 9 coin — KHÔNG phải ctx stream".
+- SPEC C5 phải viết được KỂ CẢ khi C1-C4 ra kết quả nhàm chán.
+- Verdict campaign chỉ được thuộc: DESCRIPTIVE-COMPLETE / BLOCKED-DATA.
+  KHÔNG được sinh verdict alpha (KILL/PASS/...) cho H12/H13 từ campaign này,
+  NGOẠI TRỪ trường hợp C3.4 = (ii): khi đó được đề xuất ĐÓNG H13 vì lý do CƠ HỌC
+  (không phải lý do thống kê) và ghi rõ đó là đề xuất cho PM adjudicate.
+
+=====================================================================
+4. GRAVEYARD-CHECK (bắt buộc — §A ARCHITECTURE)
+=====================================================================
+Đã grep registry/GRAVEYARD.md + ALPHA-INDEX.md. Các corpse GẦN NHẤT:
+  1) "HL−Binance funding divergence H1" → ĐÓNG bởi H08 (0/10): funding LEVEL và
+     SPREAD trên HL không moneti hoá được — carry thật nhưng ĐÃ ĐỊNH GIÁ (thu
+     funding thì mất 2× ở bên giá).
+  2) "Funding-derivatives XS daily ×6" (mom/vol/disagreement/percentile/
+     reversal-speed/accel) → 0/16: derivative của funding cũng chết; gross whisper
+     bị turnover 200-300%/yr ăn.
+  3) "XS funding-carry (level)" → type-3 tail + survivorship.
+  4) "Funding-panic contrarian", "Cross-venue carry" → type-5 self-gating.
+  5) "Coinbase premium (ETH)" → raw signal = USDT-basis artifact. Lưu ý: đó là
+     premium GIÁ GIAO NGAY GIỮA HAI SÀN, KHÁC HẲN object ở đây (premium của HL =
+     hàm của impact price vs oracle TRONG CÙNG MỘT SÀN).
+  => HƯỚNG funding-direction ĐÃ ĐÓNG (3 kill). Campaign này KHÁC ở chỗ:
+     - KHÔNG đưa ra bất kỳ claim return nào (descriptive + spec).
+     - Đối tượng là ORDER-BOOK PRESSURE PROXY (impact_bid/impact_ask vs oracle) và
+       OI — không phải funding.
+     - Deliverable C3 chính là phép thử xem premium có phải chỉ là funding
+       "đội lốt" hay không. Nếu ĐÚNG là đội lốt (C3.4 = ii) thì campaign này
+       ĐÓNG H13 TRƯỚC KHI nó tốn look nào — đó là giá trị chính, đúng tinh thần
+       "một family 0/N hai lần cùng cơ chế → đóng hướng".
+  Bài học fill/cost mang sang C5: rsi2-maker (edge = maker-fill artifact) =>
+  mọi spec H12/H13 PHẢI có gate fill-realism + cost 6.5bps/side ở Tier-1 và
+  dwell/penetration ở Tier-2, và phải khai turnover dự kiến (bài học
+  funding-dynamics: gross whisper chết vì turnover).
+
+=====================================================================
+5. SẢN PHẨM
+=====================================================================
+- FINDINGS.md (viết bằng heredoc): C1-C4 + 2 spec (H12/H13) đầy đủ 6 mục.
+- scratch/*.py + scratch/*.json: code + số thô, tái chạy được, deterministic seed.

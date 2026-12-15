@@ -1,0 +1,93 @@
+./research/vn-pead-2026-09/pead_data.py:149: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  ev = pd.concat(frames, ignore_index=True)
+================================================================================================
+PRE-FREEZE FACTS — counts and dates only, no signal->return relation exists yet
+================================================================================================
+panel 1608 symbols x 5636 sessions 2004-01-05..2026-08-28
+  FILLED 20.3% · limit-UP 1.51% · limit-DOWN 1.26%
+  series ending early: 287/1608 (18%)
+  VNINDEX 5636 bars, last 2026-08-28 = 1,832.12
+
+financial-statement symbol dirs: 1422
+[pead_data] events: 1422 symbols, 72,811 symbol-periods, 0 symbols without statements
+  symbol-periods with a session anchor: 72,699
+  after the §3b sanity window [15,120]d: 71,264 (6,241 in the PIT top-100 pool)
+  publish_date coverage, fiscal 2018+ HSX/HNX rows: 99.1%
+     HSX    99.4%  (n 12,984)
+     HNX    98.8%  (n 9,677)
+     UPCOM  90.7%  (n 14,682)
+
+lag_days by fiscal quarter (publish era, pool events):
+         count  mean   std   min   10%   50%   90%    max
+quarter                                                  
+1        888.0  29.1   9.6  15.0  20.0  28.0  35.0  119.0
+2        873.0  52.6  15.4  18.0  31.0  53.0  69.0  115.0
+3        782.0  28.3   9.1  15.0  20.0  29.0  32.0  105.0
+4        806.0  40.8  23.8  16.0  21.0  31.0  88.0   98.0
+
+  lag beyond the statutory deadline (Q1/Q2/Q3 45d, Q4 90d) — the
+  'is this the reviewed/audited document rather than the first release?' probe:
+     Q1: 3.0% of 888 pool events published AFTER the statutory deadline
+     Q2: 70.9% of 873 pool events published AFTER the statutory deadline
+     Q3: 2.6% of 782 pool events published AFTER the statutory deadline
+     Q4: 3.3% of 806 pool events published AFTER the statutory deadline
+  pool publish-era events per calendar year: 2018:298 2019:396 2020:407 2021:390 2022:395 2023:396 2024:396 2025:386 2026:285
+
+T1        : finite for 2,936 of 3,349 pool publish events (88%); first session 2019-04-18
+            own_n_priors distribution: 0:413 1:426 2:465 3:2045
+            T1 value: p10 -13d median +0d p90 +8d
+
+T1_strict : finite for 2,510 of 3,349 pool publish events (75%); first session 2020-04-16
+            own_n_priors distribution: 0:413 1:426 2:465 3:2045
+            T1 value: p10 -18d median +0d p90 +8d
+
+T2raw     : finite for 3,349 of 3,349 pool publish events (100%); first session 2018-04-19
+
+S4_parent : finite for 3,349 of 3,349 pool publish events (100%); first session 2018-04-19
+
+T1_lag1   : finite for 2,491 of 3,349 pool publish events (74%); first session 2020-04-16
+
+================================================================================================
+STRUCTURAL CHECK — how much of each variable varies WITHIN one (signal session x
+fiscal period) cell?  A variable that is constant inside such a cell is a pure
+function of the announcement DATE, i.e. a calendar variable by construction.
+================================================================================================
+  T1        : cells with >=2 events   394 · mean within-cell sd    5.845 · total sd   17.159 · share of cells with EXACTLY zero within-cell variation 2.5%
+  T2raw     : cells with >=2 events   394 · mean within-cell sd    0.088 · total sd   18.754 · share of cells with EXACTLY zero within-cell variation 88.6%
+  S4_parent : cells with >=2 events   394 · mean within-cell sd    0.088 · total sd   15.748 · share of cells with EXACTLY zero within-cell variation 88.6%
+  lag_days  : cells with >=2 events   394 · mean within-cell sd    0.088 · total sd   18.754 · share of cells with EXACTLY zero within-cell variation 88.6%
+  [same, grouping by signal SESSION only, i.e. mixing fiscal periods]
+  T1        : mean within-session sd    6.079 · share of sessions with zero variation 2.5%
+  T2raw     : mean within-session sd    0.494 · share of sessions with zero variation 87.9%
+  S4_parent : mean within-session sd    0.536 · share of sessions with zero variation 87.9%
+
+================================================================================================
+EXPOSURE / POWER — how many names is a top-quintile book actually holding?
+================================================================================================
+
+  T1 (>=1 prior): W0 = 2019-04-18 · events 2,936 · ranked 2,900 (99%) · long-leg events 598
+     H=20: all-announcer active median  10.0 · LONG-LEG active median  1.0 p10 0 p90 21 · sessions with 0 long names 45%
+            weekly rebalances 382 · with a target 56% · with >=5 names 37% · with >=3 names 43%
+     H=60: all-announcer active median  97.0 · LONG-LEG active median 17.0 p10 3 p90 32 · sessions with 0 long names 4%
+            weekly rebalances 382 · with a target 96% · with >=5 names 82% · with >=3 names 90%
+
+  T1 (>=2 priors): W0 = 2020-04-16 · events 2,510 · ranked 2,464 (98%) · long-leg events 486
+     H=20: all-announcer active median   9.5 · LONG-LEG active median  1.0 p10 0 p90 20 · sessions with 0 long names 47%
+            weekly rebalances 330 · with a target 54% · with >=5 names 35% · with >=3 names 41%
+     H=60: all-announcer active median  95.0 · LONG-LEG active median 17.0 p10 2 p90 32 · sessions with 0 long names 5%
+            weekly rebalances 330 · with a target 95% · with >=5 names 77% · with >=3 names 85%
+
+================================================================================================
+SAME-DAY NULL (N1) POWER — how many candidates does the calendar null choose from?
+================================================================================================
+  ranked events per signal session: median 3 p10 1 p90 12 (n sessions 570)
+  candidates available on the days the LONG leg enters: median 8 · share of entries with >=2 candidates 93% · >=3 85% · >=5 67%
+  long-leg share of the same-day candidate set: median 50% (1.00 = the null has no choice)
+  widened to +-2 sessions: median candidates 34 · >=3 98% · >=5 95%
+
+  calendar-month distribution of LONG-leg entries (the confound picture):
+    month      1     2     3     4     5     6     7     8     9    10    11    12
+    long      83    25     0    77    62     0    69   185    22    66     9     0
+    pool     308   214   112   370   441     2    90   480   193   508   178     4
+
+DONE — no return, no rank-against-return, no portfolio was computed.

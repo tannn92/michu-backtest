@@ -1,0 +1,50 @@
+# vn-index-add-2026-09 · mode=smoke · 2026-09-03T07:58:55Z
+# index_membership.csv sha256 = b6c4e34b22087a246fe3bcfd031ace37cfe505e8faf948f3afc4a7051209da6c
+# PREREG.md sha256 = d70b9c32ce8acefd6fe9908474d75c166eeebd419d1db714a2ac4cd07882969b
+# panel: 1608 mã · 5636 phiên · 2004-01-05..2026-08-28
+
+==============================================================================
+QA-SMOKE (MÙ) — không có số nào của event thật xuất hiện dưới đây
+==============================================================================
+[MEMBERSHIP] khớp chuỗi ADD/DROP quanh ngày hiệu lực: 172 khớp / 0 lệch (100.0%)
+[MEMBERSHIP] số mã thuộc ≥1 rổ: 2013=29 2019=31 2025=45 (kỳ vọng ~30 → ~60)
+[POOL] 2013: pool control đủ điều kiện median = 21 mã
+[POOL] 2016: pool control đủ điều kiện median = 61 mã
+[POOL] 2019: pool control đủ điều kiện median = 95 mã
+[POOL] 2022: pool control đủ điều kiện median = 187 mã
+[POOL] 2025: pool control đủ điều kiện median = 171 mã
+[PLUMB] event giả: 172 dòng · ok=157 · NO_CONTROL=15
+[PLUMB] sector_relaxed = 52
+[PLUMB] cửa sổ L1a   dùng được 157/157 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ L1b   dùng được 156/157 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ delay dùng được 157/157 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ run   dùng được 156/157 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ pre   dùng được 157/157 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ ann   dùng được 157/157 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ eff   dùng được 157/157 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ post  dùng được 157/157 (min_obs 80%, luật 7b)
+[PLUMB] flag_L1a = {'ok': 152, 'settlement_forced': 5}
+[PLUMB] độ dài cửa sổ L1a: median=6 phiên, min=2 max=13
+[PLUMB] ngày control toàn-NaN gặp phải: 157 event, kiểm bằng cột ctrl_nan trong bhar() (0 = sạch)
+
+[NULL] 40 bộ ngày giả: mean của mean = -0.0857% sd = 0.7049%  t = -0.77  PASS (không lệch dương)
+[NULL] khoảng: [-1.6230%, +1.5020%] — đây là 'trần nhiễu' của thiết kế này (luật 7f)
+
+[ORACLE] bơm 0.50%/phiên vào ctx.R trong cửa sổ L1a (kỳ vọng thô ≈ +3.00% với median 6 phiên)
+   shift + 0 phiên: thu hồi = +3.3077%
+   shift + 1 phiên: thu hồi = +2.7974%
+   shift + 5 phiên: thu hồi = +1.2376%
+   shift +21 phiên: thu hồi = +0.0000%
+[ORACLE] tín hiệu ĐẾN được P&L: PASS   [LAG-SHIFT] suy giảm đơn điệu: PASS
+
+[COST] cost×(0, 1, 1.5, 3) ⇒ -1.3288% > -1.7288% > -1.9288% > -2.5288%   PASS
+
+[NO-LOOKAHEAD] dịch ngày +60 phiên ⇒ bộ control trùng khớp 10.5% (phải THẤP: control lấy từ ADV/mom tại sA−1, không phải từ tương lai)
+[NO-LOOKAHEAD] pick_controls chỉ đọc ctx.ADVL/MOM/ELIG/EVWIN tại chỉ số hàng sA−1; bhar() chỉ đọc [t0..t1] với t0 ≥ sA+1 ⇒ không có shift(-n) ở bất kỳ đâu.
+
+[BOOK] sổ trên ngày giả: span 2012-03-20..2025-08-07 · %thời-gian=7.3% · n_ngày=3343 · Sharpe(abn)=-0.60  ⇒ đường ống sổ tiền chạy
+[BOOK] (số trên là NGÀY GIẢ — không phải kết quả campaign)
+
+==============================================================================
+KẾT: nếu MEMBERSHIP/NULL/ORACLE/LAG/COST/NO-LOOKAHEAD đều PASS thì harness sẵn sàng cho TEST một lần.
+==============================================================================

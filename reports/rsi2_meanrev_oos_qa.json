@@ -1,0 +1,158 @@
+{
+  "MAKER": {
+    "BTC": {
+      "OOS_h1": {
+        "n": 657,
+        "ret": 0.0772,
+        "pf": 1.271,
+        "win": 0.5312,
+        "dd": 0.1304,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "OOS_h2": {
+        "n": 981,
+        "ret": -0.1606,
+        "pf": 1.024,
+        "win": 0.4251,
+        "dd": 0.3207,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "full": {
+        "n": 1861,
+        "ret": 0.1803,
+        "pf": 1.206,
+        "win": 0.5056,
+        "dd": 0.1541,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "bear": {
+        "n": 535,
+        "ret": 0.1017,
+        "pf": 1.272,
+        "win": 0.5196,
+        "dd": 0.0917,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      }
+    },
+    "ETH": {
+      "OOS_h1": {
+        "n": 694,
+        "ret": 0.1219,
+        "pf": 1.282,
+        "win": 0.5072,
+        "dd": 0.161,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "OOS_h2": {
+        "n": 940,
+        "ret": 0.3481,
+        "pf": 1.372,
+        "win": 0.466,
+        "dd": 0.1046,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "full": {
+        "n": 1871,
+        "ret": 0.4457,
+        "pf": 1.266,
+        "win": 0.473,
+        "dd": 0.161,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "bear": {
+        "n": 524,
+        "ret": -0.0024,
+        "pf": 1.086,
+        "win": 0.4561,
+        "dd": 0.1403,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      }
+    }
+  },
+  "TAKER": {
+    "BTC": {
+      "OOS_h1": {
+        "n": 790,
+        "ret": -0.6874,
+        "pf": 0.475,
+        "win": 0.4038,
+        "dd": 0.6878,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "OOS_h2": {
+        "n": 1236,
+        "ret": -0.9114,
+        "pf": 0.352,
+        "win": 0.3285,
+        "dd": 0.9117,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "full": {
+        "n": 2254,
+        "ret": -0.9506,
+        "pf": 0.5,
+        "win": 0.3846,
+        "dd": 0.9509,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "bear": {
+        "n": 642,
+        "ret": -0.5317,
+        "pf": 0.532,
+        "win": 0.3863,
+        "dd": 0.5317,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      }
+    },
+    "ETH": {
+      "OOS_h1": {
+        "n": 836,
+        "ret": -0.6729,
+        "pf": 0.456,
+        "win": 0.3923,
+        "dd": 0.6733,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "OOS_h2": {
+        "n": 1164,
+        "ret": -0.7293,
+        "pf": 0.534,
+        "win": 0.3849,
+        "dd": 0.7306,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "full": {
+        "n": 2340,
+        "ret": -0.9405,
+        "pf": 0.508,
+        "win": 0.3662,
+        "dd": 0.9408,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      },
+      "bear": {
+        "n": 674,
+        "ret": -0.5711,
+        "pf": 0.461,
+        "win": 0.3338,
+        "dd": 0.5728,
+        "avg_win": NaN,
+        "avg_loss": NaN
+      }
+    }
+  }
+}

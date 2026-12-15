@@ -1,0 +1,405 @@
+####################################################################################################
+# vn-composite-bookdd-2026-09 — TEST RUN
+# PREREG frozen sha256 04872d17740380135bac467116eedd045a32b8223128060c117e13e7b5e7f19b
+# started 2026-09-04T01:55:34.222008+00:00  section=all
+####################################################################################################
+====================================================================================================
+SECTION 0 — DATA GATE (PREREG §3a)
+====================================================================================================
+  [OK ] price store symbol dirs                1770   want >= 1400
+  [OK ] panel symbols                          1608   want >= 1500
+  [OK ] panel sessions                         5636   want >= 5500
+  [OK ] panel last session               2026-08-28   want == 2026-08-28
+  [OK ] financials dirs                        1422   want >= 1350
+  [OK ] filled share                          20.3%   want in [15%, 25%]
+  [OK ] lock UP / DOWN                1.51% / 1.26%   want both in [1%, 2%]
+  [OK ] VNINDEX bars                           5636   want >= 5000
+  [OK ] VNINDEX last session             2026-08-28   want == 2026-08-28
+
+====================================================================================================
+SECTION 1 — panel, pools, split (no signal->return number in this section)
+====================================================================================================
+panel 1608 VN equities · 5636 sessions 2004-01-05..2026-08-28 · series ending early 287 (18%)
+quarterly top-100 rebalances 66  2009-06-30..2026-08-28
+SPLIT  TRAIN 2009-06-30..2019-10-17   TEST 2019-10-17..2026-08-28  [asserted]
+pool P_d (NONFIN, all 3 signals finite): 55 rebalances 2012-06-29..2026-08-28, median size 77
+  rebalances dropped for |P_d| < 40: 11 of 66  (17%  -> INCONCLUSIVE-POWER if > 25%)
+pool_ALL (Arm B, financials kept & B/M-scored): 66 rebalances, median size 100
+
+common evaluation window 2012-07-03..2026-08-28 (3535 sessions) [asserted]   TRAIN 7.3 yr · TEST 6.9 yr
+
+====================================================================================================
+SECTION 2 — THE MONEY TABLE (rule 7h — 100 trieu VND), every cell
+====================================================================================================
+
+--- TRAIN 2012-07-03..2019-10-17 ---
+  book                             CAGR     vol  Sharpe    maxDD   100tr ->   vs BM1
+  L1_composite                  +17.01%  22.31%   +0.82   -34.6%       311tr   +2.71%
+  A1_trailstop15                 +7.74%  19.95%   +0.47   -55.6%       171tr   -6.56%
+  A2_voltarget20                +15.21%  19.23%   +0.83   -23.9%       278tr   +0.91%
+  A3_navSMA200                   +6.57%  19.70%   +0.42   -39.1%       158tr   -7.73%
+  X1_bestA_x_ArmB               +11.81%  19.05%   +0.68   -27.2%       224tr   -2.49%
+  X2_bestA_x_indexOverlay        +8.47%  15.94%   +0.59   -28.3%       180tr   -5.84%
+  B_fin_kept                    +11.53%  22.13%   +0.60   -34.5%       220tr   -2.77%
+  C_index_monthend              +12.12%  18.69%   +0.71   -34.6%       229tr   -2.18%
+  REF_index_overlay_on_book     +10.18%  18.69%   +0.61   -34.8%       202tr   -4.12%
+  REF_index_overlay_on_index     +7.05%  13.38%   +0.58   -31.1%       164tr   -7.25%
+  BM1_index_hold                +14.30%  16.24%   +0.91   -26.3%       263tr   +0.00%
+  BM2_E1VFVN30_hold             +14.14%  18.65%   +0.80   -27.9%       164tr   -0.16%
+  Z1_pool_hold                   +1.87%  21.28%   +0.19   -35.9%       114tr  -12.44%
+  Z1c_pool_x_bestA               +2.65%  18.27%   +0.24   -31.9%       121tr  -11.65%
+
+--- TEST  2019-10-17..2026-08-28 ---
+  book                             CAGR     vol  Sharpe    maxDD   100tr ->   vs BM1
+  L1_composite                  +19.31%  29.43%   +0.75   -62.2%       332tr   +8.19%
+  A1_trailstop15                +10.91%  23.04%   +0.57   -49.4%       202tr   -0.22%
+  A2_voltarget20                +12.25%  21.92%   +0.64   -42.0%       220tr   +1.12%
+  A3_navSMA200                  +16.63%  22.06%   +0.81   -31.6%       285tr   +5.50%
+  X1_bestA_x_ArmB               +17.61%  21.56%   +0.86   -43.9%       301tr   +6.49%
+  X2_bestA_x_indexOverlay       +10.09%  17.10%   +0.65   -42.6%       192tr   -1.04%
+  B_fin_kept                    +27.45%  27.30%   +1.03   -57.7%       520tr  +16.32%
+  C_index_monthend              +15.30%  21.98%   +0.76   -38.0%       263tr   +4.17%
+  REF_index_overlay_on_book     +15.01%  20.76%   +0.78   -42.2%       259tr   +3.88%
+  REF_index_overlay_on_index    +10.47%  14.50%   +0.76   -16.5%       197tr   -0.66%
+  BM1_index_hold                +11.13%  20.19%   +0.62   -39.6%       205tr   +0.00%
+  BM2_E1VFVN30_hold             +13.26%  21.97%   +0.68   -42.3%       233tr   +2.13%
+  Z1_pool_hold                   +6.61%  26.08%   +0.38   -64.3%       155tr   -4.52%
+  Z1c_pool_x_bestA               +3.73%  21.00%   +0.28   -50.4%       128tr   -7.40%
+
+--- FULL  2012-07-03..2026-08-28 ---
+  book                             CAGR     vol  Sharpe    maxDD   100tr ->   vs BM1
+  L1_composite                  +18.12%  26.00%   +0.77   -62.2%      1034tr   +5.37%
+  A1_trailstop15                 +9.27%  21.50%   +0.52   -55.6%       347tr   -3.49%
+  A2_voltarget20                +13.77%  20.58%   +0.73   -42.0%       611tr   +1.02%
+  A3_navSMA200                  +11.34%  20.87%   +0.62   -46.8%       451tr   -1.42%
+  X1_bestA_x_ArmB               +14.59%  20.31%   +0.77   -43.9%       676tr   +1.84%
+  X2_bestA_x_indexOverlay        +9.25%  16.51%   +0.62   -42.6%       346tr   -3.50%
+  B_fin_kept                    +18.98%  24.77%   +0.83   -57.7%      1145tr   +6.23%
+  C_index_monthend              +13.65%  20.34%   +0.73   -38.0%       602tr   +0.90%
+  REF_index_overlay_on_book     +12.50%  19.72%   +0.70   -42.2%       522tr   -0.26%
+  REF_index_overlay_on_index     +8.70%  13.93%   +0.67   -32.8%       322tr   -4.05%
+  BM1_index_hold                +12.75%  18.26%   +0.75   -43.6%       539tr   +0.00%
+  BM2_E1VFVN30_hold             +13.57%  20.85%   +0.72   -47.7%       383tr   +0.82%
+  Z1_pool_hold                   +4.14%  23.73%   +0.29   -64.3%       177tr   -8.61%
+  Z1c_pool_x_bestA               +3.17%  19.63%   +0.26   -52.3%       155tr   -9.58%
+
+  (BM2 = the actual E1VFVN30 ETF; its VCI history starts 2016-01, so ONLY its TEST
+   row is comparable to BM1 — the TRAIN/FULL rows span a different window.)
+
+best Arm-A control by TRAIN Sharpe (frozen selection rule): **A2_voltarget20**  A1_trailstop15:+0.47 A2_voltarget20:+0.83 A3_navSMA200:+0.42
+
+control mechanics (PREREG §11-6):
+  control                     switches    /yr  blocked  in-mkt  cost/yr
+  A1 trailing stop -15%             44   3.14        0   80.8%    0.55%
+  A2 vol-target 20%                121   8.63        0   82.1%    0.17%
+  A3 NAV SMA200                    110   7.84       15   69.8%    1.37%
+  C index SMA200 month-end          26   1.85        0   67.0%    0.32%
+  REF index SMA200 daily            85   6.06        8   68.2%    1.06%
+  X1 A2_voltarget20 on ArmB        121   8.63        0   84.2%    0.17%
+  X2 A2_voltarget20 x index daily        85   6.06        8   68.2%    1.06%
+  A1 stop-condition hits 22 (of which 0 blocked by T+2)
+  L1 composite: 55 rebalances, median 15 names, turnover 3.47x/yr, forced liq 1
+  ArmB book:    66 rebalances, median 20 names, turnover 3.58x/yr, forced liq 1
+  warm-up (PREREG §4g: controls INERT, not in cash, until warm): A3 SMA200 2013-04-18 · A2 vol60 2012-08-27 · A1 SMA100 re-entry 2012-11-20
+
+====================================================================================================
+SECTION 3 — NULL + ZERO-LINE (PREREG §9, rule 7g): 50 random books, each run
+               through the IDENTICAL control on its OWN NAV
+====================================================================================================
+  null cell                    TEST excess vs BM1         crash-stripped
+  plain                         -4.51% +- 3.41%       -12.37% +- 3.45%
+  A1_trailstop15                -6.08% +- 4.37%       -19.11% +- 4.39%
+  A2_voltarget20                -7.99% +- 2.80%       -14.69% +- 2.79%
+  A3_navSMA200                  -2.42% +- 3.20%       -16.28% +- 3.28%
+  C_index_monthend              -4.31% +- 2.97%       -17.20% +- 2.99%
+  B_fin_kept                    -1.42% +- 3.01%        -8.36% +- 3.04%
+  X1_bestA_x_ArmB               -5.89% +- 2.45%       -11.87% +- 2.50%
+  (rule 7g: a stripped book is read against a STRIPPED null, never against 0)
+
+====================================================================================================
+SECTION 4 — SENSITIVITY GRID (PREREG §10; reported in full, NOT selected from)
+====================================================================================================
+
+-- reference / primary cells --
+  L1 composite (no control)          TRAIN +17.01% (+2.71%, DD -34.6%) | TEST +19.31% (+8.19%, DD -62.2%) | DD<=BM1 both: False
+  A1_trailstop15                     TRAIN  +7.74% (-6.56%, DD -55.6%) | TEST +10.91% (-0.22%, DD -49.4%) | DD<=BM1 both: False
+  A2_voltarget20                     TRAIN +15.21% (+0.91%, DD -23.9%) | TEST +12.25% (+1.12%, DD -42.0%) | DD<=BM1 both: False
+  A3_navSMA200                       TRAIN  +6.57% (-7.73%, DD -39.1%) | TEST +16.63% (+5.50%, DD -31.6%) | DD<=BM1 both: False
+  X1_bestA_x_ArmB                    TRAIN +11.81% (-2.49%, DD -27.2%) | TEST +17.61% (+6.49%, DD -43.9%) | DD<=BM1 both: False
+  X2_bestA_x_indexOverlay            TRAIN  +8.47% (-5.84%, DD -28.3%) | TEST +10.09% (-1.04%, DD -42.6%) | DD<=BM1 both: False
+  B_fin_kept                         TRAIN +11.53% (-2.77%, DD -34.5%) | TEST +27.45% (+16.32%, DD -57.7%) | DD<=BM1 both: False
+  C_index_monthend                   TRAIN +12.12% (-2.18%, DD -34.6%) | TEST +15.30% (+4.17%, DD -38.0%) | DD<=BM1 both: False
+  REF_index_overlay_on_book          TRAIN +10.18% (-4.12%, DD -34.8%) | TEST +15.01% (+3.88%, DD -42.2%) | DD<=BM1 both: False
+  REF_index_overlay_on_index         TRAIN  +7.05% (-7.25%, DD -31.1%) | TEST +10.47% (-0.66%, DD -16.5%) | DD<=BM1 both: False
+  BM1_index_hold                     TRAIN +14.30% (+0.00%, DD -26.3%) | TEST +11.13% (+0.00%, DD -39.6%) | DD<=BM1 both: True
+  Z1_pool_hold                       TRAIN  +1.87% (-12.44%, DD -35.9%) | TEST  +6.61% (-4.52%, DD -64.3%) | DD<=BM1 both: False
+  Z1c_pool_x_bestA                   TRAIN  +2.65% (-11.65%, DD -31.9%) | TEST  +3.73% (-7.40%, DD -50.4%) | DD<=BM1 both: False
+
+-- S1 A1 stop threshold ladder (nested parameter, NOT a DSR trial) --
+  S1 A1 theta 10%                    TRAIN  +5.95% (-8.35%, DD -44.4%) | TEST +18.65% (+7.52%, DD -37.9%) | DD<=BM1 both: False
+  S1 A1 theta 15%                    TRAIN  +7.74% (-6.56%, DD -55.6%) | TEST +10.91% (-0.22%, DD -49.4%) | DD<=BM1 both: False
+  S1 A1 theta 20%                    TRAIN +12.01% (-2.29%, DD -38.2%) | TEST +10.39% (-0.74%, DD -54.4%) | DD<=BM1 both: False
+  S1 A1 theta 25%                    TRAIN +11.68% (-2.63%, DD -36.7%) | TEST +12.15% (+1.02%, DD -46.7%) | DD<=BM1 both: False
+
+-- S2 A1 re-entry rule --
+  S2 A1 re-entry at next rebalance   TRAIN +10.50% (-3.81%, DD -33.5%) | TEST  +3.08% (-8.05%, DD -49.3%) | DD<=BM1 both: False
+
+-- S3 A2 volatility target ladder --
+  S3 A2 target 15%                   TRAIN +12.22% (-2.09%, DD -21.5%) | TEST  +9.57% (-1.55%, DD -33.3%) | DD<=BM1 both: True
+  S3 A2 target 20%                   TRAIN +15.21% (+0.91%, DD -23.9%) | TEST +12.25% (+1.12%, DD -42.0%) | DD<=BM1 both: False
+  S3 A2 target 25%                   TRAIN +17.20% (+2.89%, DD -29.1%) | TEST +13.93% (+2.81%, DD -49.7%) | DD<=BM1 both: False
+
+-- S4 A3 NAV average length --
+  S4 A3 NAV SMA100                   TRAIN  +6.79% (-7.52%, DD -31.6%) | TEST +12.57% (+1.44%, DD -45.0%) | DD<=BM1 both: False
+  S4 A3 NAV SMA150                   TRAIN  +9.08% (-5.22%, DD -31.4%) | TEST +13.03% (+1.90%, DD -38.3%) | DD<=BM1 both: False
+  S4 A3 NAV SMA200                   TRAIN  +6.57% (-7.73%, DD -39.1%) | TEST +16.63% (+5.50%, DD -31.6%) | DD<=BM1 both: False
+
+-- S5 cost bracket (same signal/universe: NOT counted as DSR trials) --
+  S5 cheap25 A1                      TRAIN  +8.01% (-6.30%, DD -55.2%) | TEST +11.31% (+0.18%, DD -49.2%) | DD<=BM1 both: False
+  S5 cheap25 A2                      TRAIN +15.42% (+1.12%, DD -23.9%) | TEST +12.47% (+1.34%, DD -42.0%) | DD<=BM1 both: False
+  S5 cheap25 A3                      TRAIN  +7.57% (-6.73%, DD -37.9%) | TEST +15.61% (+4.48%, DD -33.8%) | DD<=BM1 both: False
+  S5 cheap25 ArmB                    TRAIN +11.72% (-2.58%, DD -34.4%) | TEST +27.68% (+16.55%, DD -57.7%) | DD<=BM1 both: False
+  S5 cheap25 L1                      TRAIN +17.19% (+2.89%, DD -34.6%) | TEST +19.54% (+8.41%, DD -62.2%) | DD<=BM1 both: False
+  S5 base35 A1                       TRAIN  +7.74% (-6.56%, DD -55.6%) | TEST +10.91% (-0.22%, DD -49.4%) | DD<=BM1 both: False
+  S5 base35 A2                       TRAIN +15.21% (+0.91%, DD -23.9%) | TEST +12.25% (+1.12%, DD -42.0%) | DD<=BM1 both: False
+  S5 base35 A3                       TRAIN  +6.57% (-7.73%, DD -39.1%) | TEST +16.63% (+5.50%, DD -31.6%) | DD<=BM1 both: False
+  S5 base35 ArmB                     TRAIN +11.53% (-2.77%, DD -34.5%) | TEST +27.45% (+16.32%, DD -57.7%) | DD<=BM1 both: False
+  S5 base35 L1                       TRAIN +17.01% (+2.71%, DD -34.6%) | TEST +19.31% (+8.19%, DD -62.2%) | DD<=BM1 both: False
+  S5 exp50 A1                        TRAIN  +7.34% (-6.97%, DD -56.1%) | TEST +10.44% (-0.68%, DD -49.7%) | DD<=BM1 both: False
+  S5 exp50 A2                        TRAIN +14.90% (+0.60%, DD -23.9%) | TEST +11.93% (+0.80%, DD -42.1%) | DD<=BM1 both: False
+  S5 exp50 A3                        TRAIN  +5.62% (-8.68%, DD -40.2%) | TEST +16.59% (+5.46%, DD -32.0%) | DD<=BM1 both: False
+  S5 exp50 ArmB                      TRAIN +11.25% (-3.05%, DD -34.5%) | TEST +27.09% (+15.96%, DD -57.8%) | DD<=BM1 both: False
+  S5 exp50 L1                        TRAIN +16.73% (+2.42%, DD -34.6%) | TEST +18.98% (+7.85%, DD -62.3%) | DD<=BM1 both: False
+  S5 x2_70 A1                        TRAIN  +5.66% (-8.64%, DD -56.7%) | TEST +10.70% (-0.43%, DD -50.0%) | DD<=BM1 both: False
+  S5 x2_70 A2                        TRAIN +14.49% (+0.19%, DD -24.1%) | TEST +11.49% (+0.37%, DD -42.3%) | DD<=BM1 both: False
+  S5 x2_70 A3                        TRAIN  +7.15% (-7.16%, DD -31.9%) | TEST +15.98% (+4.85%, DD -34.3%) | DD<=BM1 both: False
+  S5 x2_70 ArmB                      TRAIN +10.88% (-3.42%, DD -34.5%) | TEST +26.62% (+15.49%, DD -57.9%) | DD<=BM1 both: False
+  S5 x2_70 L1                        TRAIN +16.36% (+2.06%, DD -34.6%) | TEST +18.53% (+7.40%, DD -62.4%) | DD<=BM1 both: False
+
+-- S6 execution delay +1 extra session (best Arm-A) --
+  S6 L1 delay+1 (no control)         TRAIN +16.87% (+2.56%, DD -34.5%) | TEST +18.84% (+7.72%, DD -62.8%) | DD<=BM1 both: False
+  S6 A2_voltarget20 delay+1          TRAIN +13.95% (-0.36%, DD -24.2%) | TEST +12.29% (+1.17%, DD -42.4%) | DD<=BM1 both: False
+
+-- S7 capacity: liquidity screen ADV >= 5 ty VND --
+     pool5 rebalances 41 median size 71
+  S7 ADV>=5ty L1 (no control)        TRAIN  -0.04% (-14.34%, DD -41.3%) | TEST +17.58% (+6.46%, DD -62.2%) | DD<=BM1 both: False
+  S7 ADV>=5ty A2_voltarget20         TRAIN  -1.64% (-15.94%, DD -38.3%) | TEST +10.63% (-0.50%, DD -42.0%) | DD<=BM1 both: False
+  S7 ADV>=5ty ArmB                   TRAIN  +0.57% (-13.74%, DD -34.9%) | TEST +25.74% (+14.61%, DD -57.7%) | DD<=BM1 both: False
+
+-- S8 Arm C check-day offset around month end (the noise band, Q5) --
+  S8 ArmC offset -3                  TRAIN +12.21% (-2.09%, DD -34.6%) | TEST +12.88% (+1.75%, DD -40.9%) | DD<=BM1 both: False
+  S8 ArmC offset -2                  TRAIN +11.50% (-2.80%, DD -34.6%) | TEST +13.45% (+2.32%, DD -42.2%) | DD<=BM1 both: False
+  S8 ArmC offset -1                  TRAIN  +8.86% (-5.44%, DD -34.6%) | TEST +14.80% (+3.67%, DD -38.5%) | DD<=BM1 both: False
+  S8 ArmC offset +0                  TRAIN +12.12% (-2.18%, DD -34.6%) | TEST +15.30% (+4.17%, DD -38.0%) | DD<=BM1 both: False
+  S8 ArmC offset +1                  TRAIN +13.25% (-1.05%, DD -34.6%) | TEST +16.94% (+5.81%, DD -38.6%) | DD<=BM1 both: False
+  S8 ArmC offset +2                  TRAIN +11.54% (-2.76%, DD -34.6%) | TEST +17.23% (+6.10%, DD -39.0%) | DD<=BM1 both: False
+  S8 ArmC offset +3                  TRAIN +10.11% (-4.19%, DD -34.6%) | TEST +14.80% (+3.67%, DD -42.0%) | DD<=BM1 both: False
+     Arm C at offset 0: TEST Sharpe +0.759; the other six anchors span [+0.664, +0.827]  -> INSIDE the noise band
+     ... TEST maxDD at offset 0 -38.0%; others span [-42.2%, -38.5%]
+
+====================================================================================================
+SECTION 5 — BATTERY / DIAGNOSTICS (downgrade-only)
+====================================================================================================
+
+B2 — per calendar-year return, key cells (BM1 last)
+  year   L1_composite A1_trailstop A2_voltarget A3_navSMA200   B_fin_kept C_index_mont BM1_index_ho
+  2012          -5.9%        +1.4%        +0.8%        -2.3%       -16.2%        +1.7%        -0.7%
+  2013         +70.2%       +68.5%       +53.5%       +70.2%       +42.2%       +43.4%       +23.8%
+  2014         +30.0%        -7.3%       +23.5%        +5.8%       +28.2%       +38.9%        +9.7%
+  2015          -4.7%       -18.9%        -3.8%       -16.5%        -1.4%       -13.0%        +7.7%
+  2016         +16.9%        +2.2%       +15.6%        +6.0%        +7.7%       +10.7%       +16.6%
+  2017         +39.7%       +39.7%       +39.7%       +33.4%       +39.6%       +39.7%       +50.3%
+  2018          -6.9%        -9.3%        -9.0%       -16.6%        -6.1%       -13.0%        -8.0%
+  2019          -0.5%        -0.5%        -0.5%       -12.4%        -0.7%        -7.5%        +9.3%
+  2020         +61.4%       +62.9%       +30.7%       +39.3%       +89.8%       +44.2%       +16.6%
+  2021        +138.3%      +109.0%       +80.5%      +138.3%      +134.4%      +138.3%       +37.8%
+  2022         -45.1%       -39.3%       -30.7%       -18.4%       -41.3%       -10.0%       -31.8%
+  2023         +45.1%       +18.8%       +32.4%       +13.6%       +46.4%        -6.5%       +13.9%
+  2024         +25.6%       +21.0%       +24.8%       +19.8%       +29.8%       +23.4%       +13.8%
+  2025          -0.2%       -15.0%        -8.4%       -10.0%       +13.0%       -10.6%       +43.0%
+  2026         -10.4%       -17.1%        -8.3%       -10.4%        -3.1%       -14.0%        +3.7%
+  years beating BM1: L1_composite:8/15 A1_trailstop:6/15 A2_voltarget:8/15 A3_navSMA200:5/15 B_fin_kept:7/15 C_index_mont:7/15 BM1_index_ho:0/15
+
+B3 — YEAR-STRIP: TEST excess vs BM1, mean-daily-annualised (P4's input)
+  L1_composite                 full  +9.46%   ex-2021  +1.22%   ex-2020&21  -5.70%
+  A1_trailstop15               full  +0.48%   ex-2021  -6.97%   ex-2020&21 -15.33%
+  A2_voltarget20               full  +1.42%   ex-2021  -3.10%   ex-2020&21  -6.13%
+  A3_navSMA200                 full  +5.28%   ex-2021  -3.68%   ex-2020&21  -8.07%
+  X1_bestA_x_ArmB              full  +6.02%   ex-2021  +2.07%   ex-2020&21  -2.90%
+  X2_bestA_x_indexOverlay      full  -1.48%   ex-2021  -6.49%   ex-2020&21 -10.20%
+  B_fin_kept                   full +15.46%   ex-2021  +8.63%   ex-2020&21  -0.13%
+  C_index_monthend             full  +4.11%   ex-2021  -5.05%   ex-2020&21 -10.09%
+  REF_index_overlay_on_book    full  +3.60%   ex-2021  -5.64%   ex-2020&21  -9.97%
+
+B4 — control-state breakdown: composite excess over the POOL while each control
+     is IN vs OUT (this is the test that killed the index overlay)
+  A1   TRAIN  IN  n=1522 +15.32%/yr   OUT n= 299  +7.78%/yr
+  A1   TEST   IN  n=1333 +11.59%/yr   OUT n= 382 +14.17%/yr
+  A2   TRAIN  IN  n=1775 +14.55%/yr   OUT n=  46  -3.80%/yr
+  A2   TEST   IN  n=1506 +11.64%/yr   OUT n= 209 +15.95%/yr
+  A3   TRAIN  IN  n=1346 +12.42%/yr   OUT n= 475 +18.82%/yr
+  A3   TEST   IN  n=1122 +15.42%/yr   OUT n= 593  +6.02%/yr
+  C    TRAIN  IN  n=1238 +14.85%/yr   OUT n= 583 +12.47%/yr
+  C    TEST   IN  n=1132 +11.51%/yr   OUT n= 583 +13.45%/yr
+  IDXd TRAIN  IN  n=1284 +14.94%/yr   OUT n= 537 +12.05%/yr
+  IDXd TEST   IN  n=1126 +12.41%/yr   OUT n= 589 +11.70%/yr
+
+B5 — drawdown episodes of BM1 (peak -> -15% -> recovery) and what each cell did
+                                              BM1_index L1_compos A1_trails A2_voltar A3_navSMA REF_index
+  2014-03-24 -> 2014-05-13 -> 2014-08-05 ( 1.6mo)    -15.3%   -34.6%   -39.4%   -23.9%   -34.8%   -34.8%
+  2014-09-03 -> 2014-12-17 -> 2015-07-13 ( 3.5mo)    -18.8%   -18.3%   -24.5%   -16.2%   -22.8%   -19.1%
+  2015-07-14 -> 2016-01-21 -> 2016-06-09 ( 6.3mo)    -17.6%   -20.7%   -33.2%   -20.9%   -11.1%   -15.6%
+  2018-04-09 -> 2020-03-24 -> 2021-01-07 (23.5mo)    -43.6%   -39.3%   -23.0%   -38.7%   -40.7%   -29.0%
+  2022-04-04 -> 2022-11-15 -> 2025-07-11 ( 7.4mo)    -39.6%   -60.7%   -47.3%   -40.6%   -25.3%   -32.6%
+  2026-01-13 -> 2026-03-23 -> 2026-05-07 ( 2.3mo)    -16.2%   -15.9%   -17.5%   -13.7%   -17.9%   -19.0%
+
+  the BOOK's own worst episodes (peak->trough of L1, not of BM1):
+  TRAIN 2014-03-24 -> 2014-05-13 ( 1.6mo, recovered 2014-10-03)    -15.3%   -34.6%   -39.4%   -23.9%   -34.8%   -34.8%
+  TEST  2022-03-29 -> 2022-11-15 ( 7.6mo, recovered 2024-07-08)    -39.6%   -62.2%   -49.4%   -42.0%   -28.3%   -20.2%
+
+B7 — name concentration (TEST): most-held names; drop the 5 most-held and re-run
+  NONFIN  PVT(27) DPM(20) HAH(19) HSG(19) DCM(15) GEX(14) HDG(14) AAA(13)
+  B7 NONFIN drop-5-most-held         TRAIN +12.58% (-1.72%, DD -33.6%) | TEST +14.74% (+3.62%, DD -63.4%) | DD<=BM1 both: False
+  B7 NONFIN drop-5 x A2_voltarget20  TRAIN +11.96% (-2.35%, DD -26.9%) | TEST  +9.33% (-1.80%, DD -45.3%) | DD<=BM1 both: False
+  ArmB    PVT(27) HSG(20) DPM(19) HAH(19) MBB(18) SHB(18) HDG(17) MSB(16)
+  B7 ArmB drop-5-most-held           TRAIN +10.48% (-3.82%, DD -36.5%) | TEST +23.08% (+11.95%, DD -57.7%) | DD<=BM1 both: False
+
+B9 — 7i FILL BRACKET (friction here HELPS: T+2 and the +1-session fill delay a stop)
+  book intraday proxy (EW over the held target set): mean |high-close| 1.706%, |close-low| 1.602%, open-close +0.021%
+  A1_trailstop15:
+    fill=CLOSE    TRAIN  +7.74% DD -55.6% (saves -21.0pp) | TEST +10.91% DD -49.4% (saves +12.8pp)
+    fill=OPEN     TRAIN  +5.15% DD -58.2% (saves -23.6pp) | TEST  +9.20% DD -47.1% (saves +15.2pp)
+    fill=ADVERSE  TRAIN  +1.04% DD -65.1% (saves -30.6pp) | TEST  -0.98% DD -64.5% (saves  -2.3pp)
+  A2_voltarget20:
+    fill=CLOSE    TRAIN +15.21% DD -23.9% (saves +10.7pp) | TEST +12.25% DD -42.0% (saves +20.2pp)
+    fill=OPEN     TRAIN +15.09% DD -24.0% (saves +10.6pp) | TEST +12.08% DD -42.2% (saves +20.0pp)
+    fill=ADVERSE  TRAIN +13.36% DD -25.0% (saves  +9.6pp) | TEST  +9.80% DD -43.0% (saves +19.2pp)
+  A3_navSMA200:
+    fill=CLOSE    TRAIN  +6.57% DD -39.1% (saves  -4.5pp) | TEST +16.63% DD -31.6% (saves +30.6pp)
+    fill=OPEN     TRAIN  +7.53% DD -35.7% (saves  -1.1pp) | TEST +13.03% DD -35.3% (saves +27.0pp)
+    fill=ADVERSE  TRAIN  -5.33% DD -71.2% (saves -36.6pp) | TEST  -1.63% DD -65.1% (saves  -2.9pp)
+
+B10 — T+2 probe (the wyckoff-vn-panel lesson: is the money 'being forbidden to sell'?)
+  A1_trailstop15     T+2 ON  TRAIN  +7.74%/DD -55.6%  TEST +10.91%/DD -49.4%
+                     T+2 OFF TRAIN  +7.74%/DD -55.6%  TEST +10.91%/DD -49.4%   (blocked sells with T+2 on: 0)
+  A2_voltarget20     T+2 ON  TRAIN +15.21%/DD -23.9%  TEST +12.25%/DD -42.0%
+                     T+2 OFF TRAIN +15.21%/DD -23.9%  TEST +12.25%/DD -42.0%   (blocked sells with T+2 on: 0)
+  A3_navSMA200       T+2 ON  TRAIN  +6.57%/DD -39.1%  TEST +16.63%/DD -31.6%
+                     T+2 OFF TRAIN  +5.45%/DD -40.2%  TEST +17.27%/DD -31.4%   (blocked sells with T+2 on: 15)
+
+B11 — crash-strip vs MATCHED null-strip, non-Arm-A cells (PREREG §11-11,
+      downgrade-only; the three Arm-A primaries are scored in SECTION 7)
+  L1_composite           full  +9.46% · stripped  +0.51% vs matched null-strip -12.37% (sd 3.45%)  -> z +3.74
+  B_fin_kept             full +15.46% · stripped  +8.41% vs matched null-strip  -8.36% (sd 3.04%)  -> z +5.52
+  C_index_monthend       full  +4.11% · stripped  -8.77% vs matched null-strip -17.20% (sd 2.99%)  -> z +2.81
+  X1_bestA_x_ArmB        full  +6.02% · stripped  -0.15% vs matched null-strip -11.87% (sd 2.50%)  -> z +4.68
+
+B12 — Arm B bank-leg attribution (Q4: is the TEST lift just 'long banks 2020-21'?)
+  financial share of the Arm-B long leg by year: 2009:13% 2010:13% 2011:33% 2012:18% 2013:7% 2014:11% 2015:14% 2016:10% 2017:19% 2018:22% 2019:32% 2020:20% 2021:31% 2022:31% 2023:44% 2024:35% 2025:32% 2026:45%
+  TEST leg composition by model_type: {'nonfin': 373, 'broker': 22, 'bank': 165}
+  sub-books: financial-only 60 rebalances, non-financial-only 66
+  B12 ArmB financial-only sub-book   TRAIN  +5.67% (-8.63%, DD -44.8%) | TEST +36.18% (+25.05%, DD -55.0%) | DD<=BM1 both: False
+  B12 ArmB non-financial-only sub-book TRAIN +12.00% (-2.31%, DD -34.2%) | TEST +23.40% (+12.27%, DD -60.9%) | DD<=BM1 both: False
+  bank-only control book: 66 rebalances, median 3 names (top-quintile by B/M of the financial subset, floor 3 names)
+  B12 bank-only control book         TRAIN  +3.71% (-10.59%, DD -46.3%) | TEST +45.27% (+34.14%, DD -53.8%) | DD<=BM1 both: False
+    ArmB financial-only    TEST excess vs BM1 +22.76%   ex-2020&21  +3.65%
+    ArmB non-fin-only      TEST excess vs BM1 +12.98%   ex-2020&21  -0.86%
+    bank-only              TEST excess vs BM1 +29.65%   ex-2020&21  +7.59%
+
+B13 — simulator / control QA (inside the same run)
+  oracle(+21d) lag=1: TEST CAGR   +94.2%  (must decay with lag)
+  oracle(+21d) lag=2: TEST CAGR   +87.7%  (must decay with lag)
+  oracle(+21d) lag=5: TEST CAGR   +71.8%  (must decay with lag)
+  A1_trailstop15     same-close CHEAT fill TEST +11.28% vs honest +10.91%  -> OK (no leak)
+  A2_voltarget20     same-close CHEAT fill TEST +12.02% vs honest +12.25%  -> LEAK?
+  A3_navSMA200       same-close CHEAT fill TEST +16.08% vs honest +16.63%  -> LEAK?
+  cost monotonicity: A1[cheap:+11.31% base3:+10.91% exp50:+10.44% x2_70:+10.70%]  A2[cheap:+12.47% base3:+12.25% exp50:+11.93% x2_70:+11.49%]  A3[cheap:+15.61% base3:+16.63% exp50:+16.59% x2_70:+15.98%]
+
+B14 — REPRODUCTION checks (PREREG §0b: these are not evidence)
+  parent L1 composite    TRAIN +17.01% / TEST +19.31% / DD -34.6%,-62.2%
+  this run  L1 composite TRAIN +17.01% / TEST +19.31% / DD -34.6%,-62.2%
+  parent S3 (Arm B)      TRAIN +11.53% / TEST +27.45% / TEST DD -57.7%
+  this run  Arm B        TRAIN +11.53% / TEST +27.45% / TEST DD -57.7%
+  parent L3 (Arm C)      TRAIN +12.12% / TEST +15.30% / DD -34.6%,-38.0%
+  this run  Arm C        TRAIN +12.12% / TEST +15.30% / DD -34.6%,-38.0%
+
+P8 — is the composite a low-vol tilt in disguise? (rank-OLS residual on vol126)
+  NONFIN  raw TEST excess vs pool +12.17% · residualised +11.54% · retained 95% (bar 70%) · rank-corr(QV, vol126) -0.065
+  ArmB    raw TEST excess vs pool +18.16% · residualised +15.01% · retained 83% (bar 70%) · rank-corr(QV, vol126) -0.155
+
+====================================================================================================
+SECTION 6 — DSR (PREREG §9-P7, §12; rule 7j)
+====================================================================================================
+  trial pool = 8 declared independent looks (nested parameter sweeps
+  are NOT counted, rule 7j); daily excess-vs-BM1 Sharpes min -0.0052 max +0.0926
+  A1_trailstop15       SR_hat +0.0015 sr0(n=20) +0.0670 PSR 0.525  DSR n=8 0.019 · **n=20 0.003** · n=29 0.002
+  A2_voltarget20       SR_hat +0.0068 sr0(n=20) +0.0670 PSR 0.610  DSR n=8 0.032 · **n=20 0.006** · n=29 0.003
+  A3_navSMA200         SR_hat +0.0171 sr0(n=20) +0.0670 PSR 0.761  DSR n=8 0.077 · **n=20 0.019** · n=29 0.011
+  B_fin_kept           SR_hat +0.0720 sr0(n=20) +0.0670 PSR 0.998  DSR n=8 0.800 · **n=20 0.580** · n=29 0.489
+  C_index_monthend     SR_hat +0.0136 sr0(n=20) +0.0670 PSR 0.714  DSR n=8 0.058 · **n=20 0.013** · n=29 0.007
+  [context, not the bar] best-A book vs the POOL under the same control, n=20: DSR 0.200
+
+====================================================================================================
+SECTION 7 — PASS-BAR (PREREG §9), scored mechanically on each Arm-A primary
+====================================================================================================
+
+  --- A1_trailstop15 ---
+  P1 TEST  +10.91% vs BM1 +11.13% +2.0pp        -> False
+  P2 TRAIN +7.74% vs BM1 +14.30% -1.0pp        -> False
+  P3 maxDD TRAIN -55.6% vs -26.3% · TEST -49.4% vs -39.6%  -> False
+  P4 ex-2020&21 excess -15.33%                    -> False
+  P5 x2_70 TEST +10.70% vs BM1 +11.13%          -> False
+  P6 crash-strip -12.79% vs matched null-strip -19.11% (sd 4.39%) z +1.44  -> True
+  P7 DSR n=20 0.003                              -> False
+  P8 vol-residual retention 95%                  -> True
+  P9a TRAIN maxDD saved -21.0pp (bar +10.0pp)    -> False
+  P9b FULL cost -8.85%/yr vs L1 (bar -2.0pp)      -> False
+      [context] TEST maxDD saved +12.8pp
+
+  --- A2_voltarget20 ---
+  P1 TEST  +12.25% vs BM1 +11.13% +2.0pp        -> False
+  P2 TRAIN +15.21% vs BM1 +14.30% -1.0pp        -> True
+  P3 maxDD TRAIN -23.9% vs -26.3% · TEST -42.0% vs -39.6%  -> False
+  P4 ex-2020&21 excess -6.13%                    -> False
+  P5 x2_70 TEST +11.49% vs BM1 +11.13%          -> True
+  P6 crash-strip -5.86% vs matched null-strip -14.69% (sd 2.79%) z +3.16  -> True
+  P7 DSR n=20 0.006                              -> False
+  P8 vol-residual retention 95%                  -> True
+  P9a TRAIN maxDD saved +10.7pp (bar +10.0pp)    -> True
+  P9b FULL cost -4.35%/yr vs L1 (bar -2.0pp)      -> False
+      [context] TEST maxDD saved +20.2pp
+
+  --- A3_navSMA200 ---
+  P1 TEST  +16.63% vs BM1 +11.13% +2.0pp        -> True
+  P2 TRAIN +6.57% vs BM1 +14.30% -1.0pp        -> False
+  P3 maxDD TRAIN -39.1% vs -26.3% · TEST -31.6% vs -39.6%  -> False
+  P4 ex-2020&21 excess -8.07%                    -> False
+  P5 x2_70 TEST +15.98% vs BM1 +11.13%          -> True
+  P6 crash-strip -7.90% vs matched null-strip -16.28% (sd 3.28%) z +2.55  -> True
+  P7 DSR n=20 0.019                              -> False
+  P8 vol-residual retention 95%                  -> True
+  P9a TRAIN maxDD saved -4.5pp (bar +10.0pp)    -> False
+  P9b FULL cost -6.79%/yr vs L1 (bar -2.0pp)      -> False
+      [context] TEST maxDD saved +30.6pp
+
+  cells passing P1+P2+P3: NONE
+  Arm-A primaries passing the FULL bar P1..P9: NONE
+
+  MECHANICAL VERDICT: KILL
+
+====================================================================================================
+SECTION 8 — CURRENT STATE at the last bar (the only forward-looking artifact)
+====================================================================================================
+  last session 2026-08-28   VNINDEX 1,832.12  SMA200 1,781.83
+  A1 trailing stop -15%      exposure now 0.00 since 2026-07-15
+  A2 vol-target 20%          exposure now 1.00 since 2026-07-02
+  A3 NAV SMA200              exposure now 0.00 since 2026-04-24
+  C index SMA200 month-end   exposure now 0.00 since 2026-08-04
+  shadow book NAV 10.355 · running peak 12.494 · drawdown -17.13% (A1 fires at -15% from the peak SINCE THE LAST BUY)
+  NAV vs its own SMA100 -6.75% · vs SMA200 -10.81%
+  realised vol60 of the book 22.0%/yr -> A2 exposure 0.91
+  book held from the 2026-06-30 rebalance (14 names): DBC HAH HDG HSG IDC NKG OIL PC1 PLX PNJ PVD PVT VGC VSC
+  composite re-scored at the LAST BAR (pool 66), top 20:
+    PVT HSG TCM VSC DBC HDG HAH NKG IDC OIL PLX PVD PC1 HHV VGI REE DIG HPG ACV SAB
+
+DONE in 29s

@@ -1,0 +1,248 @@
+####################################################################################################
+# vn-flow-fundamental-2026-09 — TEST RUN (PREREG frozen; this executes it)
+# started 2026-09-03T13:16:12.464334+00:00  section=all
+####################################################################################################
+====================================================================================================
+SECTION 0 — DATA GATE (PREREG §3d). TEST refuses to run on an incomplete store.
+====================================================================================================
+  [OK ] price store symbol dirs                      1770   want >= 1400
+  [OK ] panel symbols                                1608   want >= 1500
+  [OK ] panel sessions                               5636   want >= 5500
+  [OK ] panel last session                     2026-08-28   want == 2026-08-28
+  [OK ] foreign parquet files                        1564   want >= 1500
+  [OK ] financials dirs                              1422   want >= 1350
+  [OK ] alt-data batch idle (s)                       957   want >= 900
+  [OK ] filled share                                20.3%   want in [15%, 25%]
+  [OK ] lock UP / DOWN                      1.51% / 1.26%   want both in [1%, 2%]
+
+distinct names ever in a top-100 basket: 475
+
+====================================================================================================
+SECTION 1 — panel, pools, coverage, split
+====================================================================================================
+panel 1608 VN equities · 5636 sessions 2004-01-05..2026-08-28 · series ending early 287 (18%)
+monthly rebalances (top-100) 195 2009-06-30..2026-08-28 · quarterly 66
+SPLIT  TRAIN 2009-06-30..2019-10-17   TEST 2019-10-17..2026-08-28
+
+  pool[A1_fnet60_adv   ] rebalances 184 2009-09-30..2026-08-28  median size by year: 2009:55 2010:50 2011:42 2012:59 2013:50 2014:73 2015:75 2016:75 2017:82 2018:84 2019:100 2020:100 2021:100 2022:100 2023:100 2024:100 2025:100 2026:100
+  pool[A2_fpersist20   ] rebalances 184 2009-09-30..2026-08-28  median size by year: 2009:55 2010:50 2011:42 2012:59 2013:50 2014:73 2015:75 2016:75 2017:82 2018:84 2019:100 2020:100 2021:100 2022:100 2023:100 2024:100 2025:100 2026:100
+  pool[A3_fsurprise    ] rebalances 184 2009-09-30..2026-08-28  median size by year: 2009:55 2010:50 2011:42 2012:59 2013:50 2014:73 2015:75 2016:75 2017:82 2018:84 2019:100 2020:100 2021:100 2022:100 2023:100 2024:100 2025:100 2026:100
+  pool[B1_fscore       ] rebalances  60 2009-09-30..2026-08-28  median size by year: 2009:51 2010:73 2012:71 2013:57 2014:80 2015:79 2016:80 2017:82 2018:77 2019:75 2020:80 2021:72 2022:79 2023:74 2024:72 2025:71 2026:72
+  pool[B2_gpoa         ] rebalances  65 2009-06-30..2026-08-28  median size by year: 2009:62 2010:73 2011:46 2012:44 2013:62 2014:85 2015:84 2016:89 2017:88 2018:83 2019:83 2020:83 2021:76 2022:80 2023:74 2024:72 2025:71 2026:73
+  pool[B3_bm           ] rebalances  66 2009-06-30..2026-08-28  median size by year: 2009:68 2010:80 2011:53 2012:56 2013:76 2014:100 2015:100 2016:100 2017:100 2018:100 2019:100 2020:99 2021:99 2022:100 2023:100 2024:99 2025:99 2026:100
+  pool[B4_accrual      ] rebalances  55 2012-06-29..2026-08-28  median size by year: 2012:52 2013:45 2014:76 2015:76 2016:80 2017:86 2018:82 2019:82 2020:83 2021:74 2022:80 2023:74 2024:71 2025:70 2026:71
+  pool[C_gpoa_x_flow   ] rebalances 171 2009-09-30..2026-08-28  median size by year: 2009:50 2010:48 2012:53 2013:41 2014:59 2015:62 2016:65 2017:71 2018:71 2019:83 2020:83 2021:78 2022:79 2023:75 2024:72 2025:70 2026:73
+  rebalances dropped for pool < 40: {'A1_fnet60_adv': 0, 'A2_fpersist20': 0, 'A3_fsurprise': 0, 'B1_fscore': 5, 'B2_gpoa': 0, 'B3_bm': 0, 'B4_accrual': 10, 'C_gpoa_x_flow': 0}
+
+foreign coverage of the monthly top-100, by year:
+  2009:63% 2010:59% 2011:65% 2012:69% 2013:74% 2014:73% 2015:76% 2016:75% 2017:81% 2018:86% 2019:100% 2020:100% 2021:100% 2022:100% 2023:100% 2024:100% 2025:100% 2026:100%
+gpoa coverage of the quarterly top-100, by year:
+  2009:96% 2010:95% 2011:91% 2012:90% 2013:92% 2014:94% 2015:93% 2016:94% 2017:92% 2018:88% 2019:87% 2020:88% 2021:87% 2022:87% 2023:85% 2024:83% 2025:82% 2026:82%
+
+====================================================================================================
+SECTION 2 — benchmarks + null / zero-line per pool (PREREG §7, §8)
+====================================================================================================
+  null[A1_fnet60_adv   ] TRAIN mu  -3.32% sd 2.89% | TEST mu  -4.01% sd 2.82% | TEST-strip mu  -7.62% sd 2.64%
+  null[A2_fpersist20   ] TRAIN mu  -3.32% sd 2.89% | TEST mu  -4.01% sd 2.82% | TEST-strip mu  -7.62% sd 2.64%
+  null[A3_fsurprise    ] TRAIN mu  -3.32% sd 2.89% | TEST mu  -4.01% sd 2.82% | TEST-strip mu  -7.62% sd 2.64%
+  null[B1_fscore       ] TRAIN mu  -0.32% sd 2.46% | TEST mu  -1.64% sd 4.33% | TEST-strip mu  -6.10% sd 4.11%
+  null[B2_gpoa         ] TRAIN mu  -1.08% sd 3.14% | TEST mu  -1.02% sd 3.06% | TEST-strip mu  -5.49% sd 2.90%
+  null[B3_bm           ] TRAIN mu  -0.74% sd 3.05% | TEST mu  -1.07% sd 4.02% | TEST-strip mu  -4.79% sd 3.71%
+  null[B4_accrual      ] TRAIN mu  -1.70% sd 3.49% | TEST mu  -1.37% sd 3.90% | TEST-strip mu  -5.84% sd 3.71%
+  null[C_gpoa_x_flow   ] TRAIN mu  -2.68% sd 3.07% | TEST mu  -3.45% sd 3.64% | TEST-strip mu  -7.76% sd 3.51%
+
+D1 SELECTION GIFT — EW(pool) minus EW(full top-100), same cadence/frictions:
+  A1_fnet60_adv    TRAIN  +5.66%  TEST  +0.00%
+  A2_fpersist20    TRAIN  +5.66%  TEST  +0.00%
+  A3_fsurprise     TRAIN  +5.66%  TEST  +0.00%
+  B1_fscore        TRAIN  +0.77%  TEST  -2.64%
+  B2_gpoa          TRAIN  -1.24%  TEST  -3.14%
+  B3_bm            TRAIN  +0.00%  TEST  -0.19%
+  B4_accrual       TRAIN  +1.63%  TEST  -2.78%
+  C_gpoa_x_flow    TRAIN  +4.93%  TEST  -3.14%
+
+  reference: EW top-100 monthly  TRAIN  -6.90%  TEST  +8.44%
+             VN-Index               TRAIN  +5.73%  TEST  +9.47%
+
+====================================================================================================
+SECTION 3 — the 8 primary looks + mirrors (PREREG §5, §11)
+====================================================================================================
+
+A1_fnet60_adv  (pool A, M, long=HIGH, 184 rebalances from 2009-10-01)
+   declared  TRAIN ex  +7.86% (z +3.86)   TEST ex  -1.46% (z +0.90, t -0.47)   vs INDEX  -2.50%   CAGR  +6.97%  turn 8.6x  filled 0.1%
+   mirror    TRAIN ex  +7.28% (z +3.66)   TEST ex  +6.78% (z +3.82, t +1.80)   vs INDEX  +5.74%   CAGR +15.22%  turn 8.6x  filled 0.1%
+
+A2_fpersist20  (pool A, M, long=HIGH, 184 rebalances from 2009-10-01)
+   declared  TRAIN ex  +1.55% (z +1.69)   TEST ex  -3.39% (z +0.22, t -1.04)   vs INDEX  -4.43%   CAGR  +5.05%  turn 13.7x  filled 0.1%
+   mirror    TRAIN ex  -9.17% (z -2.02)   TEST ex  -0.39% (z +1.28, t -0.26)   vs INDEX  -1.43%   CAGR  +8.04%  turn 11.8x  filled 0.1%
+
+A3_fsurprise  (pool A, M, long=HIGH, 184 rebalances from 2009-10-01)
+   declared  TRAIN ex  +5.38% (z +3.01)   TEST ex  +2.73% (z +2.39, t +0.71)   vs INDEX  +1.70%   CAGR +11.17%  turn 15.0x  filled 0.1%
+   mirror    TRAIN ex  +4.88% (z +2.83)   TEST ex  +0.09% (z +1.45, t -0.04)   vs INDEX  -0.95%   CAGR  +8.53%  turn 15.3x  filled 0.1%
+
+B1_fscore  (pool BNF, Q, long=HIGH, 60 rebalances from 2009-10-01)
+   declared  TRAIN ex  +9.31% (z +3.91)   TEST ex  +3.03% (z +1.08, t +0.92)   vs INDEX  +0.47%   CAGR  +9.95%  turn 4.1x  filled 0.1%
+   mirror    TRAIN ex  -5.04% (z -1.92)   TEST ex  -2.35% (z -0.17, t -0.52)   vs INDEX  -4.91%   CAGR  +4.56%  turn 4.0x  filled 0.1%
+
+B2_gpoa  (pool BNF, Q, long=HIGH, 65 rebalances from 2009-07-01)
+   declared  TRAIN ex  +6.87% (z +2.53)   TEST ex  +7.09% (z +2.65, t +1.36)   vs INDEX  +4.03%   CAGR +13.51%  turn 2.7x  filled 0.1%
+   mirror    TRAIN ex -10.32% (z -2.94)   TEST ex  -7.38% (z -2.08, t -1.19)   vs INDEX -10.44%   CAGR  -0.97%  turn 2.9x  filled 0.1%
+
+B3_bm  (pool BALL, Q, long=HIGH, 66 rebalances from 2009-07-01)
+   declared  TRAIN ex  +9.43% (z +3.34)   TEST ex +14.93% (z +3.98, t +3.69)   vs INDEX +14.82%   CAGR +24.30%  turn 3.1x  filled 0.2%
+   mirror    TRAIN ex -11.06% (z -3.39)   TEST ex -16.58% (z -3.86, t -4.17)   vs INDEX -16.68%   CAGR  -7.21%  turn 2.7x  filled 0.2%
+
+B4_accrual  (pool BNF, Q, long=LOW, 55 rebalances from 2012-07-02)
+   declared  TRAIN ex  +3.54% (z +1.50)   TEST ex +10.08% (z +2.94, t +2.84)   vs INDEX  +7.39%   CAGR +16.86%  turn 4.0x  filled 0.1%
+   mirror    TRAIN ex  -6.80% (z -1.46)   TEST ex  -9.06% (z -1.97, t -2.48)   vs INDEX -11.76%   CAGR  -2.28%  turn 3.8x  filled 0.1%
+
+C_gpoa_x_flow  (pool C, M, long=HIGH, 171 rebalances from 2009-10-01)
+   declared  TRAIN ex  +7.89% (z +3.45)   TEST ex  -1.25% (z +0.60, t -0.36)   vs INDEX  -5.44%   CAGR  +4.04%  turn 7.6x  filled 0.1%
+   mirror    TRAIN ex  -0.30% (z +0.78)   TEST ex  -1.10% (z +0.65, t -0.32)   vs INDEX  -5.28%   CAGR  +4.20%  turn 7.7x  filled 0.1%
+
+====================================================================================================
+SECTION 4 — anti-artifact gates R1-R4, G2g, NEUT, per look (PREREG §9)
+====================================================================================================
+  A1_fnet60_adv    R1 lowvol-overlap 27.4% | R2 mom252 +0.136 mom21 +0.092 | R3 attn -0.030 logmcap -0.012 vol126 +0.021
+  A2_fpersist20    R1 lowvol-overlap 22.2% | R2 mom252 +0.013 mom21 +0.154 | R3 attn +0.133 logmcap +0.180 vol126 -0.050
+  A3_fsurprise     R1 lowvol-overlap 26.7% | R2 mom252 -0.053 mom21 +0.117 | R3 attn +0.018 logmcap +0.019 vol126 +0.002
+  B1_fscore        R1 lowvol-overlap 15.7% | R2 mom252 +0.251 mom21 +0.024 | R3 attn -0.034 logmcap +0.041 vol126 +0.009
+  B2_gpoa          R1 lowvol-overlap 33.7% | R2 mom252 +0.161 mom21 +0.026 | R3 attn -0.085 logmcap +0.120 vol126 -0.276
+  B3_bm            R1 lowvol-overlap 18.1% | R2 mom252 -0.188 mom21 -0.089 | R3 attn -0.183 logmcap -0.314 vol126 +0.036
+  B4_accrual       R1 lowvol-overlap 16.6% | R2 mom252 -0.035 mom21 -0.056 | R3 attn +0.030 logmcap -0.033 vol126 -0.015
+  C_gpoa_x_flow    R1 lowvol-overlap 25.6% | R2 mom252 +0.143 mom21 +0.076 | R3 attn -0.025 logmcap -0.026 vol126 +0.034
+
+G2g PRICE-BASELINE CONTROL — same pool, same cadence, pure-price / attention quintile books (kill-type 4 if a control reproduces >= 70% of the look's TEST excess)
+  A1_fnet60_adv    look TEST ex  -1.46% | mom126  -6.52% (+445%) mom21  -6.49% (+443%) attention  -5.95% (+406%)
+  A2_fpersist20    look TEST ex  -3.39% | mom126  -6.52% (+193%) mom21  -6.49% (+192%) attention  -5.95% (+176%)
+  A3_fsurprise     look TEST ex  +2.73% | mom126  -6.52% (-239%) mom21  -6.49% (-238%) attention  -5.95% (-217%)
+  B1_fscore        look TEST ex  +3.03% | mom126  -9.33% (-308%) mom21  -7.55% (-249%) attention  -8.58% (-283%)
+  B2_gpoa          look TEST ex  +7.09% | mom126  -8.68% (-122%) mom21  -7.99% (-113%) attention  -7.35% (-104%)
+  B3_bm            look TEST ex +14.93% | mom126  -6.50% ( -44%) mom21  -6.24% ( -42%) attention  -6.21% ( -42%)
+  B4_accrual       look TEST ex +10.08% | mom126  -8.89% ( -88%) mom21  -7.90% ( -78%) attention  -6.84% ( -68%)
+  C_gpoa_x_flow    look TEST ex  -1.25% | mom126  -5.97% (+476%) mom21  -3.38% (+270%) attention  -9.28% (+740%)
+
+NEUT — rank-OLS residual of the signal on {mom126, mom21, log mcap}, DOWNGRADE-ONLY (a residual book that lives while the raw book dies is NOT a pass)
+  A1_fnet60_adv    residual book  TRAIN ex  +0.90%   TEST ex  -0.27%   (184/184 rebalances kept)
+  A2_fpersist20    residual book  TRAIN ex  -0.82%   TEST ex  -5.73%   (184/184 rebalances kept)
+  A3_fsurprise     residual book  TRAIN ex  +5.95%   TEST ex  +3.82%   (184/184 rebalances kept)
+  B1_fscore        residual book  TRAIN ex  +8.74%   TEST ex  +4.25%   (60/60 rebalances kept)
+  B2_gpoa          residual book  TRAIN ex  +2.49%   TEST ex  +5.16%   (65/65 rebalances kept)
+  B3_bm            residual book  TRAIN ex +10.37%   TEST ex +14.33%   (66/66 rebalances kept)
+  B4_accrual       residual book  TRAIN ex  +4.47%   TEST ex  +7.17%   (55/55 rebalances kept)
+  C_gpoa_x_flow    residual book  TRAIN ex  +2.20%   TEST ex  -5.93%   (171/171 rebalances kept)
+
+R4 — long-leg overlap matrix between looks (>80% => merge for DSR)
+           A1      A2      A3      B1      B2      B3      B4       C
+    A1   100%     50%     25%     17%     25%     18%     16%     50%
+    A2    50%    100%     36%     17%     20%     19%     16%     31%
+    A3    25%     36%    100%     15%     21%     22%     14%     17%
+    B1    20%     20%     17%    100%     30%     18%     36%     26%
+    B2    27%     21%     22%     28%    100%     12%     19%     38%
+    B3    14%     16%     18%     14%     10%    100%     14%     10%
+    B4    20%     19%     16%     36%     20%     18%    100%     24%
+     C    63%     39%     22%     28%     44%     15%     26%    100%
+
+====================================================================================================
+SECTION 5 — declared battery V1-V14 (PREREG §10) — DOWNGRADE-ONLY
+====================================================================================================
+        look |    cheap25 |     base35 |      exp50 |      x2_70 |    delay+1 | no-idx-evt |      top60 |     top150 |    tercile | match-only |   lag-stat |    horiz20
+          A1 |    -1.07% |    -1.46% |    -2.05% |    -2.82% |    +0.05% |    -1.36% |    -0.76% |    +2.64% |    -2.74% |    -1.46% |       n/a |    -1.86%
+          A2 |    -2.64% |    -3.39% |    -4.50% |    -5.96% |    -0.26% |    -3.44% |    -1.80% |    +1.15% |    -4.03% |    -3.39% |       n/a |       n/a
+          A3 |    +3.55% |    +2.73% |    +1.53% |    -0.05% |    +2.97% |    +2.68% |    +4.85% |    +3.93% |    +2.89% |    +2.73% |       n/a |       n/a
+          B1 |    +3.19% |    +3.03% |    +2.79% |    +2.47% |    +3.04% |    +3.03% |    +3.03% |    +3.38% |    +2.85% |       n/a |    +2.84% |       n/a
+          B2 |    +7.14% |    +7.09% |    +7.02% |    +6.92% |    +7.09% |    +7.09% |    +2.16% |    +4.81% |    +2.61% |       n/a |    +7.12% |       n/a
+          B3 |   +15.04% |   +14.93% |   +14.77% |   +14.55% |   +16.37% |   +14.93% |   +10.98% |   +17.00% |   +13.00% |       n/a |   +15.61% |       n/a
+          B4 |   +10.23% |   +10.08% |    +9.86% |    +9.57% |    +9.92% |   +10.08% |   +10.47% |   +11.57% |    +4.50% |       n/a |   +10.45% |       n/a
+           C |    -0.94% |    -1.25% |    -1.72% |    -2.34% |    -1.48% |    -0.30% |    -0.44% |    +3.70% |       n/a |    -1.25% |       n/a |    -3.27%
+
+V12 — coverage-era breakdown (A/C looks): TEST-window excess is unavailable pre-2018 by construction, so this is the TRAIN window split in two.
+  A1_fnet60_adv    2009-2017 (coverage ~70%)  +9.06%   2018-2026 (coverage >=88%)  -0.53%
+  A2_fpersist20    2009-2017 (coverage ~70%)  +2.25%   2018-2026 (coverage >=88%)  -2.94%
+  A3_fsurprise     2009-2017 (coverage ~70%)  +5.54%   2018-2026 (coverage >=88%)  +3.20%
+  C_gpoa_x_flow    2009-2017 (coverage ~70%)  +9.77%   2018-2026 (coverage >=88%)  -0.99%
+
+V13 — per calendar-year excess vs EW(pool)
+  A1_fnet60_adv    2009:+2% 2010:+16% 2011:+14% 2012:+2% 2013:+3% 2014:+16% 2015:+4% 2016:+2% 2017:+9% 2018:+4% 2019:+6% 2020:-16% 2021:-29% 2022:+20% 2023:-4% 2024:-3% 2025:-6% 2026:-7%
+  A2_fpersist20    2009:+0% 2010:+7% 2011:-0% 2012:+11% 2013:-2% 2014:-7% 2015:+7% 2016:+10% 2017:-12% 2018:+4% 2019:-4% 2020:-3% 2021:-42% 2022:+2% 2023:-10% 2024:-3% 2025:+12% 2026:+1%
+  A3_fsurprise     2009:+5% 2010:+3% 2011:+0% 2012:+15% 2013:+16% 2014:-22% 2015:+8% 2016:+19% 2017:+5% 2018:+8% 2019:+4% 2020:-9% 2021:-9% 2022:+20% 2023:-7% 2024:-4% 2025:-1% 2026:+0%
+  B1_fscore        2009:+3% 2010:-6% 2011:+9% 2012:+7% 2013:+41% 2014:+12% 2015:+5% 2016:+19% 2017:-9% 2018:+12% 2019:+14% 2020:-14% 2021:+26% 2022:+6% 2023:-7% 2024:+6% 2025:+7% 2026:-5%
+  B2_gpoa          2009:-14% 2010:-14% 2011:+17% 2012:+4% 2013:+25% 2014:-9% 2015:+3% 2016:+35% 2017:+8% 2018:+1% 2019:+11% 2020:+8% 2021:+0% 2022:+18% 2023:+1% 2024:+29% 2025:-18% 2026:-5%
+  B3_bm            2009:+5% 2010:+15% 2011:+11% 2012:+17% 2013:+7% 2014:+13% 2015:+5% 2016:-2% 2017:+37% 2018:-0% 2019:-5% 2020:+53% 2021:+62% 2022:-1% 2023:+18% 2024:-11% 2025:+27% 2026:+4%
+  B4_accrual       2012:+10% 2013:-10% 2014:+4% 2015:-1% 2016:+12% 2017:-3% 2018:+6% 2019:+4% 2020:+32% 2021:+63% 2022:+2% 2023:+3% 2024:+5% 2025:-10% 2026:+7%
+  C_gpoa_x_flow    2009:-1% 2010:+26% 2011:+5% 2012:+20% 2013:+3% 2014:-11% 2015:+19% 2016:+10% 2017:+8% 2018:-1% 2019:+6% 2020:-15% 2021:-27% 2022:+19% 2023:+1% 2024:+3% 2025:-9% 2026:-12%
+
+A4 MODERATOR — room tightness terciles on A1 (PREREG §5b). Mechanism test: if the 'information' channel is real, A1 should be WEAKEST where the room is full.
+  tight (room nearly full)   rebalances 157  TRAIN ex  +5.11%   TEST ex  +1.36%
+  middle                     rebalances 158  TRAIN ex  +2.12%   TEST ex  -1.68%
+  wide                       rebalances 159  TRAIN ex  +1.00%   TEST ex -10.96%
+
+C CONTROL (PREREG §11 bar riêng cho C) — C must beat BOTH its unconditioned base AND its conditioner alone
+  C (double sort)                    TRAIN ex  +7.89%   TEST ex  -1.25%
+  base: A1 flow alone on POOL_C      TRAIN ex  +5.10%   TEST ex  -4.68%
+  conditioner alone: high-gpoa HALF  TRAIN ex  +3.94%   TEST ex  +0.44%
+
+====================================================================================================
+SECTION 6 — simulator QA (must reproduce the incumbent campaigns' behaviour)
+====================================================================================================
+  oracle(+21d) on POOL_A: TEST ex vs EW(pool)  +420.3%   (signal reaches P&L)
+  oracle lag=1: TEST ex  +420.3%   (must decay monotonically)
+  oracle lag=2: TEST ex  +390.6%   (must decay monotonically)
+  oracle lag=5: TEST ex  +300.6%   (must decay monotonically)
+  cost monotonicity is visible in SECTION 5 (cheap25 >= base35 >= exp50 >= x2_70 for every look).
+
+====================================================================================================
+SECTION 7 — DSR (PREREG §11-B4, §12) on the daily TEST excess series
+====================================================================================================
+  A1_fnet60_adv    SR_hat -0.0114 | n=8  sr0 +0.0581 PSR 0.319 DSR 0.002 | n=16 sr0 +0.0832 DSR 0.000
+  A2_fpersist20    SR_hat -0.0252 | n=8  sr0 +0.0581 PSR 0.149 DSR 0.000 | n=16 sr0 +0.0832 DSR 0.000
+  A3_fsurprise     SR_hat +0.0171 | n=8  sr0 +0.0581 PSR 0.761 DSR 0.044 | n=16 sr0 +0.0832 DSR 0.003
+  B1_fscore        SR_hat +0.0222 | n=8  sr0 +0.0581 PSR 0.821 DSR 0.068 | n=16 sr0 +0.0832 DSR 0.006
+  B2_gpoa          SR_hat +0.0329 | n=8  sr0 +0.0581 PSR 0.914 DSR 0.147 | n=16 sr0 +0.0832 DSR 0.018
+  B3_bm            SR_hat +0.0891 | n=8  sr0 +0.0581 PSR 1.000 DSR 0.901 | n=16 sr0 +0.0832 DSR 0.597
+  B4_accrual       SR_hat +0.0687 | n=8  sr0 +0.0581 PSR 0.998 DSR 0.669 | n=16 sr0 +0.0832 DSR 0.273
+  C_gpoa_x_flow    SR_hat -0.0087 | n=8  sr0 +0.0581 PSR 0.360 DSR 0.003 | n=16 sr0 +0.0832 DSR 0.000
+
+====================================================================================================
+SECTION 8 — PASS-BAR, scored mechanically (PREREG §11)
+====================================================================================================
+
+A1_fnet60_adv  ->  KILL
+   BAR-A {'A1_z_test_ge_2': False, 'A2_train_sign_outside_deadband': True, 'A3_positive_at_exp50': False, 'A4_zstrip_ge_0': False, 'train_dead_band': False}
+   BAR-B {'B1_vs_index': False, 'B2_positive_at_70bps': False, 'B3_positive_delay1': True, 'B4_dsr_gt_095': False}
+   money: TEST CAGR +6.97%/yr · vs pool -1.46%/yr · vs VN-Index -2.50%/yr · 12 rebalances/yr
+
+A2_fpersist20  ->  KILL
+   BAR-A {'A1_z_test_ge_2': False, 'A2_train_sign_outside_deadband': True, 'A3_positive_at_exp50': False, 'A4_zstrip_ge_0': True, 'train_dead_band': False}
+   BAR-B {'B1_vs_index': False, 'B2_positive_at_70bps': False, 'B3_positive_delay1': False, 'B4_dsr_gt_095': False}
+   money: TEST CAGR +5.05%/yr · vs pool -3.39%/yr · vs VN-Index -4.43%/yr · 12 rebalances/yr
+
+A3_fsurprise  ->  TRANSFERS-AS-SIGNAL
+   BAR-A {'A1_z_test_ge_2': True, 'A2_train_sign_outside_deadband': True, 'A3_positive_at_exp50': True, 'A4_zstrip_ge_0': True, 'train_dead_band': False}
+   BAR-B {'B1_vs_index': False, 'B2_positive_at_70bps': False, 'B3_positive_delay1': True, 'B4_dsr_gt_095': False}
+   money: TEST CAGR +11.17%/yr · vs pool +2.73%/yr · vs VN-Index +1.70%/yr · 12 rebalances/yr
+
+B1_fscore  ->  KILL
+   BAR-A {'A1_z_test_ge_2': False, 'A2_train_sign_outside_deadband': True, 'A3_positive_at_exp50': True, 'A4_zstrip_ge_0': True, 'train_dead_band': False}
+   BAR-B {'B1_vs_index': False, 'B2_positive_at_70bps': True, 'B3_positive_delay1': True, 'B4_dsr_gt_095': False}
+   money: TEST CAGR +9.95%/yr · vs pool +3.03%/yr · vs VN-Index +0.47%/yr · 4 rebalances/yr
+
+B2_gpoa  ->  TRANSFERS-AS-SIGNAL
+   BAR-A {'A1_z_test_ge_2': True, 'A2_train_sign_outside_deadband': True, 'A3_positive_at_exp50': True, 'A4_zstrip_ge_0': True, 'train_dead_band': False}
+   BAR-B {'B1_vs_index': False, 'B2_positive_at_70bps': True, 'B3_positive_delay1': True, 'B4_dsr_gt_095': False}
+   money: TEST CAGR +13.51%/yr · vs pool +7.09%/yr · vs VN-Index +4.03%/yr · 4 rebalances/yr
+
+B3_bm  ->  TRANSFERS-AS-SIGNAL
+   BAR-A {'A1_z_test_ge_2': True, 'A2_train_sign_outside_deadband': True, 'A3_positive_at_exp50': True, 'A4_zstrip_ge_0': True, 'train_dead_band': False}
+   BAR-B {'B1_vs_index': False, 'B2_positive_at_70bps': True, 'B3_positive_delay1': True, 'B4_dsr_gt_095': False}
+   money: TEST CAGR +24.30%/yr · vs pool +14.93%/yr · vs VN-Index +14.82%/yr · 4 rebalances/yr
+
+B4_accrual  ->  TRANSFERS-AS-SIGNAL
+   BAR-A {'A1_z_test_ge_2': True, 'A2_train_sign_outside_deadband': True, 'A3_positive_at_exp50': True, 'A4_zstrip_ge_0': True, 'train_dead_band': False}
+   BAR-B {'B1_vs_index': False, 'B2_positive_at_70bps': True, 'B3_positive_delay1': True, 'B4_dsr_gt_095': False}
+   money: TEST CAGR +16.86%/yr · vs pool +10.08%/yr · vs VN-Index +7.39%/yr · 4 rebalances/yr
+
+C_gpoa_x_flow  ->  KILL
+   BAR-A {'A1_z_test_ge_2': False, 'A2_train_sign_outside_deadband': True, 'A3_positive_at_exp50': False, 'A4_zstrip_ge_0': False, 'train_dead_band': False}
+   BAR-B {'B1_vs_index': False, 'B2_positive_at_70bps': False, 'B3_positive_delay1': False, 'B4_dsr_gt_095': False}
+   money: TEST CAGR +4.04%/yr · vs pool -1.25%/yr · vs VN-Index -5.44%/yr · 12 rebalances/yr

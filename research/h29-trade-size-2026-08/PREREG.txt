@@ -1,0 +1,26 @@
+PRE-REGISTRATION — H29: AVG-TRADE-SIZE (whale/retail mix) XS
+Frozen 2026-08-29 (đêm autonomous) TRƯỚC khi chạy.
+
+MOTIVATION: cột `trades` của panel 684-perp chưa từng được dùng. ats = qvol/trades =
+kích thước lệnh trung bình/ngày — proxy cấu trúc người chơi (whale-dominated vs
+retail-dominated). Cơ chế (Foundation): coin retail-dominated chịu lottery-demand →
+overpriced → underperform (echo hiệu ứng MAX equity — NHƯNG A2_max20 đã KILL, khai báo
+trước: nếu ats chỉ là size/ADV đội lốt thì gate control sẽ bắt).
+
+HARNESS: alpha_lib canonical, panel klines_1d (fields close, qvol, trades), TRAIN/TEST
+chuẩn 2021-23/2024+, tercile L/S gross 1.0, 6.5bps, cả 2 chiều = 2 look/alpha.
+
+ALPHAS (đóng băng; ats = qvol/trades, winsorize_xs k=3 trước khi rank để chống outlier):
+A1_ats_level   : ts_mean(ats, 20). Prior: LONG cao (whale) / SHORT thấp (retail).
+A2_ats_z60     : ts_zscore(ats, 60) — thay đổi cấu trúc người chơi gần đây. Prior: không.
+A3_ats_delta20 : delta(xs_rank(ts_mean(ats,20)), 20) — coin đang retail-hoá nhanh.
+                 Prior: SHORT đang retail-hoá (attention proxy — khác A5_advrank: đo
+                 CẤU TRÚC lệnh, không phải tổng volume).
+A4_ats_ratio   : ts_mean(ats,5)/ts_mean(ats,60). Prior: không.
+CONTROL bắt buộc: C1_size = rank ADV30 (để kiểm A1 có phải size-factor đội lốt: nếu
+|xs-rank-corr(A1, C1)| > 0.8 trên TEST → KILL-REDUNDANT-SIZE bất kể Sharpe).
+Weekly (hold 5) cho best-2 theo TRAIN. Look: 4×2 + 2×2 = 12 (+control không đếm candidate).
+
+GATES: G1 chuẩn + G2 (resid_sharpe, crash-strip cho mọi TEST≥0.8, phase-breakdown
+halving_band + btc_state bắt buộc, cost ×1.5, redundancy-vs-size ở trên). DSR tham khảo
+n_trials = 12 + 182 sweep-wide. KHÔNG thêm alpha/threshold sau khi thấy số.

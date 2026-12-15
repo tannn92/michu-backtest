@@ -1,0 +1,71 @@
+========================================================================================================
+POST-TEST DIAGNOSTICS (DOWNGRADE-ONLY) — wyckoff-vn-panel-2026-09
+The TEST run already returned PARKED. Nothing below can raise that.
+========================================================================================================
+[frames] 1499 symbols with >= 250 real bars (skipped 109); real bars total 3,488,339
+    [precompute] 400/1499
+    [precompute] 800/1499
+    [precompute] 1200/1499
+
+[rebuild check] decisive n=182 (out_run.txt: 177), cell A n=2203 (2172)
+
+--------------------------------------------------------------------------------------------------------
+G2X-1 — THE SAME BOOK IN MONEY UNITS (the inherited metric is R units)
+--------------------------------------------------------------------------------------------------------
+  n=182  mean net +42.0 bps/trade  median -255.9 bps  mean gross +82.2 bps  (VN round trip = 40 bps)
+  t(frac_net) = +0.609   t(R_net) = +0.932
+  sum frac_net = +0.7639 over 18.7 years and 138 names; largest single trade = +0.3530 = 0.46x the total
+  full-notional COMPOUNDED equity in entry order = +0.0520 (+0.27%/yr)   [VNINDEX same window ~ +11.09%/yr]
+  drop top-1 : money    +22.7 bps/trade   R +0.059
+  drop top-3 : money    -12.5 bps/trade   R -0.219
+  drop top-5 : money    -43.9 bps/trade   R -0.382
+  drop top-10: money   -114.0 bps/trade   R -0.706
+  MONEY drift-null: actual +42.0 bps vs null -40.4 bps, p=0.140 | crash-strip actual -114.0 vs null -174.0, p=0.195
+
+--------------------------------------------------------------------------------------------------------
+G2X-2 — WHERE THE R-EXPECTANCY COMES FROM: the T+2/T+3 lock, and its fill BRACKET
+--------------------------------------------------------------------------------------------------------
+                 n   expR       bps
+reason                             
+SL              53 -1.171  -360.307
+SL-DELAYED      87  0.540  -268.861
+TP              27  6.240  1891.244
+TP-DELAYED       2  7.718  1649.316
+struct           8 -1.013  -353.949
+struct-DELAYED   5 -0.804  -280.938
+
+  deferred exits (could not sell when the rule fired): 94/182 = 52% of the decisive cell; median holding = 3 sessions
+  deferred fill at LOW  (worst-case) : expR +0.033  money    -59.8 bps  PF_R 1.02
+  deferred fill at CLOSE(alt)        : expR +1.967  money    +43.1 bps  PF_R 2.46
+  deferred fill at OPEN (the MODELLED rule): expR +0.861  money    +42.0 bps  PF_R 1.64
+
+--------------------------------------------------------------------------------------------------------
+G2X-3 — THE SAME CELL WITH CRYPTO EXECUTION (no settlement lock, no limit blocks)
+--------------------------------------------------------------------------------------------------------
+  n=204 expR_net=+0.029 PF_net=1.03 money=+28.4 bps
+    [NULL crypto-exec cell B] n=204 dropped=0 | actual expRn=+0.029 vs null -0.533 (sd 0.610) -> excess +0.562, p=0.145
+    [NULL crypto-exec cell B] crash-strip top-10: actual -0.544 vs null-strip -1.172 (sd 0.492) -> z=+1.27, p_strip=0.060
+  MONEY null: actual +28.4 bps vs null -48.7 bps, p=0.100
+
+--------------------------------------------------------------------------------------------------------
+G2X-4 — DOES THE CRYPTO 'S2 ONLY PAYS IN THE EMPTY SEAT' STRUCTURE REPRODUCE?
+--------------------------------------------------------------------------------------------------------
+  cell B (flat)          n=  182 expR_net=+0.861 PF_g=1.97 money=  +42.0 bps  t(money)=+0.61
+  cell A (overlay long)  n= 2203 expR_net=+0.744 PF_g=1.94 money=  +27.6 bps  t(money)=+1.52
+  crypto reference (wyckoff-cohorts §2): cell A expR_net was <= 0 in ALL of C0/C1/C2
+                                        (-0.024 / -0.312 / -0.156); cell B was the payer.
+
+--------------------------------------------------------------------------------------------------------
+G2X-5 — LIQUIDITY LADDER (the inherited crypto guard was US$1M/day ~ 26 ty VND)
+--------------------------------------------------------------------------------------------------------
+  guard no guard  (     -) n= 630 expR_net=+0.275 PF_g=1.27 money=   +11.2 bps
+  guard 1 ty      ( ~$38k) n= 182 expR_net=+0.861 PF_g=1.97 money=   +42.0 bps
+  guard 5 ty      (~$190k) n=  81 expR_net=+0.655 PF_g=2.03 money=    +4.6 bps
+  guard 20 ty     (~$760k) n=  34 expR_net=-0.089 PF_g=1.11 money=   -57.4 bps
+
+--------------------------------------------------------------------------------------------------------
+G2X-6 — IS THE INHERITED STOP EVEN COMPATIBLE WITH THE VN PRICE BAND?
+--------------------------------------------------------------------------------------------------------
+  R = |entry-stop| as % of entry price: median 2.69% (p10 1.10% · p90 5.73%)
+  share of trades whose whole stop distance is INSIDE one daily band (HSX 7% / HNX 10% / UPCOM 15%): 94% inside 7%
+  stop-outs = 77% of the cell; median holding 3 sessions vs settlement lock 2-3 sessions

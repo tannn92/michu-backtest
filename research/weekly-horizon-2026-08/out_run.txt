@@ -1,0 +1,328 @@
+== H28 WEEKLY-HORIZON: loading canonical panel ==
+panel: 678 syms x 2545 days; members/day 2024+ ~50; last day 2026-08-26
+mom7 benchmark TEST sharpe +0.12
+
+[REF hold=1] A4_divergence              TRAIN -0.63 TEST net +0.91 gross +1.49 turn 251x
+  hold= 5 TRAIN med -0.08 | TEST med +0.73 [-0.03,+0.86] gross +0.99 | turn 100x c_mom +0.26 b_mkt +0.05 resid +0.71 strip -0.71 | NO
+  hold=10 TRAIN med -0.57 | TEST med +0.26 [-0.66,+1.18] gross +0.40 | turn 51x c_mom +0.20 b_mkt +0.03 resid +0.25 strip -1.27 | NO
+
+[REF hold=1] A6_nearhigh                TRAIN -0.06 TEST net +0.50 gross +0.77 turn 150x
+  hold= 5 TRAIN med +0.04 | TEST med +0.75 [+0.34,+0.82] gross +0.86 | turn 61x c_mom +0.12 b_mkt -0.20 resid +0.72 strip -0.35 | NO
+  hold=10 TRAIN med +0.14 | TEST med +0.94 [+0.69,+1.53] gross +1.02 | turn 39x c_mom +0.16 b_mkt -0.17 resid +0.93 strip -0.17 | NO
+  -- phase breakdown (A6_nearhigh h10, offset 1, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -0.26 -0.084
+H00-06@2024 183   -1.44 -0.286
+H06-18@2020 365    1.69  0.585
+H06-18@2024 365    1.82  0.596
+H18-24@2020 183    0.88  0.198
+H18-24@2024 183   -0.60 -0.291
+H24-36@2020 365   -0.87 -0.178
+H24-36@2024 129    2.46  1.488
+H36-48@2016 246    0.37  0.036
+H36-48@2020 343    0.22  0.025
+phase    n  sharpe    ann
+ down  807    0.02 -0.037
+ side  260   -2.04 -0.447
+   up 1279    1.63  0.467
+
+[REF hold=1] A1_clv10                   TRAIN +0.47 TEST net +0.19 gross +0.55 turn 152x
+  hold= 5 TRAIN med +0.46 | TEST med +0.11 [-0.07,+0.94] gross +0.26 | turn 67x c_mom +0.17 b_mkt -0.07 resid +0.07 strip -1.01 | NO
+  hold=10 TRAIN med +0.41 | TEST med +0.98 [+0.24,+1.90] gross +1.10 | turn 47x c_mom +0.15 b_mkt -0.06 resid +0.96 strip -0.31 | NO
+  -- phase breakdown (A1_clv10 h10, offset 4, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183    0.56  0.094
+H00-06@2024 183   -3.44 -0.433
+H06-18@2020 365    1.55  0.442
+H06-18@2024 365    2.78  0.835
+H18-24@2020 183    0.30  0.036
+H18-24@2024 183    1.78  0.562
+H24-36@2020 365   -0.20 -0.038
+H24-36@2024 129    0.21  0.016
+H36-48@2016 246    0.23  0.018
+H36-48@2020 343   -0.36 -0.076
+phase    n  sharpe    ann
+ down  807    1.16  0.254
+ side  260   -2.74 -0.406
+   up 1279    1.09  0.239
+
+[REF hold=1] A3_ivol20                  TRAIN +0.21 TEST net +0.42 gross +0.50 turn 49x
+  hold= 5 TRAIN med +0.00 | TEST med +0.80 [+0.60,+1.07] gross +0.85 | turn 29x c_mom -0.11 b_mkt -0.17 resid +0.82 strip -0.23 | NO
+  -- phase breakdown (A3_ivol20 h5, offset 4, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183    0.03 -0.018
+H00-06@2024 183   -0.77 -0.163
+H06-18@2020 365   -0.58 -0.203
+H06-18@2024 365    0.91  0.282
+H18-24@2020 183    0.27  0.037
+H18-24@2024 183    1.27  0.591
+H24-36@2020 365    1.70  0.381
+H24-36@2024 129    1.08  0.524
+H36-48@2016 246   -0.37 -0.036
+H36-48@2020 343    0.01 -0.023
+phase    n  sharpe    ann
+ down  807    0.89  0.266
+ side  260   -1.46 -0.453
+   up 1279    0.75  0.178
+  hold=10 TRAIN med -0.13 | TEST med +1.12 [+0.85,+1.32] gross +1.17 | turn 24x c_mom +0.01 b_mkt -0.15 resid +1.12 strip -0.01 | NO
+  -- phase breakdown (A3_ivol20 h10, offset 5, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -0.45 -0.115
+H00-06@2024 183   -1.22 -0.236
+H06-18@2020 365   -0.44 -0.161
+H06-18@2024 365    2.72  0.881
+H18-24@2020 183    0.03 -0.015
+H18-24@2024 183    1.21  0.518
+H24-36@2020 365    0.85  0.158
+H24-36@2024 129    1.04  0.464
+H36-48@2016 246   -0.94 -0.088
+H36-48@2020 343   -0.97 -0.210
+phase    n  sharpe    ann
+ down  807    0.71  0.183
+ side  260   -1.43 -0.354
+   up 1279    0.67  0.142
+
+[REF hold=1] A1_upfrac20                TRAIN -0.58 TEST net +1.04 gross +1.42 turn 166x
+  hold= 5 TRAIN med +0.13 | TEST med +0.92 [+0.88,+1.29] gross +1.07 | turn 62x c_mom +0.10 b_mkt -0.03 resid +0.89 strip -0.52 | NO
+  -- phase breakdown (A1_upfrac20 h5, offset 3, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183    0.03 -0.014
+H00-06@2024 183   -1.53 -0.219
+H06-18@2020 365    1.35  0.418
+H06-18@2024 365    1.44  0.320
+H18-24@2020 183   -0.96 -0.176
+H18-24@2024 183    1.68  0.794
+H24-36@2020 365   -0.30 -0.059
+H24-36@2024 129    0.14 -0.012
+H36-48@2016 246    0.24  0.018
+H36-48@2020 343    0.82  0.129
+phase    n  sharpe    ann
+ down  807    0.66  0.146
+ side  260   -0.28 -0.079
+   up 1279    0.82  0.169
+  hold=10 TRAIN med -0.06 | TEST med +0.98 [+0.30,+1.36] gross +1.09 | turn 41x c_mom +0.01 b_mkt -0.03 resid +0.96 strip -0.41 | NO
+  -- phase breakdown (A1_upfrac20 h10, offset 3, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -0.01 -0.020
+H00-06@2024 183   -0.65 -0.098
+H06-18@2020 365    1.49  0.463
+H06-18@2024 365    1.83  0.442
+H18-24@2020 183   -0.19 -0.047
+H18-24@2024 183    0.75  0.238
+H24-36@2020 365   -0.26 -0.053
+H24-36@2024 129    0.80  0.223
+H36-48@2016 246   -1.10 -0.098
+H36-48@2020 343    0.31  0.039
+phase    n  sharpe   ann
+ down  807    0.36 0.059
+ side  260    0.51 0.093
+   up 1279    0.98 0.205
+
+[REF hold=1] A3_corr_btc60              TRAIN -0.20 TEST net +0.70 gross +0.77 turn 37x
+  hold= 5 TRAIN med -0.04 | TEST med +0.95 [+0.50,+1.04] gross +0.99 | turn 22x c_mom -0.07 b_mkt -0.11 resid +0.96 strip -0.13 | NO
+  -- phase breakdown (A3_corr_btc60 h5, offset 3, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -0.39 -0.124
+H00-06@2024 183    0.01 -0.018
+H06-18@2020 365   -1.36 -0.351
+H06-18@2024 365    1.09  0.349
+H18-24@2020 183    0.57  0.109
+H18-24@2024 183    0.76  0.277
+H24-36@2020 365    1.67  0.332
+H24-36@2024 129    1.01  0.435
+H36-48@2016 246   -0.37 -0.041
+H36-48@2020 343    0.66  0.105
+phase    n  sharpe    ann
+ down  807    0.21  0.014
+ side  260   -0.83 -0.310
+   up 1279    0.88  0.199
+  hold=10 TRAIN med -0.26 | TEST med +0.99 [+0.65,+1.26] gross +1.02 | turn 17x c_mom +0.02 b_mkt -0.09 resid +1.00 strip -0.09 | NO
+  -- phase breakdown (A3_corr_btc60 h10, offset 0, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -0.27 -0.094
+H00-06@2024 183    0.46  0.074
+H06-18@2020 365   -0.75 -0.236
+H06-18@2024 365    0.84  0.237
+H18-24@2020 183   -0.05 -0.032
+H18-24@2024 183    1.12  0.490
+H24-36@2020 365    1.35  0.247
+H24-36@2024 129    1.16  0.514
+H36-48@2016 246   -1.05 -0.112
+H36-48@2020 343    1.06  0.186
+phase    n  sharpe    ann
+ down  807    0.30  0.045
+ side  260   -0.66 -0.259
+   up 1279    0.92  0.211
+
+[REF hold=1] A4_corr_instability_neg    TRAIN -0.31 TEST net +0.60 gross +0.67 turn 34x
+  hold= 5 TRAIN med -0.27 | TEST med +0.84 [+0.71,+1.19] gross +0.90 | turn 24x c_mom -0.16 b_mkt -0.02 resid +0.86 strip -0.18 | NO
+  -- phase breakdown (A4_corr_instability_neg h5, offset 2, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -1.05 -0.180
+H00-06@2024 183   -0.43 -0.073
+H06-18@2020 365   -2.06 -0.429
+H06-18@2024 365    2.06  0.680
+H18-24@2020 183    1.70  0.348
+H18-24@2024 183   -0.03 -0.086
+H24-36@2020 365    0.29  0.033
+H24-36@2024 129   -0.06 -0.070
+H36-48@2016 246    0.27  0.025
+H36-48@2020 343    0.56  0.089
+phase    n  sharpe    ann
+ down  807   -0.04 -0.041
+ side  260   -1.25 -0.370
+   up 1279    0.69  0.127
+  hold=10 TRAIN med -0.27 | TEST med +1.24 [+0.83,+1.46] gross +1.29 | turn 20x c_mom -0.03 b_mkt -0.01 resid +1.24 strip +0.12 | NO
+  -- phase breakdown (A4_corr_instability_neg h10, offset 8, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -0.50 -0.103
+H00-06@2024 183   -0.71 -0.110
+H06-18@2020 365   -2.72 -0.506
+H06-18@2024 365    1.97  0.651
+H18-24@2020 183    2.44  0.513
+H18-24@2024 183    2.13  0.883
+H24-36@2020 365    0.41  0.054
+H24-36@2024 129   -0.95 -0.283
+H36-48@2016 246    0.62  0.053
+H36-48@2020 343    0.07 -0.004
+phase    n  sharpe    ann
+ down  807    0.23  0.027
+ side  260   -0.91 -0.272
+   up 1279    0.54  0.091
+
+[REF hold=1] A5_idio_share_neg          TRAIN -0.01 TEST net +0.42 gross +0.49 turn 39x
+  hold= 5 TRAIN med -0.05 | TEST med +0.55 [+0.30,+0.62] gross +0.60 | turn 23x c_mom -0.11 b_mkt -0.05 resid +0.56 strip -0.51 | NO
+  hold=10 TRAIN med -0.22 | TEST med +0.75 [+0.54,+0.88] gross +0.79 | turn 18x c_mom +0.01 b_mkt -0.04 resid +0.75 strip -0.38 | NO
+
+[REF hold=1] A2_volofvol                TRAIN -0.31 TEST net +0.76 gross +0.82 turn 39x
+  hold= 5 TRAIN med -0.33 | TEST med +0.84 [+0.61,+1.13] gross +0.89 | turn 27x c_mom -0.09 b_mkt -0.19 resid +0.85 strip -0.14 | NO
+  -- phase breakdown (A2_volofvol h5, offset 3, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -0.21 -0.074
+H00-06@2024 183   -1.05 -0.223
+H06-18@2020 365   -0.14 -0.085
+H06-18@2024 365    1.68  0.689
+H18-24@2020 183   -1.07 -0.250
+H18-24@2024 183    1.12  0.496
+H24-36@2020 365    0.04 -0.013
+H24-36@2024 129    0.34  0.044
+H36-48@2016 246    0.38  0.036
+H36-48@2020 343    0.28  0.037
+phase    n  sharpe    ann
+ down  807   -0.12 -0.089
+ side  260   -1.20 -0.396
+   up 1279    1.12  0.301
+  hold=10 TRAIN med -0.07 | TEST med +0.94 [+0.60,+1.05] gross +0.98 | turn 22x c_mom +0.00 b_mkt -0.18 resid +0.93 strip -0.10 | NO
+  -- phase breakdown (A2_volofvol h10, offset 2, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -0.20 -0.069
+H00-06@2024 183   -0.90 -0.197
+H06-18@2020 365    0.33  0.055
+H06-18@2024 365    1.98  0.694
+H18-24@2020 183   -1.36 -0.296
+H18-24@2024 183    1.07  0.439
+H24-36@2020 365    0.10  0.002
+H24-36@2024 129    0.92  0.374
+H36-48@2016 246    0.44  0.043
+H36-48@2020 343   -0.07 -0.037
+phase    n  sharpe    ann
+ down  807    0.22  0.021
+ side  260   -0.97 -0.263
+   up 1279    0.89  0.222
+
+[REF hold=1] A2_post_jump_drift_neg     TRAIN -0.57 TEST net +1.02 gross +1.11 turn 47x
+  hold= 5 TRAIN med -0.38 | TEST med +0.91 [+0.49,+1.21] gross +0.97 | turn 29x c_mom -0.02 b_mkt -0.04 resid +0.91 strip -0.49 | NO
+  -- phase breakdown (A2_post_jump_drift_neg h5, offset 1, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183   -1.42 -0.357
+H00-06@2024 183   -1.50 -0.267
+H06-18@2020 365   -0.66 -0.198
+H06-18@2024 365   -0.32 -0.090
+H18-24@2020 183   -0.28 -0.075
+H18-24@2024 183    3.17  2.362
+H24-36@2020 365    0.74  0.118
+H24-36@2024 129    1.53  0.822
+H36-48@2016 246   -0.12 -0.015
+H36-48@2020 343   -0.83 -0.176
+phase    n  sharpe    ann
+ down  807    1.51  0.498
+ side  260   -1.57 -0.334
+   up 1279   -0.59 -0.156
+  hold=10 TRAIN med -0.45 | TEST med +0.72 [+0.58,+1.03] gross +0.77 | turn 23x c_mom -0.03 b_mkt -0.03 resid +0.72 strip -0.63 | NO
+
+[REF hold=1] A3_post_crash_bounce       TRAIN +0.41 TEST net +1.17 gross +1.26 turn 53x
+  hold= 5 TRAIN med +0.22 | TEST med +1.15 [+0.96,+1.31] gross +1.21 | turn 36x c_mom +0.11 b_mkt +0.06 resid +1.15 strip -0.46 | NO
+  -- phase breakdown (A3_post_crash_bounce h5, offset 4, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183    0.69  0.097
+H00-06@2024 183    0.38  0.062
+H06-18@2020 365    0.32  0.052
+H06-18@2024 365    2.52  1.362
+H18-24@2020 183    1.42  0.307
+H18-24@2024 183    1.33  0.521
+H24-36@2020 365    0.75  0.117
+H24-36@2024 129   -0.37 -0.335
+H36-48@2016 246   -1.37 -0.134
+H36-48@2020 343    0.84  0.171
+phase    n  sharpe   ann
+ down  807    1.32 0.423
+ side  260    0.22 0.009
+   up 1279    0.74 0.181
+  hold=10 TRAIN med -0.05 | TEST med +0.86 [+0.75,+1.31] gross +0.92 | turn 29x c_mom +0.06 b_mkt +0.05 resid +0.86 strip -0.58 | NO
+  -- phase breakdown (A3_post_crash_bounce h10, offset 3, full-sample pnl) --
+      phase   n  sharpe    ann
+H00-06@2020 183    0.80  0.119
+H00-06@2024 183   -0.63 -0.146
+H06-18@2020 365   -1.13 -0.439
+H06-18@2024 365    1.69  0.646
+H18-24@2020 183    2.65  0.665
+H18-24@2024 183    0.86  0.292
+H24-36@2020 365   -0.07 -0.026
+H24-36@2024 129    0.41  0.081
+H36-48@2016 246   -1.64 -0.163
+H36-48@2020 343    0.90  0.182
+phase    n  sharpe    ann
+ down  807    0.95  0.257
+ side  260   -0.54 -0.248
+   up 1279    0.21  0.018
+
+[REF hold=1] I1_mom30_in_lowvol20       TRAIN +0.21 TEST net +0.53 gross +0.96 turn 131x
+  hold= 5 TRAIN med +0.89 | TEST med +0.74 [-0.25,+0.82] gross +0.94 | turn 57x c_mom +0.17 b_mkt -0.09 resid +0.73 strip -0.48 | NO
+  hold=10 TRAIN med +0.95 | TEST med +0.61 [+0.15,+1.16] gross +0.74 | turn 38x c_mom +0.13 b_mkt -0.09 resid +0.59 strip -0.54 | NO
+
+== daily->weekly decomposition (TEST Sharpe units) ==
+signal                       net1   net5   Δnet  Δgross costRelief |  net10  Δnet10 Δgross10 relief10
+A4_divergence               +0.91  +0.73  -0.18   -0.50      +0.32 |  +0.26   -0.65    -1.09    +0.44
+A6_nearhigh                 +0.50  +0.75  +0.25   +0.09      +0.16 |  +0.94   +0.44    +0.25    +0.19
+A1_clv10                    +0.19  +0.11  -0.08   -0.30      +0.21 |  +0.98   +0.79    +0.55    +0.24
+A3_ivol20                   +0.42  +0.80  +0.39   +0.35      +0.03 |  +1.12   +0.70    +0.67    +0.03
+A1_upfrac20                 +1.04  +0.92  -0.12   -0.35      +0.23 |  +0.98   -0.06    -0.34    +0.28
+A3_corr_btc60               +0.70  +0.95  +0.25   +0.22      +0.03 |  +0.99   +0.29    +0.26    +0.03
+A4_corr_instability_neg     +0.60  +0.84  +0.25   +0.23      +0.02 |  +1.24   +0.64    +0.62    +0.02
+A5_idio_share_neg           +0.42  +0.55  +0.13   +0.11      +0.03 |  +0.75   +0.33    +0.30    +0.03
+A2_volofvol                 +0.76  +0.84  +0.09   +0.07      +0.02 |  +0.94   +0.18    +0.15    +0.03
+A2_post_jump_drift_neg      +1.02  +0.91  -0.11   -0.13      +0.03 |  +0.72   -0.30    -0.33    +0.04
+A3_post_crash_bounce        +1.17  +1.15  -0.02   -0.05      +0.03 |  +0.86   -0.31    -0.34    +0.03
+I1_mom30_in_lowvol20        +0.53  +0.74  +0.21   -0.03      +0.24 |  +0.61   +0.08    -0.23    +0.30
+
+medians across 12 signals: Δnet5 +0.11 = Δgross5 +0.02 + relief5 +0.03; Δnet10 +0.23 = Δgross10 +0.20 + relief10 +0.04
+
+== hold=1 reference table (diagnostic, not looks) ==
+                 signal  train  test  gross  turn_yr  corr_mom  beta_mkt  resid_sharpe  crash_strip
+          A4_divergence -0.630 0.913  1.494  251.050     0.297     0.033         0.915       -0.644
+            A6_nearhigh -0.059 0.500  0.768  150.138     0.172    -0.206         0.473       -0.520
+               A1_clv10  0.470 0.191  0.553  152.024     0.449    -0.066         0.149       -1.101
+              A3_ivol20  0.207 0.417  0.500   48.633    -0.183    -0.182         0.450       -0.626
+            A1_upfrac20 -0.575 1.041  1.424  165.524     0.219    -0.025         1.018       -0.484
+          A3_corr_btc60 -0.197 0.702  0.768   37.434    -0.113    -0.116         0.716       -0.337
+A4_corr_instability_neg -0.311 0.596  0.671   34.100    -0.168    -0.024         0.613       -0.433
+      A5_idio_share_neg -0.007 0.419  0.491   39.310    -0.144    -0.058         0.433       -0.678
+            A2_volofvol -0.306 0.756  0.824   39.353    -0.145    -0.195         0.771       -0.191
+ A2_post_jump_drift_neg -0.569 1.019  1.106   46.813    -0.163    -0.038         1.044       -0.258
+   A3_post_crash_bounce  0.415 1.172  1.261   53.103     0.122     0.052         1.163       -0.416
+   I1_mom30_in_lowvol20  0.214 0.530  0.963  130.696     0.209    -0.088         0.515       -0.738
+
+DSR reference (ceiling only, selection-on-TEST): best look = A4_corr_instability_neg h10 TEST med +1.24, n_trials=158 -> DSR = DeflatedSharpe(sr_hat=0.06356337756400347, n=969, skew=-2.175714628380675, kurt=34.297721946457415, n_trials=158, var_across_trials=0.00017759211832439942, sr0=0.03581526888699211, psr_vs_zero=0.966136023813469, dsr=0.7874141715514108)
+
+look count: 24 pre-registered looks (12 signals x 2 holds, median-across-offsets = 1 look each) + 12 hold=1 diagnostic replications (fixed direction, no selection).
+results.csv written.

@@ -1,0 +1,18 @@
+=== 1-week WINNERS (the inverse of the reversal hypothesis) ===
+  GROSS TRAIN  CAGR   -4.19% Sh -0.02 | vs EW-UNIV  +7.19%/yr  vs VN-Index  -9.62%/yr
+  GROSS TEST   CAGR   +8.74% Sh +0.43 | vs EW-UNIV  +1.01%/yr  vs VN-Index  -0.82%/yr
+  GROSS FULL   CAGR   +0.79% Sh +0.17 | vs EW-UNIV  +4.97%/yr  vs VN-Index  -6.28%/yr
+  NET   TRAIN  CAGR  -20.89% Sh -0.73 | vs EW-UNIV  -9.50%/yr  vs VN-Index -26.32%/yr
+  NET   TEST   CAGR  -11.04% Sh -0.25 | vs EW-UNIV -18.77%/yr  vs VN-Index -20.60%/yr
+  NET   FULL   CAGR  -17.09% Sh -0.53 | vs EW-UNIV -12.90%/yr  vs VN-Index -24.15%/yr
+  turnover 75x/yr -> pure cost drag 30.1%/yr at 15/25bp. Weekly rotation cannot pay for itself in VN.
+
+=== the attention screen itself: HIGH vs LOW recent turnover, within the eligible pool ===
+  HIGH-turnover quintile TRAIN  CAGR  -14.97% Sh -0.43 DD -83.80%  vs VN-Index -20.40%/yr
+  HIGH-turnover quintile TEST   CAGR   +5.48% Sh +0.33 DD -62.22%  vs VN-Index  -4.08%/yr
+  HIGH-turnover quintile FULL   CAGR   -7.32% Sh -0.13 DD -89.90%  vs VN-Index -14.38%/yr
+
+  LOW-turnover quintile  TRAIN  CAGR   -6.66% Sh -0.14 DD -74.06%  vs VN-Index -12.09%/yr
+  LOW-turnover quintile  TEST   CAGR   +6.61% Sh +0.40 DD -62.67%  vs VN-Index  -2.95%/yr
+  LOW-turnover quintile  FULL   CAGR   -1.56% Sh +0.06 DD -74.06%  vs VN-Index  -8.63%/yr
+

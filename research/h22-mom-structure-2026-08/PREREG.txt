@@ -1,0 +1,26 @@
+PRE-REGISTRATION — H22: BẢN ĐỒ CẤU TRÚC MOMENTUM/REVERSAL XS (methodology campaign)
+Frozen 2026-08-30 (đêm autonomous) TRƯỚC khi chạy.
+
+MỤC ĐÍCH: KHÔNG phải tìm alpha. Mọi family đang neutralize vs mom7 — nhưng mom7 TEST ≈ 0.
+Nếu momentum crypto sống ở horizon khác (vd 30d: B1_mom30 TRAIN +0.40), gate trực-giao
+của lab đang neutralize nhầm benchmark → alpha "sống sót neutralization" có thể vẫn là
+momentum horizon khác đội lốt. Campaign này vẽ bản đồ để CHỌN benchmark đúng.
+
+TUYÊN BỐ TRƯỚC: mọi cell của map là biến thể momentum/reversal = kill-type-4 by
+construction — KHÔNG cell nào được cấp status candidate bất kể Sharpe. Output duy nhất:
+(1) bảng map, (2) quyết định benchmark neutralization, (3) phase-breakdown 3 cell cực trị.
+
+HARNESS: alpha_lib canonical. Signal = close.pct_change(F), không skip-day (khai báo).
+GRID (đóng băng): formation F ∈ {1, 3, 7, 14, 30, 90} ngày × hold H ∈ {1, 5, 10} ngày
+= 18 cell × 2 chiều = 36 look (map looks, không phải candidate looks). H>1 dùng
+median-qua-offsets (luật H28).
+
+OUTPUT: results.csv — mỗi cell: TRAIN/TEST net Sharpe (median-offset), gross TEST,
+turnover/yr. FINDINGS.md: map dạng bảng; phase-breakdown (halving_band + btc_state)
+cho 3 cell |TEST| lớn nhất; và QUYẾT ĐỊNH benchmark theo luật đóng băng:
+
+LUẬT CHỌN BENCHMARK (đóng băng): tập benchmark neutralization của lab =
+{mom7-hold1 (giữ để so sánh lịch sử)} ∪ {mọi cell có |TRAIN| >= 0.5 VÀ |TEST| >= 0.5
+VÀ cùng dấu}. Nếu tập bổ sung rỗng → mom7 giữ nguyên, ghi rõ "momentum không sống ở
+horizon nào trên panel này 2021-2026" — bản thân đó là kết luận có giá trị.
+KHÔNG thêm cell, không đổi ngưỡng sau khi thấy số.

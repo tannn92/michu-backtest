@@ -1,0 +1,304 @@
+====================================================================================================
+CAMPAIGN cvd-effort-2026-08 — conditional-return study, PREREG frozen 2026-08-30
+====================================================================================================
+
+DATA 1d: 2373 bars 2020-01-01 -> 2026-06-30 | cvd_delta non-null 2373
+DATA 4h: 14230 bars 2020-01-01 00:00:00 -> 2026-06-29 16:00:00 | cvd_delta non-null 14230
+TRAIN 2020-01-01..2023-12-31  TEST 2024-01-01..2026-06-30  cost bar = 13.0 bps
+
+====================================================================================================
+TABLE 1 — 16 REGISTERED CELLS (1d grid). edge_vs_base is the decisive column.
+====================================================================================================
+             cell  k  n_raw  n_clusters  cond_mean_bps  base_mean_bps  edge_uncond_bps  edge_vs_base_bps  edge_train_bps  edge_test_bps  n_train  n_test  hit  p_boot  ts_sharpe_full                   status
+ E1a_high_negflow  5    251         109         230.41         152.87           161.20             77.54           89.24         -12.14      178      73 0.56    0.02            0.88                     FAIL
+ E1a_high_negflow 20    251          57         513.85         449.46           226.74             64.40          179.03        -278.07      178      73 0.56    0.55            0.71                     FAIL
+  E1a_low_posflow  5      5           5        -319.79          -8.42          -388.99           -311.37          443.31        -512.29        1       4 0.20    0.27            0.47                     FAIL
+  E1a_low_posflow 20      5           4       -1083.41         -22.53         -1370.53          -1060.88          -41.19       -1360.82        1       4 0.00    0.03            0.45                     FAIL
+    E1b_high_zneg  5     78          41          14.68         152.87           -54.53           -138.19         -233.63          -3.03       34      44 0.50    0.10           -0.08                     FAIL
+    E1b_high_zneg 20     78          26        -128.41         449.46          -415.53           -577.87         -685.83        -431.20       34      44 0.42    0.01            0.07                     FAIL
+     E1b_low_zpos  5     67          35        -176.24          -8.42          -245.44           -167.82          -25.92        -316.76       34      33 0.39    0.13            0.36                     FAIL
+     E1b_low_zpos 20     66          23        -201.89         -22.53          -489.01           -179.36           35.79        -417.07       34      32 0.35    0.46            0.27                     FAIL
+     E2_thrust_up  5     59          52         -30.32          69.20           -99.52            -99.52          -15.32        -208.13       34      25 0.41    0.32            0.19                     FAIL
+     E2_thrust_up 20     59          40         108.70         287.12          -178.42           -178.42          -18.39        -372.04       34      25 0.39    0.30           -0.34                     FAIL
+     E2_thrust_dn  5     80          57         -66.82          69.20          -136.02           -136.02         -175.75         -75.04       47      33 0.49    0.21            0.18                     FAIL
+     E2_thrust_dn 20     80          41         297.12         287.12            10.00             10.00          118.05        -125.43       47      33 0.50    0.95            0.32                     FAIL
+E3_loweff_afterup  5    321          88          17.60          94.75           -51.60            -77.15          -80.11         -62.47      184     137 0.51    0.20           -0.26 CONDITIONAL-PASS(pre-P4)
+E3_loweff_afterup 20    321          35         114.26         416.61          -172.85           -302.35         -336.68        -207.24      184     137 0.46    0.12           -0.43 CONDITIONAL-PASS(pre-P4)
+E3_loweff_afterdn  5    113          43          -8.69          32.01           -77.89            -40.70         -181.92          72.75       48      65 0.59    0.76            0.01                     FAIL
+E3_loweff_afterdn 20    113          26        -307.20         109.98          -594.32           -417.17        -1075.62          83.87       48      65 0.46    0.25            0.36                     FAIL
+
+PASS-BAR detail (P1 |edge_vs_base|>=13bps, P2 sign(TRAIN)==sign(TEST), P3 n>=100):
+             cell  k  P1_edge  P2_sign  P3_n                   status
+ E1a_high_negflow  5     True    False  True                     FAIL
+ E1a_high_negflow 20     True    False  True                     FAIL
+  E1a_low_posflow  5     True    False False                     FAIL
+  E1a_low_posflow 20     True     True False                     FAIL
+    E1b_high_zneg  5     True     True False                     FAIL
+    E1b_high_zneg 20     True     True False                     FAIL
+     E1b_low_zpos  5     True     True False                     FAIL
+     E1b_low_zpos 20     True    False False                     FAIL
+     E2_thrust_up  5     True     True False                     FAIL
+     E2_thrust_up 20     True     True False                     FAIL
+     E2_thrust_dn  5     True     True False                     FAIL
+     E2_thrust_dn 20    False    False False                     FAIL
+E3_loweff_afterup  5     True     True  True CONDITIONAL-PASS(pre-P4)
+E3_loweff_afterup 20     True     True  True CONDITIONAL-PASS(pre-P4)
+E3_loweff_afterdn  5     True    False  True                     FAIL
+E3_loweff_afterdn 20     True    False  True                     FAIL
+
+====================================================================================================
+TABLE 2 — PRICE PLACEBO (kill-only, §7b): identical cells with cvd_delta
+replaced by the bar return. Ratio = placebo_edge / real_edge.
+====================================================================================================
+NOTE: E3 cells are SKIPPED here — with flow:=ret, EFFIC=corr(|ret|,|ret|)==1
+      identically, so the E3 price placebo is DEGENERATE by construction.
+      The E3 placebo is the HIGH-efficiency mirror printed below (PREREG §7b).
+                    cell  k  n_raw  edge_vs_base_bps  real_edge_bps  ratio
+E1a_high_negflow@PLACEBO  5      8            -27.63          77.54  -0.36
+E1a_high_negflow@PLACEBO 20      8           -430.61          64.40  -6.69
+ E1a_low_posflow@PLACEBO  5      8            -49.93        -311.37   0.16
+ E1a_low_posflow@PLACEBO 20      8            625.21       -1060.88  -0.59
+   E1b_high_zneg@PLACEBO  5     28            -38.19        -138.19   0.28
+   E1b_high_zneg@PLACEBO 20     28           -405.90        -577.87   0.70
+    E1b_low_zpos@PLACEBO  5      9           -124.90        -167.82   0.74
+    E1b_low_zpos@PLACEBO 20      8           -495.38        -179.36   2.76
+    E2_thrust_up@PLACEBO  5     67            109.54         -99.52  -1.10
+    E2_thrust_up@PLACEBO 20     67             90.04        -178.42  -0.50
+    E2_thrust_dn@PLACEBO  5     64            -78.68        -136.02   0.58
+    E2_thrust_dn@PLACEBO 20     64            -72.81          10.00  -7.28
+
+E3 HIGH-efficiency mirror (the E3-specific placebo, §7b):
+              cell  k  n_raw  cond_mean_bps  base_mean_bps  edge_vs_base_bps  edge_train_bps  edge_test_bps
+E3_higheff_afterup  5    172          74.77          94.75            -19.98          -92.05          63.17
+E3_higheff_afterup 20    172         273.03         416.61           -143.58         -537.83         289.09
+E3_higheff_afterdn  5    240         -12.36          32.01            -44.38            3.73        -146.10
+E3_higheff_afterdn 20    240         172.58         109.98             62.61          -26.90         228.31
+
+====================================================================================================
+TABLE 3 — 4h GRID (kill-only confirmation, §7a; same k in BARS)
+====================================================================================================
+             cell  k  n_raw  n_clusters  edge_vs_base_bps  edge_train_bps  edge_test_bps  p_boot                   status
+ E1a_high_negflow  5    883         433              6.98           14.14         -13.13     NaN                     FAIL
+ E1a_high_negflow 20    883         283              7.50           10.99         -16.72     NaN                     FAIL
+  E1a_low_posflow  5     80          55              7.03          -32.93          34.39     NaN                     FAIL
+  E1a_low_posflow 20     80          49            -67.55          -72.97         -58.37     NaN                     FAIL
+    E1b_high_zneg  5    369         195             21.52           19.72          24.15     NaN CONDITIONAL-PASS(pre-P4)
+    E1b_high_zneg 20    369         145             34.12           29.79          39.62     NaN CONDITIONAL-PASS(pre-P4)
+     E1b_low_zpos  5    368         209             28.34           27.11          29.30     NaN CONDITIONAL-PASS(pre-P4)
+     E1b_low_zpos 20    368         157             -2.20           13.10         -22.07     NaN                     FAIL
+     E2_thrust_up  5    389         319             22.10           35.01          -0.53     NaN                     FAIL
+     E2_thrust_up 20    389         238             24.32           37.42           0.08     NaN CONDITIONAL-PASS(pre-P4)
+     E2_thrust_dn  5    487         375             -4.39          -24.78          28.32     NaN                     FAIL
+     E2_thrust_dn 20    487         267            -48.20          -76.03          -3.46     NaN CONDITIONAL-PASS(pre-P4)
+E3_loweff_afterup  5   1830         530              3.26           -6.97          21.38     NaN                     FAIL
+E3_loweff_afterup 20   1830         243            -13.56          -43.52          38.43     NaN                     FAIL
+E3_loweff_afterdn  5   1086         336             -6.29           13.13         -30.01     NaN                     FAIL
+E3_loweff_afterdn 20   1086         172            -59.32          -72.26         -39.48     NaN CONDITIONAL-PASS(pre-P4)
+
+====================================================================================================
+TABLE 4 — PHASE BREAKDOWN (mandatory for |Sharpe| >= 0.7, ARCHITECTURE G2c)
+====================================================================================================
+
+--- E1a_high_negflow k=5  ts_sharpe full/train/test = 0.88/1.26/-0.10  (sign=1, in-sample-selected sign => biased UP)
+     axis       phase   n  cond_bps  base_bps  edge_bps
+  halving H00-06@2020  26    463.61    463.61      0.00
+  halving H00-06@2024  21     17.07   -106.36    123.43
+  halving H06-18@2020  53    530.45    346.77    183.68
+  halving H06-18@2024  46     53.62     57.44     -3.82
+  halving H18-24@2020  12     10.08    -97.04    107.12
+  halving H24-36@2020  42      8.84    -22.97     31.80
+  halving H36-48@2016  15    388.34    223.32    165.02
+  halving H36-48@2020  32    294.81    284.71     10.10
+btc_state        down  43    -29.15    -63.85     34.70
+btc_state        side  21    112.88      8.56    104.32
+btc_state          up 171    300.67    223.85     76.82
+    crash-strip (drop 20 largest |fwd|): edge -38.72 bps vs full 77.54 bps
+    delay+1bar Sharpe 0.91 | cost x1.5 Sharpe 0.86
+
+--- E1a_high_negflow k=20  ts_sharpe full/train/test = 0.71/0.80/0.54  (sign=1, in-sample-selected sign => biased UP)
+     axis       phase   n  cond_bps  base_bps  edge_bps
+  halving H00-06@2020  26   1574.55   1574.55      0.00
+  halving H00-06@2024  21   -288.49   -228.00    -60.50
+  halving H06-18@2020  53   1267.22    938.25    328.97
+  halving H06-18@2024  46    256.61    362.87   -106.26
+  halving H18-24@2020  12   -938.11   -979.17     41.07
+  halving H24-36@2020  42   -203.92   -155.49    -48.42
+  halving H36-48@2016  15   1021.02    262.60    758.42
+  halving H36-48@2020  32    624.25   1002.49   -378.23
+btc_state        down  43   -158.60   -167.67      9.07
+btc_state        side  21    211.77    153.65     58.12
+btc_state          up 171    683.76    675.20      8.57
+    crash-strip (drop 20 largest |fwd|): edge -159.67 bps vs full 64.40 bps
+    delay+1bar Sharpe 0.68 | cost x1.5 Sharpe 0.70
+
+--- E1a_low_posflow k=5  ts_sharpe full/train/test = 0.47/-0.58/1.00  (sign=-1, in-sample-selected sign => biased UP)
+Empty DataFrame
+Columns: []
+Index: []
+    crash-strip (drop 20 largest |fwd|): edge nan bps vs full -311.37 bps
+    delay+1bar Sharpe 0.39 | cost x1.5 Sharpe 0.47
+
+--- E1a_low_posflow k=20  ts_sharpe full/train/test = 0.45/0.04/0.75  (sign=-1, in-sample-selected sign => biased UP)
+Empty DataFrame
+Columns: []
+Index: []
+    crash-strip (drop 20 largest |fwd|): edge nan bps vs full -1060.88 bps
+    delay+1bar Sharpe 0.45 | cost x1.5 Sharpe 0.45
+
+--- E1b_high_zneg k=20  ts_sharpe full/train/test = 0.07/0.60/-0.88  (sign=-1, in-sample-selected sign => biased UP)
+     axis       phase  n  cond_bps  base_bps  edge_bps
+  halving H00-06@2024 17   -296.85   -228.00    -68.86
+  halving H06-18@2020  7   -323.06    938.25  -1261.31
+  halving H06-18@2024 27     18.20    362.87   -344.67
+  halving H24-36@2020 11   -592.07   -155.49   -436.58
+  halving H36-48@2020 14    380.88   1002.49   -621.60
+btc_state        down  6   -995.69   -167.67   -828.02
+btc_state        side 10   -330.38    153.65   -484.03
+btc_state          up 62    -11.91    675.20   -687.10
+    crash-strip (drop 20 largest |fwd|): edge -614.97 bps vs full -577.87 bps
+    delay+1bar Sharpe 0.24 | cost x1.5 Sharpe 0.07
+
+--- E1b_low_zpos k=5  ts_sharpe full/train/test = 0.36/0.08/0.80  (sign=-1, in-sample-selected sign => biased UP)
+     axis       phase  n  cond_bps  base_bps  edge_bps
+  halving H06-18@2020 10    265.88    266.08     -0.20
+  halving H06-18@2024  5     52.57    244.54   -191.96
+  halving H18-24@2020 15   -449.62   -257.50   -192.12
+  halving H18-24@2024 10   -590.44   -273.71   -316.73
+  halving H24-36@2020  8    426.27    174.94    251.34
+  halving H24-36@2024  9   -604.19   -446.64   -157.55
+  halving H36-48@2020  6    -76.00     79.80   -155.80
+btc_state        down 41   -292.41    -67.80   -224.60
+btc_state          up 22    -15.49     63.53    -79.02
+    crash-strip (drop 20 largest |fwd|): edge 18.17 bps vs full -167.82 bps
+    delay+1bar Sharpe 0.18 | cost x1.5 Sharpe 0.35
+
+--- E2_thrust_up k=5  ts_sharpe full/train/test = 0.19/-0.11/0.81  (sign=-1, in-sample-selected sign => biased UP)
+     axis       phase  n  cond_bps  base_bps  edge_bps
+  halving H06-18@2020 10    112.92    237.94   -125.02
+  halving H06-18@2024  9   -146.90     77.18   -224.08
+  halving H18-24@2024  6      1.49    -81.02     82.51
+  halving H24-36@2020  9    351.93     11.67    340.26
+  halving H36-48@2020 15   -100.67    144.44   -245.10
+btc_state        down 15   -306.09     -4.66   -301.43
+btc_state          up 39    106.78    106.81     -0.02
+    crash-strip (drop 20 largest |fwd|): edge -184.54 bps vs full -99.52 bps
+    delay+1bar Sharpe 0.12 | cost x1.5 Sharpe 0.18
+
+--- E3_loweff_afterup k=20  ts_sharpe full/train/test = -0.43/-0.22/-0.93  (sign=-1, in-sample-selected sign => biased UP)
+     axis       phase   n  cond_bps  base_bps  edge_bps
+  halving H00-06@2020   6   2082.53    941.81   1140.72
+  halving H00-06@2024  32   -563.08   -206.71   -356.37
+  halving H06-18@2020  39    -47.85    990.59  -1038.44
+  halving H06-18@2024  90    350.28    427.23    -76.95
+  halving H18-24@2020  12  -1165.03   -662.96   -502.06
+  halving H24-36@2020  77   -121.01    -58.87    -62.14
+  halving H24-36@2024  13  -1243.97   -602.90   -641.07
+  halving H36-48@2020  50    990.63    765.72    224.91
+btc_state        down  71   -337.92   -186.25   -151.67
+btc_state        side  60    480.14    472.33      7.81
+btc_state          up 190    167.70    597.76   -430.06
+    crash-strip (drop 20 largest |fwd|): edge -421.66 bps vs full -302.35 bps
+    delay+1bar Sharpe -0.54 | cost x1.5 Sharpe -0.43
+
+====================================================================================================
+TABLE 5 — TS BACKTEST (only for CONDITIONAL-PASS cells)
+====================================================================================================
+             cell  k  ts_sign  ts_sharpe_full  ts_sharpe_train  ts_sharpe_test  ts_ann
+E3_loweff_afterup  5       -1          -0.257           -0.379          -0.001  -0.091
+E3_loweff_afterup 20       -1          -0.427           -0.221          -0.932  -0.200
+
+wrote ./research/cvd-effort-2026-08/results.csv  (48 rows)
+====================================================================================================
+BATTERY — P4 phase check + kill-only diagnostics for the CONDITIONAL-PASS cells
+====================================================================================================
+
+--- P4 PHASE BREAKDOWN  E3_loweff_afterup  k=5 ---
+     axis       phase   n  cond_bps  base_bps  edge_bps
+  halving H00-06@2020   6    624.93    215.45    409.48
+  halving H00-06@2024  32   -200.48   -109.44    -91.04
+  halving H06-18@2020  39     26.50    271.67   -245.17
+  halving H06-18@2024  90     75.72     96.05    -20.32
+  halving H18-24@2020  12   -643.37   -358.12   -285.25
+  halving H24-36@2020  77     31.49    -64.60     96.09
+  halving H24-36@2024  13   -175.95     -1.45   -174.51
+  halving H36-48@2020  50    160.98    179.16    -18.18
+btc_state        down  71   -118.70    -77.18    -41.52
+btc_state        side  60    -79.19     68.01   -147.20
+btc_state          up 190     99.10    143.52    -44.42
+    crash-strip: -65.89 bps
+
+--- P4 PHASE BREAKDOWN  E3_loweff_afterup  k=20 ---
+     axis       phase   n  cond_bps  base_bps  edge_bps
+  halving H00-06@2020   6   2082.53    941.81   1140.72
+  halving H00-06@2024  32   -563.08   -206.71   -356.37
+  halving H06-18@2020  39    -47.85    990.59  -1038.44
+  halving H06-18@2024  90    350.28    427.23    -76.95
+  halving H18-24@2020  12  -1165.03   -662.96   -502.06
+  halving H24-36@2020  77   -121.01    -58.87    -62.14
+  halving H24-36@2024  13  -1243.97   -602.90   -641.07
+  halving H36-48@2020  50    990.63    765.72    224.91
+btc_state        down  71   -337.92   -186.25   -151.67
+btc_state        side  60    480.14    472.33      7.81
+btc_state          up 190    167.70    597.76   -430.06
+    crash-strip: -421.66 bps
+
+====================================================================================================
+KILL-ONLY 1 — EFFR quintile buckets within the SAME base (M20>0). If the
+axis is informative the forward return should be MONOTONE in EFFR.
+====================================================================================================
+
+k=5  base(M20>0) mean = 84.8 bps, n=1128
+      count  mean_bps  edge_vs_base_bps
+EFFR                                   
+Q1      231     -58.9            -143.6
+Q2      221     146.5              61.7
+Q3      228      97.6              12.9
+Q4      222     159.8              75.1
+Q5      226      84.5              -0.3
+
+k=20  base(M20>0) mean = 424.5 bps, n=1128
+      count  mean_bps  edge_vs_base_bps
+EFFR                                   
+Q1      231     -78.6            -503.2
+Q2      221     401.8             -22.8
+Q3      228     692.1             267.6
+Q4      222     738.8             314.2
+Q5      226     382.5             -42.0
+
+====================================================================================================
+KILL-ONLY 2 — what is the 'efficiency' series a proxy FOR?
+====================================================================================================
+  corr(EFFR, realized_vol20        ) = +0.304   (rank +0.307)
+  corr(EFFR, abs_M20               ) = +0.113   (rank +0.149)
+  corr(EFFR, log_dollarvol20       ) = +0.142   (rank +0.145)
+  corr(EFFR, mean_abs_cvd_delta20  ) = +0.161   (rank +0.165)
+  corr(EFFR, rv20_rank250          ) = +0.284   (rank +0.284)
+
+====================================================================================================
+KILL-ONLY 3 — VOL PLACEBO. Same cell with (EFFR<0.20) replaced by a
+PURE-PRICE filter (rv20 rank>0.80 / <0.20). If the price filter reproduces
+the edge, the CVD-efficiency axis carries no incremental information.
+====================================================================================================
+                    cell  k  n_raw  cond_mean_bps  base_mean_bps  edge_vs_base_bps  edge_train_bps  edge_test_bps
+VOLPLACEBO_hivol_afterup  5    213         172.19          94.75             77.44          162.20         -47.09
+VOLPLACEBO_hivol_afterup 20    213         729.26         416.61            312.65          669.10        -208.96
+VOLPLACEBO_lovol_afterup  5    305          19.23          94.75            -75.52         -161.39          56.29
+VOLPLACEBO_lovol_afterup 20    305         300.66         416.61           -115.96         -195.51          35.93
+
+====================================================================================================
+KILL-ONLY 4 — ECONOMICS of E3_loweff_afterup as a long-only FILTER, and
+redundancy vs the live franchise (SMA200 trend-overlay).
+====================================================================================================
+
+k=5: base(M20>0) n=1276 mean=94.7bps | LOW-EFF n=321 mean=17.6bps | COMPLEMENT n=955 mean=120.7bps
+
+k=20: base(M20>0) n=1276 mean=416.6bps | LOW-EFF n=321 mean=114.3bps | COMPLEMENT n=955 mean=518.2bps
+
+  long-only overlays over the whole 2020-2026 sample (6.5bps RT charged):
+  buy-and-hold                       Sharpe +0.84  ann +38.11%  maxDD -76.6%  exposure 1.00
+  franchise: close>SMA200            Sharpe +0.96  ann +36.53%  maxDD -63.6%  exposure 0.54
+  franchise MINUS low-eff days       Sharpe +0.85  ann +29.03%  maxDD -60.6%  exposure 0.46
+  always-long MINUS low-eff days     Sharpe +0.85  ann +37.75%  maxDD -68.2%  exposure 0.86
+
+  overlap: P(close>SMA200 | low-eff & M20>0) = 0.62 ; P(close>SMA200) = 0.54
+  corr(low-eff indicator, franchise indicator) = +0.064

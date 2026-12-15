@@ -1,0 +1,1482 @@
+{
+ "FTSE_VIETNAM|2016-03": {
+  "add": [
+   "HNG",
+   "ASM",
+   "PGD",
+   "HHS",
+   "HQC"
+  ],
+  "note": "5 adds, no drops (cafef 04/03/2016 body)"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2016-03": {
+  "add": [
+   "MBB",
+   "ASM",
+   "DRC",
+   "HQC"
+  ],
+  "drop": [
+   "VSH",
+   "VHC"
+  ]
+ },
+ "FTSE_VIETNAM|2016-06": {
+  "add": [
+   "GTN"
+  ],
+  "note": "no drops (cafef 03/06/2016)"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2016-06": {
+  "add": [
+   "DHG",
+   "GTN",
+   "DRH"
+  ],
+  "drop": [
+   "TSC"
+  ]
+ },
+ "FTSE_VIETNAM|2016-09": {
+  "add": [
+   "VNM",
+   "HSG"
+  ],
+  "drop": [
+   "TTF"
+  ]
+ },
+ "FTSE_VIETNAM|2016-12": {
+  "add": [
+   "CII"
+  ],
+  "drop": [
+   "STB",
+   "HNG",
+   "PGD",
+   "HHS"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2016-12": {
+  "add": [
+   "DXG"
+  ],
+  "drop": [
+   "DCM",
+   "PPC",
+   "PGD",
+   "DIG",
+   "SAM",
+   "HHS"
+  ]
+ },
+ "FTSE_VIETNAM|2017-03": {
+  "add": [
+   "ROS",
+   "HBC",
+   "DXG"
+  ],
+  "drop": [
+   "KDC",
+   "PVT",
+   "PDR",
+   "HVG",
+   "HQC"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2017-03": {
+  "add": [
+   "ROS",
+   "TCH"
+  ],
+  "drop": [
+   "HVG",
+   "HQC"
+  ]
+ },
+ "FTSE_VIETNAM|2017-06": {
+  "add": [
+   "NVL",
+   "STB"
+  ],
+  "drop": [
+   "BVH",
+   "NT2",
+   "HAG"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2017-06": {
+  "add": [
+   "NVL",
+   "DCM",
+   "NLG"
+  ],
+  "drop": [
+   "HNG",
+   "HAG",
+   "DMC",
+   "CAV",
+   "SKG",
+   "CSM",
+   "IJC"
+  ]
+ },
+ "FTSE_VIETNAM|2017-09": {
+  "add": [
+   "PLX"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2017-09": {
+  "add": [
+   "SAB",
+   "PLX",
+   "VJC",
+   "HT1",
+   "QCG"
+  ],
+  "drop": [
+   "VHC"
+  ]
+ },
+ "FTSE_VIETNAM|2017-12": {
+  "add": [
+   "BMP"
+  ],
+  "drop": [
+   "DPM",
+   "ITA",
+   "ASM"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2017-12": {
+  "add": [
+   "VPB"
+  ],
+  "drop": [
+   "PVT",
+   "DRC",
+   "ASM",
+   "VSC"
+  ]
+ },
+ "FTSE_VIETNAM|2018-03": {
+  "add": [
+   "VRE",
+   "TCH",
+   "PDR"
+  ],
+  "drop": [
+   "GTN"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2018-03": {
+  "add": [
+   "VRE"
+  ],
+  "drop": [
+   "QCG",
+   "ITA",
+   "GTN"
+  ]
+ },
+ "FTSE_VIETNAM|2018-06": {
+  "drop": [
+   "FLC"
+  ],
+  "note": "FLC only deletion, no adds (cafef 01/06/2018)"
+ },
+ "FTSE_VIETNAM|2018-09": {
+  "add": [
+   "VHM",
+   "GEX"
+  ],
+  "drop": [
+   "BMP"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2018-09": {
+  "add": [
+   "VHM",
+   "HNG"
+  ]
+ },
+ "FTSE_VIETNAM|2018-12": {
+  "add": [
+   "HNG"
+  ],
+  "drop": [
+   "DXG",
+   "HBC",
+   "HSG"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2018-12": {
+  "add": [
+   "TCB",
+   "VHC",
+   "VPI"
+  ],
+  "drop": [
+   "NT2",
+   "HSG"
+  ]
+ },
+ "FTSE_VIETNAM|2019-03": {
+  "no_change": true
+ },
+ "FTSE_VIETNAM|2019-06": {
+  "add": [
+   "POW"
+  ],
+  "drop": [
+   "HNG"
+  ]
+ },
+ "FTSE_VIETNAM|2019-09": {
+  "add": [
+   "VJC"
+  ],
+  "drop": [
+   "CII"
+  ]
+ },
+ "FTSE_VIETNAM|2019-12": {
+  "drop": [
+   "GEX"
+  ]
+ },
+ "FTSE_VIETNAM|2020-03": {
+  "drop": [
+   "ROS"
+  ]
+ },
+ "FTSE_VIETNAM|2020-06": {
+  "drop": [
+   "PDR"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2020-06": {
+  "drop": [
+   "PPC",
+   "ROS"
+  ]
+ },
+ "FTSE_VIETNAM|2020-09": {
+  "add": [
+   "GEX"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2020-09": {
+  "add": [
+   "CTD",
+   "VGC",
+   "KBC",
+   "DPM",
+   "HPX"
+  ]
+ },
+ "FTSE_VIETNAM|2020-12": {
+  "add": [
+   "APH"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2020-12": {
+  "add": [
+   "TPB",
+   "APH",
+   "HSG"
+  ],
+  "drop": [
+   "VGC"
+  ]
+ },
+ "FTSE_VIETNAM|2021-03": {
+  "add": [
+   "PDR",
+   "DXG"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2021-03": {
+  "add": [
+   "DIG",
+   "DGC"
+  ]
+ },
+ "FTSE_VIETNAM|2021-06": {
+  "add": [
+   "HSG"
+  ],
+  "drop": [
+   "DXG"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2021-06": {
+  "add": [
+   "ACB",
+   "VIB",
+   "MSB",
+   "OCB",
+   "VCI"
+  ]
+ },
+ "FTSE_VIETNAM|2021-09": {
+  "add": [
+   "KDH",
+   "VCI"
+  ],
+  "note": "FTSE Frontier Index adds (GVR/THD/...) are a different index, excluded"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2021-09": {
+  "add": [
+   "DXG",
+   "DCM"
+  ],
+  "drop": [
+   "SAB",
+   "HPX"
+  ]
+ },
+ "FTSE_VIETNAM|2021-12": {
+  "add": [
+   "DXG",
+   "DIG",
+   "DGC"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2021-12": {
+  "add": [
+   "DGW",
+   "FLC",
+   "HDG",
+   "HT1",
+   "NKG",
+   "ITA"
+  ]
+ },
+ "FTSE_VIETNAM|2022-03": {
+  "add": [
+   "DPM",
+   "VCG",
+   "VND"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2022-03": {
+  "add": [
+   "BCG",
+   "FRT",
+   "SHB",
+   "VCG",
+   "VND"
+  ]
+ },
+ "FTSE_VIETNAM|2022-06": {
+  "drop": [
+   "APH"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2022-06": {
+  "add": [
+   "PC1"
+  ],
+  "drop": [
+   "APH",
+   "FLC"
+  ]
+ },
+ "FTSE_VIETNAM|2022-09": {
+  "drop": [
+   "KDH",
+   "SBT"
+  ],
+  "note": "mirror articles dated Sun 04/09/2022 (Fri 02/09 was VN National Day holiday, notice still Fri 1st)",
+  "announce_date": "2022-09-02"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2022-09": {
+  "add": [
+   "CTR",
+   "VGC"
+  ],
+  "drop": [
+   "HT1"
+  ],
+  "announce_date": "2022-09-02"
+ },
+ "FTSE_VIETNAM|2022-12": {
+  "no_change": true,
+  "note": "cafef article Sat 03/12 10:20; notice Fri 02/12",
+  "announce_date": "2022-12-02"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2022-12": {
+  "add": [
+   "EIB",
+   "NT2",
+   "SAB"
+  ],
+  "note": "adds only reported; drops not named",
+  "announce_date": "2022-12-02"
+ },
+ "FTSE_VIETNAM|2023-03": {
+  "add": [
+   "SHB",
+   "EIB"
+  ],
+  "drop": [
+   "TCH",
+   "PDR",
+   "STB",
+   "PLX"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2023-03": {
+  "drop": [
+   "VGC"
+  ]
+ },
+ "FTSE_VIETNAM|2023-06": {
+  "drop": [
+   "NVL"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2023-06": {
+  "drop": [
+   "NVL",
+   "OCB"
+  ]
+ },
+ "FTSE_VIETNAM|2023-09": {
+  "add": [
+   "VIX"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2023-09": {
+  "add": [
+   "VIX"
+  ],
+  "drop": [
+   "CTR"
+  ]
+ },
+ "FTSE_VIETNAM|2023-12": {
+  "add": [
+   "NVL",
+   "PDR"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2023-12": {
+  "add": [
+   "NVL",
+   "FTS"
+  ],
+  "drop": [
+   "BVH",
+   "NT2",
+   "PHR"
+  ]
+ },
+ "FTSE_VIETNAM|2024-03": {
+  "add": [
+   "EVF"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2024-03": {
+  "add": [
+   "EVF",
+   "OCB"
+  ]
+ },
+ "FTSE_VIETNAM|2024-06": {
+  "add": [
+   "TCH"
+  ],
+  "note": "press mirror Sun 09/06 (cafef) cites review 'ngày 7/6'"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2024-06": {
+  "add": [
+   "CMG",
+   "CTR",
+   "PVT"
+  ]
+ },
+ "FTSE_VIETNAM|2024-09": {
+  "add": [
+   "KDH",
+   "FTS",
+   "FRT"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2024-09": {
+  "no_change": true
+ },
+ "FTSE_VIETNAM|2024-12": {
+  "add": [
+   "VPI",
+   "VTP"
+  ],
+  "drop": [
+   "EVF",
+   "NVL"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2024-12": {
+  "add": [
+   "VTP"
+  ],
+  "drop": [
+   "EVF",
+   "NVL",
+   "VIB"
+  ]
+ },
+ "FTSE_VIETNAM|2025-03": {
+  "add": [
+   "SIP"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2025-03": {
+  "add": [
+   "SIP",
+   "NAB",
+   "HVN"
+  ]
+ },
+ "FTSE_VIETNAM|2025-06": {
+  "add": [
+   "NVL"
+  ],
+  "drop": [
+   "SIP"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2025-06": {
+  "add": [
+   "BSR",
+   "NVL"
+  ],
+  "drop": [
+   "CMG",
+   "DGW",
+   "KDC"
+  ]
+ },
+ "FTSE_VIETNAM|2025-09": {
+  "add": [
+   "BID",
+   "FPT",
+   "STB"
+  ],
+  "drop": [
+   "FRT",
+   "VTP"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2025-09": {
+  "add": [
+   "BID",
+   "HAG"
+  ]
+ },
+ "FTSE_VIETNAM|2025-12": {
+  "drop": [
+   "FTS",
+   "HSG"
+  ],
+  "note": "press mirrors Mon 08/12 cite review 'ngày 5/12'"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2025-12": {
+  "add": [
+   "GEE"
+  ],
+  "drop": [
+   "PC1",
+   "SAB",
+   "SIP"
+  ]
+ },
+ "FTSE_VIETNAM|2026-03": {
+  "add": [
+   "GAS",
+   "BSR"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2026-03": {
+  "add": [
+   "BVH",
+   "GAS",
+   "SAB",
+   "TCX",
+   "VPL"
+  ],
+  "note": "vietstock: All-Share 'loại hàng loạt' - drop list not captured"
+ },
+ "FTSE_VIETNAM|2026-06": {
+  "add": [
+   "VCK"
+  ],
+  "drop": [
+   "DIG",
+   "DGC",
+   "GAS"
+  ],
+  "note": "cafef 06/06 cites review 'ngày 5/6'"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2026-06": {
+  "add": [
+   "GEL",
+   "REE",
+   "VCK"
+  ],
+  "drop": [
+   "DIG",
+   "DGC",
+   "GAS"
+  ]
+ },
+ "FTSE_VIETNAM|2026-09": {
+  "add": [
+   "MCH",
+   "TCX",
+   "VPL"
+  ],
+  "drop": [
+   "DXG",
+   "GEX",
+   "TCH",
+   "KDH",
+   "KBC",
+   "NVL",
+   "PVD",
+   "DPM",
+   "POW",
+   "PDR",
+   "SHB",
+   "SSI",
+   "VPI",
+   "VCI",
+   "VJC",
+   "VCG",
+   "EIB",
+   "VRE",
+   "VIX",
+   "VND",
+   "VCK"
+  ],
+  "note": "Sep-2026 restructuring (VN reclassification): 21 deletions; cafef 05/09 10:08 = Sat after Fri notice; FTSE notice id not yet indexed"
+ },
+ "FTSE_VIETNAM_30|2021-09": {
+  "add": [
+   "HSG",
+   "VND",
+   "VCI"
+  ],
+  "drop": [
+   "PHR",
+   "PPC"
+  ],
+  "note": "V30 list only in login-gated FTSE xlsx on notice day; VN press mirror is Fubon post-rebalance disclosure -> PIT for public = mirror date (cafef 17/09/2021 21:45); DXG deleted intra-period",
+  "confidence": "one-mirror-post-rebalance",
+  "url": "https://cafef.vn/fubon-ftse-vietnam-etf-them-moi-hsg-vnd-vci-sau-phien-co-cau-danh-muc-nang-so-luong-co-phieu-len-con-so-31-202109172145488.chn"
+ },
+ "FTSE_VIETNAM_30|2023-09": {
+  "add": [
+   "PDR"
+  ],
+  "note": "V30 list only in login-gated FTSE xlsx on notice day; VN press mirror is Fubon post-rebalance disclosure -> PIT for public = mirror date (cafef/vietstock 18/09/2023); NVL removed intra-period (warning status)",
+  "confidence": "one-mirror-post-rebalance",
+  "url": "https://cafef.vn/fubon-ftse-vietnam-etf-them-moi-pdr-sau-phien-co-cau-danh-muc-ban-ra-hang-trieu-co-phieu-hpg-shb-188230918160910099.chn",
+  "url2": "https://vietstock.vn/2023/09/dot-tai-co-cau-cua-fubon-etf-mua-moi-8-trieu-cp-pdr-ban-11-trieu-cp-hpg-3358-1107927.htm"
+ },
+ "FTSE_VIETNAM_30|2024-03": {
+  "add": [
+   "EIB",
+   "FRT"
+  ],
+  "drop": [
+   "SBT",
+   "HCM"
+  ],
+  "note": "V30 list only in login-gated FTSE xlsx on notice day; VN press mirror is Fubon post-rebalance disclosure -> PIT for public = mirror date (vietstock 20/03/2024)",
+  "confidence": "one-mirror-post-rebalance",
+  "url": "https://vietstock.vn/2024/03/quy-etf-lon-nhat-viet-nam-vua-them-eib-frt-loai-sbt-hcm-3358-1166723.htm"
+ },
+ "FTSE_VIETNAM_30|2024-09": {
+  "add": [
+   "NAB"
+  ],
+  "drop": [
+   "VCG"
+  ],
+  "note": "V30 list only in login-gated FTSE xlsx on notice day; VN press mirror is Fubon post-rebalance disclosure -> PIT for public = mirror date (vietstock 23/09/2024)",
+  "confidence": "one-mirror-post-rebalance",
+  "url": "https://vietstock.vn/2024/09/fubon-etf-tai-co-cau-quy-3-them-nab-loai-vcg-3358-1230846.htm"
+ },
+ "FTSE_VIETNAM_30|2025-09": {
+  "drop": [
+   "PDR",
+   "KDC",
+   "VPI",
+   "DCM"
+  ],
+  "note": "V30 list only in login-gated FTSE xlsx on notice day; VN press mirror is Fubon post-rebalance disclosure -> PIT for public = mirror date (vietstock 24/09/2025: 4 deletions sold in full; adds not named - FPT/VIX bought)",
+  "confidence": "one-mirror-post-rebalance",
+  "url": "https://vietstock.vn/2025/09/ong-lon-quy-etf-dai-loan-loai-ra-4-co-phieu-va-mua-hang-trieu-cp-ngan-hang-chung-khoan-3358-1355044.htm"
+ },
+ "MV_VIETNAM|2016-03": {
+  "add": [
+   "SBT"
+  ],
+  "drop": [
+   "PPC"
+  ]
+ },
+ "MV_VIETNAM|2016-06": {
+  "drop": [
+   "HHS"
+  ]
+ },
+ "MV_VIETNAM|2016-12": {
+  "add": [
+   "HSG"
+  ],
+  "drop": [
+   "KBC"
+  ],
+  "note": "+2 foreign deletions (Amata VN, Eurocharm)"
+ },
+ "MV_VIETNAM|2017-03": {
+  "add": [
+   "NVL"
+  ],
+  "drop": [
+   "ITA"
+  ],
+  "note": "+1 foreign add (Regina Miracle)"
+ },
+ "MV_VIETNAM|2017-06": {
+  "add": [
+   "ROS"
+  ],
+  "drop": [
+   "PVD",
+   "PVS"
+  ]
+ },
+ "MV_VIETNAM|2017-09": {
+  "add": [
+   "HBC"
+  ],
+  "drop": [
+   "FLC"
+  ]
+ },
+ "MV_VIETNAM|2017-12": {
+  "add": [
+   "TCH"
+  ],
+  "drop": [
+   "HBC"
+  ],
+  "note": "+1 foreign deletion (Donaco)"
+ },
+ "MV_VIETNAM|2018-03": {
+  "add": [
+   "VRE"
+  ]
+ },
+ "MV_VIETNAM|2018-06": {
+  "drop": [
+   "HAG",
+   "HSG"
+  ]
+ },
+ "MV_VIETNAM|2018-09": {
+  "add": [
+   "VHM"
+  ],
+  "drop": [
+   "KDC"
+  ]
+ },
+ "MV_VIETNAM|2018-12": {
+  "add": [
+   "GEX"
+  ],
+  "note": "VCG: cafef says fund had already sold all VCG during the prior month (not a review deletion)"
+ },
+ "MV_VIETNAM|2019-03": {
+  "no_change": true
+ },
+ "MV_VIETNAM|2019-06": {
+  "add": [
+   "POW"
+  ],
+  "drop": [
+   "DPM",
+   "STB"
+  ]
+ },
+ "MV_VIETNAM|2019-09": {
+  "add": [
+   "VJC"
+  ],
+  "drop": [
+   "NT2"
+  ]
+ },
+ "MV_VIETNAM|2019-12": {
+  "no_change": true
+ },
+ "MV_VIETNAM|2020-03": {
+  "drop": [
+   "ROS"
+  ]
+ },
+ "MV_VIETNAM|2020-06": {
+  "no_change": true
+ },
+ "MV_VIETNAM|2020-09": {
+  "no_change": true
+ },
+ "MV_VIETNAM|2020-12": {
+  "no_change": true
+ },
+ "MV_VIETNAM|2021-03": {
+  "add": [
+   "KBC"
+  ]
+ },
+ "MV_VIETNAM|2021-06": {
+  "add": [
+   "PDR",
+   "STB",
+   "VCI",
+   "APH",
+   "HSG",
+   "HNG"
+  ]
+ },
+ "MV_VIETNAM|2021-09": {
+  "add": [
+   "THD",
+   "SAB",
+   "DGC",
+   "KDC",
+   "DIG",
+   "VND",
+   "DPM",
+   "PVS",
+   "SHS"
+  ]
+ },
+ "MV_VIETNAM|2021-12": {
+  "add": [
+   "IDC",
+   "ITA",
+   "VHC",
+   "KDH",
+   "VPI"
+  ]
+ },
+ "MV_VIETNAM|2022-03": {
+  "add": [
+   "CEO",
+   "PVD",
+   "HUT",
+   "BCG",
+   "HDG",
+   "ORS",
+   "DXG",
+   "VIX"
+  ]
+ },
+ "MV_VIETNAM|2022-06": {
+  "add": [
+   "SHB",
+   "VCG"
+  ],
+  "drop": [
+   "ORS"
+  ]
+ },
+ "MV_VIETNAM|2022-09": {
+  "add": [
+   "HAG"
+  ],
+  "drop": [
+   "APH",
+   "CEO"
+  ]
+ },
+ "MV_VIETNAM|2022-12": {
+  "drop": [
+   "THD",
+   "ITA",
+   "BCG",
+   "DXG"
+  ]
+ },
+ "MV_VIETNAM|2023-03": {
+  "drop": [
+   "STB"
+  ],
+  "note": "first review of MarketVector Vietnam Local Index as VNM reference"
+ },
+ "MV_VIETNAM|2023-06": {
+  "add": [
+   "EIB"
+  ]
+ },
+ "MV_VIETNAM|2023-09": {
+  "no_change": true
+ },
+ "MV_VIETNAM|2023-12": {
+  "add": [
+   "CEO"
+  ]
+ },
+ "MV_VIETNAM|2024-03": {
+  "add": [
+   "FTS"
+  ]
+ },
+ "MV_VIETNAM|2024-06": {
+  "add": [
+   "CTR",
+   "EVF"
+  ]
+ },
+ "MV_VIETNAM|2024-09": {
+  "drop": [
+   "EVF"
+  ]
+ },
+ "MV_VIETNAM|2024-12": {
+  "add": [
+   "SIP"
+  ]
+ },
+ "MV_VIETNAM|2025-03": {
+  "add": [
+   "NAB"
+  ]
+ },
+ "MV_VIETNAM|2025-06": {
+  "add": [
+   "BAF"
+  ]
+ },
+ "MV_VIETNAM|2025-09": {
+  "add": [
+   "FPT",
+   "HVN",
+   "STB",
+   "GEE"
+  ]
+ },
+ "MV_VIETNAM|2025-12": {
+  "add": [
+   "TCX"
+  ]
+ },
+ "MV_VIETNAM|2026-03": {
+  "add": [
+   "MCH",
+   "VCK",
+   "VPX"
+  ]
+ },
+ "MV_VIETNAM|2026-06": {
+  "add": [
+   "VPL",
+   "MSB"
+  ],
+  "drop": [
+   "CTR",
+   "HDG"
+  ]
+ },
+ "MSCI_FRONTIER|2016-05": {
+  "drop": [
+   "HNG"
+  ]
+ },
+ "MSCI_FRONTIER|2017-02": {
+  "add": [
+   "ROS",
+   "SAB"
+  ]
+ },
+ "MSCI_FRONTIER|2018-05": {
+  "no_change": true,
+  "note": "FM standard: 11 VN constituents unchanged; the 5 VN adds (CII,HCM,PAN,VPI,GEX) went to FM Small Cap"
+ },
+ "MSCI_FRONTIER_SMALL|2018-05": {
+  "add": [
+   "CII",
+   "HCM",
+   "PAN",
+   "VPI",
+   "GEX"
+  ]
+ },
+ "MSCI_FRONTIER|2019-05": {
+  "add": [
+   "POW"
+  ],
+  "drop": [
+   "ROS"
+  ],
+  "note": "PR: 2 adds/23 dels (Argentina upgrade); ROS moved to Small Cap"
+ },
+ "MSCI_FRONTIER_SMALL|2019-05": {
+  "add": [
+   "ROS",
+   "PHR"
+  ],
+  "drop": [
+   "HBC",
+   "HSG",
+   "DCM",
+   "VCS",
+   "YEG"
+  ]
+ },
+ "MSCI_FRONTIER|2019-08": {
+  "no_change": true
+ },
+ "MSCI_FRONTIER|2019-11": {
+  "add": [
+   "HDB"
+  ]
+ },
+ "MSCI_FRONTIER|2020-02": {
+  "no_change": true
+ },
+ "MSCI_FRONTIER|2020-05": {
+  "no_change": true,
+  "note": "no VN change in FM standard (12 VN names unchanged)"
+ },
+ "MSCI_FRONTIER_SMALL|2020-05": {
+  "add": [
+   "HNG",
+   "VCS"
+  ],
+  "drop": [
+   "ROS",
+   "HAG",
+   "VCI"
+  ]
+ },
+ "MSCI_FRONTIER|2020-08": {
+  "no_change": true
+ },
+ "MSCI_FRONTIER|2021-02": {
+  "add": [
+   "GVR"
+  ]
+ },
+ "MSCI_FRONTIER|2021-05": {
+  "add": [
+   "SHB",
+   "THD"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2021-05": {
+  "add": [
+   "FLC",
+   "DXG",
+   "DGC",
+   "GMD",
+   "HNG",
+   "DIG",
+   "VCI",
+   "VCG"
+  ],
+  "drop": [
+   "DHG",
+   "HT1",
+   "PAN",
+   "SHB",
+   "VCS"
+  ]
+ },
+ "MSCI_FRONTIER|2021-08": {
+  "add": [
+   "CTG"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2021-08": {
+  "no_change": true
+ },
+ "MSCI_FRONTIER|2021-11": {
+  "add": [
+   "PDR"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2021-11": {
+  "add": [
+   "DXG",
+   "DGW",
+   "HDG",
+   "NKG",
+   "NVB",
+   "DCM",
+   "SHS",
+   "VND"
+  ],
+  "drop": [
+   "PDR"
+  ]
+ },
+ "MSCI_FRONTIER|2022-02": {
+  "no_change": true
+ },
+ "MSCI_FRONTIER|2022-05": {
+  "add": [
+   "DIG",
+   "DGC",
+   "KDH",
+   "DPM",
+   "SSI",
+   "VND"
+  ]
+ },
+ "MSCI_FRONTIER|2022-08": {
+  "no_change": true,
+  "note": "PR: no additions/deletions FM & FM Small Cap"
+ },
+ "MSCI_FRONTIER_SMALL|2022-08": {
+  "no_change": true
+ },
+ "MSCI_FRONTIER|2022-11": {
+  "drop": [
+   "DIG",
+   "HDB",
+   "DPM",
+   "THD",
+   "GVR",
+   "VND"
+  ],
+  "note": "cafef: 6 VN deletions from FM index"
+ },
+ "MSCI_FRONTIER|2023-02": {
+  "add": [
+   "SSB",
+   "EIB"
+  ],
+  "drop": [
+   "DGC",
+   "KDH",
+   "PDR"
+  ]
+ },
+ "MSCI_FRONTIER|2023-05": {
+  "no_change": true,
+  "note": "no VN change in FM standard"
+ },
+ "MSCI_FRONTIER_SMALL|2023-05": {
+  "add": [
+   "VSH"
+  ],
+  "drop": [
+   "HNG"
+  ]
+ },
+ "MSCI_FRONTIER|2023-08": {
+  "add": [
+   "DXG",
+   "DIG",
+   "DGW",
+   "DGC",
+   "FRT",
+   "GEX",
+   "HAG",
+   "KDH",
+   "KDC",
+   "PC1",
+   "PDR",
+   "VHC",
+   "DCM",
+   "PVD",
+   "DPM",
+   "NT2",
+   "PVS",
+   "PVT"
+  ],
+  "drop": [
+   "BVH",
+   "SSB"
+  ],
+  "note": "MSCI FM methodology change: 32 VN adds (18 named in press, PARTIAL) / 2 dels; PR: 103 adds / 3 dels FM"
+ },
+ "MSCI_FRONTIER_SMALL|2023-08": {
+  "add": [
+   "APH",
+   "AGG",
+   "BAF",
+   "BCG",
+   "IJC",
+   "DBC",
+   "DXS",
+   "HQC",
+   "L14",
+   "NKG"
+  ],
+  "note": "116 VN adds to FM Small Cap (10 named, PARTIAL); most deletions moved to FM standard"
+ },
+ "MSCI_FRONTIER|2023-11": {
+  "add": [
+   "CEO",
+   "EVF",
+   "KOS",
+   "SIP",
+   "VPB",
+   "CTR"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2023-11": {
+  "add": [
+   "LHC",
+   "TVS",
+   "VFS",
+   "VIP",
+   "VNS",
+   "IDV",
+   "YEG"
+  ],
+  "drop": [
+   "CEO",
+   "EVF"
+  ]
+ },
+ "MSCI_FRONTIER|2024-02": {
+  "add": [
+   "FTS",
+   "NKG",
+   "SJS"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2024-02": {
+  "add": [
+   "PGC",
+   "DHA",
+   "NAF",
+   "VPH",
+   "VTO"
+  ],
+  "drop": [
+   "NKG",
+   "SJS",
+   "VPD"
+  ],
+  "note": "cafef wrote GAS, vietstock (x2) PGC -> PGC"
+ },
+ "MSCI_FRONTIER|2024-05": {
+  "drop": [
+   "NLG"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2024-05": {
+  "add": [
+   "INN",
+   "DSN",
+   "NDN",
+   "IVS",
+   "SGN",
+   "ITA",
+   "TCI",
+   "TVC",
+   "TEG",
+   "NSC"
+  ],
+  "drop": [
+   "EVG",
+   "TCM",
+   "VNE"
+  ]
+ },
+ "MSCI_FRONTIER|2024-08": {
+  "add": [
+   "NAB"
+  ],
+  "note": "PR: 7 adds incl. Nam A Bank; press: NAB one of 2 FM adds (other foreign)"
+ },
+ "MSCI_FRONTIER_SMALL|2024-08": {
+  "drop": [
+   "PTB",
+   "TNH"
+  ],
+  "note": "5 VN adds not captured"
+ },
+ "MSCI_FRONTIER|2024-11": {
+  "add": [
+   "DBC",
+   "VPB"
+  ]
+ },
+ "MSCI_FRONTIER|2025-02": {
+  "add": [
+   "BMP",
+   "CMG",
+   "VTP"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2025-02": {
+  "add": [
+   "DIG",
+   "DSC",
+   "TRC",
+   "TNH"
+  ]
+ },
+ "MSCI_FRONTIER|2025-05": {
+  "add": [
+   "TPB",
+   "GMD"
+  ]
+ },
+ "MSCI_FRONTIER|2025-08": {
+  "add": [
+   "FPT",
+   "HCM"
+  ],
+  "drop": [
+   "SJS"
+  ]
+ },
+ "MSCI_FRONTIER|2025-11": {
+  "add": [
+   "CII",
+   "MBS",
+   "HVN"
+  ],
+  "drop": [
+   "CTR"
+  ]
+ },
+ "MSCI_FRONTIER|2026-02": {
+  "add": [
+   "GEX",
+   "MCH",
+   "VPX"
+  ],
+  "drop": [
+   "KOS",
+   "NKG"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2026-02": {
+  "drop": [
+   "L40",
+   "TTA"
+  ],
+  "note": "9 VN adds not captured"
+ },
+ "MSCI_FRONTIER|2026-05": {
+  "add": [
+   "HDB",
+   "BSR",
+   "TAL"
+  ],
+  "drop": [
+   "BWE",
+   "CMG",
+   "DBC",
+   "VTP"
+  ]
+ },
+ "MSCI_FRONTIER_SMALL|2026-05": {
+  "add": [
+   "BWE",
+   "CMG",
+   "CRC",
+   "DBC",
+   "DXP",
+   "GHC",
+   "KLB",
+   "MST",
+   "PHR",
+   "VVS"
+  ],
+  "drop": [
+   "DHT",
+   "VPH",
+   "VPG",
+   "VNS"
+  ]
+ },
+ "MSCI_FRONTIER|2026-08": {
+  "add": [
+   "ACB",
+   "SSB",
+   "MSB"
+  ],
+  "drop": [
+   "CEO",
+   "DGW",
+   "HDG"
+  ]
+ },
+ "MSCI_FRONTIER|2016-11": {
+  "note": "press only covers iShares MSCI Frontier 100 ETF trades / no VN list found; PR counts only"
+ },
+ "MSCI_FRONTIER|2017-05": {
+  "note": "press only covers iShares MSCI Frontier 100 ETF trades / no VN list found; PR counts only"
+ },
+ "MSCI_FRONTIER|2017-11": {
+  "note": "press only covers iShares MSCI Frontier 100 ETF trades / no VN list found; PR counts only"
+ },
+ "MSCI_FRONTIER|2018-02": {
+  "note": "press only covers iShares MSCI Frontier 100 ETF trades / no VN list found; PR counts only"
+ },
+ "MSCI_FRONTIER|2018-08": {
+  "note": "press only covers iShares MSCI Frontier 100 ETF trades / no VN list found; PR counts only"
+ },
+ "MSCI_FRONTIER|2018-11": {
+  "note": "press only covers iShares MSCI Frontier 100 ETF trades / no VN list found; PR counts only"
+ },
+ "MSCI_FRONTIER|2019-02": {
+  "note": "press only covers iShares MSCI Frontier 100 ETF trades / no VN list found; PR counts only"
+ },
+ "MSCI_FRONTIER|2020-11": {
+  "note": "press only covers iShares MSCI Frontier 100 ETF trades / no VN list found; PR counts only"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2019-06": {
+  "add": [
+   "POW",
+   "TPB",
+   "PPC",
+   "PHR"
+  ],
+  "drop": []
+ },
+ "FTSE_VIETNAM_ALLSHARE|2019-09": {
+  "add": [
+   "VGC"
+  ],
+  "drop": [
+   "DHG"
+  ]
+ },
+ "FTSE_VIETNAM_ALLSHARE|2020-03": {
+  "add": [],
+  "drop": [
+   "TPB",
+   "BMP"
+  ]
+ },
+ "MV_VIETNAM|2016-09": {
+  "note": "GAP: no cafef article found for the Sep-2016 MVIS review (sitemaps 6-15/9 scanned); vietstock sitemap starts 2019"
+ },
+ "FTSE_VIETNAM_ALLSHARE|2016-09": {
+  "add": [
+   "PNJ",
+   "VHC",
+   "DMC",
+   "HBC",
+   "CAV"
+  ],
+  "drop": [
+   "TTF"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+=== (e) drop coins <120d — two readings of 'loai coin tuoi <120d' ===
+  EXCLUDE BEFORE rank (refill to 30) [their reading]
+    full=+1.031  A=+0.457  B=+1.626  members/day=27.0
+  EXCLUDE AFTER rank (universe shrinks)  [my reading]
+    full=+0.988  A=+0.593  B=+1.417  members/day=25.1
+
+=== (e') drop HL-only — mapping + placement ===
+  their HL-only (9): ['APEX', 'MNT', 'PURR', 'kBONK', 'kFLOKI', 'kLUNC', 'kNEIRO', 'kPEPE', 'kSHIB']
+  my    HL-only (4): ['APEX', 'MNT', 'PURR', 'kNEIRO']
+  theirs, before-rank    full=+1.202 B=+1.859
+  theirs, after-rank     full=+1.297 B=+1.862
+  mine, before-rank      full=+1.205 B=+1.844
+  mine, after-rank       full=+1.178 B=+1.783
+
+=== OFFSET DISPERSION for M7's best look (their diagnostic, extended) ===
+ offset  full     A     B  crash_full  cost15_full  delay1_full  top20  top50  age120  age120_B
+      0 1.205 0.613 1.843       0.068        1.124        0.874  0.914  1.053   1.031     1.626
+      1 1.064 0.444 1.766      -0.067        0.984        1.018  0.807  1.149   0.829     1.416
+      2 1.034 0.462 1.668      -0.014        0.956        0.831  1.131  1.060   1.050     1.438
+      3 0.691 0.166 1.262      -0.383        0.609        0.700  0.455  0.601   0.681     0.572
+      4 0.800 0.224 1.396      -0.283        0.718        0.695  0.566  0.841   0.895     1.197
+  MEDIAN full=1.034  B=1.668  crash=-0.067  cost15=0.956  delay1=0.831  age120=0.895
+
+  PREREG rule at MEDIAN offset:
+    (a) B>=1.0 & full>=0 : True (B_med=1.668, full_med=1.034)
+    (b) crash-strip > 0  : False (-0.067)
+    (c) cost/delay > 0.5 : 0.831
+    (d) sign top20/top50 : True
+    (e) age>=120 full    : 0.895

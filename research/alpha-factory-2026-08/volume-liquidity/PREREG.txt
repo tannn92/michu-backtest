@@ -1,0 +1,33 @@
+PRE-REGISTRATION — VOLUME/LIQUIDITY alpha family (frozen BEFORE any backtest)
+Researcher: fable fork (alpha-factory), 2026-08-26. WorldQuant-style: every alpha in
+this list is evaluated and reported; nothing added after results are seen.
+
+HARNESS (standard, shared):
+- Panel: research/opus5-sweep-2026-08/listing-drift/scratch/klines_1d/*.json
+  ([ts,o,h,l,c,vol,quote_vol,trades]); real-trading days only (vol>0). Survivorship-free.
+- Universe: PIT top-50 by trailing-30d mean quote-volume (ADV), recomputed daily,
+  eligibility: >=60 real trading days of history.
+- Portfolio: daily XS rank of alpha among universe -> long top tercile / short bottom
+  tercile, equal weight, dollar-neutral. Positions formed at close t earn day t+1.
+  Costs 6.5bps/side on sum|dW| (weight drift within day ignored — declared simplification).
+- Weekly-rebalance variant reported for the 2 best TRAIN alphas (declared now).
+- SPLIT: TRAIN 2021-01-01..2023-12-31; TEST 2024-01-01..2026-08-25. The alpha list and
+  all parameters are frozen HERE, so TRAIN and TEST are computed in one mechanical pass
+  (no iteration/tuning happens between; TEST is not reused for selection).
+- Aux factors for TEST correlations: MKT = EW-universe daily return; MOM7 = 7d-return
+  XS tercile L/S built in the same harness.
+
+PASS BAR (mechanical): TEST net Sharpe >= 1.0 AND sign(TRAIN Sharpe)==sign(TEST Sharpe)
+AND |corr(alpha, MOM7)| < 0.5 AND |beta(alpha, MKT)| < 0.3. Else KILL.
+
+FROZEN ALPHA LIST (signal value; portfolio longs HIGH signal):
+A1a vol_z: (mean vol5 - mean vol60)/std vol60          [attention chase]
+A1b -vol_z                                              [attention fade]
+A2  amihud: mean(|ret| / quote_vol, 20d)               [illiquidity premium]
+A3  turnover trend: mean vol5 / mean vol60             [declared; corr w/ A1a expected]
+A4  divergence: sign(ret_5d) * vol_z                   [volume-confirmed move]
+A5  ADV-rank delta: rank_t(ADV30) - rank_{t-20}(ADV30) [liquidity migration in]
+A6  -hi-vol-day ret: -(mean ret on top-decile-volume days in last 20d) [dump-on-volume reversal long]
+
+8 portfolio evaluations total (6 alphas + A1 twin sign) + 2 weekly variants = 10.
+All reported. KILLs expected.

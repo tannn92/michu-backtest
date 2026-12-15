@@ -1,0 +1,40 @@
+PRE-REGISTRATION — WUYX-STATE: đánh giá indicator "Wuyx v2" (TradingView, Neihttrongcay)
+Frozen 2026-08-30 TRƯỚC khi chạy. Nguồn: user gửi link; Pine source đã lấy nguyên văn
+(scratch: wuyx.pine). Playbook faithfulness-first áp dụng.
+
+GIẢI PHẪU (đã đọc code): Ichimoku = trang trí (display.none, không vào logic). Logic thật =
+trend-state 2 EMA có hysteresis: EMA27/EMA89; flip UP khi 1 nến TĂNG có cả open lẫn close
+nằm trên CẢ HAI EMA (chế độ noTails=true mặc định); flip DOWN đối xứng với nến giảm dưới
+cả hai; không thoả → GIỮ NGUYÊN state. Alert = stop-and-reverse 2 chiều.
+
+CÂU HỎI (3, đóng băng):
+Q1: Wuyx-state long/flat có ≥ SMA200-state long/flat (franchise-read) trên BTC+ETH không?
+Q2: Hysteresis "nến trọn vẹn qua 2 EMA" có GIẢM SỐ LẦN SWITCH đáng kể mà không giảm
+    Sharpe không? (giá trị thật nếu có = giảm switch-cost của franchise)
+Q3: Vế short/both-dirs của nó chết cỡ nào trên crypto (đối chiếu SHORT/FLAT SMA200 −76%)?
+
+IMPLEMENT (faithful, KHÔNG tuning):
+- Tham số ĐÚNG mặc định script: EMA 27/89, noTails=true. Không grid, không thử tham số khác.
+- Khác biệt khai báo so với Pine: (a) state khởi tạo = NaN (flat) cho tới flip đầu tiên
+  (Pine khởi tạo true = long từ bar 1 — bias khởi điểm tuỳ tiện, bỏ); (b) tính trên BAR ĐÓNG.
+- Data: data_store/binance BTC+ETH, TF 1d/4h/1h, 2020-01→hết (4h đến 2026-06 — khai báo).
+- Position: state.shift(1) (signal đóng bar t → giữ từ bar t+1). Return close-to-close.
+- Cost: 6.5bps × |Δpos| (taker 4.5 + slip 2, chuẩn overlay-test cũ). Funding bỏ qua ở
+  Tier-1 (khai báo; nếu có variant nào PASS mới lên Tier-2 engine có funding).
+- Variants mỗi (coin, TF): LONG/FLAT, LONG/SHORT (SAR như alert gốc), SHORT/FLAT.
+- Baseline cùng accounting: SMA200-state (close>SMA200 của chính TF đó) 3 variants + HOLD.
+- Metrics: ret, CAGR, Sharpe (annualize theo TF), maxDD, switches/yr. Sign-consistency
+  split 2020-2023 / 2024+. Phase-breakdown (halving_band + btc_state) cho mọi variant
+  |Sharpe|≥0.7 (luật G2c).
+
+LOOK COUNT: 2 coin × 3 TF × 3 variant = 18 look Wuyx (baseline không đếm — đã validated/
+đã đo từ trước). Không thêm variant sau khi thấy số.
+
+LUẬT VERDICT (đóng băng):
+- REPLACE-CANDIDATE: Wuyx L/F ≥ SMA200 L/F cả Sharpe LẪN maxDD, trên CẢ BTC và ETH daily
+  → mở prereg Tier-2 riêng (không tự thay franchise).
+- HYSTERESIS-NOTE: switches giảm ≥30% vs SMA200 với Sharpe hụt ≤0.05 trên cả 2 coin daily
+  → ghi ý tưởng "ghép hysteresis vào SMA200" làm hypothesis MỚI (prereg riêng nếu làm).
+- Mọi trường hợp khác: NULL/KILL, ghi số, đóng. Kỳ vọng a-priori (ghi để trung thực):
+  trend-confluence đã cho thấy lớp trend-filter bão hoà (corr 0.62-0.78, không winner);
+  prior = Wuyx L/F ≈ SMA200 L/F, hai vế còn lại âm.

@@ -1,0 +1,217 @@
+PRE-REGISTRATION — DELISTING-ANATOMY-2026-08
+Frozen 2026-08-30 BEFORE any return/CAR/filter number is computed.
+Researcher: Alpha Researcher (opus5 subagent). Campaign type: EVENT-STUDY + FILTER SPEC.
+NOT a trading strategy. No pnl series, no Sharpe, no DSR gate (see §8).
+
+=====================================================================
+1. QUESTION
+=====================================================================
+Do dying perps decay MEASURABLY BEFORE their delisting date, and can that decay be
+turned into an a-priori AVOID-FILTER (exclude-from-long-universe) usable by any future
+XS book — the counterpart at the other end of the coin lifecycle to the already-validated
+coin-age<120d hygiene filter?
+
+=====================================================================
+2. MECHANISM (Foundation-Analyst field — required before running)
+=====================================================================
+Why could pre-delisting decay be predictable at all?
+(a) MICROSTRUCTURE/INSTITUTIONAL: exchanges delist on a published, mechanical basis
+    (sustained low volume / low open interest / project abandonment). The delisting is
+    therefore a LAGGING function of an observable state (volume collapse), not news.
+    The state is public in the tape months before the exchange acts => an observer with
+    the tape can see the same input the listing committee sees.
+(b) BEHAVIORAL/FLOW: market makers and index/basket products withdraw as depth dies;
+    remaining flow is exit flow. Depth withdrawal is self-reinforcing (fewer quotes ->
+    wider spread -> fewer takers -> lower ADV).
+(c) WHY IT MIGHT BE NOTHING (pre-declared null mechanism): "low volume today" may be
+    fully priced — the coin is already at its liquidation-value price and further drift
+    is zero-mean. Then the filter flags true dying coins but their FORWARD return is not
+    worse than the peer group => hit-rate high, economic value zero. This is the
+    expected NULL and we must be able to detect it.
+(d) WHY IT MIGHT BE A DISGUISE (pre-declared confound): flagged coins are, mechanically,
+    coins that have already bled. Lab has confirmed "dump CONTINUES" three separate times
+    (dump-on-volume, down-streak, crash-event). If the filter's forward underperformance
+    disappears once we match on trailing return, the filter is momentum-in-disguise, not
+    a new fact. Confound test C2 below is pre-registered for exactly this.
+
+=====================================================================
+3. GRAVEYARD-CHECK (mandatory, ARCHITECTURE.md §A)
+=====================================================================
+Nearest corpses and why THIS is different:
+- "Listing-drift SHORT" (kill-type 3, right tail): KILLED because a 60x squeeze (COAI)
+  on a shorted young coin is unbounded. DIFFERENCE: this campaign registers an
+  EXCLUDE-FROM-LONG filter. An avoid-filter is tail-SAFE by construction (worst case =
+  a foregone gain, bounded at 0), whereas the corpse required an unbounded short. We
+  pre-commit: NO short leg will be proposed under any result, even a spectacular one.
+  If the data begs for a short, verdict is still NULL-for-short + note.
+- "Coin-age <120d LONG-side filter" (VALIDATED hygiene filter, listing-drift
+  recommendation): same FAMILY of object (universe hygiene, not alpha), other END of the
+  lifecycle (birth vs death). Never tested at the death end. RISK: the two filters could
+  overlap (young coins also die young). Confound test C1 pre-registered to measure the
+  overlap and to re-run the economics restricted to age>=120d coins.
+- "Amihud illiquidity premium" (kill-type 4, regime luck) and "ADV-rank/attention long"
+  (kill-type 1, negative alpha) — both are XS RANKING signals on the LEVEL of liquidity
+  across the live universe. DIFFERENCE: this is not a cross-sectional ranking and not a
+  premium claim; it is a binary state variable measured against the coin's OWN history
+  (ADV20 vs its own trailing 180d peak), aimed at a discrete terminal event (delisting)
+  whose existence is observable, not at a risk premium. A coin can be top-decile-Amihud
+  and perfectly healthy; the registered filter only fires on SELF-relative collapse.
+- "Dump-on-volume reversal" / "down-streak" / "crash-event bounce" (dump CONTINUES x3):
+  these say the SIGN of the continuation is down. That is consistent with, not evidence
+  for, this hypothesis; it is also exactly the confound (see 2d / C2).
+- "XS funding-carry" killed partly BY survivorship: reinforces that this must be run on
+  the survivorship-free 684 panel only. curated-43 is forbidden here.
+
+=====================================================================
+4. DATA (frozen)
+=====================================================================
+D1 PRIMARY: 684 Binance USDT-perp daily, survivorship-free,
+   research/opus5-sweep-2026-08/listing-drift/scratch/klines_1d/*.json,
+   loaded via alpha_lib.load_panel (fields close, qvol, vol, trades as needed).
+   Real bar := base_volume>0 AND trades>0 (alpha_lib convention). Index asfreq('D').
+D2 SECONDARY (count + descriptive transfer only):
+   research/hl-native-panel-2026-08/scratch/hl_klines_1d/*.json, rows
+   [ts,o,h,l,c,v,qv=v*c]. NO trades column on HL => real bar := v>0 there. DECLARED.
+Benchmark market return: alpha_lib.build_base(panel).mkt = EW return of the PIT top-50
+   (ADV30 shift-1) universe. Same object the whole lab uses.
+PIT/leakage: every feature uses only data <= t (trailing windows). The only forward-looking
+   quantity is the OUTCOME variable (forward 30d return), never a feature. No shift(-n)
+   anywhere in signal construction.
+
+=====================================================================
+5. EVENT DEFINITION (frozen)
+=====================================================================
+For each symbol: D := timestamp of its LAST REAL BAR.
+Symbol is DELISTED-IN-SAMPLE iff D <= panel_end - 30 calendar days (panel_end = max real
+bar over the whole panel). BUFFER=30d is the primary declared threshold; counts at 7d and
+60d are reported as SAMPLE-DESCRIPTION sensitivity (declared now, not a fork).
+Symbol is SURVIVOR iff D > panel_end - 30d.
+Cross-check (declared now): listing-drift reported 146 delisted-in-sample on this panel;
+any discrepancy with our count will be reported honestly, not reconciled away.
+For D2 (HL): same rule with buffer 7d as instructed, plus 30d reported.
+
+=====================================================================
+6. PART A — DECAY ANATOMY (descriptive; 12 cells; no pass/fail)
+=====================================================================
+All returns arithmetic daily close-to-close; excess_t := ret_coin,t - mkt_t (days where
+either is NaN are skipped; gap days excluded — alpha_lib convention).
+A1 NESTED CAR: CAR(k) := sum of excess over the trailing window (D-k, D], for
+   k in {120, 60, 30, 10}. Reported as MEDIAN across delisted coins (+ mean, IQR, n).
+A2 SEGMENT CAR (non-overlapping, so the early window is not contaminated by the death
+   spiral): (D-120,D-60], (D-60,D-30], (D-30,D-10], (D-10,D]. Median across coins.
+A3 COMPOUNDED EXCESS (secondary, same 4 nested windows): prod(1+r_coin)/prod(1+r_mkt)-1.
+   Declared now because arithmetic CAR distorts at -90% moves; NO verdict depends on it.
+A4 VOLUME DECAY: vdec(t) := ADV20(t) / ADV20(t-120), evaluated at t in
+   {D-120, D-60, D-30, D-10}. ADV20 := 20-calendar-day rolling mean of quote-volume,
+   min_periods=15. Median across coins.
+Window conventions: k are CALENDAR days on the asfreq('D') index (alpha_lib convention).
+
+=====================================================================
+7. PART B — THE FILTER (frozen spec, ONLY TWO VARIANTS)
+=====================================================================
+distress_X(t) := ADV20(t) < X% * PEAK180(t),  where
+   ADV20(t)  = rolling 20 calendar-day mean of quote-volume, min_periods=15;
+   PEAK180(t)= rolling 180 calendar-day MAX of ADV20, min_periods=90, INCLUSIVE of t.
+X in {10, 20} ONLY. These two are declared a-priori and are the ONLY variants. No other
+threshold, no other window, no smoothing variant will be computed or reported. If neither
+passes, the verdict is NULL — we will NOT search for a third X.
+
+Measured cells (12 decision cells = 2 X x 6 measures):
+B1 HIT-RATE: fraction of delisted coins for which distress_X(t) is TRUE for at least one
+   t <= D-30 (>=30d lead). Denominator = delisted coins for which the filter is COMPUTABLE
+   (>=200 real bars strictly before D-30, so ADV20+PEAK180 exist). The count of delisted
+   coins that are NOT computable is reported as filter COVERAGE (honest denominator).
+B2 LEAD TIME: median (D - first flag day) among flagged delisted coins. Descriptive.
+B3 FALSE-POSITIVE (ALL-PANEL): fraction of SURVIVOR coin-days (filter computable) flagged.
+B4 FALSE-POSITIVE (MEMBERS): same restricted to PIT top-50 member days — the operationally
+   relevant cost for the lab's canonical book (PREREG-CHECKLIST item 1: both pools
+   declared; ALL-PANEL = primary because the filter is meant for ANY future book).
+B5 FORWARD ECONOMICS (ALL-PANEL, primary): fwd30_excess(t) := sum of excess returns over
+   calendar days t+1..t+30, using ONLY bars that exist (a coin that delists inside the
+   window is truncated at D — this is exactly what a long holder realises, being
+   force-closed at the last real price). Compare MEDIAN fwd30_excess of flagged vs
+   unflagged coin-days. Report the difference (unflagged minus flagged) = the
+   underperformance of being flagged.
+B6 FORWARD ECONOMICS (MEMBERS, secondary): same on PIT top-50 member days only.
+Both B5 and B6 are additionally split into the two halves 2020-01-01..2023-12-31 and
+2024-01-01..end (the verdict rule needs both halves).
+
+Supporting descriptive (declared, no verdict weight):
+B7 UNIVERSE RELEVANCE: fraction of delisted coins that were EVER a PIT top-50 member, and
+   fraction that were a member within 180d of D. If ~0, the filter is a no-op for the
+   lab's canonical book and we must say so plainly.
+
+=====================================================================
+8. CONFOUND / ANTI-ARTIFACT BATTERY (4 cells, declared a-priori)
+=====================================================================
+C1 COIN-AGE OVERLAP: % of flagged coin-days that also satisfy age<120d (the already
+   validated filter). Then re-run B5 restricted to age>=120d coin-days. If the economics
+   die once young coins are removed, this filter is REDUNDANT with coin-age (kill-type 4).
+C2 MOMENTUM-MATCHED (the decisive one, per 2d): within each tercile of trailing 60d
+   return (terciles computed cross-sectionally per day over computable coin-days),
+   compare median fwd30_excess flagged vs unflagged. If the gap vanishes inside terciles,
+   the filter is "dump-continues" in disguise (kill-type 4) and NOT a new fact.
+C3 PHASE BREAKDOWN: B5 difference by halving_band (alpha_lib.halving_band). Descriptive;
+   the frozen verdict rule uses the two calendar halves, not this.
+C4 D2 TRANSFER: n delistings on the HL-native panel (buffer 7d and 30d). If n>=20, the
+   A1 nested-CAR table is repeated on HL as a descriptive transfer-check.
+
+WHY NO SHARPE/DSR GATE: no portfolio is formed, so there is no pnl series to gate. The
+deliverable is a hygiene rule (like coin-age<120d), which changes a universe, not a
+position. Consequently ARCHITECTURE.md G1/G3 do not bind. We pre-commit NOT to convert
+any positive result into a long/short book inside this campaign (that would be a new
+PREREG and would immediately meet the listing-drift right-tail corpse).
+
+=====================================================================
+9. VERDICT RULE (frozen, mechanical)
+=====================================================================
+FILTER-CANDIDATE for a given X iff BOTH:
+  (V1) B1 hit-rate >= 60% at >=30d lead, AND
+  (V2) flagged coin-days underperform unflagged by >= 2 percentage points per 30 days in
+       MEDIAN, in BOTH halves (2020-2023 and 2024+), on the PRIMARY pool (B5, ALL-PANEL).
+Otherwise NULL, reported with the numbers.
+If BOTH X qualify, the recommended spec is the one with the LOWER false-positive cost
+(B3); declared now to avoid a post-hoc choice.
+Even if V1+V2 pass, the verdict is DOWNGRADED to "REDUNDANT (kill-type 4)" if C2 shows the
+underperformance gap collapses to < 1pp inside trailing-return terciles, or if C1 shows it
+collapses to < 1pp among age>=120d coin-days. A filter that only restates coin-age or
+dump-continues does not enter the registry as a new rule.
+Deliverable if FILTER-CANDIDATE: exact filter spec text for registry (a hygiene rule,
+NOT a strategy), including its false-positive cost.
+
+=====================================================================
+10. MULTIPLICITY BUDGET (honest count)
+=====================================================================
+12 descriptive anatomy cells (A1-A4, no pass/fail)
++ 12 filter decision cells (B1-B6 x 2 X)
++ 2 supporting (B7) + 4 confound (C1-C4)
+= 30 reported cells, of which 12 carry the verdict and only 2 free parameters exist
+(X in {10,20}); every window (20/180/120/60/30/10) is fixed by this document before any
+number is seen. No parameter will be tuned after seeing results. No cell will be added.
+
+=====================================================================
+11. PREREG-CHECKLIST COMPLIANCE (2026-08-30 items)
+=====================================================================
+1. Pool of XS statistics: DECLARED per measure — ALL-PANEL primary, MEMBERS secondary
+   (B3/B4, B5/B6). Terciles in C2 are computed over computable coin-days of the pool
+   in question (ALL-PANEL for the primary C2).
+2. "30d"/"120d" etc = CALENDAR days on the asfreq('D') panel index (alpha_lib), NOT
+   trading days. Declared.
+3. "Best-N by TRAIN": N/A — no selection by performance in this campaign.
+4. Gap days (coin missing data mid-panel): EXCLUDED from all sums (excess computed only
+   where both coin return and market return exist). Declared.
+5. sign(0) convention: N/A — no sign statistics used.
+
+=====================================================================
+12. EXPECTED FAILURE MODES (written before seeing anything)
+=====================================================================
+F1 The decay is real but ENTIRELY inside the last ~10-30 days (no 30d lead) => hit-rate
+   fails V1 => NULL, and we report that delisting is not forecastable early enough.
+F2 Hit-rate is high but forward economics are ~0 (mechanism 2c: already priced) => NULL
+   with the most useful number in the campaign.
+F3 Economics are real but vanish under C2 => REDUNDANT with dump-continues.
+F4 Economics are real but vanish under C1 => REDUNDANT with coin-age<120d.
+F5 Delisted coins were never near the top-50 (B7 ~ 0) => the filter is a real fact about
+   the long tail but a no-op for michu's actual book; must be said explicitly.
+F6 False-positive cost is so high (e.g. >15% of survivor coin-days) that the filter
+   excludes a large slice of the universe for a small benefit.

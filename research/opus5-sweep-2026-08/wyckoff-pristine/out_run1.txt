@@ -1,0 +1,34 @@
+[panel] 682 symbols scanned, 457 produced trades, 2299 raw trades (all families/sides)
+[primary] longs-only S1+S2 raw n=1016
+
+===== liquidity guard $1M PRIMARY: n=967 =====
+cell A (S1+S2)                     n= 346 win=0.25 PFg= 1.21 PFn= 1.17 expRg=+0.148 expRn=+0.126 medRn=-1.015 sum_frac=+6.23 top%=10
+cell B1 (S1+S2)                    n=  85 win=0.28 PFg= 1.47 PFn= 1.43 expRg=+0.271 expRn=+0.252 medRn=-0.852 sum_frac=+1.70 top%=31
+cell B2 (S1+S2)                    n= 536 win=0.22 PFg= 1.14 PFn= 1.10 expRg=+0.078 expRn=+0.060 medRn=-0.621 sum_frac=+3.09 top%=18
+CELL B pooled (DECISIVE)           n= 621 win=0.23 PFg= 1.18 PFn= 1.15 expRg=+0.104 expRn=+0.086 medRn=-0.629 sum_frac=+4.79 top%=12
+  B :: S1_spring                   n= 471 win=0.19 PFg= 0.92 PFn= 0.89 expRg=-0.044 expRn=-0.060 medRn=-0.579 sum_frac=+0.32 top%=176
+  A :: S1_spring                   n=  53 win=0.43 PFg= 3.49 PFn= 3.41 expRg=+0.964 expRn=+0.952 medRn=-0.195 sum_frac=+6.04 top%=10
+  B :: S2_sos                      n= 150 win=0.34 PFg= 1.90 PFn= 1.84 expRg=+0.570 expRn=+0.545 medRn=-1.013 sum_frac=+4.47 top%=8
+  A :: S2_sos                      n= 293 win=0.22 PFg= 1.00 PFn= 0.97 expRg=+0.000 expRn=-0.024 medRn=-1.017 sum_frac=+0.18 top%=182
+  B minus top coin (LINKUSDT)      n= 617 win=0.22 PFg= 1.15 PFn= 1.12 expRg=+0.088 expRn=+0.070 medRn=-0.629 sum_frac=+3.40 top%=17
+  B years 2020-2022                n=  68 win=0.18 PFg= 0.61 PFn= 0.59 expRg=-0.258 expRn=-0.276 medRn=-0.767 sum_frac=-0.96 top%=nan
+  B years 2023-2024                n= 232 win=0.30 PFg= 1.77 PFn= 1.72 expRg=+0.439 expRn=+0.421 medRn=-0.644 sum_frac=+8.17 top%=7
+  B years 2025-2026                n= 321 win=0.18 PFg= 0.89 PFn= 0.86 expRg=-0.061 expRn=-0.079 medRn=-0.582 sum_frac=-2.42 top%=nan
+  [context] shorts (excluded)      n=1193 win=0.21 PFg= 0.92 PFn= 0.89 expRg=-0.057 expRn=-0.075 medRn=-1.009 sum_frac=+0.66 top%=135
+
+===== liquidity guard $5M robust: n=717 =====
+cell A (S1+S2)                     n= 286 win=0.24 PFg= 1.15 PFn= 1.12 expRg=+0.110 expRn=+0.088 medRn=-1.016 sum_frac=+4.26 top%=14
+cell B1 (S1+S2)                    n=  63 win=0.30 PFg= 1.48 PFn= 1.43 expRg=+0.291 expRn=+0.269 medRn=-1.009 sum_frac=+1.31 top%=33
+cell B2 (S1+S2)                    n= 368 win=0.23 PFg= 1.32 PFn= 1.28 expRg=+0.179 expRn=+0.161 medRn=-0.615 sum_frac=+5.25 top%=11
+CELL B pooled (DECISIVE)           n= 431 win=0.24 PFg= 1.34 PFn= 1.30 expRg=+0.196 expRn=+0.177 medRn=-0.633 sum_frac=+6.56 top%=9
+  B :: S1_spring                   n= 315 win=0.20 PFg= 0.99 PFn= 0.96 expRg=-0.006 expRn=-0.022 medRn=-0.583 sum_frac=+1.92 top%=29
+  A :: S1_spring                   n=  46 win=0.39 PFg= 2.92 PFn= 2.86 expRg=+0.814 expRn=+0.803 medRn=-0.302 sum_frac=+4.64 top%=13
+  B :: S2_sos                      n= 116 win=0.35 PFg= 2.19 PFn= 2.12 expRg=+0.742 expRn=+0.716 medRn=-1.014 sum_frac=+4.63 top%=7
+  A :: S2_sos                      n= 240 win=0.21 PFg= 0.97 PFn= 0.94 expRg=-0.025 expRn=-0.049 medRn=-1.018 sum_frac=-0.38 top%=nan
+  B minus top coin (LINKUSDT)      n= 427 win=0.24 PFg= 1.30 PFn= 1.26 expRg=+0.173 expRn=+0.154 medRn=-0.640 sum_frac=+5.17 top%=11
+  B years 2020-2022                n=  67 win=0.16 PFg= 0.57 PFn= 0.55 expRg=-0.287 expRn=-0.305 medRn=-0.781 sum_frac=-1.14 top%=nan
+  B years 2023-2024                n= 209 win=0.30 PFg= 1.78 PFn= 1.73 expRg=+0.436 expRn=+0.418 medRn=-0.627 sum_frac=+7.33 top%=8
+  B years 2025-2026                n= 155 win=0.19 PFg= 1.15 PFn= 1.11 expRg=+0.080 expRn=+0.060 medRn=-0.565 sum_frac=+0.37 top%=147
+  [context] shorts (excluded)      n= 781 win=0.17 PFg= 0.74 PFn= 0.72 expRg=-0.189 expRn=-0.208 medRn=-1.011 sum_frac=-6.88 top%=nan
+
+[write] ./research/opus5-sweep-2026-08/wyckoff-pristine/per_event_primary.csv rows=1016

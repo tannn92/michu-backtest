@@ -1,0 +1,26 @@
+PRE-REGISTRATION — path/drawdown-shape XS alphas (alpha-factory 2026-08-26)
+FROZEN before any backtest number is computed.
+
+DATA: listing-drift scratch klines_1d (684 Binance USDT perps, survivorship-free),
+rows = [ts,o,h,l,c,vol_base,quote_vol,trades]; keep rows with quote_vol>0.
+UNIVERSE (PIT): each day t, top-50 by trailing-30d mean quote_vol (data <= t),
+require >=100d history. Signals use closes <= t; position set at close t earns
+close-to-close return t->t+1. Daily XS tercile L/S (long top third, short bottom
+third by signal), equal-weight legs, dollar-neutral. Costs 6.5bps/side charged on
+sum|delta w|. TRAIN 2021-01-01..2023-12-31, TEST 2024-01-01..2026-08-25 (run once).
+
+ALPHAS + FROZEN SIGN (long = high signal):
+ A1 proximity_high90 = close_t / max(close, 90d)                (long near-high)
+ A2 freshness = -(days since 90d-high close)                    (long fresh highs)
+ A3 recovery = ret_10d / max(|drawdown depth 90d|, 1%)          (long strong bounce)
+ A4 smooth_trend = sign(ret_30d) * |ret_30d| / sum|ret_1d,30d|  (long smooth up, short smooth down)
+ A5 tuw = -(fraction of last 90d spent below running 90d high)  (long low time-under-water)
+ A6 nh_freq = count of days in last 30 setting a fresh 30d high (long frequent new highs)
+
+PASS BAR (factory standard): TEST net Sharpe >= 1.0 AND sign(TRAIN)=sign(TEST)
+AND |rank-corr with 7d momentum| < 0.5 AND |beta to EW market| < 0.3.
+CONTROLS for best-2 by TEST Sharpe: weekly rebalance variant; rank-corr vs mom7 &
+mom30; momentum-neutralized double-sort (3 mom7 buckets x alpha tercile L/S inside
+each, averaged). If neutralized version dies -> REDUNDANT-WITH-MOMENTUM kill.
+All 6 alphas reported regardless of outcome. No parameter tuning; windows fixed
+(90/30/10) a priori. Deviations will be disclosed.

@@ -1,0 +1,164 @@
+================================================================================================
+moderator-prereg-2026-08 — harness (PREREG frozen; TEST run once)
+panel 678 syms x 2545 days (2019-09-08 -> 2026-08-26); |ret|>3 obs = 9 (no winsorisation, declared)
+  tier top30 : members/day TRAIN 30.0 / TEST 30.0
+  tier top50 : members/day TRAIN 50.0 / TEST 50.0
+  tier mid   : members/day TRAIN 97.0 / TEST 120.0
+------------------------------------------------------------------------------------------------
+signals (closed list of 6, frozen definitions)
+  built: mom14 mom7 upfrac20 clv10 corr_btc60 + ivol20(x3 tiers)
+------------------------------------------------------------------------------------------------
+BLOCK A — PRIMARY {mom14,upfrac20} x 3 tiers x {terc,lidx} x EW x 2 dir = 24 looks
+  [A] mom14       + top30  terc  ew   | TRAIN +0.696 TEST +0.331 [+0.22,+1.62] gross +0.441 cost15 +0.276 turn   60.5 corrM +0.49 beta -0.03 resid +0.139 crash -0.977 KILL
+  [A] mom14       - top30  terc  ew   | TRAIN -0.996 TEST -0.432 [-1.73,-0.41] gross -0.325 cost15 -0.486 turn   59.9 corrM -0.48 beta +0.02 resid -0.139 crash -2.015 KILL
+  [A] mom14       + top30  lidx  ew   | TRAIN +0.703 TEST +0.093 [-0.07,+1.37] gross +0.197 cost15 +0.041 turn   48.0 corrM +0.45 beta +0.01 resid -0.055 crash -1.588 KILL
+  [A] mom14       - top30  lidx  ew   | TRAIN -0.825 TEST -0.755 [-1.76,-0.54] gross -0.642 cost15 -0.811 turn   48.8 corrM -0.46 beta +0.05 resid -0.295 crash -2.569 KILL
+  [A] mom14       + top50  terc  ew   | TRAIN +0.028 TEST +0.768 [+0.28,+1.28] gross +0.897 cost15 +0.703 turn   60.9 corrM +0.51 beta -0.04 resid +0.382 crash -0.725 KILL
+  [A] mom14       - top50  terc  ew   | TRAIN -0.274 TEST -0.974 [-1.46,-0.57] gross -0.848 cost15 -1.037 turn   60.6 corrM -0.51 beta +0.03 resid -0.364 crash -2.177 KILL
+  [A] mom14       + top50  lidx  ew   | TRAIN +0.280 TEST +0.399 [+0.00,+1.11] gross +0.515 cost15 +0.341 turn   46.4 corrM +0.47 beta +0.00 resid +0.052 crash -1.236 KILL
+  [A] mom14       - top50  lidx  ew   | TRAIN -0.236 TEST -1.277 [-1.46,-0.78] gross -1.151 cost15 -1.340 turn   48.0 corrM -0.47 beta +0.05 resid -0.649 crash -2.969 KILL
+  [A] mom14       + mid    terc  ew   | TRAIN -0.957 TEST +0.634 [+0.16,+0.90] gross +0.834 cost15 +0.535 turn   62.9 corrM +0.48 beta -0.05 resid +0.374 crash -0.693 KILL
+  [A] mom14       - mid    terc  ew   | TRAIN +0.532 TEST -1.060 [-1.32,-0.64] gross -0.862 cost15 -1.158 turn   62.8 corrM -0.48 beta +0.05 resid -0.508 crash -2.317 KILL
+  [A] mom14       + mid    lidx  ew   | TRAIN -0.879 TEST +0.452 [+0.21,+0.69] gross +0.632 cost15 +0.362 turn   49.1 corrM +0.46 beta -0.04 resid +0.301 crash -1.004 KILL
+  [A] mom14       - mid    lidx  ew   | TRAIN +0.335 TEST -1.191 [-1.51,-0.62] gross -0.967 cost15 -1.303 turn   50.8 corrM -0.44 beta +0.03 resid -0.602 crash -2.698 KILL
+  [A] upfrac20    + top30  terc  ew   | TRAIN -0.068 TEST +1.320 [+0.63,+1.50] gross +1.446 cost15 +1.256 turn   63.2 corrM +0.02 beta -0.01 resid +0.772 crash -0.186 KILL
+  [A] upfrac20    - top30  terc  ew   | TRAIN -0.187 TEST -1.320 [-1.80,-0.97] gross -1.207 cost15 -1.377 turn   64.1 corrM -0.03 beta +0.01 resid -0.640 crash -2.615 KILL
+  [A] upfrac20    + top30  lidx  ew   | TRAIN +0.031 TEST +1.137 [+0.67,+1.49] gross +1.249 cost15 +1.081 turn   50.6 corrM -0.06 beta -0.00 resid +0.457 crash -0.461 PASS
+  [A] upfrac20    - top30  lidx  ew   | TRAIN -0.284 TEST -1.245 [-1.62,-0.96] gross -1.112 cost15 -1.311 turn   52.2 corrM -0.08 beta +0.01 resid -0.735 crash -2.586 KILL
+  [A] upfrac20    + top50  terc  ew   | TRAIN +0.131 TEST +0.919 [+0.88,+1.29] gross +1.070 cost15 +0.844 turn   61.8 corrM +0.10 beta -0.03 resid +0.599 crash -0.521 KILL
+  [A] upfrac20    - top50  terc  ew   | TRAIN -0.536 TEST -1.269 [-1.56,-0.95] gross -1.125 cost15 -1.341 turn   62.3 corrM -0.08 beta +0.03 resid -0.583 crash -2.469 KILL
+  [A] upfrac20    + top50  lidx  ew   | TRAIN +0.514 TEST +0.993 [+0.56,+1.43] gross +1.119 cost15 +0.930 turn   48.7 corrM -0.00 beta -0.02 resid +0.377 crash -0.518 KILL
+  [A] upfrac20    - top50  lidx  ew   | TRAIN -0.057 TEST -1.278 [-1.42,-0.92] gross -1.110 cost15 -1.362 turn   49.7 corrM -0.15 beta +0.02 resid -0.763 crash -2.729 KILL
+  [A] upfrac20    + mid    terc  ew   | TRAIN -0.125 TEST +0.545 [+0.27,+1.14] gross +0.798 cost15 +0.419 turn   64.0 corrM +0.26 beta -0.04 resid +0.180 crash -0.674 KILL
+  [A] upfrac20    - mid    terc  ew   | TRAIN -0.521 TEST -1.017 [-1.64,-0.79] gross -0.768 cost15 -1.141 turn   63.8 corrM -0.26 beta +0.05 resid -0.273 crash -2.423 KILL
+  [A] upfrac20    + mid    lidx  ew   | TRAIN +0.197 TEST +0.297 [-0.10,+0.73] gross +0.527 cost15 +0.184 turn   51.6 corrM +0.26 beta -0.04 resid -0.036 crash -0.988 KILL
+  [A] upfrac20    - mid    lidx  ew   | TRAIN -0.316 TEST -1.254 [-1.81,-1.05] gross -0.993 cost15 -1.383 turn   51.3 corrM -0.23 beta +0.02 resid -0.340 crash -2.674 KILL
+------------------------------------------------------------------------------------------------
+BLOCK B — PRIMARY x 3 tiers x terc x LIQ-WEIGHTED x 2 dir = 12 looks
+  [B] mom14       + top30  terc  liqw | TRAIN +0.989 TEST +0.251 [-0.16,+1.87] gross +0.347 cost15 +0.204 turn   73.2 corrM +0.46 beta -0.13 resid -0.153 crash -0.908 KILL
+  [B] mom14       - top30  terc  liqw | TRAIN -1.197 TEST -0.539 [-1.81,-0.18] gross -0.430 cost15 -0.594 turn   72.5 corrM -0.45 beta +0.10 resid +0.046 crash -2.475 KILL
+  [B] mom14       + top50  terc  liqw | TRAIN +0.764 TEST +0.254 [+0.18,+1.62] gross +0.366 cost15 +0.198 turn   73.5 corrM +0.39 beta -0.12 resid -0.191 crash -0.932 KILL
+  [B] mom14       - top50  terc  liqw | TRAIN -0.927 TEST -0.591 [-1.82,-0.33] gross -0.479 cost15 -0.646 turn   73.7 corrM -0.39 beta +0.10 resid +0.197 crash -2.530 KILL
+  [B] mom14       + mid    terc  liqw | TRAIN -0.687 TEST +0.748 [+0.32,+0.98] gross +0.949 cost15 +0.648 turn   69.1 corrM +0.44 beta -0.04 resid +0.437 crash -0.519 KILL
+  [B] mom14       - mid    terc  liqw | TRAIN +0.206 TEST -1.150 [-1.36,-0.75] gross -0.951 cost15 -1.250 turn   69.1 corrM -0.44 beta +0.04 resid -0.470 crash -2.399 KILL
+  [B] upfrac20    + top30  terc  liqw | TRAIN -0.034 TEST +1.573 [+0.99,+1.68] gross +1.713 cost15 +1.502 turn   64.7 corrM +0.12 beta -0.09 resid +0.828 crash +0.308 KILL
+  [B] upfrac20    - top30  terc  liqw | TRAIN -0.331 TEST -1.798 [-1.83,-1.46] gross -1.645 cost15 -1.874 turn   67.0 corrM -0.08 beta +0.07 resid -0.805 crash -3.183 KILL
+  [B] upfrac20    + top50  terc  liqw | TRAIN -0.153 TEST +1.394 [+1.17,+1.51] gross +1.542 cost15 +1.320 turn   64.3 corrM +0.12 beta -0.09 resid +0.640 crash +0.039 KILL
+  [B] upfrac20    - top50  terc  liqw | TRAIN -0.253 TEST -1.558 [-1.75,-1.43] gross -1.402 cost15 -1.636 turn   64.4 corrM -0.12 beta +0.09 resid -0.621 crash -3.027 KILL
+  [B] upfrac20    + mid    terc  liqw | TRAIN -0.214 TEST +0.511 [-0.03,+0.79] gross +0.726 cost15 +0.404 turn   65.4 corrM +0.24 beta -0.05 resid +0.113 crash -0.933 KILL
+  [B] upfrac20    - mid    terc  liqw | TRAIN -0.471 TEST -0.874 [-1.31,-0.48] gross -0.673 cost15 -0.973 turn   65.4 corrM -0.24 beta +0.05 resid -0.165 crash -2.119 KILL
+------------------------------------------------------------------------------------------------
+BLOCK C — SECONDARY {mom7,clv10,ivol20,corr_btc60} x 3 tiers x terc x EW x 2 = 24
+  [C] mom7        + top30  terc  ew   | TRAIN +0.436 TEST +0.201 [-0.30,+0.69] gross +0.347 cost15 +0.127 turn   82.2 corrM +0.60 beta -0.04 resid +0.112 crash -0.982 KILL
+  [C] mom7        - top30  terc  ew   | TRAIN -0.727 TEST -0.475 [-0.90,+0.04] gross -0.326 cost15 -0.550 turn   81.8 corrM -0.61 beta +0.02 resid -0.082 crash -2.244 KILL
+  [C] mom7        + top50  terc  ew   | TRAIN -0.172 TEST +0.592 [+0.10,+0.80] gross +0.759 cost15 +0.509 turn   83.9 corrM +0.66 beta -0.03 resid +0.542 crash -0.861 KILL
+  [C] mom7        - top50  terc  ew   | TRAIN -0.320 TEST -0.897 [-1.27,-0.50] gross -0.733 cost15 -0.979 turn   83.6 corrM -0.67 beta +0.03 resid -0.543 crash -2.351 KILL
+  [C] mom7        + mid    terc  ew   | TRAIN -0.995 TEST +0.738 [+0.32,+1.22] gross +1.019 cost15 +0.598 turn   85.5 corrM +0.61 beta -0.04 resid +0.471 crash -0.557 KILL
+  [C] mom7        - mid    terc  ew   | TRAIN +0.381 TEST -1.332 [-1.86,-0.89] gross -1.054 cost15 -1.471 turn   85.5 corrM -0.61 beta +0.04 resid -0.568 crash -2.630 KILL
+  [C] clv10       + top30  terc  ew   | TRAIN +0.771 TEST +0.121 [+0.08,+0.78] gross +0.263 cost15 +0.050 turn   66.2 corrM +0.22 beta -0.09 resid -0.139 crash -0.974 KILL
+  [C] clv10       - top30  terc  ew   | TRAIN -1.140 TEST -0.396 [-1.02,-0.36] gross -0.279 cost15 -0.455 turn   66.1 corrM -0.27 beta +0.09 resid +0.072 crash -2.420 KILL
+  [C] clv10       + top50  terc  ew   | TRAIN +0.456 TEST +0.107 [-0.07,+0.94] gross +0.258 cost15 +0.031 turn   67.1 corrM +0.17 beta -0.07 resid -0.114 crash -1.013 KILL
+  [C] clv10       - top50  terc  ew   | TRAIN -0.872 TEST -0.320 [-1.15,-0.14] gross -0.155 cost15 -0.402 turn   67.4 corrM -0.18 beta +0.07 resid +0.086 crash -2.103 KILL
+  [C] clv10       + mid    terc  ew   | TRAIN -0.648 TEST -0.183 [-0.57,+0.28] gross +0.100 cost15 -0.324 turn   67.9 corrM +0.22 beta -0.04 resid +0.047 crash -1.448 KILL
+  [C] clv10       - mid    terc  ew   | TRAIN +0.176 TEST -0.381 [-0.72,+0.14] gross -0.099 cost15 -0.522 turn   68.0 corrM -0.21 beta +0.04 resid -0.223 crash -1.659 KILL
+  [C] ivol20      + top30  terc  ew   | TRAIN +0.268 TEST +0.563 [+0.29,+0.91] gross +0.609 cost15 +0.541 turn   31.1 corrM -0.06 beta -0.25 resid +0.306 crash -0.398 KILL
+  [C] ivol20      - top30  terc  ew   | TRAIN -0.372 TEST -0.764 [-1.14,-0.48] gross -0.714 cost15 -0.789 turn   31.4 corrM +0.06 beta +0.24 resid -0.334 crash -3.124 KILL
+  [C] ivol20      + top50  terc  ew   | TRAIN +0.001 TEST +0.802 [+0.60,+1.07] gross +0.854 cost15 +0.776 turn   29.4 corrM -0.11 beta -0.17 resid +0.439 crash -0.230 KILL
+  [C] ivol20      - top50  terc  ew   | TRAIN -0.302 TEST -0.932 [-1.18,-0.75] gross -0.872 cost15 -0.962 turn   30.0 corrM +0.11 beta +0.17 resid -0.439 crash -3.062 KILL
+  [C] ivol20      + mid    terc  ew   | TRAIN -0.258 TEST -0.238 [-0.41,-0.09] gross -0.131 cost15 -0.291 turn   34.2 corrM -0.18 beta -0.01 resid +0.136 crash -1.447 KILL
+  [C] ivol20      - mid    terc  ew   | TRAIN +0.052 TEST +0.147 [-0.10,+0.29] gross +0.258 cost15 +0.091 turn   34.4 corrM +0.18 beta +0.01 resid -0.123 crash -1.386 KILL
+  [C] corr_btc60  + top30  terc  ew   | TRAIN -0.075 TEST +0.698 [+0.48,+1.10] gross +0.731 cost15 +0.681 turn   22.2 corrM -0.07 beta -0.19 resid +0.434 crash -0.295 KILL
+  [C] corr_btc60  - top30  terc  ew   | TRAIN -0.116 TEST -0.862 [-1.23,-0.67] gross -0.826 cost15 -0.880 turn   22.1 corrM +0.07 beta +0.18 resid -0.475 crash -3.318 KILL
+  [C] corr_btc60  + top50  terc  ew   | TRAIN -0.037 TEST +0.949 [+0.50,+1.04] gross +0.990 cost15 +0.928 turn   21.8 corrM -0.07 beta -0.11 resid +0.587 crash -0.132 KILL
+  [C] corr_btc60  - top50  terc  ew   | TRAIN -0.036 TEST -1.058 [-1.18,-0.67] gross -1.016 cost15 -1.080 turn   21.6 corrM +0.07 beta +0.11 resid -0.654 crash -3.128 KILL
+  [C] corr_btc60  + mid    terc  ew   | TRAIN +0.429 TEST -0.111 [-0.18,-0.08] gross -0.039 cost15 -0.148 turn   23.3 corrM -0.17 beta +0.06 resid -0.107 crash -1.361 KILL
+  [C] corr_btc60  - mid    terc  ew   | TRAIN -0.537 TEST -0.012 [-0.12,+0.06] gross +0.061 cost15 -0.049 turn   23.4 corrM +0.17 beta -0.06 resid +0.031 crash -1.431 KILL
+------------------------------------------------------------------------------------------------
+BLOCK D — SECONDARY x mid x terc x LIQ-WEIGHTED x 2 dir = 8 looks
+  [D] mom7        + mid    terc  liqw | TRAIN -0.906 TEST +0.860 [+0.55,+1.56] gross +1.083 cost15 +0.749 turn   89.8 corrM +0.53 beta -0.04 resid +0.440 crash -0.594 KILL
+  [D] mom7        - mid    terc  liqw | TRAIN +0.336 TEST -1.292 [-2.18,-1.01] gross -1.072 cost15 -1.401 turn   89.9 corrM -0.53 beta +0.04 resid -0.518 crash -2.437 KILL
+  [D] clv10       + mid    terc  liqw | TRAIN -0.458 TEST +0.024 [-0.44,+0.27] gross +0.238 cost15 -0.083 turn   73.0 corrM +0.18 beta -0.04 resid +0.088 crash -1.133 KILL
+  [D] clv10       - mid    terc  liqw | TRAIN -0.078 TEST -0.449 [-0.74,+0.03] gross -0.216 cost15 -0.581 turn   73.2 corrM -0.18 beta +0.04 resid -0.190 crash -1.913 KILL
+  [D] ivol20      + mid    terc  liqw | TRAIN -0.226 TEST +0.407 [-0.15,+0.49] gross +0.513 cost15 +0.354 turn   40.2 corrM -0.15 beta -0.02 resid +0.493 crash -0.759 KILL
+  [D] ivol20      - mid    terc  liqw | TRAIN -0.047 TEST -0.594 [-0.63,+0.02] gross -0.483 cost15 -0.649 turn   40.3 corrM +0.15 beta +0.03 resid -0.495 crash -1.997 KILL
+  [D] corr_btc60  + mid    terc  liqw | TRAIN +0.284 TEST +0.463 [+0.26,+0.80] gross +0.546 cost15 +0.422 turn   30.3 corrM -0.15 beta +0.04 resid +0.312 crash -0.654 KILL
+  [D] corr_btc60  - mid    terc  liqw | TRAIN -0.347 TEST -0.639 [-1.00,-0.41] gross -0.556 cost15 -0.681 turn   30.3 corrM +0.15 beta -0.04 resid -0.416 crash -2.151 KILL
+------------------------------------------------------------------------------------------------
+BLOCK E — no_spot moderator inside mid tier = 8 looks
+  subset nospot  : members/day TRAIN 3.3 / TEST 20.5; days with >= 9 members = 36.5%
+  subset hasspot : members/day TRAIN 93.7 / TEST 99.5; days with >= 9 members = 100.0%
+  [E] mom14       + mid-nospot terc  ew   | TRAIN   +nan TEST +1.032 [+0.67,+1.28] gross +1.114 cost15 +0.991 turn   54.0 corrM +0.27 beta -0.05 resid +0.598 crash -0.368 KILL
+  [E] mom14       - mid-nospot terc  ew   | TRAIN   +nan TEST -1.172 [-1.43,-0.62] gross -1.092 cost15 -1.212 turn   53.3 corrM -0.28 beta +0.06 resid -0.651 crash -2.468 KILL
+  [E] mom14       + mid-hasspot terc  ew   | TRAIN -0.939 TEST -0.096 [-0.24,+0.08] gross +0.146 cost15 -0.217 turn   64.3 corrM +0.39 beta -0.04 resid -0.065 crash -1.468 KILL
+  [E] mom14       - mid-hasspot terc  ew   | TRAIN +0.590 TEST -0.429 [-0.49,-0.09] gross -0.190 cost15 -0.548 turn   64.1 corrM -0.39 beta +0.04 resid -0.081 crash -1.568 KILL
+  [E] upfrac20    + mid-nospot terc  ew   | TRAIN   +nan TEST +0.842 [+0.27,+0.89] gross +0.930 cost15 +0.798 turn   54.0 corrM +0.18 beta -0.06 resid +0.507 crash -0.605 KILL
+  [E] upfrac20    - mid-nospot terc  ew   | TRAIN   +nan TEST -0.907 [-1.04,-0.52] gross -0.825 cost15 -0.948 turn   53.3 corrM -0.18 beta +0.07 resid -0.546 crash -2.239 KILL
+  [E] upfrac20    + mid-hasspot terc  ew   | TRAIN -0.091 TEST +0.117 [-0.13,+0.50] gross +0.370 cost15 -0.009 turn   64.0 corrM +0.19 beta -0.03 resid -0.144 crash -1.111 KILL
+  [E] upfrac20    - mid-hasspot terc  ew   | TRAIN -0.556 TEST -0.569 [-0.96,-0.11] gross -0.301 cost15 -0.702 turn   64.2 corrM -0.20 beta +0.03 resid +0.036 crash -2.051 KILL
+------------------------------------------------------------------------------------------------
+BLOCK F — T2 Binance control recompute: mom7 top30 terc EW hold=1 = 2 looks
+  [F] mom7        + top30  terc  ew   | TRAIN +0.682 TEST +0.029 [+0.03,+0.03] gross +0.330 cost15 -0.122 turn  187.5 corrM +1.00 beta -0.03 resid -0.389 crash -1.584 KILL
+      T2 windows (mom7 top30 h1 +): 2023-05+ +0.183 | 2024+ +0.029  [FINDINGS text of hl-native-panel T2 quoted +0.22 / +0.03]
+  [F] mom7        - top30  terc  ew   | TRAIN -1.415 TEST -0.634 [-0.63,-0.63] gross -0.339 cost15 -0.782 turn  186.4 corrM -0.99 beta +0.01 resid -0.445 crash -2.008 KILL
+      T2 windows (mom7 top30 h1 -): 2023-05+ -0.847 | 2024+ -0.634  [FINDINGS text of hl-native-panel T2 quoted +0.22 / +0.03]
+------------------------------------------------------------------------------------------------
+LOOKS RUN: 78 (PREREG budget 78)
+------------------------------------------------------------------------------------------------
+HARNESS VALIDATION — my top50/terc/EW '+' vs published H22/H28 (PREREG §7.1)
+  mom14       TRAIN mine +0.028 vs pub +0.028 (d +0.000) | TEST mine +0.768 vs pub +0.768 (d +0.000)
+  mom7        TRAIN mine -0.172 vs pub -0.172 (d +0.000) | TEST mine +0.592 vs pub +0.592 (d +0.000)
+  upfrac20    TRAIN mine +0.131 vs pub +0.131 (d +0.000) | TEST mine +0.919 vs pub +0.919 (d +0.000)
+  clv10       TRAIN mine +0.456 vs pub +0.456 (d +0.000) | TEST mine +0.107 vs pub +0.107 (d +0.000)
+  ivol20      TRAIN mine +0.001 vs pub +0.001 (d +0.000) | TEST mine +0.802 vs pub +0.802 (d +0.000)
+  corr_btc60  TRAIN mine -0.037 vs pub -0.037 (d +0.000) | TEST mine +0.949 vs pub +0.949 (d +0.000)
+------------------------------------------------------------------------------------------------
+BATTERY b6 — breadth-matched has_spot control (20 draws, seed 20260830)
+  mom14       no_spot TRAIN +nan TEST +1.032 | breadth-matched control TRAIN +nan TEST -0.172 | LIFT TRAIN +nan TEST +1.204
+  upfrac20    no_spot TRAIN +nan TEST +0.842 | breadth-matched control TRAIN +nan TEST -0.247 | LIFT TRAIN +nan TEST +1.089
+------------------------------------------------------------------------------------------------
+BATTERY b3 — phase breakdown for every look with |TEST med| >= 0.7
+  38 looks qualify
+  mom14      - top30                  lidx ew   TESTmed -0.76 | halving H00-06@2020:-1.1 H00-06@2024:+1.0 H06-18@2020:-1.6 H06-18@2024:-2.7 H18-24@2020:-2.7 H18-24@2024:+0.1 H24-36@2020:-0.4 H24-36@2024:-0.9 H36-48@2016:-0.7 H36-48@2020:-1.1 | btc down:-0.7 side:-1.3 up:-1.6
+  mom14      + top50                  terc ew   TESTmed +0.77 | halving H00-06@2020:+1.5 H00-06@2024:-2.1 H06-18@2020:+1.0 H06-18@2024:+2.3 H18-24@2020:+1.7 H18-24@2024:-0.6 H24-36@2020:-0.7 H24-36@2024:+0.6 H36-48@2016:+0.3 H36-48@2020:+0.8 | btc down:-0.2 side:+1.0 up:+1.2
+  mom14      - top50                  terc ew   TESTmed -0.97 | halving H00-06@2020:-1.3 H00-06@2024:+1.6 H06-18@2020:-1.3 H06-18@2024:-2.3 H18-24@2020:-1.9 H18-24@2024:+0.4 H24-36@2020:+0.5 H24-36@2024:-0.9 H36-48@2016:-0.7 H36-48@2020:-0.9 | btc down:-0.2 side:-1.2 up:-1.2
+  mom14      - top50                  lidx ew   TESTmed -1.28 | halving H00-06@2020:-1.1 H00-06@2024:+1.7 H06-18@2020:-0.8 H06-18@2024:-2.9 H18-24@2020:-1.9 H18-24@2024:+0.1 H24-36@2020:+0.5 H24-36@2024:-1.8 H36-48@2016:-0.7 H36-48@2020:-1.4 | btc down:-0.2 side:-1.4 up:-1.4
+  mom14      - mid                    terc ew   TESTmed -1.06 | halving H00-06@2020:+0.4 H00-06@2024:+1.2 H06-18@2020:-0.5 H06-18@2024:-1.6 H18-24@2020:+0.4 H18-24@2024:-2.2 H24-36@2020:+0.5 H24-36@2024:+1.6 H36-48@2020:-0.9 | btc down:+0.2 side:-0.1 up:-0.8
+  mom14      - mid                    lidx ew   TESTmed -1.19 | halving H00-06@2020:+0.5 H00-06@2024:+0.7 H06-18@2020:-0.7 H06-18@2024:-1.8 H18-24@2020:-1.0 H18-24@2024:-1.8 H24-36@2020:+0.3 H24-36@2024:+0.6 H36-48@2020:-1.5 | btc down:+0.2 side:-0.9 up:-1.2
+  upfrac20   + top30                  terc ew   TESTmed +1.32 | halving H00-06@2020:-0.7 H00-06@2024:+0.4 H06-18@2020:+0.8 H06-18@2024:+1.5 H18-24@2020:+0.6 H18-24@2024:+1.6 H24-36@2020:-1.3 H24-36@2024:+2.6 H36-48@2016:+1.2 H36-48@2020:+0.3 | btc down:+0.9 side:-1.0 up:+0.9
+  upfrac20   - top30                  terc ew   TESTmed -1.32 | halving H00-06@2020:+0.8 H00-06@2024:-0.9 H06-18@2020:-0.9 H06-18@2024:-1.0 H18-24@2020:-1.0 H18-24@2024:-1.7 H24-36@2020:+0.9 H24-36@2024:-2.2 H36-48@2016:-1.1 H36-48@2020:-0.8 | btc down:-1.1 side:+1.1 up:-1.0
+  upfrac20   + top30                  lidx ew   TESTmed +1.14 | halving H00-06@2020:-0.5 H00-06@2024:+0.1 H06-18@2020:+1.2 H06-18@2024:+0.2 H18-24@2020:+0.8 H18-24@2024:+2.3 H24-36@2020:-1.4 H24-36@2024:+2.2 H36-48@2016:+0.9 H36-48@2020:+0.2 | btc down:+1.2 side:-1.6 up:+0.8
+  upfrac20   - top30                  lidx ew   TESTmed -1.25 | halving H00-06@2020:+0.8 H00-06@2024:-0.9 H06-18@2020:-0.7 H06-18@2024:-1.2 H18-24@2020:+0.2 H18-24@2024:-0.9 H24-36@2020:+0.6 H24-36@2024:-2.4 H36-48@2016:-0.9 H36-48@2020:-0.7 | btc down:-0.6 side:-0.7 up:-0.7
+  upfrac20   + top50                  terc ew   TESTmed +0.92 | halving H00-06@2020:-0.5 H00-06@2024:-1.1 H06-18@2020:+1.3 H06-18@2024:+1.4 H18-24@2020:-1.2 H18-24@2024:+1.5 H24-36@2020:-0.2 H24-36@2024:+1.1 H36-48@2016:+1.2 H36-48@2020:+0.1 | btc down:+0.9 side:-0.1 up:+0.6
+  upfrac20   - top50                  terc ew   TESTmed -1.27 | halving H00-06@2020:+0.7 H00-06@2024:+0.4 H06-18@2020:-1.6 H06-18@2024:-1.4 H18-24@2020:+0.8 H18-24@2024:-1.6 H24-36@2020:-0.2 H24-36@2024:-1.1 H36-48@2016:-1.1 H36-48@2020:-0.9 | btc down:-1.1 side:+0.0 up:-0.8
+  upfrac20   + top50                  lidx ew   TESTmed +0.99 | halving H00-06@2020:-0.7 H00-06@2024:-0.9 H06-18@2020:+1.5 H06-18@2024:+0.2 H18-24@2020:-0.3 H18-24@2024:+2.2 H24-36@2020:+0.0 H24-36@2024:+1.1 H36-48@2016:+0.9 H36-48@2020:+0.6 | btc down:+1.3 side:-1.1 up:+0.6
+  upfrac20   - top50                  lidx ew   TESTmed -1.28 | halving H00-06@2020:+0.3 H00-06@2024:+0.4 H06-18@2020:-1.2 H06-18@2024:-2.6 H18-24@2020:+1.6 H18-24@2024:-0.9 H24-36@2020:+0.5 H24-36@2024:-1.6 H36-48@2016:-0.9 H36-48@2020:-0.7 | btc down:-0.5 side:-1.3 up:-0.9
+  upfrac20   - mid                    terc ew   TESTmed -1.02 | halving H00-06@2020:-0.0 H00-06@2024:+1.6 H06-18@2020:-2.0 H06-18@2024:-2.0 H18-24@2020:+0.8 H18-24@2024:-1.6 H24-36@2020:+0.3 H24-36@2024:+0.7 H36-48@2020:-1.1 | btc down:-0.5 side:+0.1 up:-1.2
+  upfrac20   - mid                    lidx ew   TESTmed -1.25 | halving H00-06@2020:-0.2 H00-06@2024:+0.3 H06-18@2020:-2.0 H06-18@2024:-2.0 H18-24@2020:+1.8 H18-24@2024:-1.2 H24-36@2020:-0.1 H24-36@2024:+0.8 H36-48@2020:-1.4 | btc down:-0.2 side:-0.0 up:-1.4
+  mom14      + mid                    terc liqw TESTmed +0.75 | halving H00-06@2020:+0.4 H00-06@2024:-1.8 H06-18@2020:+0.5 H06-18@2024:+1.4 H18-24@2020:+0.0 H18-24@2024:+1.1 H24-36@2020:-0.7 H24-36@2024:-0.3 H36-48@2020:+0.7 | btc down:-0.3 side:+0.2 up:+0.7
+  mom14      - mid                    terc liqw TESTmed -1.15 | halving H00-06@2020:-0.1 H00-06@2024:+1.3 H06-18@2020:-0.6 H06-18@2024:-1.7 H18-24@2020:-0.5 H18-24@2024:-1.5 H24-36@2020:+0.3 H24-36@2024:+0.0 H36-48@2020:-1.4 | btc down:-0.1 side:-0.6 up:-0.9
+  upfrac20   + top30                  terc liqw TESTmed +1.57 | halving H00-06@2020:+0.6 H00-06@2024:+0.9 H06-18@2020:+0.7 H06-18@2024:+1.8 H18-24@2020:+2.0 H18-24@2024:+0.8 H24-36@2020:-1.7 H24-36@2024:+3.6 H36-48@2016:+1.8 H36-48@2020:+0.7 | btc down:+1.2 side:-1.0 up:+1.2
+  upfrac20   - top30                  terc liqw TESTmed -1.80 | halving H00-06@2020:-0.2 H00-06@2024:-1.9 H06-18@2020:-0.7 H06-18@2024:-1.0 H18-24@2020:-2.3 H18-24@2024:-1.6 H24-36@2020:+1.4 H24-36@2024:-3.5 H36-48@2016:-2.1 H36-48@2020:-1.1 | btc down:-1.6 side:+1.3 up:-1.2
+  upfrac20   + top50                  terc liqw TESTmed +1.39 | halving H00-06@2020:+0.7 H00-06@2024:+0.8 H06-18@2020:+0.6 H06-18@2024:+1.7 H18-24@2020:+1.8 H18-24@2024:+0.8 H24-36@2020:-1.4 H24-36@2024:+3.1 H36-48@2016:+1.8 H36-48@2020:+0.4 | btc down:+1.2 side:-1.5 up:+1.2
+  upfrac20   - top50                  terc liqw TESTmed -1.56 | halving H00-06@2020:-0.5 H00-06@2024:-1.4 H06-18@2020:-0.8 H06-18@2024:-1.9 H18-24@2020:-1.9 H18-24@2024:-0.7 H24-36@2020:+1.2 H24-36@2024:-3.1 H36-48@2016:-2.1 H36-48@2020:-0.8 | btc down:-1.3 side:+1.1 up:-1.3
+  upfrac20   - mid                    terc liqw TESTmed -0.87 | halving H00-06@2020:-0.1 H00-06@2024:+1.9 H06-18@2020:-2.0 H06-18@2024:-2.4 H18-24@2020:+2.6 H18-24@2024:-1.0 H24-36@2020:+0.4 H24-36@2024:+1.5 H36-48@2020:-1.0 | btc down:+0.1 side:-0.2 up:-1.0
+  mom7       - top50                  terc ew   TESTmed -0.90 | halving H00-06@2020:-2.6 H00-06@2024:+1.7 H06-18@2020:-0.3 H06-18@2024:-0.8 H18-24@2020:-2.0 H18-24@2024:-1.8 H24-36@2020:-1.0 H24-36@2024:-2.9 H36-48@2016:+0.3 H36-48@2020:+0.1 | btc down:-1.4 side:+0.2 up:-0.9
+  mom7       + mid                    terc ew   TESTmed +0.74 | halving H00-06@2020:-0.9 H00-06@2024:-1.3 H06-18@2020:+0.5 H06-18@2024:+0.9 H18-24@2020:-0.6 H18-24@2024:+3.8 H24-36@2020:-0.6 H24-36@2024:-1.7 H36-48@2020:-0.7 | btc down:+0.2 side:-1.2 up:+0.4
+  mom7       - mid                    terc ew   TESTmed -1.33 | halving H00-06@2020:+1.9 H00-06@2024:+0.9 H06-18@2020:-0.8 H06-18@2024:-1.3 H18-24@2020:+0.2 H18-24@2024:-4.3 H24-36@2020:+0.2 H24-36@2024:+1.2 H36-48@2020:-0.0 | btc down:-0.6 side:+1.0 up:-0.8
+  ivol20     - top30                  terc ew   TESTmed -0.76 | halving H00-06@2020:-0.1 H00-06@2024:-0.1 H06-18@2020:+0.0 H06-18@2024:-0.4 H18-24@2020:-1.9 H18-24@2024:-0.8 H24-36@2020:-1.3 H24-36@2024:-1.1 H36-48@2016:+0.1 H36-48@2020:-0.0 | btc down:-0.8 side:+1.1 up:-0.8
+  ivol20     + top50                  terc ew   TESTmed +0.80 | halving H00-06@2020:-0.5 H00-06@2024:-1.0 H06-18@2020:-0.7 H06-18@2024:+1.3 H18-24@2020:+0.3 H18-24@2024:+1.1 H24-36@2020:+1.2 H24-36@2024:+0.8 H36-48@2016:-0.4 H36-48@2020:-0.1 | btc down:+0.5 side:-1.3 up:+0.7
+  ivol20     - top50                  terc ew   TESTmed -0.93 | halving H00-06@2020:+0.5 H00-06@2024:+0.8 H06-18@2020:+0.3 H06-18@2024:-1.4 H18-24@2020:-0.6 H18-24@2024:-1.2 H24-36@2020:-1.1 H24-36@2024:-0.8 H36-48@2016:+0.1 H36-48@2020:-0.1 | btc down:-0.6 side:+1.1 up:-0.9
+  corr_btc60 - top30                  terc ew   TESTmed -0.86 | halving H00-06@2020:+0.4 H00-06@2024:-2.0 H06-18@2020:+0.7 H06-18@2024:-0.3 H18-24@2020:-1.7 H18-24@2024:-0.2 H24-36@2020:-2.0 H24-36@2024:-1.9 H36-48@2016:+0.5 H36-48@2020:-0.1 | btc down:-0.8 side:+1.1 up:-0.8
+  corr_btc60 + top50                  terc ew   TESTmed +0.95 | halving H00-06@2020:-0.2 H00-06@2024:-0.2 H06-18@2020:-1.0 H06-18@2024:+0.9 H18-24@2020:+0.5 H18-24@2024:+0.8 H24-36@2020:+1.8 H24-36@2024:+0.6 H36-48@2016:-0.8 H36-48@2020:+1.0 | btc down:+0.2 side:-0.8 up:+0.9
+  corr_btc60 - top50                  terc ew   TESTmed -1.06 | halving H00-06@2020:+0.5 H00-06@2024:+0.0 H06-18@2020:+1.0 H06-18@2024:-1.1 H18-24@2020:-0.9 H18-24@2024:-0.7 H24-36@2020:-2.1 H24-36@2024:-0.9 H36-48@2016:+0.5 H36-48@2020:-1.0 | btc down:-0.4 side:+0.8 up:-1.0
+  mom7       + mid                    terc liqw TESTmed +0.86 | halving H00-06@2020:-0.7 H00-06@2024:-0.9 H06-18@2020:+0.2 H06-18@2024:+0.4 H18-24@2020:-0.2 H18-24@2024:+3.4 H24-36@2020:+0.1 H24-36@2024:+1.1 H36-48@2020:-0.2 | btc down:+0.9 side:-1.0 up:+0.4
+  mom7       - mid                    terc liqw TESTmed -1.29 | halving H00-06@2020:+1.9 H00-06@2024:+0.4 H06-18@2020:-0.5 H06-18@2024:-0.8 H18-24@2020:-0.3 H18-24@2024:-3.8 H24-36@2020:-0.6 H24-36@2024:-1.6 H36-48@2020:-0.6 | btc down:-1.4 side:+0.5 up:-0.7
+  mom14      + mid-nospot             terc ew   TESTmed +1.03 | halving H00-06@2024:+0.1 H06-18@2024:+0.9 H18-24@2024:+3.2 H24-36@2024:-0.4 H36-48@2020:+1.7 | btc down:+0.9 side:-1.0 up:+1.2
+  mom14      - mid-nospot             terc ew   TESTmed -1.17 | halving H00-06@2024:+0.4 H06-18@2024:-1.2 H18-24@2024:-3.1 H24-36@2024:+0.4 H36-48@2020:-1.5 | btc down:-0.8 side:+1.2 up:-1.4
+  upfrac20   + mid-nospot             terc ew   TESTmed +0.84 | halving H00-06@2024:-1.1 H06-18@2024:+1.4 H18-24@2024:+1.2 H24-36@2024:-1.1 H36-48@2020:+0.1 | btc down:-0.1 side:-0.3 up:+1.0
+  upfrac20   - mid-nospot             terc ew   TESTmed -0.91 | halving H00-06@2024:+0.7 H06-18@2024:-1.6 H18-24@2024:-1.1 H24-36@2024:+0.3 H36-48@2020:+0.6 | btc down:-0.0 side:-0.0 up:-1.1
+------------------------------------------------------------------------------------------------
+BATTERY — DSR (G3) for the best TEST look of the family
+  best look upfrac20+ top30 terc/liqw TESTmed +1.573 -> DSR(family, n=78) = 0.287
+  best look upfrac20+ top30 terc/liqw TESTmed +1.573 -> DSR(sweep-wide, n=390) = 0.097
+------------------------------------------------------------------------------------------------
+DONE -> results.csv

@@ -1,0 +1,29 @@
+universe: [BTC, ETH]
+timeframe: 1h
+data:
+  binance:
+    base_url: https://api.binance.com
+    symbols: { BTC: BTCUSDT, ETH: ETHUSDT }
+  store: { backend: parquet, path: data_store/ }
+strategy:
+  name: vwap_reversion
+  params:
+    rr: 2.0
+    maker_entry: true
+    z_entry: 2.0
+    z_exit: 0.3
+    window: 50
+risk:
+  max_leverage: 5
+  risk_per_trade_pct: 0.2
+  max_concurrent_positions: 2
+  stop_loss_pct: 1.0
+  take_profit_pct: 2.0
+guardian: { max_drawdown_pct: 1.0, mark_to_market: true, on_breach: cancel_close_halt }
+execution:
+  mode: backtest
+  limit_good_bars: 1
+  fees: { taker_bps: 4.5, maker_bps: 1.5 }
+  slippage_bps: 2.0
+  funding: { enabled: false }
+backtest: { starting_equity: 10000.0 }

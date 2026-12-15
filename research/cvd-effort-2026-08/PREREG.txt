@@ -1,0 +1,250 @@
+================================================================================
+PRE-REGISTRATION — CAMPAIGN cvd-effort-2026-08
+Alpha Researcher (opus) · michu Alpha Lab · FROZEN 2026-08-30, BEFORE any forward
+return / edge / Sharpe was computed.
+================================================================================
+Gate G0. Nothing below may change after the first forward-return computation.
+Adding a hypothesis/cell after seeing a result = a NEW campaign, not an edit here.
+
+--------------------------------------------------------------------------------
+0. WHAT WAS COMPUTED BEFORE FREEZING (full disclosure — data QC only)
+--------------------------------------------------------------------------------
+Only dataset characterisation, NO forward returns, NO edges, NO pnl:
+ (a) coverage/columns/NaN counts of data_store/effort/BTCUSDT/{1d,4h};
+ (b) contemporaneous corr(cvd_delta, bar return) per year;
+ (c) unconditional base-rates of the trigger conditions (how often they fire);
+ (d) distribution quantiles of the E3 efficiency series.
+These pinned two design constraints written into this PREREG (§4 E1, §6 fail-mode
+2). They are properties of the regressors, not of the response.
+
+--------------------------------------------------------------------------------
+1. DATA — VERIFIED COVERAGE (differs from the campaign brief; brief said
+   "2020-05 -> 2025-09"; the store actually holds MORE)
+--------------------------------------------------------------------------------
+data_store/effort/BTCUSDT/1d : 78 monthly parquet, 2373 rows,
+    2020-01-01 -> 2026-06-30 (daily grid COMPLETE, 0 missing bars)
+data_store/effort/BTCUSDT/4h : 78 monthly parquet, 14237 rows,
+    2020-01-01 00:00 -> 2026-06-30 20:00 (1 bar missing vs full 4h grid)
+columns: ts, cvd, cvd_delta, oi, oi_value, oi_delta, funding, ls_ratio, taker_ratio
+non-null (1d): cvd/cvd_delta/funding 2373/2373 (100%); oi/oi_value/oi_delta 2129
+    (OI starts 2020-09); ls_ratio 2110; taker_ratio 2001 (holes in 2020 + 2022)
+price: data_store/binance/BTC/1d (2429 rows, 2020-01-01 -> 2026-08-25)
+       data_store/binance/BTC/4h (14230 rows, 2020-01-01 -> 2026-06-29 16:00)
+JOINED (inner, on bar-open ts) — the research sample:
+       1d: 2373 bars 2020-01-01 -> 2026-06-30
+       4h: 14230 bars 2020-01-01 -> 2026-06-29 16:00
+No holdout "gap" exists at the tail as the brief assumed: effort ends 2026-06-30,
+i.e. ~2 months before today (2026-08-30). Live-forward gap = 2026-07-01 onward.
+
+CVD provenance (hlbot/data/binance_effort.py): taker aggressor sign from SPOT
+aggTrades — isBuyerMaker==False => taker BOUGHT (+qty), True => taker SOLD (−qty);
+BTCUSDT + BTCFDUSD deltas SUMMED from 2024 (fee-migration fix). Bar-open floored,
+complete at bar close => usable at the decision point of bar t. Confirmed
+no-lookahead by construction (agg_trades_bar_delta buckets ts -> ts − ts%step).
+
+SPLIT (declared now):
+  TRAIN = 2020-01-01 .. 2023-12-31   (~4.0 yr; 1d n=1461)
+  TEST  = 2024-01-01 .. 2026-06-30   (~2.5 yr; 1d n=912)
+  Chosen to match the lab's canonical 2024-01-01 TEST boundary (alpha_lib.TEST)
+  and the ETF structural break. TEST is computed in the SAME single run (a
+  conditional-return study yields both halves from one pass); the run happens
+  ONCE, after this file is frozen, and no cell/threshold is re-tuned after.
+
+--------------------------------------------------------------------------------
+2. MECHANISM (Foundation-Analyst field — why predictability COULD exist)
+--------------------------------------------------------------------------------
+CVD is the only non-price-derived series in the store with 5+ years of history:
+it measures WHO crossed the spread (aggressor identity), which price alone cannot
+express. Candidate economic mechanisms:
+ E1 divergence — microstructure/behavioural. A price high reached while spot
+   takers are net SELLING means the advance is not being paid for by aggressive
+   buyers; it is bid-side passivity plus derivative demand. Spot distribution into
+   a rising price (spot holders selling to leveraged perp longs) is the classic
+   crypto top structure. If the marginal aggressive buyer is absent, the move has
+   no flow support and is more likely to fail => negative forward drift.
+ E2 thrust — informed-vs-uninformed. A ±2σ flow burst is either informed
+   accumulation (=> continuation, order-flow autocorrelation from parent-order
+   splitting) or a liquidation/capitulation print (=> mean-reversion once the
+   forced flow is exhausted). Direction is genuinely open; the study is
+   two-sided and this is declared as exploratory-on-direction, not free choice.
+ E3 effort-vs-result (Wyckoff's own metric, mechanised on real flow rather than
+   on candle geometry) — a price move achieved with LITTLE flow is a thin,
+   low-participation move that met no absorption; there is no inventory to defend
+   it, so it reverts. Conversely large flow with small price move = absorption.
+Prior from this lab that argues AGAINST: BTC's repeated verdict is that
+extremes CONTINUE (dump-on-volume reversal KILLED "dump continues"; sign-patterns
+down-streak KILLED "continues"; post-crash bounce KILLED "crash continues", 3
+independent confirmations). E2-fade and E3-reversion therefore start with a
+NEGATIVE prior; E2-continuation is the direction the corpus predicts.
+
+--------------------------------------------------------------------------------
+3. GRAVEYARD-CHECK (mandatory, ARCHITECTURE.md §A)
+--------------------------------------------------------------------------------
+Nearest corpses and why this campaign is not a rerun of them:
+ - Mechanical PA ×11 (Brooks/Volman/Wyckoff 15m), kill-type 1 zero-info-gross:
+   ALL of them derive the signal from PRICE GEOMETRY (bars, ranges, swings). CVD
+   is exogenous order-flow data. The graveyard entry kills "mechanised
+   discretionary PA entries", not "effort data has no information" — the latter
+   has never been tested in this lab (ARCHITECTURE.md §B: order-flow alpha was
+   "next quarter's alpha"; that quarter is now, for BTC spot, back to 2020).
+ - Compression-breakout TS / session-structure / MR-post-ETF / F&G / calendar:
+   BTC single-asset TS TIMING is largely saturated. Accepted: that is why the
+   ceiling verdict here is PROMISING and why every cell must beat a PRICE-ONLY
+   baseline (§4), not merely the unconditional mean.
+ - dump-on-volume reversal + sign-patterns down-streak + post-crash bounce:
+   three independent "extremes continue" kills => E2-fade and E3-reversion are
+   pre-judged unlikely; a positive result there needs the placebo battery (§7).
+ - H29 avg-trade-size (same aggTrades lineage): the trades data itself was
+   certified CLEAN by that campaign; its kill was about trade-SIZE as an XS tilt,
+   a different quantity from signed aggressor flow.
+ - Wyckoff daily Spring/SOS (PARKED, cohort-unstable): E3 is the effort/result
+   half of Wyckoff, measured on real flow instead of candle proxies — the parked
+   campaign never had CVD.
+No live corpse covers "spot taker CVD as a TS signal on BTC". Campaign is new.
+
+--------------------------------------------------------------------------------
+4. FROZEN CELL LIST — CLOSED. 16 cells. No additions.
+--------------------------------------------------------------------------------
+Bar grid PRIMARY = 1d. (4h is a KILL-ONLY confirmation, §7 — it can never promote
+a cell that failed on 1d, so it is not a search dimension.)
+Notation (alpha_lib operators, all suffix-window / PIT):
+  ret_t     = close.pct_change()
+  F20       = ts_sum(cvd_delta, 20)                       raw 20-bar signed flow
+  Z20       = (F20 − ts_mean(F20,250)) / ts_std(F20,250)  flow vs its OWN 1y norm
+  ZD60      = ts_zscore(cvd_delta, 60)                    per-bar flow thrust
+  EFFIC     = ts_corr(|ret|, |cvd_delta|, 20)             effort-vs-result coupling
+  EFFR      = ts_rank(EFFIC, 250)                         PIT percentile of EFFIC
+  HI20      = close >= ts_max(close,20)  ;  LO20 = close <= ts_min(close,20)
+  M20       = close/delay(close,20) − 1                   prior 20-bar move
+Horizons k ∈ {5, 20} bars, forward return fwd_k = close[t+k]/close[t] − 1,
+entry at the CLOSE of the signal bar t (decision bar; no look-ahead).
+
+ E1 — CVD/price divergence (8 cells = 4 conditions × k∈{5,20})
+   E1a_high_negflow : HI20 & (F20 < 0)      literal brief wording
+   E1a_low_posflow  : LO20 & (F20 > 0)      literal mirror
+   E1b_high_zneg    : HI20 & (Z20 < 0)      drift-adjusted
+   E1b_low_zpos     : LO20 & (Z20 > 0)      drift-adjusted mirror
+   WHY the drift-adjusted pair is registered ALONGSIDE the literal pair (decided
+   from §0 QC, before any outcome): CVD has a strong SECULAR NEGATIVE DRIFT —
+   P(F20 < 0) = 0.850 on 1d over 2020-2026 (0.747 on 4h), every year 0.60-0.95.
+   Consequence measured pre-freeze: P(F20<0 | HI20) = 0.713 (n_high=352) so the
+   literal high-side cell is ~unconditional, while P(F20>0 | LO20) = 0.023
+   (n_low=214 => ~5 events) so the literal MIRROR IS UNTESTABLE. The literal pair
+   is kept for fidelity to the brief and will be reported with its true n; the
+   Z20 pair restores the hypothesis's INTENT ("flow not confirming price"
+   RELATIVE TO NORM) at a testable base-rate. Both were registered before any
+   forward return existed. If E1a_low_posflow lands n<100 it is reported
+   BLOCKED-N, never rescued by loosening.
+ E2 — CVD thrust (4 cells = 2 conditions × k∈{5,20})
+   E2_thrust_up : ZD60 >  2      (base-rate 1d 0.025 => ~59 events, see §5 n-risk)
+   E2_thrust_dn : ZD60 < −2      (base-rate 1d 0.034 => ~81 events)
+   Continuation vs fade is read off the SIGN of the measured edge (two-sided).
+ E3 — effort/result efficiency (4 cells = 2 conditions × k∈{5,20})
+   E3_loweff_afterup : (EFFR < 0.20) & (M20 > 0)
+   E3_loweff_afterdn : (EFFR < 0.20) & (M20 < 0)
+   Reversion hypothesis => expect edge sign OPPOSITE to sign(M20).
+   The HIGH-efficiency mirror (EFFR > 0.80) is NOT a registered cell: it is a
+   kill-only PLACEBO (§7) that can only invalidate, never promote.
+
+LOOK COUNT (honest, both framings):
+  16 conditional cells = 16 two-sided tests.
+  Because either sign of edge is acceptable evidence, this equals
+  **32 one-sided directional looks**. n_trials = 32 is what any multiplicity /
+  DSR adjustment uses (the conservative number). Kill-only checks in §7 are NOT
+  counted as search looks — by construction they can only remove a survivor.
+
+--------------------------------------------------------------------------------
+5. METRIC + PASS-BAR — FROZEN
+--------------------------------------------------------------------------------
+COSTS: taker 6.5 bps ROUND TRIP (campaign brief). Bar = 2× costs = **13.0 bps**.
+For every cell report: n_raw (qualifying bars), n_clusters (non-overlapping
+events: a new event counts only if ≥ k bars since the last counted one),
+mean/median conditional fwd_k, hit-rate, and the two edges:
+  edge_uncond   = mean(cell fwd_k) − mean(ALL-bar fwd_k)             [reference]
+  edge_vs_base  = mean(cell fwd_k) − mean(PRICE-BASELINE fwd_k)      [DECISIVE]
+PRICE-BASELINE per family — this is the control that isolates the CVD content:
+  E1 high cells : all bars with HI20 (no flow filter)
+  E1 low  cells : all bars with LO20 (no flow filter)
+  E2 cells      : all bars (E2 has no price condition) => base = unconditional
+  E3 cells      : all bars with the same sign(M20) (no efficiency filter)
+Rationale (frozen reasoning, not post-hoc): "price at a 20-bar high" is itself a
+breakout-momentum condition and "sign(M20)" is itself a momentum condition; if
+edge_vs_base ≈ 0 the cell carries NO order-flow information regardless of how
+large edge_uncond is. This is the campaign's central test.
+SIGNIFICANCE: stationary block bootstrap, block length = 2k bars, 10 000 resamples,
+two-sided p on edge_vs_base (handles the overlap of k-bar forward windows).
+Reported, NOT a pass-gate on its own.
+
+PASS-BAR (a cell is CONDITIONAL-PASS only if ALL of):
+  (P1) |edge_vs_base| ≥ 13.0 bps on the FULL sample
+  (P2) sign(edge_vs_base TRAIN) == sign(edge_vs_base TEST)
+  (P3) n_raw ≥ 100 events
+  (P4) survives the phase-breakdown of §7(c): NOT confined to one
+       halving_band×btc_state cell, unless declared PHASE-LOCAL FORWARD-ONLY.
+Only a cell that is CONDITIONAL-PASS is additionally run as a simple TS backtest
+(position = sign of the measured edge while the condition is live, held k bars,
+flat otherwise, 6.5 bps round-trip charged on every entry+exit). No TS backtest is
+run for a cell that fails the bar — that is a look I do not spend.
+VERDICT CEILING = **PROMISING** (single asset, single venue's spot flow). Nothing
+in this campaign may be called VALIDATED. Failing cells => KILL or NULL with a
+kill-type from the taxonomy (1 zero-info-gross / 2 killed-by-costs-fill /
+3 killed-by-tail / 4 redundant-with-franchise-momentum / 5 self-gating).
+MANDATORY regardless of verdict: kill-type + phase-breakdown for every look whose
+|Sharpe| ≥ 0.7 (ARCHITECTURE.md G2c; a "sign-inconsistent" kill may be a
+TRAIN/TEST phase mismatch, not zero information).
+
+--------------------------------------------------------------------------------
+6. EXPECTED FAILURE MODES (declared in advance)
+--------------------------------------------------------------------------------
+ 1. CVD secular drift (MEASURED pre-freeze, §4): P(F20<0)=0.85 makes the literal
+    E1 high-cell nearly unconditional and the literal low-mirror empty (n≈5).
+    Prediction: E1a degenerates into plain breakout momentum => edge_vs_base ≈ 0.
+ 2. cvd_delta is ~65% a restatement of the bar's own return: contemporaneous
+    corr(cvd_delta, ret) = 0.649 on 1d (0.619 on 4h), STABLE 0.58-0.74 every year.
+    So anything CVD "predicts" may simply be price momentum/reversal wearing a
+    flow costume. Kill-only placebo in §7(b) replaces cvd_delta with the bar
+    return and re-runs the identical cell; if the placebo reproduces the edge, the
+    cell is KILL type 4 (redundant-with-price), not a flow alpha.
+ 3. Overlap: k=20 daily events cluster heavily; naive t-stats are inflated.
+    Handled by n_clusters + block bootstrap; n_clusters ≪ n_raw is a red flag.
+ 4. Venue/instrument incompleteness: SPOT Binance only. Perp taker flow (where
+    most crypto aggression now lives) and other venues are absent, so a null here
+    does NOT kill "order-flow alpha", only "Binance-spot CVD on BTC".
+ 5. Regime: TRAIN (2020-2023, pre-ETF, retail spot) and TEST (2024-2026, post-ETF,
+    flow migrated to BTCFDUSD + ETFs) are structurally different market
+    microstructures; a sign flip may be structural rather than statistical.
+ 6. taker_ratio (futures) has holes in 2020/2022 and its median is 0.999 with mean
+    1.155 (skewed) — it is NOT used in any registered cell, only mentioned to
+    document that the future's-side confirmation series is not clean enough.
+
+--------------------------------------------------------------------------------
+7. KILL-ONLY BATTERY (run ONLY on cells that reach CONDITIONAL-PASS; can never
+   promote, therefore not counted in the look budget)
+--------------------------------------------------------------------------------
+ (a) 4h confirmation: identical cell on the 4h grid, same k in BARS. Sign must
+     agree. Disagreement = KILL.
+ (b) PRICE PLACEBO: rebuild the identical cell with cvd_delta replaced by the bar
+     return (i.e. the flow series swapped for its price shadow). If the placebo
+     reproduces ≥ ~70% of the edge => KILL type 4 (no incremental flow content).
+     For E3 the placebo is the HIGH-efficiency mirror (EFFR > 0.80): if the
+     "efficient" state shows the same edge, the efficiency axis is inert.
+ (c) PHASE BREAKDOWN (alpha_lib.halving_band × alpha_lib.btc_state) on the event
+     set: an edge that lives in exactly one band or one trend-state is at most
+     PHASE-LOCAL FORWARD-ONLY (never validated from backtest; panel spans only
+     ~1.3 halving cycles).
+ (d) COST ×1.5 (9.75 bps round trip) and ENTRY DELAY +1 bar. Both must survive.
+ (e) TAIL / crash-strip: drop the 20 largest-|fwd_k| events; if the edge dies, the
+     cell is KILL type 3 (event lottery — the verdict that killed XS funding-carry
+     and jump-response A3).
+
+--------------------------------------------------------------------------------
+8. DELIVERABLES + HARD RULES ACKNOWLEDGED
+--------------------------------------------------------------------------------
+ research/cvd-effort-2026-08/{PREREG.txt, effort_study.py, out_run.txt,
+                              results.csv, FINDINGS.md}
+ (1) this file is frozen before computing; (2) TEST is run ONCE; (3) no fabricated
+ numbers — missing/blocked data is written BLOCKED-DATA / BLOCKED-N; (4) the
+ researcher runs NO git command; (5) writes are confined to
+ research/cvd-effort-2026-08/; (6) FINDINGS.md written via Bash heredoc;
+ (7) kill-type + phase-breakdown for every |Sharpe| ≥ 0.7 look.
+================================================================================

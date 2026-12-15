@@ -1,0 +1,61 @@
+[membership] bỏ 14 dòng snapshot không có ngày hợp lệ
+==============================================================================
+FORENSICS (mô tả, không có vai trò verdict)
+==============================================================================
+[nền] VNINDEX mua-và-giữ 2012-07-18..2026-07-31: +10.79%/yr (Sharpe 0.65)
+
+[theo năm] L1a ADD, BHAR ròng vs B2 (trung bình cấp cụm):
+   2012: n= 4 cl= 1  mean=-6.30%  median=-6.30%
+   2013: n= 5 cl= 3  mean=-2.14%  median=-2.21%
+   2014: n= 3 cl= 2  mean=+7.01%  median=+7.01%
+   2015: n= 5 cl= 2  mean=+0.20%  median=+0.20%
+   2016: n= 6 cl= 2  mean=-0.44%  median=-0.44%
+   2017: n= 6 cl= 2  mean=+3.64%  median=+3.64%
+   2018: n= 5 cl= 2  mean=-0.26%  median=-0.26%
+   2019: n= 6 cl= 2  mean=+1.12%  median=+1.12%
+   2020: n= 4 cl= 2  mean=-2.51%  median=-2.51%
+   2021: n=20 cl= 6  mean=+2.50%  median=+2.79%
+   2022: n= 8 cl= 5  mean=+4.67%  median=+2.09%
+   2023: n= 5 cl= 3  mean=-1.73%  median=-1.76%
+   2024: n= 5 cl= 3  mean=+4.37%  median=+2.66%
+   2025: n= 3 cl= 3  mean=+5.98%  median=+6.15%
+   2026: n= 6 cl= 4  mean=+5.96%  median=+5.43%
+
+[độ dài cửa sổ] số phiên nắm giữ L1a:
+   H1 2012-2018: n=34  median_len=3 phiên  mean BHAR=+0.54%  ~BHAR/phiên=+0.038%
+   H2 2019-2026: n=57  median_len=8 phiên  mean BHAR=+3.04%  ~BHAR/phiên=+0.406%
+
+[bản đồ chuỗi] trung bình cấp cụm, ADD, GROSS (chưa trừ phí), vs B2:
+   W_pre  [A-20,A-1]        n=91  mean=+3.22%  median=+3.64%  pos=65%
+   W_ann  [A,A+2]           n=91  mean=+2.57%  median=+1.91%  pos=74%
+   L1a    [A+1 -> E-1]      n=91  mean=+2.61%  median=+2.07%  pos=60%
+   W_eff  [E-1,E+1]         n=91  mean=-0.15%  median=-0.32%  pos=47%
+   W_post [E+1,E+20]        n=87  mean=-2.49%  median=-3.79%  pos=41%
+
+[đuôi] 6 event XẤU nhất / 6 TỐT nhất (BHAR ròng L1a vs B2):
+   -11.39%  VNDIAMOND VRE  eff=2023-11-06
+    -9.19%  VN30      HSG  eff=2012-07-23
+    -7.67%  VNFINLEAD VIB  eff=2021-08-02
+    -7.04%  VN30      DRC  eff=2012-07-23
+    -6.46%  VN30      SSB  eff=2023-08-07
+    -6.37%  VN30      BVH  eff=2019-08-05
+   ---
+   +12.42%  VN30      PDR  eff=2021-02-01
+   +13.07%  VNFINLEAD VND  eff=2022-02-07
+   +13.55%  VNDIAMOND LPB  eff=2021-05-04
+   +14.30%  VN30      LPB  eff=2025-02-03
+   +18.54%  VNFINLEAD SSB  eff=2024-08-05
+   +19.60%  VN30      FLC  eff=2014-07-28
+
+[cơ chế volume] volratio E-1 (median):
+   idx=VN30       n=60  E-1=1.72  E=1.20
+   idx=VNDIAMOND  n=15  E-1=2.08  E=1.09
+   idx=VNFINLEAD  n=16  E-1=1.43  E=1.19
+   era_etf=etf        n=74  E-1=1.77  E=1.18
+   era_etf=pre_etf    n=17  E-1=0.92  E=1.19
+
+[thực thi] settlement_forced=8  UNTRADABLE_ENTRY=0
+   nhóm bị T+2 đẩy dài hơn: n=3 mean=-2.30% | nhóm 'ok': n=88 mean=+2.44%
+   L1a − L1b (artifact khoá T+2): -0.141%
+
+[sổ] xem out_run.txt §13. So sánh mức nền ở mục [nền] phía trên.

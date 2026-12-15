@@ -1,0 +1,48 @@
+================================================================================================
+A. FINANCIALS — PIT, units, TTM
+================================================================================================
+[PASS] publish_date is used as the effective date when present (VNM 2026Q2)   publish 2026-07-30 00:00:00 -> eff 2026-07-30 00:00:00
+[PASS] pre-2018 Q4 falls back to the +90d statutory lag   2017Q4: 2018-03-31 00:00:00
+[PASS] pre-2018 Q1-Q3 falls back to the +45d statutory lag   2017Q3: 2017-11-14 00:00:00
+[PASS] TTM = 4 discrete quarters (VNM FY2024 revenue ~61.8k bn VND)   61.78k bn VND
+[PASS] shares = paid-in capital / par 10,000 (VNM ~2.09bn shares)   2.090bn
+[PASS] F-score inside [0, 9]   min 2.25 max 7.88 n=76
+[PASS] F-score is NaN wherever fewer than 7 of 9 signals are computable
+[PASS] shares agree with VCI numberofsharesmktcap (median ratio within 3%)   VNM:1.000(n33) FPT:1.000(n33) HPG:1.000(n33) VCB:1.000(n33) SSI:0.995(n33) MSN:1.000(n33) MWG:1.001(n33) REE:1.000(n33)
+
+================================================================================================
+B. FUNDAMENTAL PANEL — no value is visible before its effective date
+================================================================================================
+[PASS] no quarterly gpoa value appears on any session before its effective date   violations=0
+[PASS] staleness of the fundamental in use is sane (median 30-140 days)   median 47d, p95 118d
+
+================================================================================================
+C. FOREIGN FLOW — reindex rule, units, independent agreement
+================================================================================================
+[PASS] net_val has no NaN inside a symbol's own data range   NaN-inside=0
+[PASS] net_val is NaN outside the data range (never 0)   numbers-outside=0
+[FAIL] flow is 0 on sessions the symbol did not trade (strict)   nonzero=10 -> REE:10  [KNOWN: price-store gaps, see DISCLOSURES]
+[PASS] ...and the exception rate is below 0.1% of in-range sessions   10/34702 = 0.0288%
+[PASS] room is a positive level and is carried forward, not zeroed   n=4638
+[PASS] panel net_val equals the store's net_val on every shared session   n=4638
+[PASS] the deal slice is INSIDE the published total (buy_val_deal <= buy_val)   share ok = 1.0000
+
+================================================================================================
+D. SIGNALS — no look-ahead (truncation test)
+================================================================================================
+[PASS] A1_fnet60_adv: value at 2024-06-28 unchanged when the future is deleted   {'VNM': -0.1235, 'FPT': -0.1799, 'HPG': -0.02, 'VCB': -0.2131, 'SSI': -0.0329, 'MSN': -0.008, 'MWG': 0.0551, 'REE': -0.0004}
+[PASS] A2_fpersist20: value at 2024-06-28 unchanged when the future is deleted   {'VNM': 0.35, 'FPT': 0.05, 'HPG': 0.25, 'VCB': 0.15, 'SSI': 0.4, 'MSN': 0.7, 'MWG': 0.3, 'REE': 0.0}
+[PASS] A3_fsurprise: value at 2024-06-28 unchanged when the future is deleted   {'VNM': 0.0815, 'FPT': -0.4102, 'HPG': -0.0318, 'VCB': 0.2164, 'SSI': 0.0016, 'MSN': 0.0423, 'MWG': -0.1376, 'REE': -0.0029}
+[PASS] gpoa: value at 2024-06-28 unchanged when the future is deleted
+[PASS] fscore: value at 2024-06-28 unchanged when the future is deleted
+[PASS] accrual: value at 2024-06-28 unchanged when the future is deleted
+
+================================================================================================
+E. B/M sanity — an independently checkable level
+================================================================================================
+[PASS] B/M for large caps lands in a plausible 0.05-3.0 band   VNM:0.27 FPT:0.33 HPG:0.83 VCB:0.49 SSI:0.76 MSN:0.46 MWG:0.33 REE:0.90
+[PASS] market cap in VND is the right order of magnitude (VNM 50-500k bn)   VNM:130k bn FPT:125k bn HPG:170k bn VCB:502k bn SSI:53k bn MSN:107k bn MWG:110k bn REE:28k bn
+
+================================================================================================
+SMOKE: 24/25 PASS
+================================================================================================

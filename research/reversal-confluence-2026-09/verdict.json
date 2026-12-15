@@ -1,0 +1,143 @@
+{
+  "campaign": "reversal-confluence-2026-09",
+  "prereg_sha256": "6863d86ba9ae34e60a981a87cc56a28a1a15a1d103ae6c112f3a00089b8cc2f4",
+  "verdict": "KILL",
+  "kill_type": [
+    1,
+    4
+  ],
+  "kill_type_note": "1 zero-info-gross (primary): confluence score adds no information at any threshold 6-14, gross of fees, on the high-n leg. 4 redundant-with-franchise (secondary): what P&L the book does show tracks the prevailing drift, not the signal.",
+  "headline": "A 50-signal reversal checklist scored by confluence is zero-info on BTC/ETH/SOL/XRP perps 2020-2026: gross PF stays inside [0.77, 1.26] at every threshold 6-14 on the ATR-exit leg (581-8,140 trades/cell, 0.87-1.09 on the 1h/15m cells), hit-rate lift over a matched random-entry null is 0.95-1.07x against a 1.15x bar, and forward return by score bucket is monotone the WRONG way in 11 of 12 timeframe x side x period cells. 0 of 201 pre-registered TEST cells pass the bar.",
+  "bar": {
+    "cells_evaluated_TEST_taker": 201,
+    "full_pass": 0,
+    "n_pass_histogram": {
+      "0": 73,
+      "1": 76,
+      "2": 34,
+      "3": 13,
+      "4": 5
+    }
+  },
+  "variant_A_high_n_leg": {
+    "n_trades_range": [
+      581,
+      8140
+    ],
+    "pf_gross_range": [
+      0.773,
+      1.255
+    ],
+    "pf_net_range": [
+      0.753,
+      1.225
+    ],
+    "null_lift_range": [
+      0.954,
+      1.071
+    ],
+    "lift_bar": 1.15
+  },
+  "monotonicity_spearman": {
+    "15m|bear|TEST": -0.943,
+    "15m|bear|TRAIN": -0.086,
+    "15m|bull|TEST": -0.086,
+    "15m|bull|TRAIN": -0.6,
+    "1h|bear|TEST": -0.943,
+    "1h|bear|TRAIN": 0.314,
+    "1h|bull|TEST": -0.6,
+    "1h|bull|TRAIN": 0.029,
+    "4h|bear|TEST": -0.6,
+    "4h|bear|TRAIN": -0.486,
+    "4h|bull|TEST": -0.143,
+    "4h|bull|TRAIN": -0.886
+  },
+  "monotone_cells_meeting_claim": 0,
+  "g2g": {
+    "combos": 48,
+    "gap_positive": 17,
+    "scorable": 17,
+    "TRAIN_scorable_ratio_median": 1.806
+  },
+  "chain": {
+    "cells": 23,
+    "pf_gross_range": [
+      0.0,
+      1.263
+    ],
+    "fire_rate_pct": 0.497,
+    "pf_gross_range_n_ge_30": [
+      0.243,
+      1.263
+    ],
+    "cells_n_ge_30": 16
+  },
+  "ablations_TEST_exitA": {
+    "note": "dropping the price-level detector or the whole +3 family moves gross PF by <=0.07",
+    "full_median": 0.984,
+    "no_zone_median": 0.987,
+    "no_A_median": 0.994,
+    "only_A_median": 0.979
+  },
+  "single_detector_reproduction": {
+    "rows": 200,
+    "TEST_median_pf_gross": 1.001,
+    "median_by_weight": {
+      "1": 0.997,
+      "2": 1.01,
+      "3": 0.995
+    },
+    "status": "REPRODUCTION of the graveyard, not evidence"
+  },
+  "diagnostics": {
+    "effective_rank_pc90": 39,
+    "mean_abs_phi": 0.0477,
+    "corr_score_rv20": -0.0364,
+    "corr_score_range20": -0.0722,
+    "corr_bull_bear_score": -0.0826,
+    "frac_bars_score_ge_14": 0.1697,
+    "frac_bars_score_ge_10": 0.3526,
+    "structure_exit_reject_rate": 0.9629
+  },
+  "best_cell": {
+    "id": "1h/full/bull/thr14/exit_S/taker",
+    "TEST": {
+      "n": 201,
+      "pf_gross": 1.397,
+      "pf_net": 1.228,
+      "lift": 1.153,
+      "null_pf_pctile": 97.5,
+      "sym_agree": 4
+    },
+    "TRAIN": {
+      "n": 286,
+      "pf_gross": 0.858,
+      "pf_net": 0.775,
+      "lift": 1.013,
+      "null_pf_pctile": 24.5
+    },
+    "why_not_a_candidate": "TRAIN gross PF 0.858 = opposite sign (outside the 0.02 dead band); fails monotonicity in both periods; G2g unscorable; best one-sided p 0.025 against n_trials=10 independent looks -> family-wise 22.4% (naive 256 cells -> expect 6.4)."
+  },
+  "multiplicity": {
+    "naive_cells": 256,
+    "independent_looks": 10,
+    "best_one_sided_p": 0.025,
+    "familywise_p_at_10": 0.224
+  },
+  "regime": {
+    "note": "PF tracks the prevailing drift, not the signal",
+    "bull_cell_2021_vs_2022_1h": [
+      1.246,
+      0.819
+    ],
+    "bear_cell_2021_vs_2022_1h": [
+      0.804,
+      1.102
+    ],
+    "cells_ge_1_10_every_year": 0
+  },
+  "resurrection_conditions": [
+    "Not on price geometry. A confluence score over NON-PRICE detectors (order-flow / L2 / trade-tape) is untouched by this result \u2014 the HL microstructure store starts 2026-08-26.",
+    "A pre-registered test of the score as a SIZING prior on an already-validated entry (rather than as an entry) was not run and is not covered by this KILL."
+  ]
+}

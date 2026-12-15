@@ -1,0 +1,22 @@
+universe by venue: {'UPCOM': 820, 'HSX': 405, 'HNX': 299, 'DELISTED': 227}
+[100/1600] got=61 empty=0 skip=40 elapsed=0.6m
+[200/1600] got=129 empty=0 skip=72 elapsed=1.2m
+[250/1600] got=164 empty=0 skip=87 elapsed=1.5m
+[300/1600] got=189 empty=0 skip=112 elapsed=1.8m
+[400/1600] got=251 empty=0 skip=150 elapsed=2.3m
+[550/1600] got=337 empty=0 skip=214 elapsed=3.1m
+[600/1600] got=370 empty=0 skip=231 elapsed=3.4m
+[650/1600] got=395 empty=0 skip=256 elapsed=3.7m
+[750/1600] got=452 empty=0 skip=299 elapsed=4.2m
+[850/1600] got=522 empty=0 skip=329 elapsed=4.9m
+[950/1600] got=591 empty=0 skip=360 elapsed=5.5m
+[1000/1600] got=626 empty=0 skip=375 elapsed=5.8m
+[1100/1600] got=704 empty=0 skip=397 elapsed=6.6m
+[1250/1600] got=791 empty=0 skip=460 elapsed=7.4m
+[1300/1600] got=812 empty=0 skip=489 elapsed=7.6m
+[1350/1600] got=842 empty=0 skip=509 elapsed=7.8m
+[1400/1600] got=874 empty=0 skip=527 elapsed=8.1m
+[1450/1600] got=909 empty=1 skip=541 elapsed=8.5m
+[1500/1600] got=943 empty=1 skip=557 elapsed=8.8m
+[1550/1600] got=973 empty=1 skip=577 elapsed=9.1m
+DONE got=1010 empty=1 skipped=589 in 9.4m

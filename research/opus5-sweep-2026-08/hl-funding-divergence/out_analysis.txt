@@ -1,0 +1,118 @@
+BTC: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.729 mean f_hl=+14.1%/yr f_bn=+7.3%/yr
+ETH: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.702 mean f_hl=+14.2%/yr f_bn=+7.4%/yr
+SOL: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.759 mean f_hl=+12.2%/yr f_bn=+5.0%/yr
+XRP: 1166 joint days 2023-06-18→2026-08-26 corr(f_hl,f_bn)=0.730 mean f_hl=+9.2%/yr f_bn=+7.2%/yr
+DOGE: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.752 mean f_hl=+16.8%/yr f_bn=+8.0%/yr
+AVAX: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.698 mean f_hl=+7.9%/yr f_bn=+4.6%/yr
+LINK: 1197 joint days 2023-05-18→2026-08-26 corr(f_hl,f_bn)=0.634 mean f_hl=+15.6%/yr f_bn=+8.5%/yr
+LTC: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.757 mean f_hl=+12.6%/yr f_bn=+8.4%/yr
+ADA: 1040 joint days 2023-10-22→2026-08-26 corr(f_hl,f_bn)=0.805 mean f_hl=+9.0%/yr f_bn=+7.6%/yr
+BNB: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.684 mean f_hl=+3.3%/yr f_bn=-1.7%/yr
+ARB: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.714 mean f_hl=+11.4%/yr f_bn=+8.8%/yr
+OP: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.696 mean f_hl=+8.2%/yr f_bn=+8.2%/yr
+SUI: 1203 joint days 2023-05-12→2026-08-26 corr(f_hl,f_bn)=0.674 mean f_hl=+7.6%/yr f_bn=+5.8%/yr
+WLD: 1130 joint days 2023-07-24→2026-08-26 corr(f_hl,f_bn)=0.691 mean f_hl=+7.8%/yr f_bn=+3.9%/yr
+
+universe: 14 coins
+
+=== H1: spread AR(1) / half-life (full sample) ===
+BTC   phi=+0.668 half-life=  1.7d spread mean=+6.82%/yr sd=3.98bp/d
+ETH   phi=+0.672 half-life=  1.7d spread mean=+6.86%/yr sd=3.93bp/d
+SOL   phi=+0.687 half-life=  1.8d spread mean=+7.21%/yr sd=5.95bp/d
+XRP   phi=+0.737 half-life=  2.3d spread mean=+1.98%/yr sd=4.56bp/d
+DOGE  phi=+0.815 half-life=  3.4d spread mean=+8.88%/yr sd=8.71bp/d
+AVAX  phi=+0.704 half-life=  2.0d spread mean=+3.31%/yr sd=6.86bp/d
+LINK  phi=+0.729 half-life=  2.2d spread mean=+7.07%/yr sd=6.46bp/d
+LTC   phi=+0.785 half-life=  2.9d spread mean=+4.16%/yr sd=4.38bp/d
+ADA   phi=+0.766 half-life=  2.6d spread mean=+1.36%/yr sd=4.60bp/d
+BNB   phi=+0.612 half-life=  1.4d spread mean=+5.05%/yr sd=5.43bp/d
+ARB   phi=+0.613 half-life=  1.4d spread mean=+2.65%/yr sd=4.86bp/d
+OP    phi=+0.680 half-life=  1.8d spread mean=-0.01%/yr sd=6.70bp/d
+SUI   phi=+0.792 half-life=  3.0d spread mean=+1.83%/yr sd=9.08bp/d
+WLD   phi=+0.698 half-life=  1.9d spread mean=+3.84%/yr sd=8.28bp/d
+pooled mean phi=+0.711
+
+=== H2: forward HL returns ~ z_spread + z_fHL (NW) ===
+-- TRAIN --
+BTC   ret1: b_s=  -3.52bp/z t=-0.17 (unc t=+0.15) b_fhl t=+0.23 n=813
+BTC   ret3: b_s= -43.44bp/z t=-0.99 (unc t=-0.19) b_fhl t=+0.98 n=813
+ETH   ret1: b_s=  -3.00bp/z t=-0.12 (unc t=+0.86) b_fhl t=+0.55 n=813
+ETH   ret3: b_s= -15.11bp/z t=-0.24 (unc t=+1.05) b_fhl t=+0.75 n=813
+SOL   ret1: b_s= +32.57bp/z t=+0.88 (unc t=+2.72) b_fhl t=+0.26 n=813
+SOL   ret3: b_s= +91.64bp/z t=+1.26 (unc t=+3.46) b_fhl t=+0.36 n=813
+XRP   ret1: b_s= +25.98bp/z t=+0.78 (unc t=+2.06) b_fhl t=+0.41 n=787
+XRP   ret3: b_s= +46.29bp/z t=+0.72 (unc t=+1.73) b_fhl t=+0.87 n=787
+DOGE  ret1: b_s= -31.22bp/z t=-0.84 (unc t=+1.55) b_fhl t=+1.54 n=813
+DOGE  ret3: b_s= -11.70bp/z t=-0.15 (unc t=+1.91) b_fhl t=+1.25 n=813
+AVAX  ret1: b_s=  -9.83bp/z t=-0.38 (unc t=+0.59) b_fhl t=+0.77 n=813
+AVAX  ret3: b_s= -25.26bp/z t=-0.49 (unc t=+0.58) b_fhl t=+0.95 n=813
+LINK  ret1: b_s=  +0.68bp/z t=+0.03 (unc t=-0.10) b_fhl t=-0.12 n=808
+LINK  ret3: b_s=  +6.85bp/z t=+0.14 (unc t=-0.56) b_fhl t=-0.66 n=808
+LTC   ret1: b_s=  +5.58bp/z t=+0.28 (unc t=+0.71) b_fhl t=+0.24 n=813
+LTC   ret3: b_s=  +8.99bp/z t=+0.23 (unc t=+0.09) b_fhl t=-0.17 n=813
+ADA   ret1: b_s=  +5.22bp/z t=+0.15 (unc t=+1.26) b_fhl t=+0.49 n=699
+ADA   ret3: b_s= -63.46bp/z t=-0.85 (unc t=+0.86) b_fhl t=+1.41 n=699
+BNB   ret1: b_s= -45.82bp/z t=-3.43 (unc t=-1.82) b_fhl t=+2.98 n=813
+BNB   ret3: b_s= -86.63bp/z t=-2.57 (unc t=-2.07) b_fhl t=+1.83 n=813
+ARB   ret1: b_s= -28.70bp/z t=-0.86 (unc t=-0.80) b_fhl t=+0.57 n=813
+ARB   ret3: b_s= -21.67bp/z t=-0.31 (unc t=-0.08) b_fhl t=+0.31 n=813
+OP    ret1: b_s= +24.10bp/z t=+0.80 (unc t=+0.80) b_fhl t=-0.39 n=813
+OP    ret3: b_s= -16.66bp/z t=-0.24 (unc t=-0.16) b_fhl t=+0.15 n=813
+SUI   ret1: b_s= +71.80bp/z t=+1.34 (unc t=+0.28) b_fhl t=-1.39 n=813
+SUI   ret3: b_s= +30.92bp/z t=+0.30 (unc t=-1.32) b_fhl t=-0.87 n=813
+WLD   ret1: b_s=  +7.26bp/z t=+0.17 (unc t=+1.69) b_fhl t=+1.02 n=762
+WLD   ret3: b_s= +52.96bp/z t=+0.52 (unc t=+1.44) b_fhl t=+0.33 n=762
+   sign-agreement (b_s<0) ret1: 6/14
+   sign-agreement (b_s<0) ret3: 8/14
+   POOLED-FM ret1: mean_slope=+29.54bp/z t=+2.36 n_days=813
+   POOLED-FM ret3: mean_slope=+37.62bp/z t=+1.45 n_days=813
+-- TEST --
+BTC   ret1: b_s= -10.01bp/z t=-0.64 (unc t=-1.90) b_fhl t=-0.89 n=360
+BTC   ret3: b_s= +28.34bp/z t=+0.69 (unc t=-0.54) b_fhl t=-1.23 n=358
+ETH   ret1: b_s= -10.95bp/z t=-0.41 (unc t=-0.48) b_fhl t=+0.18 n=360
+ETH   ret3: b_s= +81.35bp/z t=+1.48 (unc t=+0.70) b_fhl t=-0.90 n=358
+SOL   ret1: b_s= +16.80bp/z t=+0.39 (unc t=+0.56) b_fhl t=-0.07 n=360
+SOL   ret3: b_s= -56.92bp/z t=-1.20 (unc t=-1.23) b_fhl t=+0.15 n=358
+XRP   ret1: b_s=  +4.42bp/z t=+0.18 (unc t=+0.71) b_fhl t=+0.39 n=349
+XRP   ret3: b_s=  -7.76bp/z t=-0.15 (unc t=-0.02) b_fhl t=+0.21 n=347
+DOGE  ret1: b_s=  +7.85bp/z t=+0.27 (unc t=-0.10) b_fhl t=-0.39 n=360
+DOGE  ret3: b_s= +40.56bp/z t=+0.73 (unc t=-0.02) b_fhl t=-0.98 n=358
+AVAX  ret1: b_s=  +3.31bp/z t=+0.13 (unc t=-0.12) b_fhl t=-0.36 n=360
+AVAX  ret3: b_s= +25.46bp/z t=+0.48 (unc t=+0.54) b_fhl t=-0.04 n=358
+LINK  ret1: b_s=  -7.03bp/z t=-0.41 (unc t=-1.44) b_fhl t=-1.24 n=359
+LINK  ret3: b_s= -10.56bp/z t=-0.31 (unc t=-0.07) b_fhl t=+0.34 n=357
+LTC   ret1: b_s=  -6.47bp/z t=-0.31 (unc t=-1.45) b_fhl t=-0.61 n=360
+LTC   ret3: b_s= -35.08bp/z t=-0.88 (unc t=-2.66) b_fhl t=-1.31 n=358
+ADA   ret1: b_s= +30.99bp/z t=+0.87 (unc t=+1.87) b_fhl t=+0.23 n=311
+ADA   ret3: b_s= +34.76bp/z t=+0.50 (unc t=+1.15) b_fhl t=+0.17 n=309
+BNB   ret1: b_s= -35.99bp/z t=-1.44 (unc t=-1.05) b_fhl t=+0.82 n=360
+BNB   ret3: b_s= -93.98bp/z t=-1.87 (unc t=-1.02) b_fhl t=+1.24 n=358
+ARB   ret1: b_s= -23.85bp/z t=-0.72 (unc t=-1.31) b_fhl t=-0.26 n=360
+ARB   ret3: b_s= -73.64bp/z t=-1.31 (unc t=-1.82) b_fhl t=-0.64 n=358
+OP    ret1: b_s=  +8.29bp/z t=+0.24 (unc t=+0.51) b_fhl t=+0.27 n=360
+OP    ret3: b_s=  +8.63bp/z t=+0.15 (unc t=+0.51) b_fhl t=+0.34 n=358
+SUI   ret1: b_s= -25.75bp/z t=-0.73 (unc t=-1.43) b_fhl t=-0.35 n=360
+SUI   ret3: b_s=-127.30bp/z t=-1.74 (unc t=-2.44) b_fhl t=+0.72 n=358
+WLD   ret1: b_s=  +2.32bp/z t=+0.08 (unc t=-0.18) b_fhl t=-0.58 n=338
+WLD   ret3: b_s=  -4.34bp/z t=-0.06 (unc t=-0.60) b_fhl t=-1.56 n=336
+   sign-agreement (b_s<0) ret1: 7/14
+   sign-agreement (b_s<0) ret3: 8/14
+   POOLED-FM ret1: mean_slope=+15.60bp/z t=+2.17 n_days=360
+   POOLED-FM ret3: mean_slope=+33.28bp/z t=+1.80 n_days=358
+
+=== H3: predict realized next-h-day HL funding (TEST MAE, bp) ===
+BTC   h1: naive=1.019 aug=1.068 | best: naive=1.019 aug=1.068 improvement=-4.8%
+ETH   h1: naive=1.052 aug=1.143 | best: naive=1.052 aug=1.143 improvement=-8.7%
+SOL   h1: naive=1.870 aug=1.874 | best: naive=1.870 aug=1.874 improvement=-0.2%
+XRP   h1: naive=1.461 aug=1.618 | best: naive=1.461 aug=1.618 improvement=-10.7%
+DOGE  h1: naive=1.409 aug=1.642 | best: naive=1.409 aug=1.642 improvement=-16.6%
+AVAX  h1: naive=1.634 aug=1.686 | best: naive=1.634 aug=1.686 improvement=-3.2%
+LINK  h1: naive=0.797 aug=1.120 | best: naive=0.797 aug=1.120 improvement=-40.6%
+LTC   h1: naive=1.171 aug=1.421 | best: naive=1.171 aug=1.421 improvement=-21.4%
+ADA   h1: naive=2.279 aug=2.254 | best: naive=2.279 aug=2.254 improvement=+1.1%
+BNB   h1: naive=1.465 aug=1.618 | best: naive=1.465 aug=1.618 improvement=-10.4%
+ARB   h1: naive=1.430 aug=1.520 | best: naive=1.430 aug=1.520 improvement=-6.3%
+OP    h1: naive=2.576 aug=2.582 | best: naive=2.576 aug=2.582 improvement=-0.2%
+SUI   h1: naive=1.299 aug=1.340 | best: naive=1.299 aug=1.340 improvement=-3.2%
+WLD   h1: naive=2.859 aug=2.793 | best: naive=2.859 aug=2.793 improvement=+2.3%
+H3 gate (≥10% MAE cut): 0/14 coins (FAIL vs ≥60% bar)

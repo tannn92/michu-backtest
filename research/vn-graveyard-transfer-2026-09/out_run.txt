@@ -1,0 +1,89 @@
+[vn_store] symbols kept 1608 (skipped 130) · sessions 5636 · 2004-01-05..2026-08-28
+[vn_store] stock-days 4,394,022 · FILLED (no print, ffilled close, vol 0) 890,646 = 20.3% · source rows off the master calendar (dropped) 9,834
+====================================================================================================
+DATA GATE (PREREG §3) — the TEST may not run unless every line says PASS
+====================================================================================================
+  [PASS] symbol_dirs            1770 present, need >= 1400
+  [PASS] refresh_manifest_count 2 manifests present, using the newest: refresh_20260902.jsonl (others: ['refresh_20260902.vci-partial.jsonl'])
+  [PASS] refresh_finished       refresh_20260902.jsonl: 2141 rows (2094 ok), done-marker=YES, last written 5 min ago (need the marker, or >= 30 min idle)
+  [PASS] calendar_integrity     contiguous span 2004..2026; years below 200 sessions: none; missing: none
+  [PASS] index_sanity           0 index sessions with |ret| > 15% (a real VN index day never does this — gaps forge them)
+  [PASS] calendar_weekday       0 weekend sessions in the master calendar
+  [PASS] stock_scale_sanity     0 ELIGIBLE stock-sessions with |ret| > 500% (scale/splice trip-wire; 1 panel-wide)
+  [INFO] INFO_extreme_returns   |ret|>50%: 96 panel-wide, 5 inside the eligible universe; >100%: 9/0. Eligible ones are INCOMPLETE BACK-ADJUSTMENT on bonus issues (PREREG §11-6), not scale errors: ['2007-01-26 PPC +60%', '2007-05-22 BMC -65%', '2007-10-23 SD7 -67%', '2007-12-12 SD3 -52%', '2010-07-05 SHN -57%']
+  [INFO] INFO_filled_share      20.3% of stock-days are FILLED (no print; close ffilled, vol 0, H=L=C)
+  [INFO] INFO_last_session      master calendar ends 2026-08-28 (expected 2026-08-28; 31/8-2/9 are holidays)
+====================================================================================================
+SECTION 1 — panel, universe, survivorship, split
+====================================================================================================
+pool 1608 VN equities · 5636 sessions 2004-01-05..2026-08-28
+  series ending early (delisted/suspended/demoted) = 287 (18%)  <- survivorship control
+  by venue (today's listing): {'UPCOM': np.int64(741), 'HSX': np.int64(403), 'HNX': np.int64(299), 'DELISTED': np.int64(165)}
+monthly rebalances with >= 50 eligible names: 195 (2009-06-30..2026-08-28)
+  universe size by year (median): 2009:88 2010:75 2011:55 2012:62 2013:65 2014:100 2015:100 2016:100 2017:100 2018:100 2019:100 2020:100 2021:100 2022:100 2023:100 2024:100 2025:100 2026:100
+  share of members that eventually stop trading: mean 7.7%
+FILLED sessions (SSI omits a symbol's non-trading days; we reindex to the VNINDEX calendar, ffill close, vol 0, H=L=C): 20.3% of stock-days
+  filled share by year: 2004:2% 2005:4% 2006:6% 2007:5% 2008:6% 2009:3% 2010:4% 2011:12% 2012:14% 2013:17% 2014:15% 2015:19% 2016:19% 2017:22% 2018:26% 2019:26% 2020:25% 2021:19% 2022:21% 2023:23% 2024:23% 2025:25% 2026:27%
+  ^ CONFOUND to carry into FINDINGS: a filled day has ret=0, which DAMPENS vol126/beta126 for illiquid names -> L1/L8's 'low-vol/low-beta' leg can tilt toward ILLIQUID rather than defensive. Probed by the >=1bn turnover screen, gate R1 and the top-60/top-150 variants; measured per look below.
+price-limit locks: UP 1.51% of stock-days, DOWN 1.26%
+  |ret| beyond its band by >2% (ex-div adjustments / wrong venue): 1.68% of stock-days  <- PREREG §11-6 caveat
+
+SPLIT  full 2009-06-30..2026-08-28   TRAIN 2009-06-30..2019-10-17   TEST 2019-10-17..2026-08-28
+NULL (hist=126, 50 seeds, random 20-name quintile): TRAIN mu -3.34% sd 2.53% · TEST mu -3.54% sd 2.55%   <- the true zero line
+NULL (hist=252, 50 seeds, random 20-name quintile): TRAIN mu -3.29% sd 2.20% · TEST mu -3.80% sd 3.54%   <- the true zero line
+====================================================================================================
+SECTION 3 — the 9 frozen looks, declared direction + mirror (PREREG §2, §9)
+====================================================================================================
+  L1_BAB_lowbeta|declared            TRAIN ex  +0.83% (z +1.87)  TEST ex  -4.40% (z -0.17, t -1.14)  vs-index  -5.43%  turn  7.3x  fill 0.2%  -> STILL-DEAD
+  L1_BAB_lowbeta|mirror              TRAIN ex  -7.94% (z -2.12)  TEST ex  -1.07% (z +0.77, t +0.44)  vs-index  -2.11%  turn  6.3x  fill 0.1%  -> STILL-DEAD
+  L2_MAX_lottery|declared            TRAIN ex  +2.05% (z +2.43)  TEST ex  +1.94% (z +1.62, t +0.07)  vs-index  +0.91%  turn 15.1x  fill 0.2%  -> STILL-DEAD
+  L2_MAX_lottery|mirror              TRAIN ex -11.10% (z -3.55)  TEST ex -11.35% (z -2.13, t -1.91)  vs-index -12.39%  turn 15.5x  fill 0.1%  -> STILL-DEAD
+  L3_LIMITUP_lottery|declared        TRAIN ex  -0.92% (z +1.08)  TEST ex  -6.28% (z -0.70, t -2.20)  vs-index  -7.32%  turn 11.8x  fill 0.2%  -> STILL-DEAD
+  L3_LIMITUP_lottery|mirror          TRAIN ex  -3.27% (z +0.01)  TEST ex  -8.02% (z -1.19, t -1.75)  vs-index  -9.06%  turn 14.9x  fill 0.1%  -> INCONCLUSIVE(train dead band)
+  L4_AMIHUD_illiq|declared           TRAIN ex -11.67% (z -3.81)  TEST ex  -9.68% (z -1.66, t -1.92)  vs-index -10.72%  turn 13.1x  fill 0.2%  -> STILL-DEAD
+  L4_AMIHUD_illiq|mirror             TRAIN ex  -3.21% (z +0.04)  TEST ex  -3.31% (z +0.14, t -0.99)  vs-index  -4.35%  turn  5.8x  fill 0.1%  -> INCONCLUSIVE(train dead band)
+  L5_NEARHIGH_52w|declared           TRAIN ex +16.05% (z +8.80)  TEST ex  +4.98% (z +2.48, t +0.76)  vs-index  +3.94%  turn 10.3x  fill 0.2%  -> BAR-A-PASS
+  L5_NEARHIGH_52w|mirror             TRAIN ex -15.83% (z -5.71)  TEST ex -10.65% (z -1.93, t -1.56)  vs-index -11.69%  turn  8.3x  fill 0.1%  -> STILL-DEAD
+  L6_CLV10|declared                  TRAIN ex  -1.56% (z +0.79)  TEST ex  -2.27% (z +0.43, t -0.71)  vs-index  -3.31%  turn 15.7x  fill 0.1%  -> INCONCLUSIVE(train dead band)
+  L6_CLV10|mirror                    TRAIN ex  -1.82% (z +0.67)  TEST ex  -5.85% (z -0.58, t -1.38)  vs-index  -6.89%  turn 17.1x  fill 0.2%  -> INCONCLUSIVE(train dead band)
+  L7_UPFRAC20|declared               TRAIN ex  +0.34% (z +1.65)  TEST ex  +1.93% (z +1.62, t +0.59)  vs-index  +0.89%  turn 17.1x  fill 0.1%  -> STILL-DEAD
+  L7_UPFRAC20|mirror                 TRAIN ex  -7.53% (z -1.93)  TEST ex  -7.45% (z -1.03, t -2.13)  vs-index  -8.49%  turn 17.0x  fill 0.2%  -> STILL-DEAD
+  L8_MOM_IN_LOWVOL|declared          TRAIN ex +10.93% (z +6.47)  TEST ex  +5.43% (z +2.61, t +0.87)  vs-index  +4.39%  turn  7.1x  fill 0.2%  -> BAR-A-PASS
+  L8_MOM_IN_LOWVOL|mirror            TRAIN ex  -1.00% (z +1.04)  TEST ex  +4.00% (z +2.20, t +0.78)  vs-index  +2.96%  turn  7.2x  fill 0.1%  -> BAR-A-PASS
+  L9_LIMITDOWN_BOUNCE|declared       TRAIN ex  -0.77% (z +1.02)  TEST ex  -3.03% (z +0.20, t -0.80)  vs-index  -4.07%  turn 13.8x  fill 0.2%  -> STILL-DEAD
+  L9_LIMITDOWN_BOUNCE|mirror         TRAIN ex  -2.73% (z +0.24)  TEST ex  -1.48% (z +0.81, t -0.51)  vs-index  -2.52%  turn 11.3x  fill 0.2%  -> INCONCLUSIVE(train dead band)
+  L6_CLV10|weekly                    TEST ex  -8.00%  turn 44.6x   (weekly benchmark = weekly EW-UNIV)
+  L9_LIMITDOWN_BOUNCE|weekly                    TEST ex -11.14%  turn 35.5x   (weekly benchmark = weekly EW-UNIV)
+
+wrote ./research/vn-graveyard-transfer-2026-09/results.csv  (20 scored series)
+====================================================================================================
+SECTION 4 — redundancy gates R1-R4 and the G2g price-baseline control
+====================================================================================================
+  incumbents rebuilt here: lowvol126 TEST ex +3.93%  mom(252,21) TEST ex -9.44%
+  R1 L1_BAB_lowbeta         lowvol overlap 51.0%  |dEx|<1%/yr False  -> clear
+  R1 L2_MAX_lottery         lowvol overlap 50.4%  |dEx|<1%/yr False  -> clear
+  R1 L3_LIMITUP_lottery     lowvol overlap 25.2%  |dEx|<1%/yr False  -> clear
+  R2 L5_NEARHIGH_52w        mean XS rank-corr vs mom(252,21) +0.450  -> clear
+  R2 L7_UPFRAC20            mean XS rank-corr vs mom(252,21) +0.129  -> clear
+  R2 L8_MOM_IN_LOWVOL       mean XS rank-corr vs mom(252,21) +1.000  -> REDUNDANT-WITH-KILLED-MOMENTUM./.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3045: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+./.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3046: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+
+  R3 L4 rank-corr vs -turnover +0.838  -> ATTENTION-SCREEN-RESTATEMENT
+  G2g L4 price-baseline mean(|ret|,20): TEST ex -14.18% vs amihud -9.68%  = 146% reproduced  -> KILL-TYPE-4 (price control reproduces >=70%)
+  R4 L9 overlap with the killed 1-week-reversal quintile 24.7%
+  INTERACTION BAR L8: conditioned +5.43% vs its own base mom -9.44% = +14.87%  -> clear (>= +3%/yr)
+  D1 rank-corr(max20, ivol126) +0.548 · rank-corr(nlimup20, ivol126) +0.235
+====================================================================================================
+SECTION 5 — declared robustness grid (PREREG §8). No variant may promote a KILL.
+====================================================================================================
+  L1_BAB_lowbeta          cheap25 -4.06%  base35 -4.40%  exp50 -4.89%  x2_70 -5.56%  top60 -8.15%  top150 -11.48%  tercile -1.00%  delay+1 -3.61%
+  L2_MAX_lottery          cheap25 +2.81%  base35 +1.94%  exp50 +0.66%  x2_70 -1.03%  top60 +1.93%  top150 -2.55%  tercile +1.11%  delay+1 +1.89%
+  L3_LIMITUP_lottery      cheap25 -5.65%  base35 -6.28%  exp50 -7.21%  x2_70 -8.44%  top60 -7.22%  top150 +0.48%  tercile -3.19%  delay+1 -5.92%
+  L4_AMIHUD_illiq         cheap25 -9.04%  base35 -9.68%  exp50 -10.63%  x2_70 -11.89%  top60 -3.30%  top150 -2.46%  tercile -4.06%  delay+1 -9.60%
+  L5_NEARHIGH_52w         cheap25 +5.60%  base35 +4.98%  exp50 +4.05%  x2_70 +2.82%  top60 +1.35%  top150 +7.68%  tercile +2.10%  delay+1 +4.89%
+  L6_CLV10                cheap25 -1.43%  base35 -2.27%  exp50 -3.52%  x2_70 -5.16%  top60 -4.67%  top150 -3.61%  tercile -1.18%  delay+1 -4.55%
+  L7_UPFRAC20             cheap25 +2.96%  base35 +1.93%  exp50 +0.41%  x2_70 -1.60%  top60 +3.01%  top150 +2.01%  tercile -1.22%  delay+1 +1.77%
+  L8_MOM_IN_LOWVOL        cheap25 +5.84%  base35 +5.43%  exp50 +4.83%  x2_70 +4.03%  top60 -2.02%  top150 +2.78%  tercile  +nan%  delay+1 +6.12%
+  L9_LIMITDOWN_BOUNCE     cheap25 -2.30%  base35 -3.03%  exp50 -4.11%  x2_70 -5.54%  top60 -1.47%  top150 -2.59%  tercile +1.74%  delay+1 -2.61%

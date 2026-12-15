@@ -1,0 +1,413 @@
+PRICE ANCHOR SERIES: 1h closes re-indexed by wall-clock close time: 2020-01-01 01:00:00 -> 2026-08-26 09:00:00, n=58273
+PRIMARY BAR = 26.0 bps (2 x 13.0 bps costs); secondary marker 13.0 bps; cost x1.5 bar 39.0 bps
+
+====================================================================================================
+GRID 4h: usable bars=12743  2020-09-01 04:00:00 -> 2026-06-29 12:00:00  (5.82 yr)
+DROP EVENTS (ret <= -2*sigma60): n=427 (3.35% of bars)   per-year {2020: 23, 2021: 76, 2022: 76, 2023: 59, 2024: 71, 2025: 73, 2026: 49}
+  cell FLUSH          n= 177  HALF-1=111  HALF-2= 66   mean event-bar ret=  -337.1 bps  mean dOI= -6.57%
+  cell INTACT         n= 192  HALF-1= 97  HALF-2= 95   mean event-bar ret=  -289.1 bps  mean dOI=  2.47%
+  cell FLUSH3         n= 143  HALF-1= 94  HALF-2= 49   mean event-bar ret=  -352.4 bps  mean dOI= -7.55%
+  cell MIDDLE         n=  58  HALF-1= 26  HALF-2= 32   mean event-bar ret=  -263.6 bps  mean dOI= -1.25%
+  cell AFTERDROP_ALL  n= 427  HALF-1=234  HALF-2=193   mean event-bar ret=  -305.5 bps  mean dOI= -1.78%
+
+--- 4h horizon 6h (k=2 bars) -------------------------------------------------
+  B2 all-bars   n= 12734  mean=    3.67  median=    2.11  hit=0.512
+  FLUSH          n= 176 clus= 163  mean=   -3.07  median=    6.48  hit=0.534  std=  196.9  Sh_ev=-0.09
+    FLUSH        HALF1  n= 110  mean=  -10.10  median=    8.11  hit=0.545
+    FLUSH        HALF2  n=  66  mean=    8.65  median=    3.26  hit=0.515
+  INTACT         n= 192 clus= 186  mean=  -11.83  median=   -0.84  hit=0.495  std=  209.6  Sh_ev=-0.32
+    INTACT       HALF1  n=  97  mean=  -16.32  median=    3.91  hit=0.515
+    INTACT       HALF2  n=  95  mean=   -7.24  median=   -4.75  hit=0.474
+  FLUSH3         n= 142 clus= 129  mean=   -9.68  median=    3.26  hit=0.528  std=  205.9  Sh_ev=-0.23
+    FLUSH3       HALF1  n=  93  mean=  -17.66  median=    8.73  hit=0.548
+    FLUSH3       HALF2  n=  49  mean=    5.49  median=   -0.11  hit=0.49
+  MIDDLE         n=  58 clus=  57  mean=  -70.99  median=  -34.61  hit=0.345  std=  230.0  Sh_ev=-0.97
+    MIDDLE       HALF1  n=  26  mean=  -90.06  median=  -34.61  hit=0.346
+    MIDDLE       HALF2  n=  32  mean=  -55.49  median=  -28.25  hit=0.344
+  AFTERDROP_ALL  n= 426 clus= 402  mean=  -16.26  median=   -1.66  hit=0.491  std=  208.0  Sh_ev=-0.67
+    AFTERDROP_ALL HALF1  n= 233  mean=  -21.61  median=    1.30  hit=0.511
+    AFTERDROP_ALL HALF2  n= 193  mean=   -9.80  median=   -7.62  hit=0.466
+  >> GAP_FLUSH_minus_INTACT       FULL=    8.76 bps  (median    7.32)  HALF1=    6.22 [110/97]  HALF2=   15.89 [66/95]  t= 0.41  p_boot=0.6792  BAR26=fail
+  >> GAP_FLUSH3_minus_INTACT      FULL=    2.15 bps  (median    4.10)  HALF1=   -1.34 [93/97]  HALF2=   12.73 [49/95]  t= 0.09  p_boot=0.9261  BAR26=fail
+  >> GAP_FLUSH_minus_AFTERDROP    FULL=   13.19 bps  (median    8.14)  HALF1=   11.51 [110/233]  HALF2=   18.45 [66/193]  t= 0.74  p_boot=0.2490  BAR26=fail
+  >> GAP_INTACT_minus_AFTERDROP   FULL=    4.43 bps  (median    0.82)  HALF1=    5.29 [97/233]  HALF2=    2.56 [95/193]  t= 0.24  p_boot=0.6966  BAR26=fail
+
+--- 4h horizon 24h (k=6 bars) -------------------------------------------------
+  B2 all-bars   n= 12733  mean=   12.07  median=    6.54  hit=0.516
+  FLUSH          n= 176 clus= 151  mean=   62.67  median=   42.70  hit=0.574  std=  341.7  Sh_ev=1.01
+    FLUSH        HALF1  n= 110  mean=   69.00  median=   42.70  hit=0.591
+    FLUSH        HALF2  n=  66  mean=   52.11  median=   35.74  hit=0.545
+  INTACT         n= 192 clus= 164  mean=   19.13  median=   39.35  hit=0.573  std=  334.6  Sh_ev=0.33
+    INTACT       HALF1  n=  97  mean=   57.63  median=   46.94  hit=0.598
+    INTACT       HALF2  n=  95  mean=  -20.18  median=   34.51  hit=0.547
+  FLUSH3         n= 142 clus= 122  mean=   53.00  median=   36.80  hit=0.556  std=  335.6  Sh_ev=0.78
+    FLUSH3       HALF1  n=  93  mean=   55.60  median=   46.27  hit=0.581
+    FLUSH3       HALF2  n=  49  mean=   48.07  median=   15.48  hit=0.51
+  MIDDLE         n=  58 clus=  54  mean= -150.18  median=  -10.82  hit=0.483  std=  434.6  Sh_ev=-1.09
+    MIDDLE       HALF1  n=  26  mean= -273.99  median= -166.24  hit=0.423
+    MIDDLE       HALF2  n=  32  mean=  -49.59  median=   13.94  hit=0.531
+  AFTERDROP_ALL  n= 426 clus= 329  mean=   14.07  median=   34.48  hit=0.561  std=  358.3  Sh_ev=0.34
+    AFTERDROP_ALL HALF1  n= 233  mean=   25.99  median=   39.14  hit=0.575
+    AFTERDROP_ALL HALF2  n= 193  mean=   -0.34  median=   27.48  hit=0.544
+  >> GAP_FLUSH_minus_INTACT       FULL=   43.54 bps  (median    3.35)  HALF1=   11.37 [110/97]  HALF2=   72.29 [66/95]  t= 1.23  p_boot=0.2230  BAR26=PASS
+  >> GAP_FLUSH3_minus_INTACT      FULL=   33.87 bps  (median   -2.55)  HALF1=   -2.03 [93/97]  HALF2=   68.25 [49/95]  t= 0.91  p_boot=0.3496  BAR26=PASS
+  >> GAP_FLUSH_minus_AFTERDROP    FULL=   48.60 bps  (median    8.22)  HALF1=   43.01 [110/233]  HALF2=   52.45 [66/193]  t= 1.56  p_boot=0.0152  BAR26=PASS
+  >> GAP_INTACT_minus_AFTERDROP   FULL=    5.06 bps  (median    4.87)  HALF1=   31.64 [97/233]  HALF2=  -19.84 [95/193]  t= 0.17  p_boot=0.7949  BAR26=fail
+
+--- 4h horizon 72h (k=18 bars) -------------------------------------------------
+  B2 all-bars   n= 12733  mean=   36.69  median=   21.61  hit=0.525
+  FLUSH          n= 176 clus= 133  mean=   73.07  median=   20.43  hit=0.540  std=  584.9  Sh_ev=0.69
+    FLUSH        HALF1  n= 110  mean=  103.90  median=   12.57  hit=0.527
+    FLUSH        HALF2  n=  66  mean=   21.68  median=   41.04  hit=0.561
+  INTACT         n= 192 clus= 139  mean=   13.62  median=   50.18  hit=0.568  std=  554.6  Sh_ev=0.14
+    INTACT       HALF1  n=  97  mean=   36.66  median=   94.69  hit=0.608
+    INTACT       HALF2  n=  95  mean=   -9.91  median=   27.27  hit=0.526
+  FLUSH3         n= 142 clus= 110  mean=   86.80  median=   20.43  hit=0.542  std=  558.4  Sh_ev=0.77
+    FLUSH3       HALF1  n=  93  mean=  115.88  median=   14.29  hit=0.538
+    FLUSH3       HALF2  n=  49  mean=   31.61  median=   26.59  hit=0.551
+  MIDDLE         n=  58 clus=  48  mean= -127.59  median=  -19.32  hit=0.466  std=  796.2  Sh_ev=-0.51
+    MIDDLE       HALF1  n=  26  mean= -355.61  median= -221.95  hit=0.346
+    MIDDLE       HALF2  n=  32  mean=   57.68  median=   92.57  hit=0.562
+  AFTERDROP_ALL  n= 426 clus= 256  mean=   18.95  median=   34.67  hit=0.542  std=  606.9  Sh_ev=0.27
+    AFTERDROP_ALL HALF1  n= 233  mean=   24.63  median=   31.67  hit=0.541
+    AFTERDROP_ALL HALF2  n= 193  mean=   12.10  median=   37.76  hit=0.544
+  >> GAP_FLUSH_minus_INTACT       FULL=   59.45 bps  (median  -29.75)  HALF1=   67.24 [110/97]  HALF2=   31.59 [66/95]  t= 1.00  p_boot=0.3672  BAR26=PASS
+  >> GAP_FLUSH3_minus_INTACT      FULL=   73.18 bps  (median  -29.75)  HALF1=   79.22 [93/97]  HALF2=   41.52 [49/95]  t= 1.19  p_boot=0.2685  BAR26=PASS
+  >> GAP_FLUSH_minus_AFTERDROP    FULL=   54.12 bps  (median  -14.24)  HALF1=   79.27 [110/233]  HALF2=    9.58 [66/193]  t= 1.02  p_boot=0.1469  BAR26=PASS
+  >> GAP_INTACT_minus_AFTERDROP   FULL=   -5.33 bps  (median   15.51)  HALF1=   12.03 [97/233]  HALF2=  -22.01 [95/193]  t=-0.11  p_boot=0.8743  BAR26=fail
+
+--- KILL-ONLY ENTRY-DELAY +1 BAR / COST x1.5 (4h) ---
+  h= 6h  gap as-registered =     8.76 bps  |  entry +1 bar =    40.61 bps  |  bar26 fail / delayed PASS / cost-x1.5 bar 39.0 fail
+  h=24h  gap as-registered =    43.54 bps  |  entry +1 bar =    17.57 bps  |  bar26 PASS / delayed fail / cost-x1.5 bar 39.0 PASS
+  h=72h  gap as-registered =    59.45 bps  |  entry +1 bar =    73.62 bps  |  bar26 PASS / delayed PASS / cost-x1.5 bar 39.0 PASS
+
+--- KILL-ONLY PLACEBOS (4h); matched counts FLUSH-twin n=177, INTACT-twin n=192 ---
+    overlap FLUSH & PRICE_LOW = 96/177; FLUSH & VOL_HIGH = 87/177
+  h= 6h  OI gap =     8.76 | price-placebo gap =    14.29 bps (reproduces  163.1% -> KILL type 4) | volume-placebo gap =   -15.09 bps (reproduces -172.3% -> ok)
+  h=24h  OI gap =    43.54 | price-placebo gap =    43.11 bps (reproduces   99.0% -> KILL type 4) | volume-placebo gap =   -23.24 bps (reproduces  -53.4% -> ok)
+  h=72h  OI gap =    59.45 | price-placebo gap =   111.09 bps (reproduces  186.9% -> KILL type 4) | volume-placebo gap =    28.37 bps (reproduces   47.7% -> ok)
+
+--- KILL-ONLY CRASH-STRIP + CLUSTER-DEDUPE (4h) ---
+  h= 6h  crash-strip-20 gap =     0.62 bps   cluster-dedupe gap =    10.04 bps (n 163/186)
+  h=24h  crash-strip-20 gap =    42.09 bps   cluster-dedupe gap =    50.30 bps (n 151/164)
+  h=72h  crash-strip-20 gap =    45.25 bps   cluster-dedupe gap =   -22.22 bps (n 133/139)
+
+--- MANDATORY PHASE BREAKDOWN (4h) ---
+  h=6h  FLUSH:
+      H00-06@2020|up         n= 11  mean=   13.31  median=   29.58  hit=0.73
+      H00-06@2024|side       n=  9  mean=   93.03  median=   86.85  hit=0.78
+      H00-06@2024|up         n=  8  mean=    9.66  median=   10.59  hit=0.50
+      H06-18@2020|down       n=  7  mean=  -30.45  median=  -83.11  hit=0.43
+      H06-18@2020|up         n= 22  mean=  -15.39  median=  -21.61  hit=0.45
+      H06-18@2024|up         n= 18  mean=  -42.90  median=  -46.33  hit=0.39
+      H18-24@2020|down       n=  6  mean=   99.02  median=   81.52  hit=0.83
+      H18-24@2020|up         n=  5  mean= -131.57  median=   30.54  hit=0.60
+      H18-24@2024|down       n= 11  mean=   31.27  median=    6.03  hit=0.55
+      H24-36@2020|down       n= 26  mean=  -23.47  median=   -2.94  hit=0.46
+      H24-36@2020|up         n= 12  mean=   -6.28  median=    7.67  hit=0.58
+      H36-48@2020|up         n= 22  mean=   30.71  median=   14.14  hit=0.68
+  h=6h  INTACT:
+      H00-06@2020|up         n=  5  mean=    3.94  median=  -30.21  hit=0.40
+      H00-06@2024|up         n=  7  mean=  -27.40  median=  -46.00  hit=0.43
+      H06-18@2020|down       n=  7  mean=  174.53  median=  240.79  hit=0.71
+      H06-18@2020|up         n= 17  mean=  -72.14  median=  -26.62  hit=0.41
+      H06-18@2024|side       n=  7  mean=   22.16  median=   58.62  hit=0.71
+      H06-18@2024|up         n= 25  mean=   18.48  median=   19.82  hit=0.60
+      H18-24@2020|down       n= 16  mean=   -7.19  median=   18.72  hit=0.56
+      H18-24@2020|up         n=  5  mean=  -63.65  median=  -44.54  hit=0.40
+      H18-24@2024|down       n= 27  mean=   -8.80  median=  -30.06  hit=0.37
+      H24-36@2020|down       n= 15  mean= -122.58  median=  -16.78  hit=0.40
+      H24-36@2024|down       n=  9  mean=  -18.64  median=  -58.70  hit=0.44
+      H36-48@2020|up         n= 21  mean=  -44.89  median=  -15.42  hit=0.43
+  h=6h  FLUSH3:
+      H00-06@2020|up         n= 10  mean=   17.15  median=   33.75  hit=0.80
+      H00-06@2024|side       n=  7  mean=  111.03  median=   95.78  hit=0.71
+      H00-06@2024|up         n=  6  mean=  -12.46  median=   -8.87  hit=0.33
+      H06-18@2020|down       n=  5  mean=  -12.27  median=  -83.11  hit=0.40
+      H06-18@2020|up         n= 19  mean=  -47.34  median=  -22.73  hit=0.42
+      H06-18@2024|up         n= 14  mean=  -54.40  median=  -64.32  hit=0.36
+      H18-24@2020|up         n=  5  mean= -131.57  median=   30.54  hit=0.60
+      H18-24@2024|down       n=  6  mean=   32.83  median=   -4.62  hit=0.50
+      H24-36@2020|down       n= 23  mean=  -21.37  median=   -2.10  hit=0.48
+      H24-36@2020|up         n= 12  mean=   -6.28  median=    7.67  hit=0.58
+      H36-48@2020|up         n= 17  mean=   20.45  median=    3.79  hit=0.65
+  h=6h  MIDDLE:
+      H00-06@2024|up         n=  5  mean=  -86.69  median= -102.52  hit=0.00
+      H06-18@2020|up         n=  9  mean= -158.66  median=  -37.45  hit=0.44
+      H06-18@2024|up         n= 13  mean=  -12.04  median=    6.57  hit=0.54
+      H24-36@2020|down       n=  7  mean=  -88.91  median=  -31.78  hit=0.29
+      H24-36@2024|down       n=  5  mean=  -80.80  median=  -95.46  hit=0.20
+  h=6h  AFTERDROP_ALL:
+      H00-06@2020|up         n= 18  mean=   10.90  median=   25.21  hit=0.61
+      H00-06@2024|down       n=  6  mean=  -54.06  median=  -67.79  hit=0.33
+      H00-06@2024|side       n= 16  mean=  -18.60  median=   -0.02  hit=0.50
+      H00-06@2024|up         n= 20  mean=  -27.40  median=  -31.90  hit=0.35
+      H06-18@2020|down       n= 14  mean=   72.04  median=  114.31  hit=0.57
+      H06-18@2020|side       n=  6  mean=  124.98  median=   94.46  hit=0.50
+      H06-18@2020|up         n= 48  mean=  -62.35  median=  -24.68  hit=0.44
+      H06-18@2024|side       n= 10  mean=   26.15  median=   35.65  hit=0.70
+      H06-18@2024|up         n= 56  mean=   -8.34  median=    6.72  hit=0.52
+      H18-24@2020|down       n= 26  mean=    7.29  median=   24.65  hit=0.58
+      H18-24@2020|side       n=  5  mean=   -9.50  median=  -55.36  hit=0.40
+      H18-24@2020|up         n= 10  mean=  -97.61  median=   -0.50  hit=0.50
+      H18-24@2024|down       n= 40  mean=   -1.95  median=  -17.00  hit=0.40
+      H18-24@2024|side       n=  5  mean=  -57.31  median=   -4.67  hit=0.40
+      H24-36@2020|down       n= 48  mean=  -63.98  median=  -13.70  hit=0.42
+      H24-36@2020|up         n= 16  mean=  -13.68  median=  -15.36  hit=0.50
+      H24-36@2024|down       n= 18  mean=  -42.08  median=  -60.28  hit=0.33
+      H36-48@2020|side       n=  8  mean=   20.77  median=   22.98  hit=0.75
+      H36-48@2020|up         n= 47  mean=   -2.06  median=    1.30  hit=0.53
+    GAP h=6h H00-06@2020|up         =     9.37 bps  [n 11/5]
+    GAP h=6h H00-06@2024|up         =    37.05 bps  [n 8/7]
+    GAP h=6h H06-18@2020|down       =  -204.99 bps  [n 7/7]
+    GAP h=6h H06-18@2020|up         =    56.75 bps  [n 22/17]
+    GAP h=6h H06-18@2024|up         =   -61.38 bps  [n 18/25]
+    GAP h=6h H18-24@2020|down       =   106.21 bps  [n 6/16]
+    GAP h=6h H18-24@2020|up         =   -67.92 bps  [n 5/5]
+    GAP h=6h H18-24@2024|down       =    40.07 bps  [n 11/27]
+    GAP h=6h H24-36@2020|down       =    99.11 bps  [n 26/15]
+    GAP h=6h H36-48@2020|up         =    75.60 bps  [n 22/21]
+  h=24h  FLUSH:
+      H00-06@2020|up         n= 11  mean=   -4.36  median=   48.77  hit=0.55
+      H00-06@2024|side       n=  9  mean=  161.77  median=  214.02  hit=0.67
+      H00-06@2024|up         n=  8  mean=   25.65  median=   31.91  hit=0.50
+      H06-18@2020|down       n=  7  mean=  342.57  median=  334.02  hit=0.71
+      H06-18@2020|up         n= 22  mean=   97.68  median=   60.39  hit=0.64
+      H06-18@2024|up         n= 18  mean=   11.46  median=   56.78  hit=0.56
+      H18-24@2020|down       n=  6  mean=  207.84  median=  196.51  hit=0.67
+      H18-24@2020|up         n=  5  mean=   38.23  median=   12.43  hit=0.60
+      H18-24@2024|down       n= 11  mean=   52.78  median=  -73.98  hit=0.36
+      H24-36@2020|down       n= 26  mean=  -15.68  median=   34.42  hit=0.62
+      H24-36@2020|up         n= 12  mean=  111.50  median=   86.00  hit=0.58
+      H36-48@2020|up         n= 22  mean=   82.49  median=   68.01  hit=0.59
+  h=24h  INTACT:
+      H00-06@2020|up         n=  5  mean=   48.72  median=   31.01  hit=0.60
+      H00-06@2024|up         n=  7  mean= -197.27  median= -162.75  hit=0.29
+      H06-18@2020|down       n=  7  mean=  116.92  median=   14.01  hit=0.57
+      H06-18@2020|up         n= 17  mean=   27.91  median=    5.44  hit=0.59
+      H06-18@2024|side       n=  7  mean=  116.63  median=   93.49  hit=0.57
+      H06-18@2024|up         n= 25  mean=   -9.66  median=   38.37  hit=0.60
+      H18-24@2020|down       n= 16  mean=  103.03  median=   91.35  hit=0.56
+      H18-24@2020|up         n=  5  mean= -142.03  median= -183.75  hit=0.40
+      H18-24@2024|down       n= 27  mean=   -8.75  median=   52.24  hit=0.56
+      H24-36@2020|down       n= 15  mean=   98.53  median=  203.95  hit=0.80
+      H24-36@2024|down       n=  9  mean= -108.20  median=  -25.07  hit=0.44
+      H36-48@2020|up         n= 21  mean=   79.23  median=   80.22  hit=0.76
+  h=24h  FLUSH3:
+      H00-06@2020|up         n= 10  mean=    4.87  median=   55.86  hit=0.60
+      H00-06@2024|side       n=  7  mean=  120.55  median=   17.05  hit=0.57
+      H00-06@2024|up         n=  6  mean=   -3.09  median=  -66.13  hit=0.33
+      H06-18@2020|down       n=  5  mean=  453.73  median=  480.95  hit=0.80
+      H06-18@2020|up         n= 19  mean=   68.93  median=   54.55  hit=0.58
+      H06-18@2024|up         n= 14  mean=   17.55  median=   56.78  hit=0.57
+      H18-24@2020|up         n=  5  mean=   38.23  median=   12.43  hit=0.60
+      H18-24@2024|down       n=  6  mean=  112.10  median=  -93.30  hit=0.33
+      H24-36@2020|down       n= 23  mean=   17.57  median=   39.14  hit=0.65
+      H24-36@2020|up         n= 12  mean=  111.50  median=   86.00  hit=0.58
+      H36-48@2020|up         n= 17  mean=   31.54  median=   46.27  hit=0.53
+  h=24h  MIDDLE:
+      H00-06@2024|up         n=  5  mean=    1.66  median=  114.20  hit=0.60
+      H06-18@2020|up         n=  9  mean= -237.00  median= -156.39  hit=0.33
+      H06-18@2024|up         n= 13  mean=   10.96  median=   44.94  hit=0.62
+      H24-36@2020|down       n=  7  mean= -513.64  median= -498.91  hit=0.29
+      H24-36@2024|down       n=  5  mean= -374.67  median= -538.07  hit=0.20
+  h=24h  AFTERDROP_ALL:
+      H00-06@2020|up         n= 18  mean=   24.46  median=   55.86  hit=0.61
+      H00-06@2024|down       n=  6  mean=  222.32  median=  197.11  hit=0.83
+      H00-06@2024|side       n= 16  mean=  -35.12  median=  -31.69  hit=0.44
+      H00-06@2024|up         n= 20  mean=  -58.37  median=  -11.88  hit=0.45
+      H06-18@2020|down       n= 14  mean=  229.75  median=  173.32  hit=0.64
+      H06-18@2020|side       n=  6  mean=   42.63  median=   75.66  hit=0.50
+      H06-18@2020|up         n= 48  mean=   10.22  median=   12.53  hit=0.56
+      H06-18@2024|side       n= 10  mean=   83.19  median=   47.62  hit=0.60
+      H06-18@2024|up         n= 56  mean=    1.91  median=   49.56  hit=0.59
+      H18-24@2020|down       n= 26  mean=   77.67  median=   91.35  hit=0.58
+      H18-24@2020|side       n=  5  mean= -132.20  median= -166.18  hit=0.20
+      H18-24@2020|up         n= 10  mean=  -51.90  median=   -2.12  hit=0.50
+      H18-24@2024|down       n= 40  mean=    4.28  median=    7.20  hit=0.50
+      H18-24@2024|side       n=  5  mean= -175.72  median= -240.39  hit=0.40
+      H24-36@2020|down       n= 48  mean=  -52.61  median=   44.96  hit=0.62
+      H24-36@2020|up         n= 16  mean=   32.89  median=   -7.70  hit=0.44
+      H24-36@2024|down       n= 18  mean= -175.71  median= -156.98  hit=0.39
+      H36-48@2020|side       n=  8  mean=   -7.42  median=  -22.28  hit=0.25
+      H36-48@2020|up         n= 47  mean=   78.77  median=   78.14  hit=0.68
+    GAP h=24h H00-06@2020|up         =   -53.09 bps  [n 11/5]
+    GAP h=24h H00-06@2024|up         =   222.92 bps  [n 8/7]
+    GAP h=24h H06-18@2020|down       =   225.65 bps  [n 7/7]
+    GAP h=24h H06-18@2020|up         =    69.78 bps  [n 22/17]
+    GAP h=24h H06-18@2024|up         =    21.13 bps  [n 18/25]
+    GAP h=24h H18-24@2020|down       =   104.81 bps  [n 6/16]
+    GAP h=24h H18-24@2020|up         =   180.26 bps  [n 5/5]
+    GAP h=24h H18-24@2024|down       =    61.53 bps  [n 11/27]
+    GAP h=24h H24-36@2020|down       =  -114.22 bps  [n 26/15]
+    GAP h=24h H36-48@2020|up         =     3.26 bps  [n 22/21]
+  h=72h  FLUSH:
+      H00-06@2020|up         n= 11  mean=   11.50  median=   52.29  hit=0.55
+      H00-06@2024|side       n=  9  mean=  184.86  median=  210.54  hit=0.78
+      H00-06@2024|up         n=  8  mean=   -4.54  median=   42.31  hit=0.62
+      H06-18@2020|down       n=  7  mean=  224.40  median=  409.04  hit=0.71
+      H06-18@2020|up         n= 22  mean=  318.90  median=  -19.43  hit=0.50
+      H06-18@2024|up         n= 18  mean=   74.28  median=   81.37  hit=0.72
+      H18-24@2020|down       n=  6  mean=   66.57  median=  -52.69  hit=0.33
+      H18-24@2020|up         n=  5  mean=  232.09  median=  -16.74  hit=0.40
+      H18-24@2024|down       n= 11  mean= -124.81  median= -301.07  hit=0.36
+      H24-36@2020|down       n= 26  mean=  -74.55  median=  -49.67  hit=0.46
+      H24-36@2020|up         n= 12  mean=  238.75  median=  167.22  hit=0.75
+      H36-48@2020|up         n= 22  mean=   57.44  median=   85.22  hit=0.59
+  h=72h  INTACT:
+      H00-06@2020|up         n=  5  mean=  160.48  median=  147.90  hit=1.00
+      H00-06@2024|up         n=  7  mean= -316.03  median= -290.27  hit=0.14
+      H06-18@2020|down       n=  7  mean=  369.33  median=  283.52  hit=0.57
+      H06-18@2020|up         n= 17  mean= -157.16  median=  159.04  hit=0.53
+      H06-18@2024|side       n=  7  mean=  342.08  median=  145.53  hit=0.71
+      H06-18@2024|up         n= 25  mean=  -47.05  median= -107.49  hit=0.44
+      H18-24@2020|down       n= 16  mean=   54.17  median=  131.98  hit=0.62
+      H18-24@2020|up         n=  5  mean= -212.56  median= -279.07  hit=0.40
+      H18-24@2024|down       n= 27  mean=  -10.63  median=   22.25  hit=0.52
+      H24-36@2020|down       n= 15  mean=   57.78  median=   63.56  hit=0.53
+      H24-36@2024|down       n=  9  mean= -107.79  median=   36.30  hit=0.78
+      H36-48@2020|up         n= 21  mean=  156.41  median=  129.76  hit=0.86
+  h=72h  FLUSH3:
+      H00-06@2020|up         n= 10  mean=    7.42  median=  122.40  hit=0.50
+      H00-06@2024|side       n=  7  mean=  154.66  median=  210.54  hit=0.71
+      H00-06@2024|up         n=  6  mean=  -83.13  median=  -55.90  hit=0.50
+      H06-18@2020|down       n=  5  mean=  724.79  median=  854.39  hit=1.00
+      H06-18@2020|up         n= 19  mean=  258.63  median=   12.59  hit=0.53
+      H06-18@2024|up         n= 14  mean=   57.67  median=  159.46  hit=0.71
+      H18-24@2020|up         n=  5  mean=  232.09  median=  -16.74  hit=0.40
+      H18-24@2024|down       n=  6  mean=  100.85  median=  -28.17  hit=0.50
+      H24-36@2020|down       n= 23  mean=  -38.06  median=  -45.74  hit=0.48
+      H24-36@2020|up         n= 12  mean=  238.75  median=  167.22  hit=0.75
+      H36-48@2020|up         n= 17  mean=   38.18  median=    6.89  hit=0.53
+  h=72h  MIDDLE:
+      H00-06@2024|up         n=  5  mean=  287.98  median=  120.31  hit=0.80
+      H06-18@2020|up         n=  9  mean= -387.05  median= -204.10  hit=0.33
+      H06-18@2024|up         n= 13  mean=  181.44  median=  183.15  hit=0.62
+      H24-36@2020|down       n=  7  mean= -922.52  median=-1192.11  hit=0.29
+      H24-36@2024|down       n=  5  mean= -469.79  median= -282.05  hit=0.20
+  h=72h  AFTERDROP_ALL:
+      H00-06@2020|up         n= 18  mean=  114.49  median=  134.70  hit=0.67
+      H00-06@2024|down       n=  6  mean=  207.34  median=  409.07  hit=0.67
+      H00-06@2024|side       n= 16  mean=   52.43  median=  129.29  hit=0.62
+      H00-06@2024|up         n= 20  mean=  -40.43  median=    7.80  hit=0.50
+      H06-18@2020|down       n= 14  mean=  296.87  median=  346.28  hit=0.64
+      H06-18@2020|side       n=  6  mean=  306.59  median=  149.75  hit=0.50
+      H06-18@2020|up         n= 48  mean=   17.93  median=  -30.64  hit=0.48
+      H06-18@2024|side       n= 10  mean=  228.57  median=  105.61  hit=0.60
+      H06-18@2024|up         n= 56  mean=   44.99  median=   54.00  hit=0.57
+      H18-24@2020|down       n= 26  mean=  -11.54  median=   19.44  hit=0.54
+      H18-24@2020|side       n=  5  mean= -345.27  median= -407.67  hit=0.20
+      H18-24@2020|up         n= 10  mean=    9.76  median=  -47.09  hit=0.40
+      H18-24@2024|down       n= 40  mean=  -30.43  median=   -9.73  hit=0.47
+      H18-24@2024|side       n=  5  mean= -177.68  median= -398.51  hit=0.40
+      H24-36@2020|down       n= 48  mean= -156.86  median=  -32.09  hit=0.46
+      H24-36@2020|up         n= 16  mean=   84.53  median=   46.04  hit=0.56
+      H24-36@2024|down       n= 18  mean= -215.21  median=   -3.08  hit=0.50
+      H36-48@2020|side       n=  8  mean=  -41.19  median=   -1.81  hit=0.50
+      H36-48@2020|up         n= 47  mean=   62.81  median=   98.92  hit=0.68
+    GAP h=72h H00-06@2020|up         =  -148.99 bps  [n 11/5]
+    GAP h=72h H00-06@2024|up         =   311.49 bps  [n 8/7]
+    GAP h=72h H06-18@2020|down       =  -144.93 bps  [n 7/7]
+    GAP h=72h H06-18@2020|up         =   476.06 bps  [n 22/17]
+    GAP h=72h H06-18@2024|up         =   121.33 bps  [n 18/25]
+    GAP h=72h H18-24@2020|down       =    12.40 bps  [n 6/16]
+    GAP h=72h H18-24@2020|up         =   444.65 bps  [n 5/5]
+    GAP h=72h H18-24@2024|down       =  -114.18 bps  [n 11/27]
+    GAP h=72h H24-36@2020|down       =  -132.32 bps  [n 26/15]
+    GAP h=72h H36-48@2020|up         =   -98.97 bps  [n 22/21]
+
+====================================================================================================
+GRID 1d: usable bars=2123  2020-09-02 00:00:00 -> 2026-06-29 00:00:00  (5.82 yr)
+DROP EVENTS (ret <= -2*sigma60): n=61 (2.87% of bars)   per-year {2020: 3, 2021: 9, 2022: 12, 2023: 8, 2024: 9, 2025: 13, 2026: 7}
+  cell FLUSH          n=  38  HALF-1= 23  HALF-2= 15   mean event-bar ret=  -784.6 bps  mean dOI=-10.64%
+  cell INTACT         n=  19  HALF-1=  9  HALF-2= 10   mean event-bar ret=  -709.4 bps  mean dOI=  4.24%
+  cell FLUSH3         n=  34  HALF-1= 21  HALF-2= 13   mean event-bar ret=  -783.6 bps  mean dOI=-11.60%
+  cell MIDDLE         n=   4  HALF-1=  0  HALF-2=  4   mean event-bar ret=  -566.2 bps  mean dOI= -1.16%
+  cell AFTERDROP_ALL  n=  61  HALF-1= 32  HALF-2= 29   mean event-bar ret=  -746.8 bps  mean dOI= -5.39%
+
+--- 1d horizon 24h (k=1 bars) -------------------------------------------------
+  B2 all-bars   n=  2123  mean=   11.96  median=    1.03  hit=0.502
+  FLUSH          n=  38 clus=  38  mean=    7.35  median=   10.47  hit=0.526  std=  302.2  Sh_ev=0.06
+    FLUSH        HALF1  n=  23  mean=   22.44  median=   26.20  hit=0.609
+    FLUSH        HALF2  n=  15  mean=  -15.80  median=   -1.36  hit=0.4
+  INTACT         n=  19 clus=  19  mean=  -88.90  median= -240.54  hit=0.316  std=  439.6  Sh_ev=-0.37
+    INTACT       HALF1  n=   9  mean=  -49.38  median= -240.54  hit=0.333
+    INTACT       HALF2  n=  10  mean= -124.47  median= -192.02  hit=0.3
+  FLUSH3         n=  34 clus=  34  mean=   12.68  median=   10.47  hit=0.529  std=  308.7  Sh_ev=0.1
+    FLUSH3       HALF1  n=  21  mean=    9.73  median=   24.98  hit=0.571
+    FLUSH3       HALF2  n=  13  mean=   17.44  median=   -0.69  hit=0.462
+  MIDDLE         n=   4 clus=   4  mean=   29.11  median=   -2.39  hit=0.500  std=  150.7  Sh_ev=0.16
+    MIDDLE       HALF1  n=   0  mean=     nan  median=     nan  hit=nan
+    MIDDLE       HALF2  n=   4  mean=   29.11  median=   -2.39  hit=0.5
+  AFTERDROP_ALL  n=  61 clus=  61  mean=  -21.20  median=  -12.51  hit=0.459  std=  342.9  Sh_ev=-0.2
+    AFTERDROP_ALL HALF1  n=  32  mean=    2.24  median=   21.32  hit=0.531
+    AFTERDROP_ALL HALF2  n=  29  mean=  -47.08  median=  -42.34  hit=0.379
+  >> GAP_FLUSH_minus_INTACT       FULL=   96.25 bps  (median  251.01)  HALF1=   71.82 [23/9]  HALF2=  108.67 [15/10]  t= 0.86  p_boot=nan  BAR26=PASS
+  >> GAP_FLUSH3_minus_INTACT      FULL=  101.58 bps  (median  251.01)  HALF1=   59.11 [21/9]  HALF2=  141.91 [13/10]  t= 0.89  p_boot=nan  BAR26=PASS
+  >> GAP_FLUSH_minus_AFTERDROP    FULL=   28.55 bps  (median   22.98)  HALF1=   20.20 [23/32]  HALF2=   31.28 [15/29]  t= 0.43  p_boot=nan  BAR26=PASS
+  >> GAP_INTACT_minus_AFTERDROP   FULL=  -67.70 bps  (median -228.03)  HALF1=  -51.62 [9/32]  HALF2=  -77.39 [10/29]  t=-0.62  p_boot=nan  BAR26=fail
+
+--- 1d horizon 72h (k=3 bars) -------------------------------------------------
+  B2 all-bars   n=  2123  mean=   37.07  median=   24.90  hit=0.53
+  FLUSH          n=  38 clus=  38  mean=   70.89  median=   21.57  hit=0.553  std=  616.6  Sh_ev=0.29
+    FLUSH        HALF1  n=  23  mean=   66.06  median=   68.80  hit=0.609
+    FLUSH        HALF2  n=  15  mean=   78.30  median=  -50.30  hit=0.467
+  INTACT         n=  19 clus=  18  mean= -176.56  median= -112.76  hit=0.421  std=  506.5  Sh_ev=-0.63
+    INTACT       HALF1  n=   9  mean= -284.92  median= -169.38  hit=0.333
+    INTACT       HALF2  n=  10  mean=  -79.04  median=   15.23  hit=0.5
+  FLUSH3         n=  34 clus=  34  mean=  111.07  median=   21.57  hit=0.559  std=  616.3  Sh_ev=0.44
+    FLUSH3       HALF1  n=  21  mean=  104.95  median=   99.53  hit=0.619
+    FLUSH3       HALF2  n=  13  mean=  120.95  median=  -50.30  hit=0.462
+  MIDDLE         n=   4 clus=   4  mean= -258.92  median= -223.44  hit=0.000  std=  179.3  Sh_ev=-1.2
+    MIDDLE       HALF1  n=   0  mean=     nan  median=     nan  hit=nan
+    MIDDLE       HALF2  n=   4  mean= -258.92  median= -223.44  hit=0.0
+  AFTERDROP_ALL  n=  61 clus=  57  mean=  -27.81  median=  -50.30  hit=0.475  std=  574.3  Sh_ev=-0.16
+    AFTERDROP_ALL HALF1  n=  32  mean=  -32.65  median=   18.06  hit=0.531
+    AFTERDROP_ALL HALF2  n=  29  mean=  -22.47  median=  -55.02  hit=0.414
+  >> GAP_FLUSH_minus_INTACT       FULL=  247.45 bps  (median  134.33)  HALF1=  350.98 [23/9]  HALF2=  157.34 [15/10]  t= 1.61  p_boot=nan  BAR26=PASS
+  >> GAP_FLUSH3_minus_INTACT      FULL=  287.63 bps  (median  134.33)  HALF1=  389.87 [21/9]  HALF2=  199.99 [13/10]  t= 1.83  p_boot=nan  BAR26=PASS
+  >> GAP_FLUSH_minus_AFTERDROP    FULL=   98.70 bps  (median   71.87)  HALF1=   98.71 [23/32]  HALF2=  100.77 [15/29]  t= 0.80  p_boot=nan  BAR26=PASS
+  >> GAP_INTACT_minus_AFTERDROP   FULL= -148.75 bps  (median  -62.46)  HALF1= -252.27 [9/32]  HALF2=  -56.57 [10/29]  t=-1.08  p_boot=nan  BAR26=fail
+
+[1d grid is DESCRIPTIVE ROBUSTNESS ONLY — PREREG §5 declared it BLOCKED-N in advance (FLUSH/INTACT below the n>=40 bar).]
+
+wrote results.csv (329 rows)
+
+====================================================================================================
+VERDICT TABLE (registered gaps, both grids; FULL sample)
+grid                       cell  horizon_h  mean_bps  median_bps  gap_half1  gap_half2 n_half1 n_half2  p_boot pass_bar26 sign_consistent
+  4h     GAP_FLUSH_minus_INTACT          6      8.76        7.32       6.22      15.89  110/97   66/95  0.6792      False            True
+  4h    GAP_FLUSH3_minus_INTACT          6      2.15        4.10      -1.34      12.73   93/97   49/95  0.9261      False           False
+  4h  GAP_FLUSH_minus_AFTERDROP          6     13.19        8.14      11.51      18.45 110/233  66/193  0.2490      False            True
+  4h GAP_INTACT_minus_AFTERDROP          6      4.43        0.82       5.29       2.56  97/233  95/193  0.6966      False            True
+  4h     GAP_FLUSH_minus_INTACT         24     43.54        3.35      11.37      72.29  110/97   66/95  0.2230       True            True
+  4h    GAP_FLUSH3_minus_INTACT         24     33.87       -2.55      -2.03      68.25   93/97   49/95  0.3496       True           False
+  4h  GAP_FLUSH_minus_AFTERDROP         24     48.60        8.22      43.01      52.45 110/233  66/193  0.0152       True            True
+  4h GAP_INTACT_minus_AFTERDROP         24      5.06        4.87      31.64     -19.84  97/233  95/193  0.7949      False           False
+  4h     GAP_FLUSH_minus_INTACT         72     59.45      -29.75      67.24      31.59  110/97   66/95  0.3672       True            True
+  4h    GAP_FLUSH3_minus_INTACT         72     73.18      -29.75      79.22      41.52   93/97   49/95  0.2685       True            True
+  4h  GAP_FLUSH_minus_AFTERDROP         72     54.12      -14.24      79.27       9.58 110/233  66/193  0.1469       True            True
+  4h GAP_INTACT_minus_AFTERDROP         72     -5.33       15.51      12.03     -22.01  97/233  95/193  0.8743      False           False
+  4h           GAP_ENTRY_DELAY1          6     40.61         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h           GAP_ENTRY_DELAY1         24     17.57         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h           GAP_ENTRY_DELAY1         72     73.62         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h          GAP_PLACEBO_PRICE          6     14.29         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h            GAP_PLACEBO_VOL          6    -15.09         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h          GAP_PLACEBO_PRICE         24     43.11         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h            GAP_PLACEBO_VOL         24    -23.24         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h          GAP_PLACEBO_PRICE         72    111.09         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h            GAP_PLACEBO_VOL         72     28.37         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h           GAP_CRASHSTRIP20          6      0.62         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h         GAP_CLUSTER_DEDUPE          6     10.04         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h           GAP_CRASHSTRIP20         24     42.09         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h         GAP_CLUSTER_DEDUPE         24     50.30         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h           GAP_CRASHSTRIP20         72     45.25         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  4h         GAP_CLUSTER_DEDUPE         72    -22.22         NaN        NaN        NaN     NaN     NaN     NaN        NaN             NaN
+  1d     GAP_FLUSH_minus_INTACT         24     96.25      251.01      71.82     108.67    23/9   15/10     NaN       True            True
+  1d    GAP_FLUSH3_minus_INTACT         24    101.58      251.01      59.11     141.91    21/9   13/10     NaN       True            True
+  1d  GAP_FLUSH_minus_AFTERDROP         24     28.55       22.98      20.20      31.28   23/32   15/29     NaN       True            True
+  1d GAP_INTACT_minus_AFTERDROP         24    -67.70     -228.03     -51.62     -77.39    9/32   10/29     NaN      False            True
+  1d     GAP_FLUSH_minus_INTACT         72    247.45      134.33     350.98     157.34    23/9   15/10     NaN       True            True
+  1d    GAP_FLUSH3_minus_INTACT         72    287.63      134.33     389.87     199.99    21/9   13/10     NaN       True            True
+  1d  GAP_FLUSH_minus_AFTERDROP         72     98.70       71.87      98.71     100.77   23/32   15/29     NaN       True            True
+  1d GAP_INTACT_minus_AFTERDROP         72   -148.75      -62.46    -252.27     -56.57    9/32   10/29     NaN      False            True

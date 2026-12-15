@@ -1,0 +1,426 @@
+======================================================================================================================
+CAMPAIGN monthend-overlay-2026-09 — TEST RUN (single execution)
+PREREG sha256 4bd9f9e932d1790e54948d77fe0a793114ad334dd22b6c62ac122eba02da226e
+======================================================================================================================
+
+### A. DATA COVERAGE (post zero-volume filter) ###
+  E1VFVN30   [M1] src=data_store/stock_vn (read-only)    n=  2631 2016-01-07 -> 2026-08-28  dropped_zero_vol=  24  warm0=2016-11-10  ANN=252  cost/side buy 20.00bps sell 30.00bps  T+2=True
+  VNINDEX    [M2] src=data_store/stock_vn (read-only)    n=  5634 2004-01-05 -> 2026-08-28  dropped_zero_vol=   2  warm0=2004-10-22  ANN=252  cost/side buy 20.00bps sell 30.00bps  T+2=True
+  BTCUSDT    [M3] src=scratch/binance-spot               n=  3304 2017-08-17 -> 2026-09-02  dropped_zero_vol=   0  warm0=2018-03-04  ANN=365  cost/side buy 6.50bps sell 6.50bps  T+2=False
+  ETHUSDT    [M4] src=scratch/binance-spot               n=  3304 2017-08-17 -> 2026-09-02  dropped_zero_vol=   0  warm0=2018-03-04  ANN=365  cost/side buy 6.50bps sell 6.50bps  T+2=False
+  SPY        [M5] src=scratch/stockanalysis-adjclose     n=  8455 1993-02-01 -> 2026-09-02  dropped_zero_vol=   0  warm0=1993-11-12  ANN=252  cost/side buy 2.00bps sell 2.00bps  T+2=False
+  VN30       [A1] src=data_store/stock_vn (read-only)    n=  3633 2012-02-06 -> 2026-08-28  dropped_zero_vol=   2  warm0=2012-11-15  ANN=252  cost/side buy 20.00bps sell 30.00bps  T+2=False
+  VN30F1M    [A2] src=data_store/vn_futures (read-only)  n=  2247 2017-08-10 -> 2026-08-28  dropped_zero_vol=   0  warm0=2018-05-30  ANN=252  cost/side buy 0.28bps sell 0.28bps  T+2=False
+  QQQ        [A3] src=scratch/stockanalysis-adjclose     n=  6913 1999-03-11 -> 2026-09-02  dropped_zero_vol=   0  warm0=1999-12-22  ANN=252  cost/side buy 2.00bps sell 2.00bps  T+2=False
+  GSPC       [A4] src=scratch/yahoo-via-jina             n= 14288 1970-01-02 -> 2026-09-02  dropped_zero_vol=   1  warm0=1970-10-14  ANN=252  cost/side buy 2.00bps sell 2.00bps  T+2=False
+  CROSS-CHECK BTCUSDT scratch vs data_store/binance/BTC: n_common=2429 max|rel diff|=0.000e+00  (0 = identical series)
+  CROSS-CHECK ETHUSDT scratch vs data_store/binance/ETH: n_common=3296 max|rel diff|=0.000e+00  (0 = identical series)
+  CROSS-CHECK SPY stockanalysis-adjclose vs data_store/stock/SPY (stooq): n_common=2511 daily-return corr=1.000000 max|diff|=2.51e-04
+  CROSS-CHECK QQQ stockanalysis-adjclose vs data_store/stock/QQQ (stooq): n_common=2511 daily-return corr=0.999998 max|diff|=1.46e-03
+
+======================================================================================================================
+### 1. MAIN GRID — cadences D (control = #014) / W / M (under test) / MB (M + 2% band) ###
+======================================================================================================================
+
+  --- M1 E1VFVN30  (2016-11-10 -> 2026-08-28, 9.65 yr, hold S=0.709 ann=13.70% DD=-47.67%, hold DD>=15% episodes=3) ---
+      D   S= 0.753 ann=  10.81% DD= -38.03% sw=  63 ( 6.53/yr) inMkt= 65.3% cost= 1.63%/yr T1=True 
+      W   S= 0.671 ann=   9.72% DD= -38.33% sw=  32 ( 3.32/yr) inMkt= 64.5% cost= 0.83%/yr T1=True 
+      M   S= 0.896 ann=  13.56% DD= -23.32% sw=  14 ( 1.45/yr) inMkt= 63.6% cost= 0.36%/yr T1=True 
+      MB  S= 0.975 ann=  14.33% DD= -23.70% sw=  14 ( 1.45/yr) inMkt= 61.2% cost= 0.36%/yr T1=True 
+
+  --- M2 VNINDEX  (2004-10-22 -> 2026-08-28, 21.57 yr, hold S=0.546 ann=10.03% DD=-79.88%, hold DD>=15% episodes=5) ---
+      D   S= 0.665 ann=   9.98% DD= -51.39% sw= 131 ( 6.07/yr) inMkt= 63.0% cost= 1.52%/yr T1=True 
+      W   S= 0.590 ann=   8.71% DD= -58.91% sw=  72 ( 3.34/yr) inMkt= 62.9% cost= 0.83%/yr T1=True 
+      M   S= 0.662 ann=  10.06% DD= -45.76% sw=  38 ( 1.76/yr) inMkt= 61.6% cost= 0.44%/yr T1=True 
+      MB  S= 0.623 ann=   9.38% DD= -48.22% sw=  38 ( 1.76/yr) inMkt= 61.4% cost= 0.44%/yr T1=True 
+
+  --- M3 BTCUSDT  (2018-03-04 -> 2026-09-02, 8.51 yr, hold S=0.675 ann=25.08% DD=-76.63%, hold DD>=15% episodes=10) ---
+      D   S= 0.786 ann=  27.92% DD= -54.19% sw=  65 ( 7.64/yr) inMkt= 51.8% cost= 0.50%/yr T1=True 
+      W   S= 0.755 ann=  26.29% DD= -53.71% sw=  33 ( 3.88/yr) inMkt= 51.7% cost= 0.25%/yr T1=True 
+      M   S= 0.739 ann=  25.36% DD= -62.28% sw=  21 ( 2.47/yr) inMkt= 51.0% cost= 0.16%/yr T1=True 
+      MB  S= 0.774 ann=  27.34% DD= -62.28% sw=  21 ( 2.47/yr) inMkt= 51.9% cost= 0.16%/yr T1=True 
+
+  --- M4 ETHUSDT  (2018-03-04 -> 2026-09-02, 8.51 yr, hold S=0.566 ann=12.67% DD=-90.34%, hold DD>=15% episodes=7) ---
+      D   S= 0.719 ann=  28.02% DD= -75.14% sw=  55 ( 6.47/yr) inMkt= 50.2% cost= 0.42%/yr T1=True 
+      W   S= 0.599 ann=  19.02% DD= -71.29% sw=  27 ( 3.17/yr) inMkt= 50.6% cost= 0.21%/yr T1=True 
+      M   S= 0.640 ann=  22.08% DD= -71.79% sw=  17 ( 2.00/yr) inMkt= 51.0% cost= 0.13%/yr T1=False
+      MB  S= 0.616 ann=  20.34% DD= -71.79% sw=  17 ( 2.00/yr) inMkt= 50.1% cost= 0.13%/yr T1=False
+
+  --- M5 SPY  (1993-11-12 -> 2026-09-02, 32.76 yr, hold S=0.645 ann=10.87% DD=-55.20%, hold DD>=15% episodes=7) ---
+      D   S= 0.757 ann=   8.81% DD= -23.76% sw= 211 ( 6.44/yr) inMkt= 77.3% cost= 0.13%/yr T1=True 
+      W   S= 0.720 ann=   8.45% DD= -23.81% sw= 107 ( 3.27/yr) inMkt= 77.1% cost= 0.07%/yr T1=True 
+      M   S= 0.795 ann=   9.77% DD= -27.52% sw=  43 ( 1.31/yr) inMkt= 77.6% cost= 0.03%/yr T1=True 
+      MB  S= 0.832 ann=  10.23% DD= -22.79% sw=  39 ( 1.19/yr) inMkt= 76.0% cost= 0.02%/yr T1=True 
+
+  --- A1 VN30  (2012-11-15 -> 2026-08-28, 13.63 yr, hold S=0.661 ann=11.35% DD=-48.14%, hold DD>=15% episodes=4) ---
+      D   S= 0.581 ann=   7.43% DD= -39.75% sw=  83 ( 6.09/yr) inMkt= 63.6% cost= 1.52%/yr T1=False
+      W   S= 0.452 ann=   5.62% DD= -40.29% sw=  46 ( 3.38/yr) inMkt= 63.4% cost= 0.84%/yr T1=False
+      M   S= 0.631 ann=   8.48% DD= -23.75% sw=  24 ( 1.76/yr) inMkt= 63.0% cost= 0.44%/yr T1=True 
+      MB  S= 0.661 ann=   8.80% DD= -23.78% sw=  26 ( 1.91/yr) inMkt= 59.3% cost= 0.48%/yr T1=True 
+
+  --- A2 VN30F1M  (2018-05-30 -> 2026-08-28, 8.13 yr, hold S=0.528 ann=10.08% DD=-43.21%, hold DD>=15% episodes=4) ---
+      D   S= 0.631 ann=   8.85% DD= -19.99% sw=  65 ( 8.00/yr) inMkt= 57.9% cost= 0.02%/yr T1=True 
+      W   S= 0.510 ann=   6.96% DD= -19.62% sw=  28 ( 3.45/yr) inMkt= 57.0% cost= 0.01%/yr T1=True 
+      M   S= 0.709 ann=  10.47% DD= -19.41% sw=  12 ( 1.48/yr) inMkt= 56.6% cost= 0.00%/yr T1=True 
+      MB  S= 0.630 ann=   9.05% DD= -19.41% sw=  14 ( 1.72/yr) inMkt= 54.6% cost= 0.01%/yr T1=True 
+
+  --- A3 QQQ  (1999-12-22 -> 2026-09-02, 26.64 yr, hold S=0.449 ann=8.79% DD=-82.98%, hold DD>=15% episodes=6) ---
+      D   S= 0.607 ann=   9.32% DD= -42.02% sw= 193 ( 7.24/yr) inMkt= 73.9% cost= 0.14%/yr T1=True 
+      W   S= 0.559 ann=   8.51% DD= -48.89% sw=  83 ( 3.12/yr) inMkt= 73.1% cost= 0.06%/yr T1=True 
+      M   S= 0.588 ann=   9.39% DD= -43.69% sw=  45 ( 1.69/yr) inMkt= 73.4% cost= 0.03%/yr T1=True 
+      MB  S= 0.556 ann=   8.80% DD= -38.23% sw=  43 ( 1.61/yr) inMkt= 72.5% cost= 0.03%/yr T1=True 
+
+  --- A4 GSPC  (1970-10-14 -> 2026-09-02, 55.91 yr, hold S=0.557 ann=8.40% DD=-56.78%, hold DD>=15% episodes=11) ---
+      D   S= 0.675 ann=   7.15% DD= -23.37% sw= 373 ( 6.67/yr) inMkt= 72.4% cost= 0.13%/yr T1=True 
+      W   S= 0.595 ann=   6.44% DD= -36.82% sw= 175 ( 3.13/yr) inMkt= 72.2% cost= 0.06%/yr T1=True 
+      M   S= 0.665 ann=   7.57% DD= -33.24% sw=  81 ( 1.45/yr) inMkt= 71.7% cost= 0.03%/yr T1=True 
+      MB  S= 0.650 ann=   7.35% DD= -33.24% sw=  75 ( 1.34/yr) inMkt= 71.9% cost= 0.03%/yr T1=True 
+
+======================================================================================================================
+### 2. FROZEN PASS RULE (PREREG §6) — M vs D on the 5-market primary panel ###
+======================================================================================================================
+
+mkt  series        S(D)    S(M)      dS    ann D    ann M  ann hold     DD D     DD M  DD hold  sw D  sw M  T1 D  T1 M
+M1   E1VFVN30     0.753   0.896  +0.143    10.81    13.56     13.70   -38.03   -23.32   -47.67    63    14  True  True
+M2   VNINDEX      0.665   0.662  -0.003     9.98    10.06     10.03   -51.39   -45.76   -79.88   131    38  True  True
+M3   BTCUSDT      0.786   0.739  -0.047    27.92    25.36     25.08   -54.19   -62.28   -76.63    65    21  True  True
+M4   ETHUSDT      0.719   0.640  -0.079    28.02    22.08     12.67   -75.14   -71.79   -90.34    55    17  True False
+M5   SPY          0.757   0.795  +0.038     8.81     9.77     10.87   -23.76   -27.52   -55.20   211    43  True  True
+
+  sample gate (per market):
+    M1 E1VFVN30   years=  9.65(>=6) sw_D= 63(>=15) hold DD>=15% episodes=3(>=2) -> INCONCLUSIVE-BY-SAMPLE=False
+    M2 VNINDEX    years= 21.57(>=6) sw_D=131(>=15) hold DD>=15% episodes=5(>=2) -> INCONCLUSIVE-BY-SAMPLE=False
+    M3 BTCUSDT    years=  8.51(>=6) sw_D= 65(>=15) hold DD>=15% episodes=10(>=2) -> INCONCLUSIVE-BY-SAMPLE=False
+    M4 ETHUSDT    years=  8.51(>=6) sw_D= 55(>=15) hold DD>=15% episodes=7(>=2) -> INCONCLUSIVE-BY-SAMPLE=False
+    M5 SPY        years= 32.76(>=6) sw_D=211(>=15) hold DD>=15% episodes=7(>=2) -> INCONCLUSIVE-BY-SAMPLE=False
+
+  C-a  T1 (DD < hold in BOTH halves) for M: 4/5 (need >=4) -> True
+  C-b  Sharpe(M) >= Sharpe(D)-0.05: 4/5 (need >=4); all >= D-0.15: True -> True   [M1:+0.143ok  M2:-0.003ok  M3:-0.047ok  M4:-0.079NO  M5:+0.038ok]
+  C-c  switches(M) <= 0.5*switches(D): 5/5 (need >=4); median ratio=0.290 (need <=0.50) -> True
+  C-d  ann(M) >= ann(D): 3/5 (need >=4) -> False
+  C-f  NON-CIRCULARITY, discovery E1VFVN30 excluded: 3/4 (need >=3), all >= D-0.15: True -> True   [M2:-0.003ok  M3:-0.047ok  M4:-0.079NO  M5:+0.038ok]
+
+======================================================================================================================
+### 3. C-e OFFSET / CALENDAR-LUCK TEST — Mk = k-th session of the month ###
+======================================================================================================================
+
+mkt  series        S(D)  S(Mend)               Mk01              Mk05              Mk10              Mk15              Mk20
+M1   E1VFVN30     0.753    0.896      0.920(+0.167)     0.882(+0.129)     0.727(-0.026)     0.789(+0.036)     0.943(+0.190)
+M2   VNINDEX      0.665    0.662      0.608(-0.057)     0.601(-0.064)     0.678(+0.013)     0.641(-0.024)     0.642(-0.023)
+M3   BTCUSDT      0.786    0.739      0.823(+0.037)     0.571(-0.215)     0.742(-0.044)     0.726(-0.060)     0.650(-0.136)
+M4   ETHUSDT      0.719    0.640      0.734(+0.015)     0.645(-0.074)     0.714(-0.005)     0.525(-0.194)     0.451(-0.268)
+M5   SPY          0.757    0.795      0.734(-0.023)     0.738(-0.019)     0.782(+0.025)     0.736(-0.021)     0.799(+0.042)
+
+  offsets satisfying C-b: q=2/5  [Mk01:4/5+hard=PASS  Mk05:2/5-hard=fail  Mk10:5/5+hard=PASS  Mk15:3/5-hard=fail  Mk20:3/5-hard=fail]  -> C-e = INCONCLUSIVE
+
+======================================================================================================================
+### 4. C-g PHASE-DISTRIBUTION CONTROL — P21_p = every 21st session, phase p (no calendar) ###
+======================================================================================================================
+
+mkt  series        S(D)    S(M) |  P21 min     p25  median     p75     p90     max |  M pctile  >p90?
+M1   E1VFVN30     0.753   0.896 |    0.709   0.798   0.816   0.858   0.931   0.950 |     81.0%  False
+M2   VNINDEX      0.665   0.662 |    0.550   0.591   0.624   0.655   0.711   0.786 |     81.0%  False
+M3   BTCUSDT      0.786   0.739 |    0.509   0.628   0.664   0.791   0.852   0.941 |     66.7%  False
+M4   ETHUSDT      0.719   0.640 |    0.509   0.577   0.600   0.637   0.669   0.704 |     76.2%  False
+M5   SPY          0.757   0.795 |    0.665   0.705   0.758   0.787   0.809   0.840 |     81.0%  False
+A1   VN30         0.581   0.631 |    0.351   0.494   0.556   0.616   0.661   0.727 |     76.2%  False
+A2   VN30F1M      0.631   0.709 |    0.473   0.526   0.603   0.643   0.665   0.784 |     95.2%   True
+A3   QQQ          0.607   0.588 |    0.491   0.570   0.618   0.633   0.645   0.714 |     28.6%  False
+A4   GSPC         0.675   0.665 |    0.522   0.576   0.593   0.604   0.626   0.640 |    100.0%   True
+
+  markets where M exceeds its own P21 90th percentile: 0/5 (>=3 fires the CALENDAR-SPECIFIC flag) -> C-g flag = False
+
+======================================================================================================================
+### 5. MANDATORY BATTERY (PREREG §8) — downgrade only ###
+======================================================================================================================
+
+-- B1 halves (Sharpe / maxDD per half, D vs M vs hold) --
+mkt  series            S D h1/h2        S M h1/h2         DD D h1/h2         DD M h1/h2      DD hold h1/h2
+M1   E1VFVN30     0.954/  0.509   1.273/  0.473   -38.03/  -18.68   -23.32/  -19.38   -47.67/  -42.29
+M2   VNINDEX      0.677/  0.666   0.631/  0.713   -51.39/  -33.21   -45.76/  -26.84   -79.88/  -45.26
+M3   BTCUSDT      0.816/  0.771   0.854/  0.603   -52.68/  -35.32   -57.00/  -32.02   -72.11/  -52.97
+M4   ETHUSDT      0.823/  0.614   1.071/ -0.064   -75.14/  -44.05   -70.49/  -71.79   -90.34/  -67.55
+M5   SPY          0.761/  0.753   0.896/  0.693   -23.43/  -23.76   -19.03/  -27.52   -55.20/  -33.70
+
+-- B2 crash-strip, top-20 pnl days removed from EACH book (checklist 7g: read M vs the STRIPPED hold, never vs zero) --
+mkt  series       D full  D strip   M full  M strip hold full hold strip | top20 share D        M     hold
+M1   E1VFVN30      0.753    0.198    0.896    0.343     0.709      0.210 |         76.1%    65.4%    72.5%
+M2   VNINDEX       0.665    0.419    0.662    0.411     0.546      0.344 |         39.5%    40.5%    38.7%
+M3   BTCUSDT       0.786    0.215    0.739    0.151     0.675      0.189 |         74.9%    81.2%    73.6%
+M4   ETHUSDT       0.719    0.151    0.640    0.052     0.566      0.058 |         80.7%    92.6%    90.4%
+M5   SPY           0.757    0.599    0.795    0.623     0.645      0.433 |         23.1%    24.2%    36.3%
+
+-- B3 cost x2 --
+mkt  series          S D      S M       dS     DD D     DD M   S hold  T1 D  T1 M
+M1   E1VFVN30      0.643    0.872   +0.229   -41.95   -23.85    0.708  True  True
+M2   VNINDEX       0.570    0.635   +0.065   -56.26   -47.26    0.546  True  True
+M3   BTCUSDT       0.774    0.735   -0.039   -54.78   -62.42    0.675  True  True
+M4   ETHUSDT       0.712    0.638   -0.074   -75.24   -71.90    0.566  True False
+M5   SPY           0.746    0.793   +0.047   -24.06   -27.61    0.645  True  True
+
+-- B8 GROSS (zero cost) --
+mkt  series          S D      S M       dS     DD D     DD M   S hold  T1 D  T1 M
+M1   E1VFVN30      0.862    0.919   +0.057   -33.85   -23.32    0.710  True  True
+M2   VNINDEX       0.760    0.688   -0.072   -46.00   -44.95    0.546  True  True
+M3   BTCUSDT       0.797    0.743   -0.054   -53.60   -62.13    0.675  True  True
+M4   ETHUSDT       0.726    0.642   -0.084   -75.04   -71.70    0.566  True False
+M5   SPY           0.768    0.797   +0.029   -23.45   -27.43    0.645  True  True
+
+-- FAST lag (fill at the decision close, #014 convention) --
+mkt  series          S D      S M       dS     DD D     DD M   S hold  T1 D  T1 M
+M1   E1VFVN30      0.763    0.916   +0.153   -37.59   -23.32    0.709  True  True
+M2   VNINDEX       0.730    0.679   -0.051   -47.62   -45.48    0.546  True  True
+M3   BTCUSDT       0.762    0.762   +0.000   -63.83   -64.32    0.675  True  True
+M4   ETHUSDT       0.763    0.655   -0.108   -73.57   -72.14    0.566  True False
+M5   SPY           0.742    0.830   +0.088   -28.09   -25.60    0.645  True  True
+
+-- B4 delay +1..+5 sessions (BASE=lag2). The M-D difference must be read against THIS band, not against zero --
+mkt  series                 lag2             lag3             lag4             lag5             lag6             lag7
+M1   E1VFVN30      0.753/  0.896    0.642/  0.867    0.716/  0.855    0.688/  0.808    0.672/  0.864    0.681/  0.936
+M2   VNINDEX       0.665/  0.662    0.593/  0.633    0.603/  0.620    0.590/  0.625    0.589/  0.621    0.573/  0.633
+M3   BTCUSDT       0.786/  0.739    0.757/  0.750    0.861/  0.750    0.667/  0.736    0.762/  0.699    0.831/  0.646
+M4   ETHUSDT       0.719/  0.640    0.694/  0.701    0.660/  0.647    0.707/  0.638    0.716/  0.624    0.596/  0.619
+M5   SPY           0.757/  0.795    0.699/  0.811    0.779/  0.812    0.762/  0.777    0.758/  0.763    0.824/  0.727
+
+-- B5 SMA sensitivity (150 / 200 / 250), D vs M --
+mkt  series                 SMA150             SMA200             SMA250
+M1   E1VFVN30        0.718/  0.956      0.753/  0.896      0.738/  0.834
+M2   VNINDEX         0.635/  0.671      0.665/  0.662      0.647/  0.725
+M3   BTCUSDT         0.899/  0.866      0.786/  0.739      0.748/  0.801
+M4   ETHUSDT         0.790/  0.625      0.719/  0.640      0.702/  0.513
+M5   SPY             0.723/  0.797      0.757/  0.795      0.685/  0.803
+
+-- B7 turnover / cost / time-in-market (from the MAIN grid) --
+mkt  series     cad   switches   sw/yr  inMkt%  cost%/yr  T+2 blocked  flat before 1st
+M1   E1VFVN30   D           63    6.53    65.3     1.627            7                0
+M1   E1VFVN30   W           32    3.32    64.5     0.829            0                0
+M1   E1VFVN30   M           14    1.45    63.6     0.363            0                0
+M1   E1VFVN30   MB          14    1.45    61.2     0.363            0                0
+M2   VNINDEX    D          131    6.07    63.0     1.516           14                0
+M2   VNINDEX    W           72    3.34    62.9     0.835            0                0
+M2   VNINDEX    M           38    1.76    61.6     0.440            0                0
+M2   VNINDEX    MB          38    1.76    61.4     0.440            0                0
+M3   BTCUSDT    D           65    7.64    51.8     0.497            0                0
+M3   BTCUSDT    W           33    3.88    51.7     0.252            0                0
+M3   BTCUSDT    M           21    2.47    51.0     0.160            0                0
+M3   BTCUSDT    MB          21    2.47    51.9     0.160            0                0
+M4   ETHUSDT    D           55    6.47    50.2     0.420            0                0
+M4   ETHUSDT    W           27    3.17    50.6     0.206            0                0
+M4   ETHUSDT    M           17    2.00    51.0     0.130            0                0
+M4   ETHUSDT    MB          17    2.00    50.1     0.130            0                0
+M5   SPY        D          211    6.44    77.3     0.129            0                0
+M5   SPY        W          107    3.27    77.1     0.065            0                0
+M5   SPY        M           43    1.31    77.6     0.026            0                0
+M5   SPY        MB          39    1.19    76.0     0.024            0                0
+A1   VN30       D           83    6.09    63.6     1.519            0                0
+A1   VN30       W           46    3.38    63.4     0.844            0                0
+A1   VN30       M           24    1.76    63.0     0.440            0                0
+A1   VN30       MB          26    1.91    59.3     0.477            0                0
+A2   VN30F1M    D           65    8.00    57.9     0.022            0                0
+A2   VN30F1M    W           28    3.45    57.0     0.010            0                0
+A2   VN30F1M    M           12    1.48    56.6     0.004            0                0
+A2   VN30F1M    MB          14    1.72    54.6     0.005            0                0
+A3   QQQ        D          193    7.24    73.9     0.145            0                0
+A3   QQQ        W           83    3.12    73.1     0.062            0                0
+A3   QQQ        M           45    1.69    73.4     0.034            0                0
+A3   QQQ        MB          43    1.61    72.5     0.032            0                0
+A4   GSPC       D          373    6.67    72.4     0.133            0                0
+A4   GSPC       W          175    3.13    72.2     0.063            0                0
+A4   GSPC       M           81    1.45    71.7     0.029            0                0
+A4   GSPC       MB          75    1.34    71.9     0.027            0                0
+
+-- B7b LONG-stint structure (descriptive; the direct measurement of the whipsaw mechanism) --
+mkt  series     cad   stints  median bars    mean    max  <=5 bars  profitable  median stint ret
+M1   E1VFVN30   D         32          4.0    49.6    384     56.2%       40.6%            -0.70%
+M1   E1VFVN30   W         16         42.0    98.0    382     18.8%       43.8%            -1.00%
+M1   E1VFVN30   M          7        208.0   221.0    412      0.0%       57.1%            16.85%
+M1   E1VFVN30   MB         7        208.0   212.7    395      0.0%       57.1%            12.47%
+M2   VNINDEX    D         66          9.5    51.9    522     40.9%       36.4%            -0.76%
+M2   VNINDEX    W         36         28.5    94.9    605     22.2%       33.3%            -2.06%
+M2   VNINDEX    M         19         85.0   176.3    606      0.0%       36.8%            -3.60%
+M2   VNINDEX    MB        19         85.0   175.7    606      0.0%       36.8%            -4.92%
+M3   BTCUSDT    D         33          6.0    48.7    385     48.5%       39.4%            -1.26%
+M3   BTCUSDT    W         17         28.0    94.4    385      0.0%       35.3%            -4.06%
+M3   BTCUSDT    M         11        151.0   143.8    396      9.1%       45.5%            -0.13%
+M3   BTCUSDT    MB        11        153.0   146.6    396      9.1%       45.5%            -0.13%
+M4   ETHUSDT    D         28          6.0    55.7    429     46.4%       42.9%            -3.59%
+M4   ETHUSDT    W         14         63.0   112.1    455      0.0%       42.9%            -6.90%
+M4   ETHUSDT    M          9        122.0   176.1    641     11.1%       33.3%            -1.10%
+M4   ETHUSDT    MB         9        122.0   172.8    641     11.1%       33.3%            -1.10%
+M5   SPY        D        106          5.0    60.2    577     55.7%       44.3%            -0.21%
+M5   SPY        W         54         32.0   117.9    934     29.6%       44.4%            -0.62%
+M5   SPY        M         22        199.0   291.1   1176      0.0%       63.6%             6.76%
+M5   SPY        MB        20        242.0   313.9   1010      0.0%       80.0%            13.64%
+A1   VN30       D         42          7.5    52.0    383     47.6%       33.3%            -0.75%
+A1   VN30       W         23         50.0    94.6    382     17.4%       39.1%            -1.07%
+A1   VN30       M         12        156.5   180.3    415      0.0%       50.0%             1.82%
+A1   VN30       MB        13        152.0   156.6    395      0.0%       46.2%            -1.70%
+A2   VN30F1M    D         33          4.0    35.9    384     60.6%       51.5%             0.01%
+A2   VN30F1M    W         14         38.0    83.4    381     21.4%       35.7%            -0.80%
+A2   VN30F1M    M          6        144.5   193.3    414      0.0%       50.0%             7.78%
+A2   VN30F1M    MB         7         81.0   159.7    414      0.0%       42.9%            -2.26%
+A3   QQQ        D         97          4.0    51.1    665     56.7%       35.1%            -0.71%
+A3   QQQ        W         42         26.0   116.8    662     23.8%       40.5%            -1.27%
+A3   QQQ        M         23        125.0   214.3    901      0.0%       56.5%             1.11%
+A3   QQQ        MB        22        209.5   221.4    650      0.0%       63.6%             4.63%
+A4   GSPC       D        187          5.0    54.5    525     50.8%       46.0%            -0.22%
+A4   GSPC       W         88         39.0   115.6    934     21.6%       37.5%            -0.63%
+A4   GSPC       M         41        210.0   246.4    926      0.0%       68.3%             6.06%
+A4   GSPC       MB        38        230.5   266.7    905      0.0%       68.4%             7.62%
+
+-- B10 PERP book (checklist 7d): every long day pays HL funding 12.8%/yr; the perp HOLD benchmark pays it every day --
+mkt  series      S D spot  S M spot  dS spot |  S D perp  S M perp  dS perp S hold perp  sign kept
+M3   BTCUSDT        0.786     0.739   -0.047 |     0.632     0.588   -0.044       0.470       True
+M4   ETHUSDT        0.719     0.640   -0.079 |     0.613     0.533   -0.080       0.412       True
+
+-- B9 phase-conditioning, crypto (alpha_lib halving_band x btc_state, shift-1) --
+    BTCUSDT D — halving band:
+            phase   n  sharpe    ann
+      H00-06@2020 183    2.48  2.079
+      H00-06@2024 183   -1.31 -0.415
+      H06-18@2020 365    1.93  1.997
+      H06-18@2024 365    0.79  0.269
+      H18-24@2016 128   -2.44 -0.561
+      H18-24@2020 183   -2.36 -0.564
+      H18-24@2024 183   -1.74 -0.184
+      H24-36@2016 365    2.42  1.541
+      H24-36@2020 365    0.99  0.286
+      H24-36@2024 136    1.14  0.165
+      H36-48@2016 306   -1.56 -0.559
+      H36-48@2020 343    1.91  1.143
+    BTCUSDT D — btc_state (shift-1):
+      phase    n  sharpe    ann
+       down 1269    0.22  0.012
+       side  343   -0.77 -0.299
+         up 1492    1.28  0.793
+    BTCUSDT M — halving band:
+            phase   n  sharpe    ann
+      H00-06@2020 183    2.48  2.079
+      H00-06@2024 183   -0.25 -0.186
+      H06-18@2020 365    1.71  1.588
+      H06-18@2024 365    0.95  0.359
+      H18-24@2020 183   -1.82 -0.492
+      H18-24@2024 183   -1.97 -0.352
+      H24-36@2016 365    2.26  1.329
+      H24-36@2020 365    0.59  0.136
+      H24-36@2024 136   -2.21 -0.005
+      H36-48@2016 306   -1.68 -0.590
+      H36-48@2020 343    1.51  0.772
+    BTCUSDT M — btc_state (shift-1):
+      phase    n  sharpe    ann
+       down 1269    0.08 -0.001
+       side  343    0.02 -0.059
+         up 1492    1.13  0.625
+    ETHUSDT D — halving band:
+            phase   n  sharpe    ann
+      H00-06@2020 183    2.72  4.587
+      H00-06@2024 183   -0.17 -0.153
+      H06-18@2020 365    2.53  7.513
+      H06-18@2024 365    0.66  0.234
+      H18-24@2016 128   -2.76 -0.838
+      H18-24@2020 183   -2.16 -0.657
+      H18-24@2024 183   -0.61 -0.160
+      H24-36@2016 365    1.73  0.921
+      H24-36@2020 365    0.82  0.236
+      H24-36@2024 136    0.50  0.075
+      H36-48@2016 306   -1.15 -0.731
+      H36-48@2020 343    1.21  0.600
+    ETHUSDT D — btc_state (shift-1):
+      phase    n  sharpe    ann
+       down 1269   -0.02 -0.108
+       side  343    0.19 -0.051
+         up 1492    1.22  0.866
+    ETHUSDT M — halving band:
+            phase   n  sharpe    ann
+      H00-06@2020 183    2.72  4.587
+      H00-06@2024 183   -0.55 -0.373
+      H06-18@2020 365    2.72  9.651
+      H06-18@2024 365   -0.60 -0.334
+      H18-24@2016 128   -0.63 -0.348
+      H18-24@2020 183   -1.73 -0.653
+      H18-24@2024 183   -1.93 -0.482
+      H24-36@2016 365    1.84  0.918
+      H24-36@2020 365    0.45  0.092
+      H24-36@2024 136   -1.73 -0.031
+      H36-48@2016 306   -1.00 -0.702
+      H36-48@2020 343    1.13  0.544
+    ETHUSDT M — btc_state (shift-1):
+      phase    n  sharpe    ann
+       down 1269    0.02 -0.115
+       side  343   -0.06 -0.160
+         up 1492    1.15  0.750
+
+-- B-ERA: independent US era (^GSPC 1970-01-02..1993-01-28; declared fallback SPY 1993-02-01..2009-12-31) — overlaps NO VN/crypto evidence --
+      D   S= 0.680 ann=   6.83% DD= -18.58% sw= 147 ( 6.58/yr) inMkt= 67.4% cost= 0.13%/yr T1=True   hold S=0.563 ann=7.66% DD=-48.20%
+      W   S= 0.550 ann=   5.80% DD= -36.82% sw=  63 ( 2.82/yr) inMkt= 67.7% cost= 0.06%/yr T1=False  hold S=0.563 ann=7.66% DD=-48.20%
+      M   S= 0.576 ann=   6.30% DD= -33.24% sw=  39 ( 1.74/yr) inMkt= 64.8% cost= 0.04%/yr T1=True   hold S=0.563 ann=7.66% DD=-48.20%
+      MB  S= 0.554 ann=   6.15% DD= -33.24% sw=  31 ( 1.39/yr) inMkt= 68.4% cost= 0.03%/yr T1=True   hold S=0.563 ann=7.66% DD=-48.20%
+      Mk01 S= 0.578 ann=   6.37% DD= -33.24% sw=  33 ( 1.48/yr) inMkt= 66.4% cost= 0.03%/yr T1=True 
+      Mk05 S= 0.464 ann=   4.93% DD= -33.24% sw=  41 ( 1.83/yr) inMkt= 66.4% cost= 0.04%/yr T1=True 
+      Mk10 S= 0.435 ann=   4.58% DD= -33.24% sw=  41 ( 1.83/yr) inMkt= 67.5% cost= 0.04%/yr T1=True 
+      Mk15 S= 0.520 ann=   5.54% DD= -33.24% sw=  33 ( 1.48/yr) inMkt= 67.4% cost= 0.03%/yr T1=True 
+      Mk20 S= 0.524 ann=   5.70% DD= -33.24% sw=  37 ( 1.65/yr) inMkt= 67.0% cost= 0.03%/yr T1=True 
+
+-- B6 per-year, PRIMARY markets (D / M / hold annual return %) --
+    M1 E1VFVN30:
+      dt    2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+      D     -4.0  59.1  -8.6  -8.8  16.6  43.5  -9.1  -4.4  20.9  41.1 -14.8
+      M     -1.1  59.1  -5.6  -1.4  28.5  43.5  -9.3  -5.2  20.0  40.9 -13.2
+      hold  -1.6  59.1 -11.6   3.1  22.0  43.5 -32.9  12.1  20.8  53.7  -1.2
+      wins vs hold — D 3/11, M 4/11; M beats D 5/11 years
+    M2 VNINDEX:
+      dt    2004  2005   2006  2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+      D      0.0  29.1  129.6  10.1   0.0  24.5 -10.0 -18.7  -9.1  17.7  10.2 -12.1   8.7  48.0  -8.1  -6.4  20.1  35.7  -7.9  -4.4   6.9  30.1  -8.8
+      M      0.0  25.0  144.5  11.8   0.0  15.8  -9.5 -15.0  -4.1   4.2  12.2 -19.2  10.8  48.0  -4.1  -6.1  23.5  35.7 -10.3  -8.1  10.0  29.5  -1.5
+      hold   2.6  28.5  144.5  23.3 -66.0  56.8  -2.0 -27.5  17.7  22.0   8.1   6.1  14.8  48.0  -9.3   7.7  14.9  35.7 -32.8  12.2  12.1  40.9   2.7
+      wins vs hold — D 7/23, M 6/23; M beats D 12/23 years
+    M3 BTCUSDT:
+      dt    2018  2019   2020  2021  2022   2023   2024  2025  2026
+      D    -25.1  52.9  177.4   4.8   0.0   75.3   56.9 -16.2   5.8
+      M      0.0  23.0  197.3  -5.3   3.2   29.5   82.2 -18.8  -0.2
+      hold -67.9  94.3  302.0  59.8 -64.2  155.6  121.3  -6.3 -11.8
+      wins vs hold — D 3/9, M 3/9; M beats D 4/9 years
+    M4 ETHUSDT:
+      dt    2018  2019   2020   2021  2022  2023  2024  2025  2026
+      D    -47.2 -12.0  185.0  299.0 -24.7  43.1  31.8   6.0   2.7
+      M    -14.0   6.4  156.2  399.2 -24.2  22.4  -4.4 -46.8  -1.2
+      hold -84.8  -1.7  470.2  399.2 -67.5  90.8  46.3 -11.0 -19.5
+      wins vs hold — D 4/9, M 4/9; M beats D 4/9 years
+    M5 SPY:
+      dt    1993  1994  1995  1996  1997  1998  1999  2000  2001  2002  2003  2004  2005  2006  2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+      D      0.7 -11.2  38.0  18.4  33.5  23.4  10.0  -9.0   0.0  -3.5  27.4   5.9   4.9   7.8  -7.3  -2.2  19.4  -2.8  -4.5  13.0  32.3   9.7  -9.1   9.2  21.7  -4.8  14.5  17.5  28.7 -18.5  12.9  24.9   9.5   8.7
+      M      1.0  -6.7  37.3  22.6  33.5  14.6  14.0  -1.4   0.0  -4.7  22.6  10.7   4.8  15.8   5.1  -0.9  19.4   6.8  -3.0  14.2  32.3  13.5  -8.2   8.2  21.7  -6.6   8.1  19.0  28.7 -21.9   7.6  24.9  11.4   2.5
+      hold   0.6   0.4  38.0  22.6  33.5  28.7  20.4  -9.7 -11.8 -21.6  28.2  10.7   4.8  15.8   5.1 -36.8  26.4  15.1   1.9  16.0  32.3  13.5   1.2  12.0  21.7  -4.6  31.2  18.4  28.7 -18.2  26.2  24.9  17.7  12.8
+      wins vs hold — D 6/34, M 6/34; M beats D 16/34 years
+
+-- B11 DSR (Lopez de Prado), n_trials = the number of cadence x series cells run --
+    cells counted = 270  (declared budget 9 series x 30 cadences = 270)
+    M1 E1VFVN30   M book: SR_raw=0.0564 n=2432 skew=-0.52 kurt=15.3 SR0=0.0207 PSR_vs_0=0.9968 DSR=0.9576
+    M2 VNINDEX    M book: SR_raw=0.0417 n=5435 skew=-0.27 kurt=10.0 SR0=0.0207 PSR_vs_0=0.9989 DSR=0.9372
+    M3 BTCUSDT    M book: SR_raw=0.0387 n=3105 skew=0.43 kurt=12.5 SR0=0.0207 PSR_vs_0=0.9849 DSR=0.8426
+    M4 ETHUSDT    M book: SR_raw=0.0335 n=3105 skew=-0.50 kurt=25.2 SR0=0.0207 PSR_vs_0=0.9674 DSR=0.7587
+    M5 SPY        M book: SR_raw=0.0501 n=8256 skew=-0.52 kurt=9.9 SR0=0.0207 PSR_vs_0=1.0000 DSR=0.9956
+
+======================================================================================================================
+### 6. VERDICT (PREREG §6) ###
+======================================================================================================================
+  C-a=True  C-b=True  C-c=True  C-d=False  C-e=INCONCLUSIVE  C-f=True  C-g flag=False  PERP sign kept=True  markets INCONCLUSIVE-BY-SAMPLE=0
+
+  *** VERDICT = NOT-ADOPTED ***   (failed C-d)
+
+======================================================================================================================
+### 7. CURRENT STATE (deliverable) ###
+======================================================================================================================
+market   symbol   last_bar      close     sma200  dist_pct state_daily last_monthend  monthend_close  monthend_sma200 state_monthly  next_flip_level_approx
+    M1 E1VFVN30 2026-08-28    35.6700    34.8513      2.35        LONG    2026-07-31         33.7000          34.8242          FLAT                 34.8513
+    M2  VNINDEX 2026-08-28  1832.1200  1781.8317      2.82        LONG    2026-07-31       1735.7800        1772.7482          FLAT               1781.8317
+    M3  BTCUSDT 2026-09-02 77340.0100 69541.5973     11.21        LONG    2026-08-31      78581.2900       69461.0868          LONG              69541.5973
+    M4  ETHUSDT 2026-09-02  2391.9200  2029.6421     17.85        LONG    2026-08-31       2467.6500        2026.2662          LONG               2029.6421
+    M5      SPY 2026-09-02   765.1600   708.7893      7.95        LONG    2026-08-31        767.0500         707.8761          LONG                708.7893
+    A1     VN30 2026-08-28  1982.9600  1955.6614      1.40        LONG    2026-07-31       1872.0700        1956.6052          FLAT               1955.6614
+    A2  VN30F1M 2026-08-28  1981.5000  1956.0120      1.30        LONG    2026-07-31       1875.0000        1956.7220          FLAT               1956.0120
+    A3      QQQ 2026-09-02   709.2400   655.6392      8.18        LONG    2026-08-31        716.7600         654.6799          LONG                655.6392
+    A4     GSPC 2026-09-02  7666.6001  7131.4660      7.50        LONG    2026-08-31       7686.1401        7122.9177          LONG               7131.4660
+
+wrote results.csv (403 rows), current_state.csv (9 rows)
+SOURCES: BTCUSDT=scratch/binance-spot; E1VFVN30=data_store/stock_vn (read-only); ETHUSDT=scratch/binance-spot; GSPC=scratch/yahoo-via-jina; QQQ=scratch/stockanalysis-adjclose; SPY=scratch/stockanalysis-adjclose; VN30=data_store/stock_vn (read-only); VN30F1M=data_store/vn_futures (read-only); VNINDEX=data_store/stock_vn (read-only)

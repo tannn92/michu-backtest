@@ -1,0 +1,35 @@
+=== [C-POOLED] Ô gấu khai trước, band GỘP 2 chu kỳ, funding ON, nhãn shift-1 ===
+
+--- band (state=sma200) ---
+  H00-06     n= 366: BTC-LF +1.00/+36%  BTC-SF -0.89/-22%  ETH-LF +1.22/+68%  ETH-SF +0.28/+4%
+  H06-18     n= 730: BTC-LF +0.83/+37%  BTC-SF -1.47/-43%  ETH-LF +1.65/+182%  ETH-SF -0.43/-23%
+  H18-24     n= 366: BTC-LF -1.92/-38%  BTC-SF +1.08/+55%  ETH-LF -1.90/-51%  ETH-SF +0.78/+34%
+  H24-36     n= 439: BTC-LF +0.95/+25%  BTC-SF +0.79/+30%  ETH-LF +0.76/+20%  ETH-SF +0.37/+1%
+  H36-48     n= 474: BTC-LF +1.54/+68%  BTC-SF -0.62/-7%  ETH-LF +0.85/+30%  ETH-SF -0.45/-7%
+
+--- btc_state (state=sma200) ---
+  down       n= 727: BTC-LF -1.23/-0%  BTC-SF +0.14/-10%  ETH-LF +0.25/+2%  ETH-SF +0.23/-11%
+  side       n= 256: BTC-LF -0.13/-9%  BTC-SF -1.61/-51%  ETH-LF +0.94/+43%  ETH-SF +1.39/+71%
+  up         n=1193: BTC-LF +1.08/+57%  BTC-SF -0.96/-0%  ETH-LF +1.27/+93%  ETH-SF -0.38/-12%
+
+=== LUẬT (i) — kiểm từng điều kiện ===
+  btc_state=down  : BTC: SF +0.14 (n727) / LF -1.23  |  ETH: SF +0.23 (n727) / LF +0.25  -> không đạt
+  band H18-24     : BTC: SF +1.08 (n366) / LF -1.92  |  ETH: SF +0.78 (n366) / LF -1.90  -> TRIGGER
+
+=== CƠ CHẾ — funding theo state (tại sao short thu ÍT hơn kỳ vọng) ===
+  BTC: funding TB toàn mẫu +11.92%/yr | khi TRÊN SMA200 +17.51%/yr | khi DƯỚI SMA200 +3.29%/yr  (tỉ lệ dưới 38%)
+       short thu THỰC +1.24%/yr vs kỳ vọng ngây thơ (expo×TB) +4.50%/yr  => 28% kỳ vọng
+       ngày funding ÂM: toàn mẫu 12.6%, khi DƯỚI SMA200 23.3%, khi TRÊN 4.3%
+  ETH: funding TB toàn mẫu +14.17%/yr | khi TRÊN SMA200 +21.87%/yr | khi DƯỚI SMA200 +2.12%/yr  (tỉ lệ dưới 40%)
+       short thu THỰC +0.84%/yr vs kỳ vọng ngây thơ (expo×TB) +5.62%/yr  => 15% kỳ vọng
+       ngày funding ÂM: toàn mẫu 12.2%, khi DƯỚI SMA200 27.5%, khi TRÊN 2.3%
+
+=== [D-bis] Rò rỉ nhãn cùng-ngày cho LONG/FLAT (btc_state, funding ON) ===
+  BTC LF down : shift1 -1.23  same-day -1.21  leak +0.02
+  BTC LF side : shift1 -0.13  same-day -7.07  leak -6.95
+  BTC LF up   : shift1 +1.08  same-day +2.17  leak +1.09
+  ETH LF down : shift1 +0.25  same-day -1.69  leak -1.94
+  ETH LF side : shift1 +0.94  same-day -0.42  leak -1.36
+  ETH LF up   : shift1 +1.28  same-day +2.19  leak +0.92
+
+DONE -> t1_bear_cells.csv

@@ -1,0 +1,639 @@
+################ pnf-2026-09 — SINGLE TEST RUN LOG ################
+# 1) harness.py — stage 1 (charts + books) then stage 2 (C1 null, C2 Donchian, C4 strip)
+== pnf-2026-09 harness ==
+chart jobs: 160
+  chart 20/160
+  chart 40/160
+  chart 60/160
+  chart 80/160
+  chart 100/160
+  chart 120/160
+  chart 140/160
+  chart 160/160
+cells: 5760
+overlay jobs: 80
+overlay rows: 3360
+stage-1 done
+stage2 bar cells: 48
+stage-2 done
+
+################ 2) report.py — the frozen pass bar ################
+
+=== A. FROZEN BAR — L1..L4 pooled 4 majors, TEST 2024-01..2026-08 ===
+tf look    box  n_test   win  gross_pf  net_pf  gross_bps  net_bps  lift_pf  redundancy  don_overlap  xsym_same_sign  bars_passed  verdict
+1h   L1 atr0.5    1368 0.390     1.188   1.115     34.284   21.747    1.192       0.257        0.349               3            6 PASS-BAR
+1h   L1 atr1.0     584 0.462     1.285   1.212     68.506   52.522    1.310       1.044        0.320               4            5     FAIL
+1h   L1 atr2.0     157 0.465     0.986   0.917     -4.241  -25.939    0.977         NaN        0.401               3            1     FAIL
+1h   L2 atr0.5     270 0.437     1.236   1.174     57.909   43.747    1.191       1.334        0.089               4            4     FAIL
+1h   L2 atr1.0      87 0.563     1.278   1.220     67.543   54.204    1.351       1.143        0.299               0            3     FAIL
+1h   L2 atr2.0      28 0.464     1.242   1.160     85.665   58.983    1.204       0.902        0.464               0            3     FAIL
+1h   L3 atr0.5     124 0.524     1.449   1.360    112.717   93.165    1.403       0.685        0.129               2            4     FAIL
+1h   L3 atr1.0      40 0.550     2.096   1.951    171.746  153.132    2.100       0.450        0.225               0            4     FAIL
+1h   L3 atr2.0       9 0.444     5.082   4.491    586.009  556.351    5.090       0.132        0.556               0            5     FAIL
+1h   L4 atr0.5    1164 0.403     1.275   1.199     48.205   36.118    1.274       0.420        0.302               4            6 PASS-BAR
+1h   L4 atr1.0     373 0.469     1.188   1.128     44.684   31.114    1.178       1.819        0.139               3            4     FAIL
+1h   L4 atr2.0      93 0.484     1.275   1.209     71.826   55.798    1.221       1.075        0.387               0            3     FAIL
+4h   L1 atr0.5     339 0.401     1.284   1.221    113.222   90.062    1.276       1.327        0.363               4            4     FAIL
+4h   L1 atr1.0     141 0.447     1.504   1.409    239.737  199.065    1.591       0.768        0.326               2            4     FAIL
+4h   L1 atr2.0      43 0.465     1.283   1.174    168.565  106.204    1.224       1.542        0.209               0            3     FAIL
+4h   L2 atr0.5      69 0.406     0.721   0.699   -199.227 -216.472    0.694         NaN        0.014               0            0     FAIL
+4h   L2 atr1.0      20 0.350     0.525   0.524   -335.568 -334.174    0.639         NaN        0.200               0            0     FAIL
+4h   L2 atr2.0       6 0.667     3.082   3.086    522.547  501.823    4.094       0.497        0.333               0            4     FAIL
+4h   L3 atr0.5      30 0.433     1.033   1.010     17.621    5.160    1.112      14.749        0.067               0            1     FAIL
+4h   L3 atr1.0       5 0.600     1.383   1.402    245.172  254.035    1.775       1.060        0.000               0            3     FAIL
+4h   L3 atr2.0       2 1.000       inf     inf   1144.650 1161.017      inf       0.205        0.500               0            3     FAIL
+4h   L4 atr0.5     296 0.385     1.173   1.120     71.447   50.717    1.157       1.906        0.311               4            4     FAIL
+4h   L4 atr1.0      94 0.436     1.454   1.382    211.613  180.641    1.437       1.439        0.213               0            3     FAIL
+4h   L4 atr2.0      20 0.450     0.959   0.904    -28.078  -65.784    1.105         NaN        0.300               0            0     FAIL
+
+=== B. DONCHIAN REDUNDANCY (G2g) — primary box atr1.0, TEST ===
+tf look  n_test  gross_bps   don_n  don_gross_bps  redundancy  don_overlap  gross_pf  don_gross_pf
+1h   L1     584     68.506 572.000         71.525       1.044        0.320     1.285         1.281
+1h   L2      87     67.543 396.000         77.231       1.143        0.299     1.278         1.293
+1h   L3      40    171.746 396.000         77.231       0.450        0.225     2.096         1.293
+1h   L4     373     44.684 406.000         81.262       1.819        0.139     1.188         1.309
+4h   L1     141    239.737 134.000        184.089       0.768        0.326     1.504         1.326
+4h   L2      20   -335.568  95.000        259.895         NaN        0.200     0.525         1.442
+4h   L3       5    245.172  95.000        259.895       1.060        0.000     1.383         1.442
+4h   L4      94    211.613 100.000        304.438       1.439        0.213     1.454         1.546
+
+=== C. NULL CONTROL (C1, 200 matched draws) — primary box, TEST ===
+tf look  n_test  gross_pf  null_pf_med  lift_pf  gross_bps  null_bps_med  null_bps_p95  strip_bps  null_strip_bps_med
+1h   L1     584     1.285        0.981    1.310     68.506        -4.797        44.809    -52.129             -85.792
+1h   L2      87     1.278        0.946    1.351     67.543       -13.386       104.911    -11.375             -96.343
+1h   L3      40     2.096        0.998    2.100    171.746        -0.890       198.522     80.853             -85.532
+1h   L4     373     1.188        1.009    1.178     44.684         2.323        69.251    -66.993             -85.769
+4h   L1     141     1.504        0.946    1.591    239.737       -27.892       185.482    -24.163            -203.698
+4h   L2      20     0.525        0.822    0.639   -335.568       -96.364       481.755   -488.434            -223.549
+4h   L3       5     1.383        0.779    1.775    245.172       -57.428       982.063        NaN            -403.143
+4h   L4      94     1.454        1.011    1.437    211.613         4.985       274.433    -75.431            -191.518
+
+=== D. EXIT-VARIANT / L6 (pooled, TEST, primary box+rev+src) ===
+tf look      exit   n   win  gross_pf  net_pf  gross_bps  net_bps   hold
+1h   L1  opposing 584 0.462     1.285   1.212     68.506   52.522 84.993
+1h   L1      sltp 725 0.371     1.029   0.954      4.555   -7.563 22.717
+1h   L1 objective 722 0.375     1.031   0.954      4.729   -7.493 23.932
+1h   L2  opposing  87 0.563     1.278   1.220     67.543   54.204 95.736
+1h   L2      sltp  94 0.457     1.606   1.506     83.238   72.399 25.617
+1h   L2 objective  94 0.500     1.690   1.583     86.230   75.794 25.340
+1h   L3  opposing  40 0.550     2.096   1.951    171.746  153.132 96.000
+1h   L3      sltp  40 0.350     1.257   1.171     41.187   28.776 21.575
+1h   L3 objective  40 0.325     1.302   1.214     49.182   36.637 23.400
+1h   L4  opposing 373 0.469     1.188   1.128     44.684   31.114 86.582
+1h   L4      sltp 373 0.367     0.991   0.920     -1.382  -12.492 22.863
+1h   L4 objective 373 0.375     0.970   0.897     -4.405  -15.691 23.421
+4h   L1  opposing 141 0.447     1.504   1.409    239.737  199.065 85.028
+4h   L1      sltp 177 0.407     1.419   1.332    113.079   93.080 20.237
+4h   L1 objective 177 0.435     1.497   1.400    125.573  105.148 19.853
+4h   L2  opposing  20 0.350     0.525   0.524   -335.568 -334.174 91.800
+4h   L2      sltp  24 0.333     0.848   0.816    -50.680  -63.030 22.083
+4h   L2 objective  24 0.333     0.755   0.731    -82.592  -93.224 18.750
+4h   L3  opposing   5 0.600     1.383   1.402    245.172  254.035 96.000
+4h   L3      sltp   5 0.800     8.148   8.008    806.052  799.546 28.200
+4h   L3 objective   5 0.800     8.148   8.008    806.052  799.546 28.200
+4h   L4  opposing  94 0.436     1.454   1.382    211.613  180.641 86.617
+4h   L4      sltp  94 0.404     1.327   1.259     82.433   67.006 21.223
+4h   L4 objective  94 0.457     1.519   1.435    119.259  102.954 19.989
+
+=== E. BOX / REV / SOURCE SENSITIVITY — L1 opposing, TEST, pooled ===
+tf     box  rev   src    n  gross_pf  net_pf  gross_bps  net_bps  sharpe
+1h  atr0.5    3 close 1368     1.188   1.115     34.284   21.747   0.849
+1h  atr0.5    3    hl 2982     1.177   1.083     21.809   10.716   0.834
+1h  atr0.5    2 close 2026     1.209   1.123     30.736   18.923   1.054
+1h  atr0.5    2    hl 5478     1.110   0.995     10.117   -0.502  -0.074
+1h  atr1.0    3 close  584     1.285   1.212     68.506   52.522   0.956
+1h  atr1.0    3    hl  890     1.322   1.248     65.186   51.730   1.350
+1h  atr1.0    2 close  913     1.225   1.154     48.082   34.049   0.891
+1h  atr1.0    2    hl 1721     1.154   1.080     25.839   14.030   0.637
+1h  atr2.0    3 close  157     0.986   0.917     -4.241  -25.939  -0.240
+1h  atr2.0    3    hl  230     1.217   1.151     64.257   45.678   0.450
+1h  atr2.0    2 close  337     1.265   1.190     69.452   51.288   0.645
+1h  atr2.0    2    hl  482     1.171   1.108     43.858   28.385   0.458
+1h pct0.01    3 close  738     1.239   1.170     57.711   42.246   0.953
+1h pct0.01    3    hl 1301     1.181   1.113     35.925   23.216   0.857
+1h pct0.01    2 close 1081     1.283   1.211     59.898   45.938   1.374
+1h pct0.01    2    hl 2235     1.098   1.026     15.973    4.425   0.266
+1h pct0.02    3 close  318     1.107   1.044     32.239   13.745   0.172
+1h pct0.02    3    hl  475     1.204   1.133     51.388   34.544   0.600
+1h pct0.02    2 close  484     1.172   1.105     45.888   28.721   0.507
+1h pct0.02    2    hl  787     1.114   1.055     29.099   14.374   0.333
+4h  atr0.5    3 close  339     1.284   1.221    113.222   90.062   0.712
+4h  atr0.5    3    hl  766     1.227   1.155     52.998   37.375   0.733
+4h  atr0.5    2 close  499     1.199   1.134     59.403   41.072   0.542
+4h  atr0.5    2    hl 1313     1.208   1.132     37.207   24.448   0.797
+4h  atr1.0    3 close  141     1.504   1.409    239.737  199.065   0.858
+4h  atr1.0    3    hl  230     1.174   1.122     79.227   56.485   0.323
+4h  atr1.0    2 close  224     1.308   1.242    139.539  111.630   0.671
+4h  atr1.0    2    hl  430     0.984   0.935     -5.763  -24.101  -0.294
+4h  atr2.0    3 close   43     1.283   1.174    168.565  106.204   0.285
+4h  atr2.0    3    hl   63     1.114   1.017     62.897    9.502   0.033
+4h  atr2.0    2 close   96     1.357   1.271    200.950  155.651   0.510
+4h  atr2.0    2    hl  123     1.305   1.224    159.670  119.625   0.437
+4h pct0.01    3 close  393     1.050   0.996     19.564   -1.518  -0.016
+4h pct0.01    3    hl  934     1.114   1.048     27.065   11.852   0.302
+4h pct0.01    2 close  574     1.147   1.081     44.316   25.166   0.387
+4h pct0.01    2    hl 1469     1.152   1.080     28.424   15.489   0.588
+4h pct0.02    3 close  213     0.982   0.931    -10.341  -39.822  -0.240
+4h pct0.02    3    hl  355     0.902   0.855    -45.019  -67.987  -0.684
+4h pct0.02    2 close  285     1.055   1.000     26.592   -0.153  -0.001
+4h pct0.02    2    hl  562     1.178   1.115     54.722   36.111   0.556
+
+=== F. BEST CELLS IN THE WHOLE 320-CELL GRID (TEST gross_bps) ===
+tf look      exit     box  rev   src   n  gross_pf  net_pf  gross_bps  net_bps  primary
+4h   L2  opposing pct0.02    3    hl  80     1.749   1.743    327.382  321.525    False
+4h   L4  opposing  atr2.0    2 close  56     1.433   1.352    250.655  206.770    False
+4h   L1  opposing  atr1.0    3 close 141     1.504   1.409    239.737  199.065     True
+4h   L2  opposing pct0.01    3 close  73     1.465   1.453    233.821  227.235    False
+4h   L4  opposing  atr1.0    2 close 176     1.549   1.484    227.154  203.646    False
+4h   L2  opposing  atr1.0    2 close  49     1.451   1.402    213.036  191.233    False
+4h   L4  opposing  atr1.0    3 close  94     1.454   1.382    211.613  180.641     True
+4h   L2 objective  atr2.0    2    hl  36     1.745   1.585    209.137  174.369    False
+4h   L1  opposing  atr2.0    2 close  96     1.357   1.271    200.950  155.651    False
+4h   L4 objective  atr2.0    2    hl  77     1.718   1.604    200.882  175.887    False
+1h   L3  opposing  atr1.0    3    hl  88     1.948   1.828    194.776  175.043    False
+4h   L1 objective  atr2.0    2    hl 142     1.614   1.511    193.449  167.103    False
+
+=== G. L5 OVERLAY vs SMA200 vs HOLD (funding booked, primary box atr1.0) ===
+
+-- BTC 1d
+ half      book    ann  sharpe     dd  switches  in_mkt  cost_paid  corr_sma  corr_geom_sma
+ FULL       pnf  0.056   0.375 -0.828         3   0.921      0.002     0.283          0.422
+ FULL  pnf_geom  0.025   0.315 -0.828         4   0.836      0.002     0.283          0.422
+ FULL    sma200  0.147   0.538 -0.728        53   0.530      0.026     0.283          0.422
+ FULL      hold  0.132   0.515 -0.828         1   1.000      0.001     0.283          0.422
+ FULL      both  0.116   0.473 -0.728        53   0.526      0.026     0.283          0.422
+ FULL       avg  0.120   0.476 -0.765        56   0.925      0.014     0.283          0.422
+ FULL geom_both  0.096   0.429 -0.728        52   0.522      0.026     0.283          0.422
+TRAIN       pnf  0.032   0.352 -0.828         3   0.869      0.002     0.345          0.345
+TRAIN  pnf_geom  0.032   0.352 -0.828         3   0.869      0.002     0.345          0.345
+TRAIN    sma200  0.185   0.604 -0.728        25   0.491      0.013     0.345          0.345
+TRAIN      hold  0.159   0.567 -0.828         1   0.999      0.001     0.345          0.345
+TRAIN      both  0.133   0.504 -0.728        25   0.485      0.013     0.345          0.345
+TRAIN       avg  0.129   0.493 -0.765        28   0.875      0.007     0.345          0.345
+TRAIN geom_both  0.133   0.504 -0.728        25   0.485      0.013     0.345          0.345
+ TEST       pnf  0.076   0.391 -0.549         1   0.999      0.001       NaN          0.557
+ TEST  pnf_geom -0.002   0.211 -0.512         2   0.786      0.001       NaN          0.557
+ TEST    sma200  0.074   0.377 -0.334        29   0.587      0.015       NaN          0.557
+ TEST      hold  0.076   0.391 -0.549         1   0.999      0.001       NaN          0.557
+ TEST      both  0.074   0.377 -0.334        29   0.587      0.015       NaN          0.557
+ TEST       avg  0.088   0.410 -0.416        29   0.999      0.007       NaN          0.557
+ TEST geom_both  0.026   0.249 -0.334        28   0.575      0.014       NaN          0.557
+
+-- ETH 1d
+ half      book    ann  sharpe     dd  switches  in_mkt  cost_paid  corr_sma  corr_geom_sma
+ FULL       pnf -0.039   0.346 -0.818         3   0.930      0.002     0.257          0.440
+ FULL  pnf_geom -0.004   0.299 -0.677        10   0.378      0.005     0.257          0.440
+ FULL    sma200  0.311   0.759 -0.608        35   0.510      0.018     0.257          0.440
+ FULL      hold  0.178   0.616 -0.818         1   1.000      0.001     0.257          0.440
+ FULL      both  0.263   0.694 -0.608        35   0.508      0.018     0.257          0.440
+ FULL       avg  0.165   0.559 -0.671        38   0.933      0.009     0.257          0.440
+ FULL geom_both  0.146   0.522 -0.608        22   0.300      0.011     0.257          0.440
+TRAIN       pnf -0.001   0.431 -0.809         3   0.883      0.002     0.375          0.392
+TRAIN  pnf_geom  0.091   0.494 -0.677         4   0.465      0.002     0.375          0.392
+TRAIN    sma200  0.489   0.940 -0.608        15   0.554      0.007     0.375          0.392
+TRAIN      hold  0.405   0.840 -0.809         1   0.999      0.001     0.375          0.392
+TRAIN      both  0.399   0.845 -0.608        15   0.549      0.007     0.375          0.392
+TRAIN       avg  0.270   0.694 -0.671        18   0.888      0.004     0.375          0.392
+TRAIN geom_both  0.319   0.762 -0.608        10   0.355      0.005     0.375          0.392
+ TEST       pnf -0.105   0.179 -0.705         1   0.999      0.001       NaN          0.496
+ TEST  pnf_geom -0.131  -0.249 -0.534         6   0.247      0.003       NaN          0.496
+ TEST    sma200  0.072   0.375 -0.406        21   0.445      0.011       NaN          0.496
+ TEST      hold -0.105   0.179 -0.705         1   0.999      0.001       NaN          0.496
+ TEST      both  0.072   0.375 -0.406        21   0.445      0.011       NaN          0.496
+ TEST       avg  0.013   0.281 -0.552        21   0.999      0.005       NaN          0.496
+ TEST geom_both -0.073  -0.086 -0.447        12   0.217      0.006       NaN          0.496
+
+-- BTC 4h
+ half      book    ann  sharpe     dd  switches  in_mkt  cost_paid  corr_sma  corr_geom_sma
+ FULL       pnf  0.021   0.314 -0.861         5   0.900      0.003     0.011          0.101
+ FULL  pnf_geom  0.140   0.513 -0.690         6   0.664      0.003     0.011          0.101
+ FULL    sma200  0.228   0.712 -0.591       417   0.523      0.208     0.011          0.101
+ FULL      hold  0.132   0.507 -0.828         1   1.000      0.001     0.011          0.101
+ FULL      both  0.157   0.573 -0.591       367   0.472      0.183     0.011          0.101
+ FULL       avg  0.145   0.529 -0.679       422   0.950      0.105     0.011          0.101
+ FULL geom_both  0.175   0.637 -0.591       258   0.371      0.129     0.011          0.101
+TRAIN       pnf -0.025   0.259 -0.861         5   0.833      0.003     0.017          0.130
+TRAIN  pnf_geom  0.133   0.501 -0.690         5   0.618      0.003     0.017          0.130
+TRAIN    sma200  0.275   0.764 -0.591       255   0.525      0.128     0.017          0.130
+TRAIN      hold  0.158   0.555 -0.828         1   1.000      0.001     0.017          0.130
+TRAIN      both  0.154   0.551 -0.591       205   0.440      0.102     0.017          0.130
+TRAIN       avg  0.145   0.523 -0.679       260   0.917      0.065     0.017          0.130
+TRAIN geom_both  0.197   0.660 -0.591       141   0.356      0.070     0.017          0.130
+ TEST       pnf  0.094   0.425 -0.555         1   1.000      0.001       NaN          0.059
+ TEST  pnf_geom  0.150   0.545 -0.359         2   0.734      0.001       NaN          0.059
+ TEST    sma200  0.160   0.631 -0.320       163   0.520      0.082       NaN          0.059
+ TEST      hold  0.094   0.425 -0.555         1   1.000      0.001       NaN          0.059
+ TEST      both  0.160   0.631 -0.320       163   0.520      0.082       NaN          0.059
+ TEST       avg  0.144   0.554 -0.412       163   1.000      0.041       NaN          0.059
+ TEST geom_both  0.142   0.610 -0.271       118   0.394      0.059       NaN          0.059
+
+-- ETH 4h
+ half      book    ann  sharpe     dd  switches  in_mkt  cost_paid  corr_sma  corr_geom_sma
+ FULL       pnf  0.045   0.433 -0.830         5   0.941      0.003    -0.070          0.206
+ FULL  pnf_geom  0.159   0.545 -0.614        26   0.474      0.013    -0.070          0.206
+ FULL    sma200  0.458   0.978 -0.450       355   0.512      0.177    -0.070          0.206
+ FULL      hold  0.179   0.602 -0.830         1   1.000      0.001    -0.070          0.206
+ FULL      both  0.379   0.885 -0.450       333   0.474      0.167    -0.070          0.206
+ FULL       avg  0.285   0.722 -0.641       360   0.979      0.090    -0.070          0.206
+ FULL geom_both  0.263   0.756 -0.479       166   0.294      0.083    -0.070          0.206
+TRAIN       pnf  0.150   0.576 -0.830         5   0.901      0.003    -0.069          0.238
+TRAIN  pnf_geom  0.239   0.657 -0.614        15   0.482      0.007    -0.069          0.238
+TRAIN    sma200  0.617   1.105 -0.450       197   0.547      0.099    -0.069          0.238
+TRAIN      hold  0.405   0.828 -0.830         1   1.000      0.001    -0.069          0.238
+TRAIN      both  0.473   0.967 -0.450       175   0.483      0.087    -0.069          0.238
+TRAIN       avg  0.426   0.875 -0.641       202   0.965      0.051    -0.069          0.238
+TRAIN geom_both  0.396   0.919 -0.479        89   0.322      0.044    -0.069          0.238
+ TEST       pnf -0.093   0.180 -0.709         1   1.000      0.001       NaN          0.156
+ TEST  pnf_geom  0.049   0.325 -0.497        12   0.461      0.006       NaN          0.156
+ TEST    sma200  0.250   0.750 -0.426       159   0.460      0.080       NaN          0.156
+ TEST      hold -0.093   0.180 -0.709         1   1.000      0.001       NaN          0.156
+ TEST      both  0.250   0.750 -0.426       159   0.460      0.080       NaN          0.156
+ TEST       avg  0.101   0.440 -0.552       159   1.000      0.040       NaN          0.156
+ TEST geom_both  0.089   0.429 -0.391        78   0.251      0.039       NaN          0.156
+
+=== H. L5 BOX SENSITIVITY (1d, TEST+TRAIN maxDD vs hold/sma200) ===
+book                             hold    pnf  pnf_geom  sma200
+symbol box     rev src   half                                 
+BTC    atr0.5  2   close FULL  -0.828 -0.821    -0.596  -0.728
+                         TEST  -0.549 -0.540    -0.389  -0.334
+                         TRAIN -0.828 -0.821    -0.596  -0.728
+                   hl    FULL  -0.828 -0.686    -0.592  -0.728
+                         TEST  -0.549 -0.359    -0.292  -0.334
+                         TRAIN -0.828 -0.686    -0.592  -0.728
+               3   close FULL  -0.828 -0.828    -0.788  -0.728
+                         TEST  -0.549 -0.549    -0.334  -0.334
+                         TRAIN -0.828 -0.828    -0.788  -0.728
+                   hl    FULL  -0.828 -0.759    -0.546  -0.728
+                         TEST  -0.549 -0.399    -0.387  -0.334
+                         TRAIN -0.828 -0.759    -0.546  -0.728
+       atr1.0  2   close FULL  -0.828 -0.828    -0.675  -0.728
+                         TEST  -0.549 -0.549    -0.350  -0.334
+                         TRAIN -0.828 -0.828    -0.675  -0.728
+                   hl    FULL  -0.828 -0.848    -0.717  -0.728
+                         TEST  -0.549 -0.389    -0.455  -0.334
+                         TRAIN -0.828 -0.848    -0.717  -0.728
+               3   close FULL  -0.828 -0.828    -0.828  -0.728
+                         TEST  -0.549 -0.549    -0.512  -0.334
+                         TRAIN -0.828 -0.828    -0.828  -0.728
+                   hl    FULL  -0.828 -0.828    -0.596  -0.728
+                         TEST  -0.549 -0.549    -0.337  -0.334
+                         TRAIN -0.828 -0.828    -0.596  -0.728
+       atr2.0  2   close FULL  -0.828 -0.828    -0.828  -0.728
+                         TEST  -0.549 -0.549    -0.549  -0.334
+                         TRAIN -0.828 -0.828    -0.828  -0.728
+                   hl    FULL  -0.828 -0.828    -0.700  -0.728
+                         TEST  -0.549 -0.549    -0.636  -0.334
+                         TRAIN -0.828 -0.828    -0.596  -0.728
+               3   close FULL  -0.828 -0.828    -0.828  -0.728
+                         TEST  -0.549 -0.549    -0.549  -0.334
+                         TRAIN -0.828 -0.828    -0.828  -0.728
+                   hl    FULL  -0.828 -0.828    -0.828  -0.728
+                         TEST  -0.549 -0.549    -0.327  -0.334
+                         TRAIN -0.828 -0.828    -0.828  -0.728
+       pct0.01 2   close FULL  -0.828 -0.824    -0.633  -0.728
+                         TEST  -0.549 -0.549    -0.327  -0.334
+                         TRAIN -0.828 -0.824    -0.633  -0.728
+                   hl    FULL  -0.828 -0.705    -0.644  -0.728
+                         TEST  -0.549 -0.309    -0.336  -0.334
+                         TRAIN -0.828 -0.705    -0.644  -0.728
+               3   close FULL  -0.828 -0.831    -0.600  -0.728
+                         TEST  -0.549 -0.549    -0.512  -0.334
+                         TRAIN -0.828 -0.831    -0.600  -0.728
+                   hl    FULL  -0.828 -0.748    -0.498  -0.728
+                         TEST  -0.549 -0.390    -0.333  -0.334
+                         TRAIN -0.828 -0.748    -0.498  -0.728
+       pct0.02 2   close FULL  -0.828 -0.800    -0.596  -0.728
+                         TEST  -0.549 -0.549    -0.327  -0.334
+                         TRAIN -0.828 -0.800    -0.596  -0.728
+                   hl    FULL  -0.828 -0.724    -0.516  -0.728
+                         TEST  -0.549 -0.274    -0.304  -0.334
+                         TRAIN -0.828 -0.724    -0.516  -0.728
+               3   close FULL  -0.828 -0.787    -0.687  -0.728
+                         TEST  -0.549 -0.549    -0.412  -0.334
+                         TRAIN -0.828 -0.787    -0.687  -0.728
+                   hl    FULL  -0.828 -0.700    -0.472  -0.728
+                         TEST  -0.549 -0.388    -0.472  -0.334
+                         TRAIN -0.828 -0.700    -0.387  -0.728
+ETH    atr0.5  2   close FULL  -0.818 -0.821    -0.655  -0.608
+                         TEST  -0.705 -0.710    -0.573  -0.406
+                         TRAIN -0.809 -0.809    -0.651  -0.608
+                   hl    FULL  -0.818 -0.768    -0.790  -0.608
+                         TEST  -0.705 -0.548    -0.588  -0.406
+                         TRAIN -0.809 -0.768    -0.715  -0.608
+               3   close FULL  -0.818 -0.818    -0.677  -0.608
+                         TEST  -0.705 -0.705    -0.549  -0.406
+                         TRAIN -0.809 -0.809    -0.677  -0.608
+                   hl    FULL  -0.818 -0.841    -0.657  -0.608
+                         TEST  -0.705 -0.516    -0.489  -0.406
+                         TRAIN -0.809 -0.839    -0.642  -0.608
+       atr1.0  2   close FULL  -0.818 -0.818    -0.737  -0.608
+                         TEST  -0.705 -0.705    -0.650  -0.406
+                         TRAIN -0.809 -0.809    -0.677  -0.608
+                   hl    FULL  -0.818 -0.809    -0.651  -0.608
+                         TEST  -0.705 -0.675    -0.404  -0.406
+                         TRAIN -0.809 -0.809    -0.651  -0.608
+               3   close FULL  -0.818 -0.818    -0.677  -0.608
+                         TEST  -0.705 -0.705    -0.534  -0.406
+                         TRAIN -0.809 -0.809    -0.677  -0.608
+                   hl    FULL  -0.818 -0.818    -0.677  -0.608
+                         TEST  -0.705 -0.705    -0.563  -0.406
+                         TRAIN -0.809 -0.809    -0.677  -0.608
+       atr2.0  2   close FULL  -0.818 -0.818    -0.776  -0.608
+                         TEST  -0.705 -0.705    -0.728  -0.406
+                         TRAIN -0.809 -0.809    -0.677  -0.608
+                   hl    FULL  -0.818 -0.818    -0.651  -0.608
+                         TEST  -0.705 -0.705    -0.496  -0.406
+                         TRAIN -0.809 -0.809    -0.651  -0.608
+               3   close FULL  -0.818 -0.818    -0.864  -0.608
+                         TEST  -0.705 -0.705    -0.694  -0.406
+                         TRAIN -0.809 -0.809    -0.651  -0.608
+                   hl    FULL  -0.818 -0.818    -0.933  -0.608
+                         TEST  -0.705 -0.705    -0.660  -0.406
+                         TRAIN -0.809 -0.809    -0.809  -0.608
+       pct0.01 2   close FULL  -0.818 -0.818    -0.719  -0.608
+                         TEST  -0.705 -0.705    -0.454  -0.406
+                         TRAIN -0.809 -0.809    -0.719  -0.608
+                   hl    FULL  -0.818 -0.834    -0.667  -0.608
+                         TEST  -0.705 -0.606    -0.562  -0.406
+                         TRAIN -0.809 -0.825    -0.604  -0.608
+               3   close FULL  -0.818 -0.818    -0.699  -0.608
+                         TEST  -0.705 -0.705    -0.583  -0.406
+                         TRAIN -0.809 -0.809    -0.689  -0.608
+                   hl    FULL  -0.818 -0.809    -0.738  -0.608
+                         TEST  -0.705 -0.675    -0.590  -0.406
+                         TRAIN -0.809 -0.809    -0.626  -0.608
+       pct0.02 2   close FULL  -0.818 -0.818    -0.684  -0.608
+                         TEST  -0.705 -0.705    -0.514  -0.406
+                         TRAIN -0.809 -0.809    -0.656  -0.608
+                   hl    FULL  -0.818 -0.831    -0.812  -0.608
+                         TEST  -0.705 -0.631    -0.654  -0.406
+                         TRAIN -0.809 -0.673    -0.651  -0.608
+               3   close FULL  -0.818 -0.818    -0.689  -0.608
+                         TEST  -0.705 -0.705    -0.591  -0.406
+                         TRAIN -0.809 -0.809    -0.689  -0.608
+                   hl    FULL  -0.818 -0.709    -0.720  -0.608
+                         TEST  -0.705 -0.558    -0.681  -0.406
+                         TRAIN -0.809 -0.709    -0.550  -0.608
+
+=== VERDICT SUMMARY ===
+{
+  "campaign": "pnf-2026-09",
+  "prereg_sha256": "42865e661cf17f18dfccfb640a0ea0466072aad537cf917a1ab4a349063a30f0",
+  "window": "2020-01-01..2026-08-31",
+  "train": "2020-01..2023-12",
+  "test": "2024-01..2026-08",
+  "n_trials_independent": {
+    "claimA": 18,
+    "claimB": 6
+  },
+  "n_cells_printed": {
+    "claimA": 480,
+    "claimB": 1120
+  },
+  "claimA_cells_passing_bar": 2,
+  "claimA_best_cell": {
+    "tf": "1h",
+    "look": "L1",
+    "box": "atr0.5",
+    "bars_passed": 6,
+    "gross_pf": 1.1880980408314583,
+    "net_pf": 1.115035551447648,
+    "redundancy": 0.2573680597890845,
+    "lift_pf": 1.1923219487596146
+  },
+  "horizontal_count": {
+    "l1_signals": 153577,
+    "hc_classic": 75417,
+    "hc_prereg_literal": 0
+  },
+  "L5_pnf_test_median_switches": 3.0,
+  "L5_pnf_test_median_in_mkt": 0.9387405886379192,
+  "L5_sma200_test_median_switches": 94.0,
+  "L5_dd_pnf_worse_or_equal_than_sma200_cells": 443,
+  "L5_total_cells": 480,
+  "donchian_best_by_tf": {
+    "1h": {
+      "N": 300,
+      "n": 396,
+      "gross_bps": 77.23073687918334,
+      "gross_pf": 1.2934844113999746,
+      "net_bps": 56.04117410140562
+    },
+    "4h": {
+      "N": 250,
+      "n": 103,
+      "gross_bps": 260.7282175750559,
+      "gross_pf": 1.4692252499853207,
+      "net_bps": 194.07501344884108
+    }
+  },
+  "pnf_best_by_tf": {
+    "1h": {
+      "look": "L3",
+      "box": "atr1.0",
+      "n_test": 40,
+      "gross_bps": 171.74609893695313,
+      "gross_pf": 2.095583041909124,
+      "redundancy": 0.4496797153310262
+    },
+    "4h": {
+      "look": "L1",
+      "box": "atr1.0",
+      "n_test": 141,
+      "gross_bps": 239.7367982252947,
+      "gross_pf": 1.5044093119596174,
+      "redundancy": 0.7678791266948565
+    }
+  },
+  "verdict_claimA": "KILL type 4 \u2014 redundant with a plain N-bar Donchian breakout; at the declared primary box the count-matched Donchian reproduces 104% (1h) of the P&F gross edge and a Donchian at its own best N beats every P&F cell on 1h",
+  "verdict_claimB": "KILL type 4 \u2014 the 45-degree P&F trend line degenerates into a permanent long on a multi-year arithmetic-scale crypto chart (1 switch, 99.9% in-market, maxDD = hold); SMA200 (#014) strictly dominates on maxDD in every asset x half x box cell",
+  "verdict_L6": "KILL type 1 \u2014 after the wrong-side guard (DISCLOSURES D11) the horizontal-count objective is indistinguishable from a plain 2R target (1h L1: 4.7 vs 4.6 gross bps) and BOTH truncated exits lose 65-95% of the edge of simply holding to the opposing signal / time stop",
+  "stage": "Tier-1 / STAGE 1 \u2014 no validation claim, nothing deployable"
+}
+
+results.csv rows: 24   grid rows: 960   overlay rows: 3360
+
+################ 3) forensics.py — beyond the bar ################
+=== 1. DONCHIAN N-SWEEP, pooled 4 majors, TEST (the fair breakout benchmark) ===
+
+-- 1h
+  N    n   win  gross_pf  net_pf  gross_bps  net_bps   hold
+ 10 3646 0.351     1.044   0.952      5.150   -5.884 25.531
+ 15 2647 0.359     1.015   0.937      2.177   -9.328 34.794
+ 20 2131 0.356     1.050   0.976      7.942   -3.967 42.668
+ 25 1761 0.366     1.078   1.005     13.276    0.887 50.471
+ 30 1541 0.382     1.120   1.048     21.841    9.085 56.422
+ 40 1333 0.375     1.042   0.981      8.824   -4.175 63.276
+ 50 1132 0.405     1.054   0.994     12.343   -1.320 71.219
+ 60 1026 0.414     1.056   0.996     13.437   -1.074 75.835
+ 80  860 0.427     1.050   0.992     13.066   -2.141 81.916
+100  750 0.443     1.116   1.053     30.091   14.247 86.393
+120  662 0.464     1.202   1.133     51.895   35.104 90.023
+150  579 0.482     1.291   1.212     72.073   54.195 92.496
+200  489 0.485     1.280   1.197     71.100   51.783 93.685
+250  437 0.478     1.297   1.211     77.161   56.599 95.000
+300  396 0.467     1.293   1.206     77.231   56.041 95.379
+   best-N by gross bps: N=300  gross_bps=77.2  gross_pf=1.293  n=396
+
+-- 4h
+  N   n   win  gross_pf  net_pf  gross_bps  net_bps   hold
+ 10 889 0.371     1.160   1.093     36.092   21.454 26.151
+ 15 644 0.362     1.147   1.081     41.310   23.284 35.720
+ 20 511 0.370     1.246   1.175     74.596   54.396 44.601
+ 25 430 0.388     1.261   1.184     86.130   62.465 51.693
+ 30 381 0.412     1.321   1.239    109.941   84.191 57.178
+ 40 316 0.446     1.437   1.349    163.484  133.690 66.386
+ 50 279 0.427     1.310   1.235    135.889  105.532 72.495
+ 60 261 0.410     1.194   1.124     93.249   61.100 76.111
+ 80 223 0.417     1.201   1.131    104.926   69.625 83.466
+100 192 0.417     1.271   1.192    140.151  101.586 87.219
+120 165 0.412     1.383   1.291    198.433  154.822 90.842
+150 145 0.434     1.374   1.272    201.495  150.672 92.586
+200 118 0.441     1.472   1.348    255.873  195.453 93.085
+250 103 0.437     1.469   1.335    260.728  194.075 93.534
+300  95 0.432     1.335   1.215    205.461  137.133 93.853
+   best-N by gross bps: N=250  gross_bps=260.7  gross_pf=1.469  n=103
+
+=== 2. L4 is nested inside L1 (share of L4 entries that are L1 entries) ===
+  BTC 1h atr0.5: L4 n=688  share inside L1 = 1.000
+  BTC 1h atr1.0: L4 n=196  share inside L1 = 1.000
+  BTC 1h atr2.0: L4 n=44  share inside L1 = 1.000
+  BTC 4h atr0.5: L4 n=160  share inside L1 = 1.000
+  BTC 4h atr1.0: L4 n=51  share inside L1 = 1.000
+  BTC 4h atr2.0: L4 n=19  share inside L1 = 1.000
+
+=== 3. LONG vs SHORT legs — L1 primary + the cells that cleared the bar ===
+  1h atr0.5 L1 LONG  n=  678 winP=0.389 grossPF=1.358 grossBps=    62.5 netBps=    41.6 top5%share=1.59
+  1h atr0.5 L1 SHORT n=  690 winP=0.391 grossPF=1.034 grossBps=     6.5 netBps=     2.2 top5%share=10.71
+  1h atr0.5 L4 LONG  n=  582 winP=0.405 grossPF=1.436 grossBps=    73.7 netBps=    53.1 top5%share=1.39
+  1h atr0.5 L4 SHORT n=  582 winP=0.400 grossPF=1.125 grossBps=    22.7 netBps=    19.2 top5%share=3.16
+  1h atr1.0 L1 LONG  n=  295 winP=0.464 grossPF=1.507 grossBps=   119.8 netBps=    91.2 top5%share=1.19
+  1h atr1.0 L1 SHORT n=  289 winP=0.460 grossPF=1.066 grossBps=    16.2 netBps=    13.1 top5%share=5.03
+  1h atr1.0 L4 LONG  n=  187 winP=0.460 grossPF=1.404 grossBps=    93.4 netBps=    67.9 top5%share=1.33
+  1h atr1.0 L4 SHORT n=  186 winP=0.478 grossPF=0.982 grossBps=    -4.3 netBps=    -5.9 top5%share=-18.57
+  4h atr1.0 L1 LONG  n=   69 winP=0.478 grossPF=2.390 grossBps=   557.9 netBps=   459.9 top5%share=0.55
+  4h atr1.0 L1 SHORT n=   72 winP=0.417 grossPF=0.881 grossBps=   -65.1 netBps=   -50.9 top5%share=-1.97
+  4h atr1.0 L4 LONG  n=   47 winP=0.447 grossPF=1.974 grossBps=   414.7 netBps=   336.2 top5%share=0.82
+  4h atr1.0 L4 SHORT n=   47 winP=0.426 grossPF=1.017 grossBps=     8.5 netBps=    25.1 top5%share=16.17
+  4h atr0.5 L1 LONG  n=  171 winP=0.392 grossPF=1.599 grossBps=   245.2 netBps=   189.9 top5%share=1.04
+  4h atr0.5 L1 SHORT n=  168 winP=0.411 grossPF=0.946 grossBps=   -21.1 netBps=   -11.6 top5%share=-5.81
+  4h atr0.5 L4 LONG  n=  149 winP=0.396 grossPF=1.482 grossBps=   200.5 netBps=   148.7 top5%share=1.29
+  4h atr0.5 L4 SHORT n=  147 winP=0.374 grossPF=0.856 grossBps=   -59.3 netBps=   -48.6 top5%share=-2.09
+
+=== 4. PHASE BREAKDOWN (G2c) — 1h L1, trades bucketed by halving band ===
+
+-- atr0.5
+               n  gross_bps  net_bps
+band                                
+H00-06@2020  174        3.1    -11.3
+H00-06@2024  234       74.8     63.9
+H06-18@2020  516       35.7     12.3
+H06-18@2024  553       30.1     16.8
+H18-24@2020  282      -12.8    -22.9
+H18-24@2024  247       -3.3    -13.7
+H24-36@2020  471       26.4     14.7
+H24-36@2024  177       79.1     68.6
+H36-48@2016  111       40.6     17.0
+H36-48@2020  443        4.8    -11.6
+
+-- atr1.0
+               n  gross_bps  net_bps
+band                                
+H00-06@2020   29      105.8     86.5
+H00-06@2024  101       45.9     34.4
+H06-18@2020  229       90.2     56.1
+H06-18@2024  221       87.5     70.9
+H18-24@2020  133       54.4     45.7
+H18-24@2024  113      -30.3    -41.4
+H24-36@2020  193       24.0     10.6
+H24-36@2024   78      175.3    162.8
+H36-48@2016   27      362.3    309.1
+H36-48@2020  172       85.6     59.1
+
+=== 5. ENTRY BRACKET (rule 7i) — 1h/4h L1, TEST, gross bps by fill assumption ===
+  1h atr0.5: sig_close=   34.3  next_open=   34.3  next_close=   29.3 bps
+  1h atr1.0: sig_close=   68.5  next_open=   68.5  next_close=   66.0 bps
+  4h atr0.5: sig_close=  113.2  next_open=  113.2  next_close=  117.7 bps
+  4h atr1.0: sig_close=  239.8  next_open=  239.7  next_close=  214.6 bps
+
+=== 6. FEE SENSITIVITY — L1 TEST net bps at taker 5bps vs maker 1.5bps vs 10bps ===
+  1h atr0.5 n=1368  maker1.5=   28.7  taker5=   21.7  stress10=   11.7
+  1h atr1.0 n=584  maker1.5=   59.5  taker5=   52.5  stress10=   42.5
+  4h atr0.5 n=339  maker1.5=   97.1  taker5=   90.1  stress10=   80.1
+  4h atr1.0 n=141  maker1.5=  206.1  taker5=  199.1  stress10=  189.1
+
+=== 7. PER-SYMBOL DETAIL — cells that cleared the frozen bar (1h atr0.5) ===
+  L1 BTC  TRAIN: n=  474 grossPF=1.024 netPF=0.935 grossBps=    4.9 netBps=  -13.9 netAnn= -0.285 DD=-0.862
+  L1 BTC  TEST: n=  341 grossPF=1.202 netPF=1.108 grossBps=   26.8 netBps=   15.0 netAnn=  0.108 DD=-0.536
+  L1 ETH  TRAIN: n=  456 grossPF=1.054 netPF=0.962 grossBps=   14.0 netBps=  -10.0 netAnn= -0.318 DD=-0.938
+  L1 ETH  TEST: n=  353 grossPF=1.165 netPF=1.095 grossBps=   30.4 netBps=   18.1 netAnn=  0.036 DD=-0.650
+  L1 SOL  TRAIN: n=  438 grossPF=1.205 netPF=1.170 grossBps=   71.8 netBps=   60.5 netAnn=  0.100 DD=-0.842
+  L1 SOL  TEST: n=  365 grossPF=1.050 netPF=0.989 grossBps=   11.3 netBps=   -2.6 netAnn= -0.254 DD=-0.807
+  L1 XRP  TRAIN: n=  472 grossPF=0.962 netPF=0.927 grossBps=  -11.3 netBps=  -22.3 netAnn= -0.538 DD=-0.956
+  L1 XRP  TEST: n=  309 grossPF=1.407 netPF=1.330 grossBps=   74.2 netBps=   62.2 netAnn=  0.601 DD=-0.437
+  L4 BTC  TRAIN: n=  392 grossPF=0.961 netPF=0.888 grossBps=   -7.9 netBps=  -24.0 netAnn= -0.309 DD=-0.892
+  L4 BTC  TEST: n=  296 grossPF=1.280 netPF=1.187 grossBps=   36.4 netBps=   25.3 netAnn=  0.223 DD=-0.425
+  L4 ETH  TRAIN: n=  389 grossPF=1.010 netPF=0.938 grossBps=    2.5 netBps=  -16.2 netAnn= -0.310 DD=-0.888
+  L4 ETH  TEST: n=  304 grossPF=1.249 netPF=1.175 grossBps=   43.7 netBps=   31.9 netAnn=  0.209 DD=-0.543
+  L4 SOL  TRAIN: n=  377 grossPF=1.194 netPF=1.161 grossBps=   68.4 netBps=   57.7 netAnn=  0.039 DD=-0.814
+  L4 SOL  TEST: n=  314 grossPF=1.137 netPF=1.072 grossBps=   29.6 netBps=   16.1 netAnn= -0.030 DD=-0.731
+  L4 XRP  TRAIN: n=  391 grossPF=0.927 netPF=0.893 grossBps=  -22.1 netBps=  -32.8 netAnn= -0.513 DD=-0.946
+  L4 XRP  TEST: n=  250 grossPF=1.511 netPF=1.431 grossBps=   90.9 netBps=   79.1 netAnn=  0.706 DD=-0.403
+
+=== 8. L5 OVERLAY — switch counts and in-market share (why it fails) ===
+                      dd                        in_mkt                        switches                      
+book                hold    pnf pnf_geom sma200   hold    pnf pnf_geom sma200     hold   pnf pnf_geom sma200
+symbol tf box                                                                                               
+BTC    1d atr0.5  -0.549 -0.549   -0.334 -0.334  0.999  0.999    0.736  0.587      1.0   1.0      2.0   29.0
+          atr1.0  -0.549 -0.549   -0.512 -0.334  0.999  0.999    0.786  0.587      1.0   1.0      2.0   29.0
+          atr2.0  -0.549 -0.549   -0.549 -0.334  0.999  0.999    0.999  0.587      1.0   1.0      1.0   29.0
+          pct0.01 -0.549 -0.549   -0.512 -0.334  0.999  0.999    0.786  0.587      1.0   1.0      2.0   29.0
+          pct0.02 -0.549 -0.549   -0.412 -0.334  0.999  0.999    0.784  0.587      1.0   1.0      2.0   29.0
+       4h atr0.5  -0.555 -0.555   -0.517 -0.320  1.000  1.000    0.919  0.520      1.0   1.0      3.0  163.0
+          atr1.0  -0.555 -0.555   -0.359 -0.320  1.000  1.000    0.734  0.520      1.0   1.0      2.0  163.0
+          atr2.0  -0.555 -0.555   -0.359 -0.320  1.000  1.000    0.754  0.520      1.0   1.0      4.0  163.0
+          pct0.01 -0.555 -0.548   -0.340 -0.320  1.000  0.992    0.650  0.520      1.0   3.0     15.0  163.0
+          pct0.02 -0.555 -0.555   -0.359 -0.320  1.000  1.000    0.719  0.520      1.0   1.0      2.0  163.0
+ETH    1d atr0.5  -0.705 -0.705   -0.549 -0.406  0.999  0.999    0.398  0.445      1.0   1.0      6.0   21.0
+          atr1.0  -0.705 -0.705   -0.534 -0.406  0.999  0.999    0.247  0.445      1.0   1.0      6.0   21.0
+          atr2.0  -0.705 -0.705   -0.694 -0.406  0.999  0.999    0.269  0.445      1.0   1.0      4.0   21.0
+          pct0.01 -0.705 -0.705   -0.583 -0.406  0.999  0.999    0.523  0.445      1.0   1.0      6.0   21.0
+          pct0.02 -0.705 -0.705   -0.591 -0.406  0.999  0.999    0.483  0.445      1.0   1.0      6.0   21.0
+       4h atr0.5  -0.709 -0.720   -0.537 -0.426  1.000  0.866    0.492  0.460      1.0  13.0     21.0  159.0
+          atr1.0  -0.709 -0.709   -0.497 -0.426  1.000  1.000    0.461  0.460      1.0   1.0     12.0  159.0
+          atr2.0  -0.709 -0.709   -0.563 -0.426  1.000  1.000    0.365  0.460      1.0   1.0      8.0  159.0
+          pct0.01 -0.709 -0.709   -0.434 -0.426  1.000  1.000    0.528  0.460      1.0   1.0     19.0  159.0
+          pct0.02 -0.709 -0.709   -0.555 -0.426  1.000  1.000    0.516  0.460      1.0   1.0     15.0  159.0
+
+=== 9. SIGN CONSISTENCY TRAIN vs TEST — L1/L4 pooled ===
+  1h atr0.5 L1: TRAIN n= 1840 grossPF=1.068 bps=   18.9 | TEST n= 1368 grossPF=1.188 bps=   34.3
+  1h atr0.5 L4: TRAIN n= 1549 grossPF=1.035 bps=    9.7 | TEST n= 1164 grossPF=1.275 bps=   48.2
+  1h atr1.0 L1: TRAIN n=  712 grossPF=1.214 bps=   76.3 | TEST n=  584 grossPF=1.285 bps=   68.5
+  1h atr1.0 L4: TRAIN n=  424 grossPF=1.162 bps=   57.3 | TEST n=  373 grossPF=1.188 bps=   44.7
+  1h atr2.0 L1: TRAIN n=  158 grossPF=1.813 bps=  278.9 | TEST n=  157 grossPF=0.986 bps=   -4.2
+  1h atr2.0 L4: TRAIN n=   69 grossPF=1.115 bps=   47.1 | TEST n=   93 grossPF=1.275 bps=   71.8
+  4h atr0.5 L1: TRAIN n=  449 grossPF=1.385 bps=  198.9 | TEST n=  339 grossPF=1.284 bps=  113.2
+  4h atr0.5 L4: TRAIN n=  382 grossPF=1.330 bps=  172.4 | TEST n=  296 grossPF=1.173 bps=   71.4
+  4h atr1.0 L1: TRAIN n=  144 grossPF=1.775 bps=  507.6 | TEST n=  141 grossPF=1.504 bps=  239.7
+  4h atr1.0 L4: TRAIN n=   82 grossPF=1.840 bps=  524.9 | TEST n=   94 grossPF=1.454 bps=  211.6
+  4h atr2.0 L1: TRAIN n=   50 grossPF=1.815 bps=  545.0 | TEST n=   43 grossPF=1.283 bps=  168.6
+  4h atr2.0 L4: TRAIN n=   24 grossPF=2.150 bps=  654.8 | TEST n=   20 grossPF=0.959 bps=  -28.1
+
+=== 10. PER-LEG MATCHED NULL (400 draws, same side, same hold distribution) ===
+  cell                   leg        n     book  null_med  null_p95     lift beats_p95
+  1h|atr0.5|L1           LONG     678     62.5      25.0      63.8     37.6        no
+  1h|atr0.5|L1           SHORT    690      6.5     -25.0       9.5     31.5        no
+  1h|atr0.5|L4           LONG     582     73.7      24.5      63.4     49.2       YES
+  1h|atr0.5|L4           SHORT    582     22.7     -25.4      10.4     48.1       YES
+  1h|atr1.0|L1           LONG     295    119.8      36.2     102.9     83.6       YES
+  1h|atr1.0|L1           SHORT    289     16.2     -35.1      27.9     51.3        no
+  1h|atr1.0|L4           LONG     187     93.4      38.4     127.2     55.0        no
+  1h|atr1.0|L4           SHORT    186     -4.3     -40.0      40.2     35.7        no
+  4h|atr0.5|L1           LONG     171    245.2      80.2     239.0    165.1       YES
+  4h|atr0.5|L1           SHORT    168    -21.1    -110.6      57.0     89.5        no
+  4h|atr0.5|L4           LONG     149    200.5      94.8     280.3    105.6        no
+  4h|atr0.5|L4           SHORT    147    -59.3    -103.3      61.9     44.0        no
+  4h|atr1.0|L1           LONG      69    557.9     112.1     449.4    445.8       YES
+  4h|atr1.0|L1           SHORT     72    -65.1    -144.6     128.8     79.5        no
+  4h|atr1.0|L4           LONG      47    414.7     139.6     602.8    275.1        no
+  4h|atr1.0|L4           SHORT     47      8.5    -137.2     188.4    145.7        no

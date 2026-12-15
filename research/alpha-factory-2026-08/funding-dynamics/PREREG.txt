@@ -1,0 +1,32 @@
+PREREG — Alpha-factory researcher #6: FUNDING DYNAMICS (frozen before any backtest)
+Date: 2026-08-26. Family scope: DERIVATIVES of funding (change/vol/disagreement/self-
+relative), explicitly NOT funding LEVEL — the level-ranked carry factor was KILLED
+2026-08-26 (xs-funding-carry: TRAIN-only, universe-curation luck, crash-dependent).
+Prior-art gates this family must respect: any alpha that reduces to level-ranking is
+declared redundant and killed.
+
+UNIVERSE (declared before results): Binance USDT perps with (a) 1d klines in the
+listing-drift survivorship-free panel, (b) real trading (vol>0) since <=2021-06-30 so
+TRAIN is covered, (c) top 70 by median trailing-30d dollar-vol over the full sample;
+funding fetched fresh from fapi /fapi/v1/fundingRate 2021-01->now into scratch/.
+PIT selection: at each rebalance, top-50 by trailing-30d ADV among covered coins.
+Caveat declared: conditioning on "listed before 2021-07" tilts old-coin; delisted
+coins are INCLUDED where fapi still serves history (disclose count).
+
+HARNESS (factory standard): daily XS dollar-neutral tercile L/S EW; daily rebalance
+(+weekly variant of best 2); costs 6.5bps/side on turnover; TRAIN 2021-01->2023-12,
+TEST 2024-01->2026-08 run once after this freeze; per-alpha: TRAIN/TEST net Sharpe,
+ann ret, maxDD, turnover/yr, TEST corr to EW-market and to 7d XS-momentum factor.
+PASS = TEST net Sharpe >= 1.0 AND sign-consistent TRAIN/TEST AND |corr_mom| < 0.5
+AND |beta_mkt| < 0.3. Full pool reported (WorldQuant discipline).
+
+ALPHA LIST (frozen, 6 + declared weekly variants of best 2, both signs reported as
++alpha/-alpha of the same ranking — counted as ONE alpha with sign chosen on TRAIN
+and honesty-checked on TEST sign consistency):
+A1 funding momentum: mean(f,3d) - mean(f,14d)
+A2 funding volatility: std(f_daily, 14d)
+A3 funding-return disagreement: sign(mean(f,3d)) * -sign(ret_3d)
+A4 funding self-percentile: percentile of mean(f,3d) within own trailing 90d
+A5 funding reversal speed: |mean(f,3d)-mean(f,14d)| / (std(f,14d)+eps)
+A6 funding acceleration: (mean(f,3d)-mean(f,7d)) - (mean(f,7d)-mean(f,14d))
+Daily funding = sum of 8h events per UTC day. Signals lagged 1 day (trade next close).

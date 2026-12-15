@@ -1,0 +1,145 @@
+==============================================================================
+./research/delisting-anatomy-2026-08/anatomy.py:50: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p("DELISTING-ANATOMY-2026-08 — run", pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC"))
+DELISTING-ANATOMY-2026-08 — run 2026-08-30 14:11 UTC
+==============================================================================
+
+[panel] 678 symbols, 2545 calendar days, 2019-09-08 -> 2026-08-26; last real bar 2026-08-26
+[panel] PIT top-50 members/day 2024+: 50.0
+
+[§5 events] delisted-in-sample counts by buffer: 7d=158  30d=151 (PRIMARY)  60d=148
+[§5 events] listing-drift reported 146 on this panel -> discrepancy vs 30d: +5
+[§5 events] PRIMARY: 151 delisted / 527 survivors / 678 total
+[§5 events] delist-date range 2020-10-09 -> 2026-07-02; by year: {2020: 1, 2021: 1, 2022: 14, 2023: 3, 2024: 30, 2025: 47, 2026: 55}
+[bench] EW top-50 market return defined 2019-11-07 -> 2026-08-26
+
+==============================================================================
+PART A — DECAY ANATOMY (descriptive, 12 cells)
+==============================================================================
+
+A1 NESTED CAR — cumulative market-adjusted excess over trailing window (D-k, D]
+      window |    n |   median |     mean |      p25 |      p75 | %neg
+  CAR(D-120) |  151 |  -32.4% |  -27.2% |  -76.1% |    2.5% | 74%
+  CAR(D- 60) |  151 |  -19.1% |  -18.1% |  -59.8% |    6.2% | 68%
+  CAR(D- 30) |  151 |  -16.9% |  -18.8% |  -56.7% |    2.3% | 70%
+  CAR(D- 10) |  151 |  -14.2% |  -16.6% |  -46.0% |    3.1% | 73%
+
+A2 SEGMENT CAR — non-overlapping (early window uncontaminated by death spiral)
+   (D-120, D-60] | n= 150 | median   -9.0% | mean   -9.0% | %neg 66% | per-day    -15 bps
+    (D-60, D-30] | n= 151 | median   -2.7% | mean    0.7% | %neg 60% | per-day     -9 bps
+    (D-30, D-10] | n= 151 | median   -5.1% | mean   -2.2% | %neg 63% | per-day    -26 bps
+       (D-10, D] | n= 151 | median  -14.2% | mean  -16.6% | %neg 73% | per-day   -142 bps
+
+A3 COMPOUNDED EXCESS (secondary, no verdict weight)
+  comp(D-120) | n= 151 | median   -42.4% | p25   -65.0% | p75   -14.7%
+  comp(D- 60) | n= 151 | median   -31.0% | p25   -53.8% | p75    -5.2%
+  comp(D- 30) | n= 151 | median   -24.4% | p25   -50.1% | p75    -3.1%
+  comp(D- 10) | n= 151 | median   -18.2% | p25   -42.8% | p75    -2.6%
+
+A4 VOLUME DECAY — ADV20(t) / ADV20(t-120d)
+  at D-120 | n= 115 | median   0.73x | p25   0.35x | p75   1.76x | %below 0.5x 43%
+  at D- 60 | n= 129 | median   0.61x | p25   0.34x | p75   1.55x | %below 0.5x 40%
+  at D- 30 | n= 137 | median   0.72x | p25   0.26x | p75   1.33x | %below 0.5x 39%
+  at D- 10 | n= 140 | median   0.67x | p25   0.31x | p75   1.43x | %below 0.5x 41%
+
+==============================================================================
+PART B — THE FILTER  distress_X(t) = ADV20(t) < X% * PEAK180(t)
+==============================================================================
+
+B7 UNIVERSE RELEVANCE: delisted coins EVER in PIT top-50: 75/151 (50%); member within 180d of D: 36/151 (24%)
+
+------------------------------------------------------------------------------
+X = 10%
+------------------------------------------------------------------------------
+B1 HIT-RATE (>=30d lead): 108/122 = 88.5%   [coverage: 29/151 delisted coins not computable (<200 real bars before D-30)]
+B2 LEAD TIME: median 400d, p25 257d, p75 762d (first flag day -> D)
+B3 FALSE-POSITIVE (ALL-PANEL survivors): 22.36% of 408,023 computable survivor coin-days
+B4 FALSE-POSITIVE (PIT top-50 members): 3.32% of 93,721 member coin-days
+
+B5 FORWARD 30d EXCESS — ALL-PANEL (primary; delisted coins INCLUDED, truncated at D = force-close at last real price)
+B5 all-panel       FULL: flagged median   -1.18% (n= 101,785) | unflagged median   -2.09% (n=  375,160) | UNDERPERF  -0.91% | means   3.34% vs   1.35%
+B5 all-panel  2020-2023: flagged median   -1.58% (n=  13,055) | unflagged median   -2.07% (n=  135,090) | UNDERPERF  -0.49% | means   0.45% vs   1.35%
+B5 all-panel      2024+: flagged median   -1.08% (n=  88,730) | unflagged median   -2.10% (n=  240,058) | UNDERPERF  -1.02% | means   3.76% vs   1.34%
+
+B6 FORWARD 30d EXCESS — PIT top-50 MEMBERS (secondary)
+B6 members       FULL: flagged median   -3.46% (n=   3,484) | unflagged median   -2.48% (n=  100,249) | UNDERPERF   0.97% | means  -0.09% vs   0.26%
+B6 members  2020-2023: flagged median   -3.41% (n=   2,004) | unflagged median   -3.10% (n=   57,693) | UNDERPERF   0.31% | means   0.12% vs   0.15%
+B6 members      2024+: flagged median   -3.56% (n=   1,480) | unflagged median   -1.61% (n=   42,544) | UNDERPERF   1.95% | means  -0.37% vs   0.40%
+
+C1 COIN-AGE OVERLAP: 3.3% of flagged coin-days are also age<120d
+C1 economics restricted to age>=120d: flagged -1.19% vs unflagged -2.07% -> underperf -0.87%
+
+C2 MOMENTUM-MATCHED (within trailing-60d-return terciles, ALL-PANEL):
+    T1 worst: flagged   -1.06% (n= 44,984) | unflagged   -2.09% (n= 113,181) | underperf  -1.03%
+      T2 mid: flagged   -1.49% (n= 33,925) | unflagged   -1.83% (n= 125,030) | underperf  -0.35%
+     T3 best: flagged   -0.85% (n= 22,875) | unflagged   -2.39% (n= 136,931) | underperf  -1.54%
+   -> max |underperf| inside terciles = 1.54%
+
+C3 PHASE BREAKDOWN (halving band, ALL-PANEL underperf):
+    H00-06@2024: flagged   -3.12% (n= 10,350) | unflagged   -3.64% | underperf  -0.52%
+    H06-18@2020: flagged    2.10% (n=    384) | unflagged   -6.13% | underperf  -8.23%
+    H06-18@2024: flagged   -2.34% (n= 25,759) | unflagged   -2.27% | underperf   0.06%
+    H18-24@2020: flagged    5.11% (n=  1,325) | unflagged   -1.43% | underperf  -6.54%
+    H18-24@2024: flagged   -0.34% (n= 34,046) | unflagged   -1.82% | underperf  -1.48%
+    H24-36@2020: flagged   -2.82% (n=  5,034) | unflagged   -0.83% | underperf   1.99%
+    H24-36@2024: flagged    1.67% (n= 16,122) | unflagged   -0.13% | underperf  -1.80%
+    H36-48@2020: flagged   -1.27% (n=  8,708) | unflagged   -1.78% | underperf  -0.51%
+
+VERDICT ARITHMETIC X=10: V1 hit>=60% -> True (88.5%); V2 both halves >=2pp -> False (2020-23 -0.49%, 2024+ -1.02%)
+
+------------------------------------------------------------------------------
+X = 20%
+------------------------------------------------------------------------------
+B1 HIT-RATE (>=30d lead): 118/122 = 96.7%   [coverage: 29/151 delisted coins not computable (<200 real bars before D-30)]
+B2 LEAD TIME: median 459d, p25 283d, p75 907d (first flag day -> D)
+B3 FALSE-POSITIVE (ALL-PANEL survivors): 44.16% of 408,023 computable survivor coin-days
+B4 FALSE-POSITIVE (PIT top-50 members): 16.84% of 93,721 member coin-days
+
+B5 FORWARD 30d EXCESS — ALL-PANEL (primary; delisted coins INCLUDED, truncated at D = force-close at last real price)
+B5 all-panel       FULL: flagged median   -1.70% (n= 205,691) | unflagged median   -2.05% (n=  271,254) | UNDERPERF  -0.35% | means   2.15% vs   1.48%
+B5 all-panel  2020-2023: flagged median   -1.63% (n=  40,759) | unflagged median   -2.20% (n=  107,386) | UNDERPERF  -0.57% | means   1.14% vs   1.32%
+B5 all-panel      2024+: flagged median   -1.73% (n= 164,932) | unflagged median   -1.94% (n=  163,856) | UNDERPERF  -0.22% | means   2.40% vs   1.59%
+
+B6 FORWARD 30d EXCESS — PIT top-50 MEMBERS (secondary)
+B6 members       FULL: flagged median   -3.21% (n=  17,266) | unflagged median   -2.37% (n=   86,467) | UNDERPERF   0.84% | means  -0.19% vs   0.34%
+B6 members  2020-2023: flagged median   -3.56% (n=  10,092) | unflagged median   -3.01% (n=   49,605) | UNDERPERF   0.55% | means  -0.10% vs   0.21%
+B6 members      2024+: flagged median   -2.64% (n=   7,174) | unflagged median   -1.46% (n=   36,850) | UNDERPERF   1.19% | means  -0.31% vs   0.51%
+
+C1 COIN-AGE OVERLAP: 2.7% of flagged coin-days are also age<120d
+C1 economics restricted to age>=120d: flagged -1.70% vs unflagged -2.03% -> underperf -0.32%
+
+C2 MOMENTUM-MATCHED (within trailing-60d-return terciles, ALL-PANEL):
+    T1 worst: flagged   -1.67% (n= 86,450) | unflagged   -1.98% (n=  71,715) | underperf  -0.31%
+      T2 mid: flagged   -1.75% (n= 70,281) | unflagged   -1.77% (n=  88,674) | underperf  -0.02%
+     T3 best: flagged   -1.69% (n= 48,941) | unflagged   -2.41% (n= 110,865) | underperf  -0.72%
+   -> max |underperf| inside terciles = 0.72%
+
+C3 PHASE BREAKDOWN (halving band, ALL-PANEL underperf):
+    H00-06@2020: flagged  -11.73% (n=    518) | unflagged   -3.29% | underperf   8.45%
+    H00-06@2024: flagged   -3.47% (n= 25,283) | unflagged   -3.65% | underperf  -0.19%
+    H06-18@2020: flagged   -3.25% (n=  3,336) | unflagged   -6.42% | underperf  -3.18%
+    H06-18@2024: flagged   -2.85% (n= 52,607) | unflagged   -1.78% | underperf   1.08%
+    H18-24@2020: flagged    1.91% (n=  5,921) | unflagged   -2.19% | underperf  -4.10%
+    H18-24@2024: flagged   -0.76% (n= 54,252) | unflagged   -2.08% | underperf  -1.31%
+    H24-36@2020: flagged   -2.25% (n= 15,088) | unflagged   -0.54% | underperf   1.71%
+    H24-36@2024: flagged    1.43% (n= 27,109) | unflagged   -0.76% | underperf  -2.19%
+    H36-48@2020: flagged   -1.40% (n= 21,570) | unflagged   -1.90% | underperf  -0.50%
+
+VERDICT ARITHMETIC X=20: V1 hit>=60% -> True (96.7%); V2 both halves >=2pp -> False (2020-23 -0.57%, 2024+ -0.22%)
+
+==============================================================================
+C4 — HL-NATIVE PANEL DELISTINGS (transfer-check)
+==============================================================================
+HL panel: 176 coins, 2023-02-26 -> 2026-08-30, last real bar 2026-08-30
+  buffer  7d: 0 delisted-from-HL coins -> []
+  buffer 30d: 0 delisted-from-HL coins -> []
+
+HL delistings n=0 < 20 -> CAR table NOT computed (PREREG C4).
+
+==============================================================================
+FROZEN VERDICT RULE (§9)
+==============================================================================
+X=10%: V1=True V2=False -> NULL
+X=20%: V1=True V2=False -> NULL
+
+results.csv written: 70 rows

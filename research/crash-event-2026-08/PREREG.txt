@@ -1,0 +1,43 @@
+PRE-REGISTRATION — CRASH-EVENT: event-study dứt điểm sợi "post-crash bounce Tier-2 entry"
+Frozen 2026-08-30 TRƯỚC khi tính (fable fork). Đây là EVENT-STUDY (đo lường), không phải
+strategy backtest; không có kết cục "PASS".
+
+GRAVEYARD-CHECK (khác gì các corpse liên quan):
+- jump-response A3_post_crash_bounce: chết như SỔ XS THƯỜNG TRỰC (kill-type 3, top-20 ngày
+  = 128% pnl) — câu hỏi ở đây KHÁC: có/không cấu trúc bounce ĐỦ LỚN VÀ NHẤT QUÁN quanh
+  chính các event, đủ cho một Tier-2 event-conditioned entry.
+- strategy-fable "liquidation-cascade bids" (idea 9): null — bản đó đặt bid limit intraday
+  trên BTC; bản này đo daily CAR cross-section 684 perp, event có điều kiện volume.
+- rsi2-MR: chết vì maker-fill — vì vậy verdict tối đa ở đây là PARKED-FOR-TIER2 với caveat
+  fill bắt buộc, KHÔNG bao giờ là build-ngay.
+
+DATA: panel klines_1d 684 perp survivorship-free (alpha_lib.load_panel fields
+open/high/low/close/qvol), universe PIT top-50 (đúng công thức build_base: ADV30 shift-1
++ 60d history). 2020-01→2026-08.
+
+EVENT (đóng băng):
+- Coin-day t: ret_t ≤ −2.5 × σ60 (σ60 = std(ret, 60, min_periods=40) SHIFT-1 — không gồm
+  ngày event) VÀ qvol_t ≥ 2 × ADV20 (ADV20 = mean(qvol,20) shift-1). Chỉ trên member-day.
+- De-cluster: bỏ event nếu CÙNG coin đã có event trong 5 ngày trước (độc lập hoá CAR).
+- Phân loại theo BTC cùng ngày: ISOLATED nếu |ret_BTC| < 1×σ60_BTC; SYSTEMIC nếu
+  ret_BTC ≤ −1×σ60_BTC; còn lại (BTC tăng mạnh) = OTHER, đếm nhưng không phân tích sâu.
+
+ĐO (đóng băng):
+- CAR market-adjusted: CAR_k = Σ_{j=1..k} (ret_coin[t+j] − ret_mkt[t+j]), mkt = EW member
+  return. Horizon k ∈ {1,2,3,5,10}. Median + p25/p75 + n mỗi ô.
+- Entry-trễ: CAR_k^delay = Σ_{j=2..k} (mua close t+1) cho k ∈ {2,3,5,10}.
+- Conditioning tại k=3 (một horizon duy nhất để giới hạn ô): theo halving_band (pooled
+  2 cycle), theo btc_state (up/down/side), theo size (ADV rank 1-10 vs 11-50).
+- Ô n < 30: ghi n, không kết luận.
+
+NGƯỠNG KINH TẾ: bar taker round-trip = 13bps (2×6.5). "Net" = median CAR − 0.0013.
+
+LUẬT VERDICT (đóng băng, 3 kết cục):
+(a) ĐÓNG VĨNH VIỄN: không ô nào có median CAR net > 0 với n ≥ 30 VÀ cùng dấu ở cả 2 nửa
+    2020-2023 / 2024+.
+(b) PARKED-FOR-TIER2: tồn tại ô đạt chuẩn trên với cấu trúc rõ → ghi đúng ô + điều kiện
+    + caveat fill; bước sau qua engine, KHÔNG build ở đây.
+(c) Không tồn tại "PASS".
+
+LOOK COUNT khai báo: main 2×5 + delay 2×4 + halving 5×2 + btc_state 3×2 + size 2×2 ≈ 38 ô.
+Không thêm ô/điều kiện sau khi thấy số.

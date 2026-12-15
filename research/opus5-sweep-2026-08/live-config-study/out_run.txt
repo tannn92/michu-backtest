@@ -1,0 +1,22 @@
+============================================================================
+Q1 — vol-target ON: blocked-order fraction by starting equity (band 20%)
+  equity  orders   <$10  %blocked  %derisk-blocked  Sharpe   maxDD
+     200    2085   2011     96.5%            96.9%    0.64   -6.8%
+     300     767    660     86.0%            87.1%    0.63   -5.8%
+     500     321    173     53.9%            59.8%    0.64   -5.7%
+    1000     210     36     17.1%            25.2%    0.61   -5.7%
+    2000     181      2      1.1%             0.0%    0.60   -5.7%
+
+Q1b — vol-target value vs fixed-f (no min-order friction, equity $10k):
+        book  Sharpe    CAGR   maxDD  turn/yr
+  vol-target    0.60    3.3%   -5.7%      1.3
+     fixed-f    0.60    5.2%  -11.5%      1.6
+
+Q2 — band robustness (fixed-f live book, equity $10k, no min friction):
+  band  Sharpe    CAGR   maxDD  turn/yr  orders
+   10%    0.61    5.2%  -10.5%      1.8     196
+   20%    0.60    5.2%  -11.5%      1.6     120
+   30%    0.62    5.5%  -10.3%      1.6     104
+
+Q1-refine — threshold precision at $1500:
+    1500     184      7      3.8%             5.7%    0.59   -5.7%

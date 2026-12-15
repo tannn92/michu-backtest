@@ -1,0 +1,46 @@
+index,review_period,effective_date,stt,symbol,name,kllh_index,free_float_pct,source_url
+VN30,2015-01,2015-01-26,1,SJS,CTCP ĐẦU TƯ PHÁT TRIỂN ĐÔ THỊ & KCN SÔNG ĐÀ,99041940.0,50.0,https://static2.vietstock.vn/vietstock/2015/1/20/20150119---vn30.pdf
+VN30,2015-01,2015-01-26,2,DIG,TỔNG CTCP ĐẦU TƯ PHÁT TRIỂN XÂY DỰNG,178743620.0,40.0,https://static2.vietstock.vn/vietstock/2015/1/20/20150119---vn30.pdf
+VN30,2015-01,2015-01-26,3,HT1,CTCP XI MĂNG HÀ TIÊN 1,317952000.0,20.0,https://static2.vietstock.vn/vietstock/2015/1/20/20150119---vn30.pdf
+VN30,2015-01,2015-01-26,4,EIB,NGÂN HÀNG TMCP XUẤT NHẬP KHẨU VIỆT NAM,1229432904.0,70.0,https://static2.vietstock.vn/vietstock/2015/1/20/20150119---vn30.pdf
+VN30,2015-01,2015-01-26,5,VHC,CTCP VĨNH HOÀN,92403943.0,40.0,https://static2.vietstock.vn/vietstock/2015/1/20/20150119---vn30.pdf
+VN30,2017-01,2017-01-23,1,PNJ,CTCP Vàng Bạc Đá Quý Phú Nhuận,98273868.0,75.0,https://static2.vietstock.vn/vietstock/2017/1/16/20170116_20170116%20-%20CBTT%20danh%20muc%20thanh%20phan%20HOSE-Index%20ky%201%202017.pdf
+VN30,2017-01,2017-01-23,2,DRC,CTCP Cao Su Đà Nẵng,118792605.0,50.0,https://static2.vietstock.vn/vietstock/2017/1/16/20170116_20170116%20-%20CBTT%20danh%20muc%20thanh%20phan%20HOSE-Index%20ky%201%202017.pdf
+VN30,2017-01,2017-01-23,3,PPC,CTCP Nhiệt Điện Phả Lại,318154614.0,25.0,https://static2.vietstock.vn/vietstock/2017/1/16/20170116_20170116%20-%20CBTT%20danh%20muc%20thanh%20phan%20HOSE-Index%20ky%201%202017.pdf
+VN30,2017-01,2017-01-23,4,HCM,CTCP Chứng Khoán TPHCM,127155385.0,40.0,https://static2.vietstock.vn/vietstock/2017/1/16/20170116_20170116%20-%20CBTT%20danh%20muc%20thanh%20phan%20HOSE-Index%20ky%201%202017.pdf
+VN30,2017-01,2017-01-23,5,ASM,CTCP Tập Đoàn Sao Mai,219939867.0,60.0,https://static2.vietstock.vn/vietstock/2017/1/16/20170116_20170116%20-%20CBTT%20danh%20muc%20thanh%20phan%20HOSE-Index%20ky%201%202017.pdf
+VN30,2022-01,2022-02-07,1,VIB,Ngân hàng TMCP Quốc tế Việt Nam,1553142993.0,45.0,http://static2.vietstock.vn/vietstock/2022/1/17/20220117_20220117%20CBTT%20-%20Danh%20sach%20thanh%20phan%20HOSE-Index%20thang%201%202022.pdf
+VN30,2022-01,2022-02-07,2,SSB,Ngân hàng TMCP Đông nam Á,1659800000.0,75.0,http://static2.vietstock.vn/vietstock/2022/1/17/20220117_20220117%20CBTT%20-%20Danh%20sach%20thanh%20phan%20HOSE-Index%20thang%201%202022.pdf
+VN30,2022-01,2022-02-07,3,OCB,Ngân hàng TMCP Phương Đông,1369882863.0,55.0,http://static2.vietstock.vn/vietstock/2022/1/17/20220117_20220117%20CBTT%20-%20Danh%20sach%20thanh%20phan%20HOSE-Index%20thang%201%202022.pdf
+VN30,2022-01,2022-02-07,4,MSB,Ngân hàng TMCP Hàng Hải Việt Nam,1527500000.0,85.0,http://static2.vietstock.vn/vietstock/2022/1/17/20220117_20220117%20CBTT%20-%20Danh%20sach%20thanh%20phan%20HOSE-Index%20thang%201%202022.pdf
+VN30,2022-01,2022-02-07,5,EIB,Ngân hàng TMCP XNK Việt Nam,1229432904.0,85.0,http://static2.vietstock.vn/vietstock/2022/1/17/20220117_20220117%20CBTT%20-%20Danh%20sach%20thanh%20phan%20HOSE-Index%20thang%201%202022.pdf
+VN30,2022-07,2022-08-01,1,SSB,Ngân hàng TMCP Đông Nam Á,1980900000.0,80.0,https://cmsv5.fiingroup.vn/medialib/Crawler/2022/2022-07/2022-07-18/40453_dex-thang-7.2022.pdf
+VN30,2022-07,2022-08-01,2,SHB,Ngân hàng TMCP Sài Gòn - Hà Nội,2666873613.0,80.0,https://cmsv5.fiingroup.vn/medialib/Crawler/2022/2022-07/2022-07-18/40453_dex-thang-7.2022.pdf
+VN30,2022-07,2022-08-01,3,EIB,Ngân hàng TMCP Xuất Nhập khẩu Việt Nam,1229432904.0,75.0,https://cmsv5.fiingroup.vn/medialib/Crawler/2022/2022-07/2022-07-18/40453_dex-thang-7.2022.pdf
+VN30,2022-07,2022-08-01,4,MSB,Ngân hàng TMCP Hàng Hải Việt Nam,1527500000.0,85.0,https://cmsv5.fiingroup.vn/medialib/Crawler/2022/2022-07/2022-07-18/40453_dex-thang-7.2022.pdf
+VN30,2022-07,2022-08-01,5,OCB,Ngân hàng TMCP Phương Đông,1369882863.0,55.0,https://cmsv5.fiingroup.vn/medialib/Crawler/2022/2022-07/2022-07-18/40453_dex-thang-7.2022.pdf
+VN30,2024-01,2024-02-05,1,EIB,Ngân hàng TMCP XNK Việt Nam,1740866148.0,90.0,https://static2.vietstock.vn/vietstock/2024/1/15/20240115_20240115_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2024_1.pdf
+VN30,2024-01,2024-02-05,2,LPB,Ngân hàng TMCP Bưu điện Liên Việt,2557616416.0,90.0,https://static2.vietstock.vn/vietstock/2024/1/15/20240115_20240115_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2024_1.pdf
+VN30,2024-01,2024-02-05,3,DGC,CTCP Tập đoàn Hóa chất Đức Giang,379778413.0,60.0,https://static2.vietstock.vn/vietstock/2024/1/15/20240115_20240115_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2024_1.pdf
+VN30,2024-01,2024-02-05,4,MSB,Ngân hàng TMCP Hàng Hải Việt Nam,2000000000.0,85.0,https://static2.vietstock.vn/vietstock/2024/1/15/20240115_20240115_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2024_1.pdf
+VN30,2024-01,2024-02-05,5,PNJ,CTCP Vàng Bạc Đá Quý Phú Nhuận,327999629.0,85.0,https://static2.vietstock.vn/vietstock/2024/1/15/20240115_20240115_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2024_1.pdf
+VN30,2025-04,2025-04-28,1,DGC,CTCP Tập đoàn Hóa chất Đức Giang,379778413.0,60.0,https://staticfile.hsx.vn/Uploads/News/88b97ff751554244b186d5c0323a49fe/20250416_20250416%20CBTT%20Cap%20nhat%20thong%20tin%20BCS%20HOSE-Index%20thang%2004.2025.pdf
+VN30,2025-04,2025-04-28,2,EIB,Ngân hàng TMCP XNK Việt Nam,1862720607.0,85.0,https://staticfile.hsx.vn/Uploads/News/88b97ff751554244b186d5c0323a49fe/20250416_20250416%20CBTT%20Cap%20nhat%20thong%20tin%20BCS%20HOSE-Index%20thang%2004.2025.pdf
+VN30,2025-04,2025-04-28,3,PNJ,CTCP Vàng Bạc Đá Quý Phú Nhuận,337905217.0,80.0,https://staticfile.hsx.vn/Uploads/News/88b97ff751554244b186d5c0323a49fe/20250416_20250416%20CBTT%20Cap%20nhat%20thong%20tin%20BCS%20HOSE-Index%20thang%2004.2025.pdf
+VN30,2025-04,2025-04-28,4,KDH,CTCP Đầu Tư và Kinh Doanh Nhà Khang Điền,1011142565.0,60.0,https://staticfile.hsx.vn/Uploads/News/88b97ff751554244b186d5c0323a49fe/20250416_20250416%20CBTT%20Cap%20nhat%20thong%20tin%20BCS%20HOSE-Index%20thang%2004.2025.pdf
+VN30,2025-04,2025-04-28,5,MSB,Ngân hàng TMCP Hàng Hải Việt Nam,2600000000.0,90.0,https://staticfile.hsx.vn/Uploads/News/88b97ff751554244b186d5c0323a49fe/20250416_20250416%20CBTT%20Cap%20nhat%20thong%20tin%20BCS%20HOSE-Index%20thang%2004.2025.pdf
+VN30,2025-10,2025-11-03,1,EIB,Ngân hàng TMCP XNK Việt Nam,1862720607.0,80.0,https://static2.vietstock.vn/vietstock/2025/10/15/final_20251015_cbtt_cap_nhat_thong_tin_bcs_hose_index_thang_10_2025.pdf
+VN30,2025-10,2025-11-03,2,KDH,CTCP Đầu Tư và Kinh Doanh Nhà Khang Điền,1122214899.0,65.0,https://static2.vietstock.vn/vietstock/2025/10/15/final_20251015_cbtt_cap_nhat_thong_tin_bcs_hose_index_thang_10_2025.pdf
+VN30,2025-10,2025-11-03,3,REE,CTCP Cơ Điện Lạnh,541658139.0,35.0,https://static2.vietstock.vn/vietstock/2025/10/15/final_20251015_cbtt_cap_nhat_thong_tin_bcs_hose_index_thang_10_2025.pdf
+VN30,2025-10,2025-11-03,4,PNJ,CTCP Vàng Bạc Đá Quý Phú Nhuận,337905217.0,90.0,https://static2.vietstock.vn/vietstock/2025/10/15/final_20251015_cbtt_cap_nhat_thong_tin_bcs_hose_index_thang_10_2025.pdf
+VN30,2025-10,2025-11-03,5,MSB,Ngân hàng TMCP Hàng Hải Việt Nam,3120000000.0,70.0,https://static2.vietstock.vn/vietstock/2025/10/15/final_20251015_cbtt_cap_nhat_thong_tin_bcs_hose_index_thang_10_2025.pdf
+VN30,2026-01,2026-02-02,1,BSR,CPCP Lọc hóa dầu Bình Sơn,5007299686.0,8.0,https://static2.vietstock.vn/vietstock/2026/1/21/21012026_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2026.pdf
+VN30,2026-01,2026-02-02,2,EIB,Ngân hàng TMCP XNK Việt Nam,1862720607.0,80.0,https://static2.vietstock.vn/vietstock/2026/1/21/21012026_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2026.pdf
+VN30,2026-01,2026-02-02,3,GEE,CTCP Điện lực Gelex,365999956.0,13.0,https://static2.vietstock.vn/vietstock/2026/1/21/21012026_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2026.pdf
+VN30,2026-01,2026-02-02,4,MSB,Ngân hàng TMCP Hàng Hải Việt Nam,3120000000.0,75.0,https://static2.vietstock.vn/vietstock/2026/1/21/21012026_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2026.pdf
+VN30,2026-01,2026-02-02,5,REE,CTCP Cơ Điện Lạnh,541658139.0,35.0,https://static2.vietstock.vn/vietstock/2026/1/21/21012026_cbtt___danh_sach_thanh_phan_hose_index_thang_1_2026.pdf
+VN30,2026-04,2026-05-04,1,BSR,CTCP Lọc hóa dầu Bình Sơn,5007299686.0,8.0,https://static2.vietstock.vn/vietstock/2026/4/15/15042026_cbtt___cap_nhat_thong_tin_hose_index_thang_4_2026.pdf
+VN30,2026-04,2026-05-04,2,EIB,Ngân hàng TMCP XNK Việt Nam,1862720607.0,80.0,https://static2.vietstock.vn/vietstock/2026/4/15/15042026_cbtt___cap_nhat_thong_tin_hose_index_thang_4_2026.pdf
+VN30,2026-04,2026-05-04,3,GEE,CTCP Điện lực Gelex,365999956.0,13.0,https://static2.vietstock.vn/vietstock/2026/4/15/15042026_cbtt___cap_nhat_thong_tin_hose_index_thang_4_2026.pdf
+VN30,2026-04,2026-05-04,4,MSB,Ngân hàng TMCP Hàng Hải Việt Nam,3120000000.0,70.0,https://static2.vietstock.vn/vietstock/2026/4/15/15042026_cbtt___cap_nhat_thong_tin_hose_index_thang_4_2026.pdf
+VN30,2026-04,2026-05-04,5,REE,CTCP Cơ Điện Lạnh,541658139.0,35.0,https://static2.vietstock.vn/vietstock/2026/4/15/15042026_cbtt___cap_nhat_thong_tin_hose_index_thang_4_2026.pdf

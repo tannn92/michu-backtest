@@ -1,0 +1,40 @@
+PRE-REGISTRATION — HL-XSMOM: XS momentum trên universe HL-NATIVE
+Frozen 2026-08-30 TRƯỚC khi chạy battery. Xuất xứ: LEAD từ transfer-check T2 của
+hl-native-panel (mom7 top-30 HL: +0.59 full / +0.81 từ 2024, trong khi Binance cùng kỳ
+cùng cấu hình ~0). ⚠️ TUYÊN BỐ TRUNG THỰC: con số này ĐÃ ĐƯỢC NHÌN (peeked, 1 look) →
+mọi số trên cùng dữ liệu là in-sample-by-observation; TRẦN VERDICT = FORWARD-WATCH
+(chấm điểm chính bằng dữ liệu TƯƠNG LAI qua panel refresh). Không tồn tại cửa VALIDATED.
+
+CƠ CHẾ (Foundation): hiệu ứng UNIVERSE, không phải hiệu ứng kỳ — rổ HL-native chứa coin
+mới/meme/HL-only (HYPE, PURR…) mà Binance panel không có; đám đông retail trên rổ này có
+thể under-react/herding mạnh hơn large-cap đã arbitraged. Falsifiable: nếu edge biến mất
+khi bỏ nhóm coin HL-only/mới thì đó chỉ là listing-drift mặc áo momentum (đã có filter).
+
+DATA: panel HL-native (`research/hl-native-panel-2026-08/scratch/hl_klines_1d/`,
+175 coin, 2023-02→, qv = v×c proxy) + funding HL đầy đủ (`data_store/funding/hyperliquid/`,
+176 coin — SỔ PHẢI TÍNH FUNDING-PNL: rổ meme funding cực đoan, short leg thu funding
+đáng kể; tái dùng book_returns funding-aware của H08).
+
+SỔ: tercile L/S EW gross 1.0, PIT top-30 theo ADV30 (shift-1, min 60d lịch sử), cost
+6.5bps/side, shift-1 earn, funding accrual daily. Split: 2023-05..2024-12 / 2025-01..hết
+(theo coverage funding; khai báo: mẫu NGẮN, chỉ ~nửa chu kỳ mỗi kỳ).
+
+LOOKS (đóng băng, 14):
+L1 mom7 h1 (con số gốc của lead) — 2 chiều.
+L2 mom14 h5, L3 mom30 h5 — 2 chiều mỗi cái (cấu trúc horizon; hold 5 vì bài học cost).
+L4 mom7 h5 — 2 chiều.
+Robustness (không phải look mới, chạy trên chiều declared của look tốt nhất theo full-sample):
+universe top-20 và top-50; loại coin tuổi <120d (nối filter T3); loại nhóm coin HL-only;
+crash-strip top-20 ngày; cost ×1.5; delay +1d; funding-pnl share; phase-breakdown
+(halving_band + btc_state); DSR tham khảo n_trials = 14 + 1 (look T2 gốc) + sweep-wide 268.
+
+LUẬT VERDICT (đóng băng): FORWARD-WATCH khi và chỉ khi look tốt nhất đạt TẤT CẢ:
+(a) net Sharpe ≥ 1.0 trên nửa sau (2025+) VÀ ≥ 0 full;
+(b) crash-strip > 0;
+(c) sống qua cost ×1.5 và delay +1d (net > 0.5);
+(d) CÙNG DẤU ở cả top-20 lẫn top-50;
+(e) không sụp khi loại coin <120d (nếu sụp → re-label "listing-drift mặc áo mom" → KILL,
+    vì listing-LONG-side chưa bao giờ là edge và SHORT-side đã chết vì tail).
+FORWARD-WATCH nghĩa là: monitor M7, chấm hàng tháng trên panel refresh, tiêu chí promote
+= 12 tháng forward net Sharpe ≥ 0.8 → mở G4 + Tier-2. Mọi trường hợp khác: KILL/NULL.
+KHÔNG thêm formation/hold/threshold sau khi thấy số.

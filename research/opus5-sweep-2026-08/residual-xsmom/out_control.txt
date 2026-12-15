@@ -1,0 +1,6 @@
+curated matched 42/43 symbols
+curated43|raw|terc         | TRAIN: SR +1.06 t +1.75 ann  +20.7% | PRE-CRASH: SR +0.80 t +1.14 ann  +12.7% | CRASH-2026: SR -0.87 t -0.70 ann  -11.8%
+   2026 decomp: gross -4.7% = factor -1.2% + idio -3.6%
+curated43|raw|quin         | TRAIN: SR +1.23 t +2.03 ann  +35.2% | PRE-CRASH: SR +1.31 t +1.86 ann  +28.3% | CRASH-2026: SR -0.64 t -0.52 ann  -12.3%
+curated43|res_ew|terc      | TRAIN: SR +1.22 t +2.02 ann  +21.8% | PRE-CRASH: SR +1.43 t +2.02 ann  +20.7% | CRASH-2026: SR -0.72 t -0.58 ann  -10.2%
+curated43|res_ew|quin      | TRAIN: SR +1.28 t +2.12 ann  +37.5% | PRE-CRASH: SR +1.04 t +1.47 ann  +19.8% | CRASH-2026: SR -0.23 t -0.19 ann   -4.8%

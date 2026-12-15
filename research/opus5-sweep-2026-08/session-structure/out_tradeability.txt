@@ -1,0 +1,73 @@
+========================================================================================================
+R9. BREAK-EVEN COST PER CROSSING  (fee at which net CAGR = 0)
+    reference: HL taker ~4.5bp | HL maker ~1.5bp | measured maker fill-cost on this
+    project 11-18bp ([[michu-maker-fill-realism]]).  Break-even BELOW ~2bp = dead.
+========================================================================================================
+  sym  period    strategy            inMkt  gross CAGR  turn/yr  BREAK-EVEN  net@6.5bp
+  BTC  PRE-ETF   LONG_US_ONLY         24%     +11.8%      522      2.14bp    -20.4%  <-- dead
+  BTC  PRE-ETF   LONG_NON_US          76%     +37.8%      522      6.14bp     -1.9%  (thin)
+  BTC  PRE-ETF   LONG_LATE(21-23)     13%     +17.2%      731      2.17bp    -27.1%  <-- dead
+  BTC  PRE-ETF   LONG_H21_ONLY         4%     +17.5%      731      2.21bp    -26.9%  <-- dead
+  BTC  PRE-ETF   LONG_H21+22           8%     +31.2%      731      3.71bp    -18.4%  <-- dead
+  BTC  PRE-ETF   L(21,22)/S(23)       13%     +43.1%     1462      2.45bp    -44.7%  <-- dead
+  BTC  PRE-ETF   HOLD                100%     +54.1%        0    200.00bp    +54.0%
+
+  BTC  POST-ETF  LONG_US_ONLY         24%     -10.4%      521      0.00bp    -36.1%  <-- dead
+  BTC  POST-ETF  LONG_NON_US          76%     +36.2%      521      5.92bp     -3.0%  (thin)
+  BTC  POST-ETF  LONG_LATE(21-23)     12%     +16.0%      730      2.03bp    -27.8%  <-- dead
+  BTC  POST-ETF  LONG_H21_ONLY         4%     +16.1%      730      2.04bp    -27.8%  <-- dead
+  BTC  POST-ETF  LONG_H21+22           8%     +30.2%      730      3.62bp    -19.0%  <-- dead
+  BTC  POST-ETF  L(21,22)/S(23)       12%     +45.3%     1459      2.56bp    -43.7%  <-- dead
+  BTC  POST-ETF  HOLD                100%     +22.0%        0    200.00bp    +22.0%
+
+  ETH  PRE-ETF   LONG_US_ONLY         24%     +33.5%      522      5.54bp     -4.9%  (thin)
+  ETH  PRE-ETF   LONG_NON_US          76%     +52.2%      522      8.05bp     +8.4%  (thin)
+  ETH  PRE-ETF   LONG_LATE(21-23)     13%     +19.4%      731      2.42bp    -25.8%  <-- dead
+  ETH  PRE-ETF   LONG_H21_ONLY         4%     +12.8%      731      1.65bp    -29.8%  <-- dead
+  ETH  PRE-ETF   LONG_H21+22           8%     +29.9%      731      3.58bp    -19.2%  <-- dead
+  ETH  PRE-ETF   L(21,22)/S(23)       13%     +36.2%     1462      2.11bp    -47.3%  <-- dead
+  ETH  PRE-ETF   HOLD                100%    +103.3%        0    200.00bp   +103.3%
+
+  ETH  POST-ETF  LONG_US_ONLY         24%     -36.8%      521      0.00bp    -55.0%  <-- dead
+  ETH  POST-ETF  LONG_NON_US          76%     +55.3%      521      8.44bp    +10.7%  (thin)
+  ETH  POST-ETF  LONG_LATE(21-23)     12%     +30.9%      730      3.69bp    -18.6%  <-- dead
+  ETH  POST-ETF  LONG_H21_ONLY         4%     +30.8%      730      3.68bp    -18.6%  <-- dead
+  ETH  POST-ETF  LONG_H21+22           8%     +51.5%      730      5.69bp     -5.7%  (thin)
+  ETH  POST-ETF  L(21,22)/S(23)       12%     +73.6%     1459      3.78bp    -32.8%  <-- dead
+  ETH  POST-ETF  HOLD                100%      -1.9%        0      0.00bp     -1.9%  <-- dead
+
+========================================================================================================
+R10. PURE EXECUTION-TIMING OVERLAY — SMA200 signal on the STANDARD 00:00-UTC daily
+     bar (unchanged); the switch is FILLED at hour h of the following day.
+     Zero extra crossings. h=0 = baseline. Does the fill hour matter?
+========================================================================================================
+
+  --- BTC FULL ---
+   h00:+0.96  h01:+0.97  h02:+0.97  h03:+0.98  h04:+0.99  h05:+0.97  h06:+0.97  h07:+0.97  h08:+0.97  h09:+0.96  h10:+0.97  h11:+0.94  h12:+0.97  h13:+0.93  h14:+0.94  h15:+0.88  h16:+0.88  h17:+0.87  h18:+0.85  h19:+0.87  h20:+0.86  h21:+0.85  h22:+0.86  h23:+0.89
+    Sharpe mean=+0.927 sd=0.050 spread=0.142 SE(Sharpe)=0.464 spread/SE=0.31  best h=4 worst h=18 switches=51
+
+  --- BTC POST-ETF ---
+   h00:+0.06  h01:+0.02  h02:+0.04  h03:+0.06  h04:+0.11  h05:+0.09  h06:+0.09  h07:+0.10  h08:+0.08  h09:+0.07  h10:+0.11  h11:+0.06  h12:+0.09  h13:+0.09  h14:+0.06  h15:-0.04  h16:+0.00  h17:+0.01  h18:-0.04  h19:+0.02  h20:+0.02  h21:+0.03  h22:-0.01  h23:+0.06
+    Sharpe mean=+0.049 sd=0.044 spread=0.154 SE(Sharpe)=0.618 spread/SE=0.25  best h=4 worst h=15 switches=27
+
+  --- ETH FULL ---
+   h00:+1.09  h01:+1.09  h02:+1.10  h03:+1.10  h04:+1.09  h05:+1.09  h06:+1.07  h07:+1.07  h08:+1.06  h09:+1.05  h10:+1.05  h11:+1.05  h12:+1.06  h13:+1.07  h14:+1.07  h15:+1.04  h16:+1.02  h17:+1.02  h18:+0.99  h19:+0.98  h20:+0.98  h21:+0.98  h22:+0.95  h23:+0.99
+    Sharpe mean=+1.045 sd=0.045 spread=0.145 SE(Sharpe)=0.482 spread/SE=0.30  best h=2 worst h=22 switches=37
+
+  --- ETH POST-ETF ---
+   h00:+0.25  h01:+0.24  h02:+0.21  h03:+0.17  h04:+0.20  h05:+0.20  h06:+0.11  h07:+0.15  h08:+0.14  h09:+0.10  h10:+0.12  h11:+0.16  h12:+0.16  h13:+0.18  h14:+0.19  h15:+0.11  h16:+0.03  h17:+0.03  h18:+0.00  h19:-0.03  h20:-0.05  h21:-0.08  h22:-0.14  h23:-0.08
+    Sharpe mean=+0.098 sd=0.111 spread=0.383 SE(Sharpe)=0.619 spread/SE=0.62  best h=0 worst h=22 switches=17
+
+========================================================================================================
+R11. IS THE PRE->POST SIGN FLIP ITSELF REAL?  Welch t-test on the difference of
+     block means (pre-ETF vs post-ETF). If the 'regime change' is not itself
+     significant, the post-ETF sign is not evidence of a structural break.
+========================================================================================================
+  BTC  ASIA  pre= -0.43bp  post= +0.88bp  diff= +1.30bp  t=+0.21  p=0.8309
+  BTC  EU    pre= +4.50bp  post= +5.49bp  diff= +0.98bp  t=+0.19  p=0.8481
+  BTC  US    pre= +8.30bp  post= -2.19bp  diff=-10.49bp  t=-1.30  p=0.1939
+  BTC  LATE  pre= +5.17bp  post= +4.37bp  diff= -0.79bp  t=-0.19  p=0.8512
+  ETH  ASIA  pre= -0.11bp  post= +2.03bp  diff= +2.14bp  t=+0.26  p=0.7972
+  ETH  EU    pre= +3.11bp  post= +5.32bp  diff= +2.21bp  t=+0.33  p=0.7418
+  ETH  US    pre=+18.91bp  post= -9.55bp  diff=-28.46bp  t=-2.60  p=0.0092   (Bonferroni-8 needs p<0.00625)
+  ETH  LATE  pre= +6.16bp  post= +7.99bp  diff= +1.83bp  t=+0.33  p=0.7422

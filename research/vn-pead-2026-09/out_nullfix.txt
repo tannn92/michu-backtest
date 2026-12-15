@@ -1,0 +1,49 @@
+====================================================================================================
+POST-TEST CORRECTION — the frozen null is not turnover-matched (DISCLOSURES D1)
+====================================================================================================
+  real book   S1_sue H60 long : turnover  17.82x/yr · 688 entries · median names 18
+  announcer EW basket Z1      : turnover  15.10x/yr
+  FROZEN null N1 (redrawn every week, seed 0): turnover  85.52x/yr   <-- 4.8x the real book
+  CORRECTED null N2 (entry-matched, 50 seeds): turnover  18.14x/yr   <-- matched to the real book
+
+  N2 base35: TRAIN  +7.12% (sd 6.39%) · TEST  +0.85% (sd 4.98%) · TEST crash-stripped -22.97% (sd 4.74%)
+  N2 x2_70 : TEST  -2.64%
+  Z1 announcer EW basket: TRAIN  +6.04% · TEST  +5.62%  (the second zero-line)
+
+====================================================================================================
+BAR-A RE-SCORED against the corrected zero-line (PREREG §8 thresholds unchanged)
+====================================================================================================
+  A1 excess vs N2  TRAIN +7.06% · TEST -2.31%  (dead zone +-3.19%)  -> False
+     [second zero-line Z1] TRAIN +8.13% · TEST -7.08%
+  A2 at x2_70 TEST vs N2 -2.26%  -> False
+  A3 crash-strip -24.88% vs N2-strip -22.97% (sd 4.74%) z -0.40  -> False
+  A4 signal TEST gap long-minus-mirror -3.98%; N/A — the signal's own TEST gap is NEGATIVE, so A4 cannot be scored as a pass  -> False
+     [A4 on TRAIN, the ONLY half in which a gap exists] signal gap +20.45% · pure-price mom20 gap +23.66% · reproduces 116%  -> KILL-TYPE 4 fires
+
+  BAR-A 0/4 {'A1': False, 'A2': False, 'A3': False, 'A4': False}   ->  CORRECTED VERDICT: KILL  kill-type 3
+
+====================================================================================================
+ALL 16 DECLARED TRIALS against the corrected zero-line Z1 (announcer EW basket)
+====================================================================================================
+  trial                              TRAIN      -Z1      TEST      -Z1  both>0?
+  S1_sue H60 long                  +14.18%   +8.13%    -1.47%   -7.08%  no
+  S1_sue H60 mirror                 -6.61%  -12.66%    +2.92%   -2.69%  no
+  S1_sue H20 long                  +21.69%   +5.70%    -7.49%   -0.91%  no
+  S1_sue H20 mirror                +20.99%   +5.00%    -9.21%   -2.63%  no
+  S2_rsue H60 long                 +10.16%   +4.34%    +1.77%   -2.20%  no
+  S2_rsue H60 mirror                -0.85%   -6.67%    -3.93%   -7.89%  no
+  S2_rsue H20 long                 +21.82%   +4.99%    -1.55%   +5.06%  YES
+  S2_rsue H20 mirror               +24.15%   +7.32%    -7.36%   -0.74%  no
+  S3_car3 H60 long                  +3.39%   -1.78%    -0.69%   -6.31%  no
+  S3_car3 H60 mirror                -4.14%   -9.31%    -9.56%  -15.18%  no
+  S3_car3 H20 long                 +16.49%   +2.97%    -2.49%   +4.25%  YES
+  S3_car3 H20 mirror               +29.46%  +15.94%   -11.96%   -5.22%  no
+  S4_early H60 long                +10.56%   +5.39%   +11.56%   +5.94%  YES
+  S4_early H60 mirror               -4.36%   -9.53%    -2.73%   -8.36%  no
+  S4_early H20 long                +24.43%  +10.91%   +16.52%  +23.26%  YES
+  S4_early H20 mirror               -6.77%  -20.29%   -11.37%   -4.63%  no
+
+  rank-corr of S4_early with the controls (is 'early' a size / momentum proxy?)
+    rank-corr(S4_early, mom20         ) = +0.036  (n 3349)
+    rank-corr(S4_early, logmcap_proxy ) = -0.079  (n 3349)
+    rank-corr(S4_early, sue           ) = +0.025  (n 3250)

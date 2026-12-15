@@ -1,0 +1,72 @@
+{
+  "campaign": "vn-foreign-index-add-2026-09",
+  "prereg_sha256": "2ba3b0c0db49d30029ec1949cc91d449082c7ee428fbff6687865667464a0b68",
+  "events_csv_sha256": "d6eebcde90a0ea3425c21f39b8340a0fdfed3022e464c186c704dd84c494aed6",
+  "run_utc": "2026-09-05T06:32:02.881149+00:00",
+  "n_add": 99,
+  "n_clusters": 33,
+  "conditions": {
+    "1_sign_t": {
+      "ok": false,
+      "val": "mean=-1.2985%, t_null=-1.19"
+    },
+    "2_economic": {
+      "ok": false,
+      "val": "-130 bps/lệnh; sổ -4.04%/yr"
+    },
+    "3_halves": {
+      "ok": true,
+      "val": "H1=-1.8013% H2=-0.8795% → cùng dấu"
+    },
+    "4_mechanism_placebo": {
+      "ok": false,
+      "val": "chính=-1.2985% vs All-Share-only=+1.6196%"
+    },
+    "5_dose": {
+      "ok": false,
+      "val": "T1..T3 = -0.37%/-0.12%/-0.53%, n=50"
+    },
+    "6_crash_strip": {
+      "ok": false,
+      "val": "real=-1.8038% vs null-strip -0.8972%, z=-1.18"
+    },
+    "7_dsr": {
+      "ok": false,
+      "val": "DSR(n=6)=0.001; DSR(n=10)=0.000; PSR0=0.114"
+    },
+    "8_volume": {
+      "ok": true,
+      "val": "volratio(sR)=1.829, z=+8.13"
+    }
+  },
+  "n_conditions_met": 2,
+  "power": "OK",
+  "verdict": "KILL",
+  "bracket_7i": {
+    "close": -0.012985163737025133,
+    "open": -0.004127142393680089,
+    "adverse": -0.043081408295401614,
+    "favorable": 0.02527279820250633
+  },
+  "price_baseline_ratio": null,
+  "book": {
+    "ann_abn": -0.040445880170253745,
+    "ann_raw": -0.04012338813941174,
+    "sharpe_abn": -0.37711143810351894,
+    "maxdd": -0.49587107971769506,
+    "pct_invested": 0.10670851314240878,
+    "trades_per_year": 9.787367595135347,
+    "null_trades_per_year": 8.48513198126663,
+    "null_ann": -0.012168560972122846,
+    "z_vs_null": -1.0856385073578885,
+    "vnindex_ann": 0.12069715034647266
+  },
+  "calendar_book": {
+    "mean_win": 0.008834359953346424,
+    "n": 110,
+    "ann": 0.015645405032218562,
+    "pct_inv": 0.11494703805413888
+  },
+  "dsr_n_trials_independent": 6,
+  "dsr_n_trials_naive": 10
+}

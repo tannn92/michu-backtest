@@ -1,0 +1,20 @@
+
+=== M7 hl-xsmom  L2_mom14 h5 + ===
+  per-offset  FULL : [1.205, 1.064, 1.034, 0.691, 0.8]
+  per-offset  TEST : [1.843, 1.766, 1.668, 1.262, 1.396]
+  per-offset crash : [0.068, -0.067, -0.014, -0.383, -0.283]
+  MEDIAN offset    : FULL +1.034  TEST +1.668  crash -0.067
+  TRANCHE-BLEND    : FULL +1.049  TEST +1.753  crash(2023-05..) -0.051  turn/yr 57.2
+  tranche crash-depth (days stripped -> Sharpe): {0: 1.049, 5: 0.716, 10: 0.417, 20: -0.051, 30: -0.471}
+  top-20 days = 104.3% of total pnl (1218 days in window)
+
+=== M8 upfrac20  G3      h5 + ===
+  per-offset  FULL : [1.519, 1.332, 1.271, 1.412, 1.201]
+  per-offset  TEST : [2.137, 1.678, 1.044, 1.226, 1.279]
+  per-offset crash : [0.583, -0.179, -0.809, -0.48, -0.446]
+  MEDIAN offset    : FULL +1.332  TEST +1.279  crash -0.446
+  TRANCHE-BLEND    : FULL +1.450  TEST +1.557  crash(2025-01..) -0.197  turn/yr 60.9
+  tranche crash-depth (days stripped -> Sharpe): {0: 1.557, 5: 1.01, 10: 0.595, 20: -0.197, 30: -0.895}
+  top-20 days = 110.7% of total pnl (607 days in window)
+
+NOTE: the tranche book is the only hold-5 implementation with no calendar freedom; it is what a live runner would trade.

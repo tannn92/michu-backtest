@@ -1,0 +1,124 @@
+=== HL-UNIVERSE-FACTORS harness (PREREG frozen 2026-08-30T14:06Z) ===
+split: TRAIN 2023-05-01..2024-12-31 / TEST 2025-01-01.. ; universe PIT top-30; cost 6.5bps/side + HL funding accrual
+verdict ceiling = FORWARD-WATCH (short history + universe peeked via mom7 T2 + clv10 peeked via T4)
+
+--- STEP 1: panel 175 coins x 1282 days (2023-02-26 -> 2026-08-30)
+HL funding: 175 coins, 2023-05-12 -> 2026-08-29
+members/day: TRAIN ~26.9, TEST ~30.0
+member-days with HL funding present: 99.6% (missing -> 0 in book); full-24h among those: 98.9%
+funding daily rate among members: mean +0.000317/day (= +11.6%/yr paid by longs), p95 +0.002171, p05 -0.000955
+
+alpha coverage (member-days with non-NaN signal): G1_clv10 100%  G2_nearhigh 100%  G3_upfrac20 100%
+
+=== RESULTS: 12 looks (3 signals x hold{1,5} x 2 directions) ===
+             family       alpha direction  hold  train_sharpe  train_ann  test_sharpe  test_ann  test_dd  turn_yr  corr_mom  beta_mkt  resid_sharpe verdict  full_sharpe  fund_pnl_share  price_pnl_share
+hl-universe-factors    G1_clv10         +     1        -0.061    -0.0371        1.232    0.2574  -0.1311    142.9     0.419    -0.078         1.060 G1-FAIL        0.554          -0.115            1.115
+hl-universe-factors    G1_clv10         -     1        -0.678    -0.1592       -1.691   -0.3034  -0.5120    143.1    -0.434     0.082        -1.570 G1-FAIL       -1.160          -0.148            1.148
+hl-universe-factors    G1_clv10         +     5         0.033    -0.0144        1.490    0.3188  -0.1198     62.5     0.263    -0.089         1.343 G1-PASS        0.745          -0.102            1.102
+hl-universe-factors    G1_clv10         -     5        -0.396    -0.0983       -2.061   -0.3507  -0.5787     63.1    -0.279     0.095        -1.937 G1-FAIL       -1.210          -0.081            1.081
+hl-universe-factors G2_nearhigh         +     1         0.015    -0.0235       -0.057   -0.0424  -0.3194    155.2     0.478    -0.180        -0.333 G1-FAIL       -0.022          -0.525            1.525
+hl-universe-factors G2_nearhigh         -     1        -0.798    -0.1951       -1.083   -0.2484  -0.4404    159.4    -0.464     0.177        -0.955 G1-FAIL       -0.941          -0.278            1.278
+hl-universe-factors G2_nearhigh         +     5        -0.081    -0.0458        0.636    0.1289  -0.3055     60.2     0.387    -0.184         0.449 G1-FAIL        0.275          -0.204            1.204
+hl-universe-factors G2_nearhigh         -     5        -0.214    -0.0747       -1.083   -0.2425  -0.4296     61.2    -0.371     0.181        -0.929 G1-FAIL       -0.645          -0.168            1.168
+hl-universe-factors G3_upfrac20         +     1         0.587     0.1027        1.823    0.4572  -0.1317    156.1     0.334    -0.036         1.727 G1-PASS        1.229          -0.060            1.060
+hl-universe-factors G3_upfrac20         -     1        -1.882    -0.3302       -2.603   -0.4640  -0.6600    155.5    -0.310     0.037        -2.545 G1-FAIL       -2.260          -0.059            1.059
+hl-universe-factors G3_upfrac20         +     5         0.876     0.1677        2.137    0.5326  -0.1066     59.6     0.232    -0.039         2.030 G1-PASS        1.519          -0.057            1.057
+hl-universe-factors G3_upfrac20         -     5        -1.236    -0.2495       -2.130   -0.3861  -0.5713     58.7    -0.204     0.047        -2.003 G1-FAIL       -1.686          -0.072            1.072
+
+--- gross (price-only, cost=0, funding excluded) TEST / FULL Sharpe ---
+  G1_clv10     h1 +: TEST +1.879  FULL +1.115
+  G1_clv10     h1 -: TEST -1.408  FULL -0.772
+  G1_clv10     h5 +: TEST +1.864  FULL +1.034
+  G1_clv10     h5 -: TEST -1.998  FULL -1.058
+  G2_nearhigh  h1 +: TEST +0.547  FULL +0.537
+  G2_nearhigh  h1 -: TEST -0.825  FULL -0.574
+  G2_nearhigh  h5 +: TEST +0.964  FULL +0.535
+  G2_nearhigh  h5 -: TEST -1.063  FULL -0.550
+  G3_upfrac20  h1 +: TEST +2.415  FULL +1.821
+  G3_upfrac20  h1 -: TEST -2.285  FULL -1.838
+  G3_upfrac20  h5 +: TEST +2.447  FULL +1.791
+  G3_upfrac20  h5 -: TEST -2.094  FULL -1.591
+
+=== REDUNDANCY: mean daily XS Spearman among MEMBERS ===
+  rank-corr(G1_clv10, G2_nearhigh) = +0.520
+  rank-corr(G1_clv10, G3_upfrac20) = +0.373
+  rank-corr(G2_nearhigh, G3_upfrac20) = +0.245
+  rank-corr(G1_clv10, mom7) = +0.453
+  rank-corr(G2_nearhigh, mom7) = +0.541
+  rank-corr(G3_upfrac20, mom7) = +0.316
+mom7 benchmark book (price-only, same universe): TRAIN +0.63 TEST +0.55 FULL +0.59
+
+=== PHASE-BREAKDOWN (mandatory for |Sharpe| >= 0.7, full-sample pnl) ===
+
+G1_clv10 h1 +: FULL +0.55 TRAIN -0.06 TEST +1.23
+  per-year: {2023: -1.68, 2024: 0.6, 2025: 1.52, 2026: 0.73}
+  phase[halving]: H00-06@2024:-3.19(n183)  H06-18@2024:+1.96(n365)  H18-24@2024:+1.34(n183)  H24-36@2024:+1.06(n133)  H36-48@2020:+0.12(n343)
+  phase[btc_state]: down:+0.64(n315)  side:-1.18(n173)  up:+0.88(n595)
+
+G1_clv10 h1 -: FULL -1.16 TRAIN -0.68 TEST -1.69
+  per-year: {2023: 0.62, 2024: -1.25, 2025: -1.72, 2026: -1.65}
+  phase[halving]: H00-06@2024:+1.99(n183)  H06-18@2024:-2.16(n365)  H18-24@2024:-2.07(n183)  H24-36@2024:-1.90(n133)  H36-48@2020:-0.75(n343)
+  phase[btc_state]: down:-1.60(n315)  side:+0.55(n173)  up:-1.34(n595)
+
+G1_clv10 h5 +: FULL +0.74 TRAIN +0.03 TEST +1.49
+  per-year: {2023: -1.14, 2024: 0.58, 2025: 1.82, 2026: 0.9}
+  phase[halving]: H00-06@2024:-2.41(n183)  H06-18@2024:+2.21(n365)  H18-24@2024:+1.96(n183)  H24-36@2024:+1.21(n133)  H36-48@2020:-0.10(n343)
+  phase[btc_state]: down:+1.20(n315)  side:-1.30(n173)  up:+1.23(n595)
+
+G1_clv10 h5 -: FULL -1.21 TRAIN -0.40 TEST -2.06
+  per-year: {2023: 0.69, 2024: -0.93, 2025: -2.11, 2026: -1.98}
+  phase[halving]: H00-06@2024:+2.08(n183)  H06-18@2024:-2.40(n365)  H18-24@2024:-2.94(n183)  H24-36@2024:-2.05(n133)  H36-48@2020:-0.24(n343)
+  phase[btc_state]: down:-2.10(n315)  side:+0.66(n173)  up:-1.64(n595)
+
+G2_nearhigh h1 -: FULL -0.94 TRAIN -0.80 TEST -1.08
+  per-year: {2023: -0.03, 2024: -1.18, 2025: -1.02, 2026: -1.29}
+  phase[halving]: H00-06@2024:+0.89(n183)  H06-18@2024:-1.61(n365)  H18-24@2024:-1.95(n183)  H24-36@2024:-1.22(n133)  H36-48@2020:-0.15(n343)
+  phase[btc_state]: down:-0.91(n315)  side:+0.88(n173)  up:-1.25(n595)
+
+G2_nearhigh h5 -: FULL -0.65 TRAIN -0.21 TEST -1.08
+  per-year: {2023: 0.22, 2024: -0.42, 2025: -0.92, 2026: -1.46}
+  phase[halving]: H00-06@2024:+2.01(n183)  H06-18@2024:-1.15(n365)  H18-24@2024:-1.71(n183)  H24-36@2024:-2.14(n133)  H36-48@2020:-0.33(n343)
+  phase[btc_state]: down:-0.37(n315)  side:+0.07(n173)  up:-1.04(n595)
+
+G3_upfrac20 h1 +: FULL +1.23 TRAIN +0.59 TEST +1.82
+  per-year: {2023: -1.43, 2024: 1.7, 2025: 1.88, 2026: 1.74}
+  phase[halving]: H00-06@2024:-1.02(n183)  H06-18@2024:+2.62(n365)  H18-24@2024:+1.00(n183)  H24-36@2024:+1.64(n133)  H36-48@2020:+0.44(n343)
+  phase[btc_state]: down:+1.69(n315)  side:-0.76(n173)  up:+1.77(n595)
+
+G3_upfrac20 h1 -: FULL -2.26 TRAIN -1.88 TEST -2.60
+  per-year: {2023: -0.39, 2024: -2.68, 2025: -2.71, 2026: -2.45}
+  phase[halving]: H00-06@2024:-0.39(n183)  H06-18@2024:-3.31(n365)  H18-24@2024:-2.26(n183)  H24-36@2024:-2.12(n133)  H36-48@2020:-1.94(n343)
+  phase[btc_state]: down:-2.54(n315)  side:-0.50(n173)  up:-2.82(n595)
+
+G3_upfrac20 h5 +: FULL +1.52 TRAIN +0.88 TEST +2.14
+  per-year: {2023: -0.88, 2024: 1.75, 2025: 2.42, 2026: 1.69}
+  phase[halving]: H00-06@2024:-0.16(n183)  H06-18@2024:+2.60(n365)  H18-24@2024:+1.99(n183)  H24-36@2024:+1.47(n133)  H36-48@2020:+0.86(n343)
+  phase[btc_state]: down:+2.07(n315)  side:-1.16(n173)  up:+2.44(n595)
+
+G3_upfrac20 h5 -: FULL -1.69 TRAIN -1.24 TEST -2.13
+  per-year: {2023: 0.07, 2024: -1.87, 2025: -2.25, 2026: -1.94}
+  phase[halving]: H00-06@2024:-0.45(n183)  H06-18@2024:-2.14(n365)  H18-24@2024:-2.01(n183)  H24-36@2024:-1.98(n133)  H36-48@2020:-1.46(n343)
+  phase[btc_state]: down:-2.41(n315)  side:+0.58(n173)  up:-2.33(n595)
+
+==============================================================================
+=== PRIMARY LOOK (frozen rule: argmax FULL net Sharpe of the 12) = G3_upfrac20 h5 +
+==============================================================================
+headline: FULL +1.519 | TRAIN +0.876 | TEST(2025+) +2.137 | test_ann +53.26% | dd -10.66% | turn 59.6/yr
+per-year (full): {2023: -0.88, 2024: 1.75, 2025: 2.42, 2026: 1.69}
+decomp TEST sum-pnl: price +0.8576  funding -0.0460  cost -0.0645  -> fund_share(ex-cost) -0.057
+offsets 0..4: TEST [2.137, 1.678, 1.044, 1.226, 1.279] -> MEDIAN +1.279
+           FULL [1.519, 1.332, 1.271, 1.412, 1.201] -> MEDIAN +1.332
+
+--- condition battery (PREREG §7) ---
+(a) TEST(2025+) median-offset Sharpe +1.279 >= 1.0 AND FULL +1.332 >= 0  -> PASS
+(b) crash-strip (drop top-20 TEST days) +0.583 > 0 -> PASS
+(c) cost x1.5 TEST +2.045 > 0.5 AND delay+1d TEST +1.484 > 0.5 -> PASS
+(d) same sign top-20 +1.296 / top-30 +2.137 / top-50 +0.679 -> PASS
+(e) drop coins <120d old: TEST +1.934 (same sign AND > 0.5) -> PASS   [members/day TEST 28.2]
+
+==> 5-condition result: ALL PASS -> FORWARD-WATCH
+DSR reference (n_trials=44): dsr 0.018  psr_vs_0 0.997  sr0(ann-equiv) 3.79
+DSR reference (n_trials=312): dsr 0.000  psr_vs_0 0.997  sr0(ann-equiv) 4.95
+resid_sharpe (mom7-neutralized, TEST) +2.030; corr_mom +0.232; beta_mkt -0.039
+
+DONE

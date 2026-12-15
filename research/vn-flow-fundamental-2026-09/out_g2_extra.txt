@@ -1,0 +1,86 @@
+====================================================================================================
+E1 — YEAR-STRIP. Every look's TEST excess after removing its best calendar
+     year(s). The frozen crash-strip removes 20 DAYS; it cannot remove a REGIME.
+====================================================================================================
+  B3_bm        TEST mean-daily-ann  full +14.00%  ex-2021 +11.16%  ex-2020&21  +6.26%   |   TRAIN full +10.15%  ex-2017  +8.39%
+  B4_accrual   TEST mean-daily-ann  full  +9.90%  ex-2021  +6.36%  ex-2020&21  +3.00%   |   TRAIN full  +3.86%  ex-2017  +4.77%
+  B2_gpoa      TEST mean-daily-ann  full  +6.33%  ex-2021  +7.46%  ex-2020&21  +7.56%   |   TRAIN full  +6.78%  ex-2017  +6.83%
+  (mean-daily-annualised, so it differs slightly from the CAGR-difference the pass-bar used; the comparison across columns is what matters)
+
+  per-year excess of the two survivors, TEST window only:
+   B3_bm        2019:-5% 2020:+53% 2021:+62% 2022:-1% 2023:+18% 2024:-11% 2025:+27% 2026:+4%   positive years 5/8
+   B4_accrual   2019:+4% 2020:+32% 2021:+63% 2022:+2% 2023:+3% 2024:+5% 2025:-10% 2026:+7%   positive years 7/8
+
+====================================================================================================
+E2 — [NEW LOOK, QUARANTINED] both legs of A1 beat the pool in TRAIN (+7.9 / +7.3
+     vs null -3.3). That shape says the MAGNITUDE of foreign participation, not
+     its direction, is what separates names. Test: rank by |A1|.
+====================================================================================================
+  |flow| HIGH (participation)    TRAIN ex +11.38%   TEST ex  +7.30%   vs INDEX (TEST)  +6.27%
+  |flow| LOW  (ignored names)    TRAIN ex  -8.48%   TEST ex  -7.90%   vs INDEX (TEST)  -8.94%
+  A1 declared (net BUY)          TRAIN ex  +7.86%   TEST ex  -1.46%   vs INDEX (TEST)  -2.50%
+  A1 mirror (net SELL)           TRAIN ex  +7.28%   TEST ex  +6.78%   vs INDEX (TEST)  +5.74%
+
+====================================================================================================
+E3 — B3 COMPOSITION. B3 is the only look whose pool keeps banks/brokers/insurers.
+     Is 'VN value' a bank bet?
+====================================================================================================
+  financial-sector share of the B3 long leg: 21.7% (the pool it is drawn from: 17.8%)
+  [NEW LOOK, QUARANTINED] B/M on NON-FINANCIALS only: TRAIN ex +11.00%   TEST ex +11.48%   (pool median size 80)
+  EW of the FINANCIAL names inside the pool (sector reference): TRAIN  +6.13%   TEST +21.60%   (pool EW TEST  +9.37%, index TEST  +9.47%)
+
+====================================================================================================
+E4 — NAME CONCENTRATION. One name carrying the book is a red flag (ARCHITECTURE
+     G2-d). Drop the most-held names from the pool and re-run.
+====================================================================================================
+  B3_bm: most-held names in TEST (28 rebalances): PVD(25) MBB(22) PVT(21) HHV(20) CII(19) SHB(18) TCH(17) DXG(17)
+    drop the 5 most-held names from the POOL entirely: TRAIN ex  +9.03%   TEST ex +15.16%
+  B4_accrual: most-held names in TEST (28 rebalances): PVT(23) HAH(18) VGI(15) DCM(15) VGC(15) SZC(13) IDC(13) HSG(12)
+    drop the 5 most-held names from the POOL entirely: TRAIN ex  +3.62%   TEST ex  +5.59%
+
+====================================================================================================
+E5 — IS VN 'VALUE' JUST THE LOTTERY/VOL AXIS INVERTED? The graveyard campaign
+     found VN pays for AVOIDING high realised vol. Overlap + a vol-neutral cut.
+====================================================================================================
+  B3_bm        overlap with LOW-vol quintile 18.1%   with HIGH-vol quintile 18.4%
+  B4_accrual   overlap with LOW-vol quintile 16.6%   with HIGH-vol quintile 25.0%
+  B2_gpoa      overlap with LOW-vol quintile 33.7%   with HIGH-vol quintile 12.4%
+  B3 residualised on vol126 only: TRAIN ex  +7.60%   TEST ex +15.61%
+
+====================================================================================================
+E6 — WHAT THE OWNER WOULD ACTUALLY HOLD. Money on 100 trieu VND, and the risk.
+====================================================================================================
+  B3_bm (value)    TRAIN 2009-2019  CAGR  +2.68%  Sharpe +0.23  maxDD  -66.4%   100tr ->     131tr   (VN-Index +8.07%, maxDD -46.0%, 100tr ->   222tr)
+  B3_bm (value)    TEST 2019-2026   CAGR +24.30%  Sharpe +0.87  maxDD  -66.9%   100tr ->     445tr   (VN-Index +9.47%, maxDD -40.3%, 100tr ->   186tr)
+  B3_bm (value)    FULL 2009-2026   CAGR +10.84%  Sharpe +0.50  maxDD  -66.9%   100tr ->     585tr   (VN-Index +8.63%, maxDD -46.0%, 100tr ->   414tr)
+
+  B4_accrual       TRAIN 2009-2019  CAGR  +5.43%  Sharpe +0.34  maxDD  -39.7%   100tr ->     172tr   (VN-Index +8.07%, maxDD -46.0%, 100tr ->   222tr)
+  B4_accrual       TEST 2019-2026   CAGR +16.86%  Sharpe +0.68  maxDD  -64.5%   100tr ->     291tr   (VN-Index +9.47%, maxDD -40.3%, 100tr ->   186tr)
+  B4_accrual       FULL 2009-2026   CAGR +10.82%  Sharpe +0.52  maxDD  -64.5%   100tr ->     583tr   (VN-Index +8.63%, maxDD -46.0%, 100tr ->   414tr)
+
+  B2_gpoa          TRAIN 2009-2019  CAGR  -1.12%  Sharpe +0.08  maxDD  -77.5%   100tr ->      89tr   (VN-Index +8.07%, maxDD -46.0%, 100tr ->   222tr)
+  B2_gpoa          TEST 2019-2026   CAGR +13.51%  Sharpe +0.62  maxDD  -49.8%   100tr ->     239tr   (VN-Index +9.47%, maxDD -40.3%, 100tr ->   186tr)
+  B2_gpoa          FULL 2009-2026   CAGR  +4.49%  Sharpe +0.30  maxDD  -77.5%   100tr ->     213tr   (VN-Index +8.63%, maxDD -46.0%, 100tr ->   414tr)
+
+  B3 book size: median 20 names, turnover 3.1x/yr => a name is replaced about every 4 months
+
+====================================================================================================
+E7 — [NEW LOOK, QUARANTINED] the three fundamental survivors are nearly
+     orthogonal (R4 overlap 10-20%). What does an equal-weight blend do?
+====================================================================================================
+  blend(B2+B3+B4 ranks): TRAIN ex +14.42%   TEST ex +12.65%   TEST vs INDEX  +9.79%
+  blend TEST: CAGR +19.27%  Sharpe +0.75  maxDD -62.2%   (15 names, turnover 3.4x/yr)
+  ^ QUARANTINED: this is a 9th look invented after seeing the 8. It is reported so
+    the FINDINGS can say what a combination would have done, and it is NOT a
+    candidate — promoting it would need a new PREREG and its own multiplicity.
+
+====================================================================================================
+E8 — DSR SENSITIVITY for B3 (the only look near the bar) at several honest
+     trial counts (rule 7j: independent looks, both ways of counting).
+====================================================================================================
+  B3 n_trials=  8: SR_hat +0.0891  sr0 +0.0999  PSR 1.000  DSR 0.329  -> FAIL
+  B3 n_trials= 16: SR_hat +0.0891  sr0 +0.1232  PSR 1.000  DSR 0.079  -> FAIL
+  B3 n_trials= 25: SR_hat +0.0891  sr0 +0.1367  PSR 1.000  DSR 0.024  -> FAIL
+  B3 n_trials= 50: SR_hat +0.0891  sr0 +0.1558  PSR 1.000  DSR 0.003  -> FAIL
+  n=8 is the frozen bar (8 primary looks). n=16 adds the mirrors. n=25 and n=50 are
+  wider budgets shown for context only - the frozen number is the n=8 one.

@@ -1,0 +1,22 @@
+{
+ "F-D N=20": {
+  "LONG": "KILL",
+  "SHORT": "KILL"
+ },
+ "F-4 N=30": {
+  "LONG": "INCONCLUSIVE",
+  "SHORT": "KILL"
+ },
+ "F-H N=48": {
+  "LONG": "KILL",
+  "SHORT": "KILL"
+ },
+ "F-D N=10 (exploratory)": {
+  "LONG": "INCONCLUSIVE",
+  "SHORT": "KILL"
+ },
+ "F-D N=50 (exploratory)": {
+  "LONG": "KILL",
+  "SHORT": "KILL"
+ }
+}

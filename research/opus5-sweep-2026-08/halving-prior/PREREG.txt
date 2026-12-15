@@ -1,0 +1,53 @@
+PRE-REGISTRATION — R2: halving-phase SIZING PRIOR on the SMA200 franchise
+Frozen 2026-08-26 BEFORE any backtest run. Owner-approved campaign (graveyard
+regime-review recommendation R2). Boundaries taken from lore, NOT fitted.
+
+HYPOTHESIS (DD-reduction claim, scored like vol-targeting — NOT a return claim)
+The 18-24-months-after-halving phase was negative in all 3 observed cycles
+(review: -59/-57/-31%). Halving dates are deterministic and known years ahead
+(PIT-observable). Halving-phase multiplier on the franchise's exposure:
+  months since halving in [6,18)  -> 1.0 x f
+  months since halving in [18,24) -> 0.5 x f   (PRIMARY)
+  months in [0,6) and [24,48)     -> 1.0 x f   (neutral, no extra knobs)
+Robustness variant (the ONLY other cell): [18,24) -> 0.0 x f. Grid = 2 cells.
+"Month" = 30.4375 days from the cycle's halving date.
+Halvings: 2012-11-28, 2016-07-09, 2020-05-11, 2024-04-19.
+
+BOOKS (rule identical everywhere: per-coin long/flat when close>SMA200 daily)
+  PRIMARY: BTC+ETH 50/50 (the likely next live book)
+  Robustness: ETH-only; majors-5 EW (BTC,ETH,SOL,BNB,XRP)
+  Coverage auxiliary (disclosure, not selection): BTC-only — the only book whose
+  data spans all 3 cycles; the review's 3/3 sign-consistency was measured on BTC.
+
+DATA
+  BTC daily 2014-09..2026-08: btc_yahoo.json (graveyard-regime-review artifact);
+  cross-checked vs data_store/binance BTC where they overlap.
+  ETH/SOL/BNB/XRP daily: data_store/binance (ETH from 2017-08 => the 2016-cycle
+  BTC+ETH and ETH books start ~2018-03 after SMA200 warmup — mid-cycle, covers
+  only part of that cycle's [18,24) window; DISCLOSED).
+  Funding: scratch parquets (BTC/ETH/SOL, 2019-09..2026-08-26, funding-throttle
+  campaign) + data_store/funding/binance. BNB/XRP funding UNAVAILABLE -> modeled
+  0 (optimistic for the majors-5 LEVEL; nearly neutral for the prior-vs-base
+  DELTA since the prior only rescales exposure). Pre-2019: no perp funding
+  existed in the data; modeled 0 (spot-like) — affects base and prior equally.
+
+ACCOUNTING
+  Daily close-to-close. Position for day t+1 fixed at close t (signal shifted 1).
+  position = phase_multiplier(t) * weight_coin * 1{close>SMA200}.
+  Costs 6.5 bps/side on |delta position| (includes prior-driven resizes).
+  Funding: long pays sum of that day's funding events * position.
+
+EVALUATION (per cycle window = halving date -> next halving / data end)
+  Cycle16: 2016-07-09..2020-05-11; Cycle20: 2020-05-11..2024-04-19;
+  Cycle24p: 2024-04-19..2026-08-25 (partial; NOTE it CONTAINS the binding window
+  2025-10-19..2026-04-19, so "2024p not harmed" has teeth).
+  Metrics: net Sharpe (mean/std*sqrt(365)), maxDD, MAR (CAGR/|maxDD|), total ret.
+
+PASS CRITERIA (frozen)
+  On the PRIMARY book+cell: maxDD improves (smaller) in >=2 of 3 cycles;
+  Sharpe degradation <=0.10 in EVERY cycle; Cycle24p not harmed (Sharpe not
+  lower by >0.10 AND DD not worse). n=3 is a hard cap: PASS yields a PRIOR with
+  forward-promotion criteria, never a deploy recommendation by itself.
+
+FORKING PATHS: 2 cells x 4 books x 3 cycles, all declared here. No post-hoc
+variants, no boundary tuning, no multiplier tuning.

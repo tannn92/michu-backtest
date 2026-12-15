@@ -1,0 +1,50 @@
+# S1 — Al Brooks with-trend H2/L2 pullback (research OOS). Pre-reg: research/al-brooks-s1-prereg.md
+# (QA full countersign 2026-07-02 ebdd950; entry-model A approved a85c385). PRIMARY bracket = 1:1.
+# S1-A (this file) = full state hard-gate. S1-B = same + state_gate:false (see al_brooks_h2_b.yaml).
+# TAKER only (buy-stop = market fill); NO maker. Prod-engine only. Mainnet OFF.
+
+universe: [BTC]
+timeframe: 15m
+
+data:
+  binance:
+    base_url: https://api.binance.com
+    symbols: { BTC: BTCUSDT, ETH: ETHUSDT }
+  store:
+    backend: parquet
+    path: data_store/
+
+strategy:
+  name: al_brooks_h2
+  params:
+    rr: 1.0                 # PRIMARY bracket (sole pass/fail). 2:1 run separately as robustness.
+    state_gate: true        # S1-A: market-state hard-gate ON
+    strong_trend_proxy: true # G4 (A-variant)
+    ema_len: 20
+    atr_len: 14
+    retrace_max: 0.75
+    ema_atr_k: 0.5
+
+risk:
+  max_leverage: 5
+  risk_per_trade_pct: 0.5
+  max_concurrent_positions: 1   # one position at a time (pre-reg §4)
+  stop_loss_pct: 1.0            # INERT fallback — strategy emits absolute SL (manager.py:157)
+  take_profit_pct: 2.0          # INERT fallback — strategy emits absolute TP
+
+guardian:
+  max_drawdown_pct: 1.0
+  mark_to_market: true
+  on_breach: cancel_close_halt
+
+execution:
+  mode: backtest
+  fees:
+    taker_bps: 4.5
+    maker_bps: 1.5
+  slippage_bps: 2.0
+  funding:
+    enabled: false
+
+backtest:
+  starting_equity: 10000.0

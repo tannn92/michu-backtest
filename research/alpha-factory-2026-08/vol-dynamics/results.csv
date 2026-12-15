@@ -1,0 +1,9 @@
+alpha,variant,train_sharpe,train_ret,train_dd,test_sharpe,test_ret,test_dd,turn_yr,corr_mom,beta_mkt,corr_vol_level,verdict
+A1_volratio_5_60,daily,-0.92,-0.214,-0.547,-0.68,-0.210,-0.667,183,-0.39,-0.02,-0.01,KILL
+A2_volofvol,daily,-0.57,-0.148,-0.497,1.15,0.450,-0.364,44,-0.14,-0.21,0.83,KILL-REDUNDANT-VOL-LEVEL
+A3_parkinson_ratio,daily,0.44,0.100,-0.273,-0.11,-0.036,-0.416,106,0.16,0.09,-0.50,KILL
+A4_voltrend,daily,-0.65,-0.153,-0.588,-0.19,-0.063,-0.513,83,-0.23,-0.03,0.19,KILL
+A5_volmrd,daily,-0.95,-0.224,-0.546,-0.11,-0.037,-0.488,186,-0.28,-0.05,0.26,KILL
+A6_avolcorr,daily,-0.97,-0.207,-0.608,-1.14,-0.343,-0.681,95,0.19,-0.01,-0.12,KILL
+A2_volofvol,weekly,-0.62,-0.149,-0.461,1.13,0.414,-0.350,25,-0.06,-0.19,,KILL
+A3_parkinson_ratio,weekly,-0.13,-0.027,-0.410,0.43,0.122,-0.295,47,0.11,0.06,,KILL

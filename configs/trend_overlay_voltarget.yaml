@@ -1,0 +1,60 @@
+# Vol-targeted trend-overlay — majors basket, allocation-mode sizing (research 2026-07-06).
+# Evolves the #014 franchise: the plain SMA long/flat overlay, with the long-weight scaled by
+# realized volatility (weight = target_weight × clip(target_vol/realized_vol, 0, vol_cap)).
+# Research (research/voltarget-overlay-research.md): on the majors EW basket 2021-2026 vol-targeting
+# lifts Sharpe (1.08→1.25) and cuts max-DD (51%→33-43%), monotone across the target_vol grid and
+# robust in both IS (2021-2023) and OOS (2024-2026). cap=1.0 = de-risk-ONLY (1x mandate, never levers
+# up) → deployable. Mirrors configs/trend_overlay_eth_live.yaml (same risk/guardian/execution shape).
+#
+# Mainnet OFF — mode: paper (virtual money, live HL prices). Same gate as #014: ≥3mo forward-paper,
+# QA re-gate, user online before any deploy. target_vol≈0.3-0.4 is the research-recommended band.
+
+universe: [BTC, ETH, SOL, BNB, XRP]
+timeframe: 1d
+
+data:
+  binance:
+    base_url: https://api.binance.com
+    symbols:
+      BTC: BTCUSDT
+      ETH: ETHUSDT
+      SOL: SOLUSDT
+      BNB: BNBUSDT
+      XRP: XRPUSDT
+  hyperliquid:
+    info_url: https://api.hyperliquid.xyz/info
+    ws_url: wss://api.hyperliquid.xyz/ws
+  store: { backend: parquet, path: data_store/ }
+
+strategy:
+  name: trend_overlay_portfolio
+  params:
+    sma_len: 200
+    target_weight: 0.2
+    target_vol: 0.4            # annualized realized-vol target (research band 0.3-0.4)
+    vol_lookback: 30           # trailing closed bars for realized vol (causal)
+    vol_cap: 1.0               # de-risk-ONLY: scale ≤1 → never levers above target_weight (1x mandate)
+
+risk:
+  max_leverage: 1              # hard ceiling (perp 1x, no-liq); f is the primary control
+  rebalance_tol_pct: 20.0      # blocks micro-churn; overlay flips + vol-scale steps still cross the band
+
+guardian:
+  # 0.35 = catastrophe backstop, NOT a normal exit. Risk-set 2026-07-06: the Guardian trips on
+  # net-loss-from-inception (cold forward-paper start has NO gain cushion), and the worst historical
+  # cold-start loss for this vehicle = -26.96% (entering the 2021-11 cycle top). A 0.25 cap sits
+  # BELOW that 27% worst NORMAL drawdown → would SAFE-HALT mid-normal-DD (sell the bottom, no-resume
+  # latch #033). 0.35 = 8pt buffer above the worst cold-start DD; 0% historical breach at 0.30/0.35.
+  max_drawdown_pct: 0.35
+  mark_to_market: true
+  on_breach: cancel_close_halt
+
+execution:
+  mode: paper
+  fees: { taker_bps: 4.5, maker_bps: 1.5 }   # market rebalance orders pay taker
+  slippage_bps: 2.0
+  # Perp funding ON (Risk 2026-07-06): backtest is spot-return; a 5-coin mostly-long basket pays
+  # funding on every leg (up to ~5x the ETH-only #014's drag) → paper P&L OVERSTATES live without it.
+  funding: { enabled: true }
+
+backtest: { starting_equity: 10000.0 }

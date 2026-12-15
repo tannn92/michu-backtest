@@ -1,0 +1,49 @@
+events (de-clustered, member-days): n=403  ISOLATED=79 SYSTEMIC=319 OTHER=5
+event ret median -15.7%
+
+=== MAIN TABLE (median CAR, market-adjusted; net = -13bps) ===
+          ISOLATED   car1: n=  79  med -0.0171 [-0.1015,+0.0295]  net -0.0184
+          ISOLATED   car2: n=  79  med -0.0383 [-0.1161,+0.0195]  net -0.0396
+          ISOLATED   car3: n=  79  med -0.0399 [-0.1472,+0.0387]  net -0.0412
+          ISOLATED   car5: n=  79  med -0.0568 [-0.1790,+0.0435]  net -0.0581
+          ISOLATED  car10: n=  79  med -0.0861 [-0.2386,+0.0244]  net -0.0874
+    ISOLATED-delay  card2: n=  79  med -0.0224 [-0.0574,+0.0079]  net -0.0237
+    ISOLATED-delay  card3: n=  79  med -0.0164 [-0.0867,+0.0303]  net -0.0177
+    ISOLATED-delay  card5: n=  79  med -0.0394 [-0.1270,+0.0301]  net -0.0407
+    ISOLATED-delay card10: n=  79  med -0.0708 [-0.1645,+0.0397]  net -0.0721
+          SYSTEMIC   car1: n= 319  med -0.0100 [-0.0360,+0.0184]  net -0.0113
+          SYSTEMIC   car2: n= 319  med -0.0183 [-0.0510,+0.0263]  net -0.0196
+          SYSTEMIC   car3: n= 319  med -0.0155 [-0.0574,+0.0266]  net -0.0168
+          SYSTEMIC   car5: n= 319  med -0.0190 [-0.0648,+0.0327]  net -0.0203
+          SYSTEMIC  car10: n= 319  med -0.0259 [-0.0828,+0.0419]  net -0.0272
+    SYSTEMIC-delay  card2: n= 319  med -0.0074 [-0.0333,+0.0153]  net -0.0087
+    SYSTEMIC-delay  card3: n= 319  med -0.0106 [-0.0400,+0.0259]  net -0.0119
+    SYSTEMIC-delay  card5: n= 319  med -0.0115 [-0.0462,+0.0295]  net -0.0128
+    SYSTEMIC-delay card10: n= 319  med -0.0138 [-0.0669,+0.0437]  net -0.0151
+
+=== CONDITIONED @car3 ===
+         ISOLATED|H00-06: n=   8  med -0.0030  net -0.0043
+         ISOLATED|H06-18: n=  28  med -0.0127  net -0.0140
+         ISOLATED|H18-24: n=  13  med -0.0570  net -0.0583
+         ISOLATED|H24-36: n=  20  med -0.0593  net -0.0606
+         ISOLATED|H36-48: n=  10  med -0.0761  net -0.0774
+             ISOLATED|up: n=  37  med -0.0154  net -0.0167
+           ISOLATED|down: n=  30  med -0.0580  net -0.0593
+           ISOLATED|side: n=  12  med -0.0410  net -0.0423
+          ISOLATED|top10: n=  13  med -0.0228  net -0.0241
+          ISOLATED|11-50: n=  66  med -0.0422  net -0.0435
+         SYSTEMIC|H00-06: n=  25  med -0.0311  net -0.0324
+         SYSTEMIC|H06-18: n= 101  med -0.0333  net -0.0346
+         SYSTEMIC|H18-24: n=  71  med +0.0195  net +0.0182
+         SYSTEMIC|H24-36: n=  59  med -0.0326  net -0.0340
+         SYSTEMIC|H36-48: n=  63  med -0.0183  net -0.0196
+             SYSTEMIC|up: n= 125  med -0.0178  net -0.0191
+           SYSTEMIC|down: n= 148  med -0.0091  net -0.0104
+           SYSTEMIC|side: n=  42  med -0.0453  net -0.0466
+          SYSTEMIC|top10: n=  84  med -0.0185  net -0.0198
+          SYSTEMIC|11-50: n= 235  med -0.0136  net -0.0149
+
+=== HALF-SAMPLE CHECK (cells with net>0, n>=30) ===
+         SYSTEMIC|H18-24 car3: 20-23 net +0.0332 (n48) | 24+ net +0.0082 (n23) -> CONSISTENT
+
+DONE

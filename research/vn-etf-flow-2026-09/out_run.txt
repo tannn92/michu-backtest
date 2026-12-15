@@ -1,0 +1,284 @@
+
+========================================================================================================
+SECTION 0 — DATA GATE (PREREG §2)
+========================================================================================================
+  vsdc_done_marker           True
+  e1_last_usable             2026-09-04
+  vn30_last_bar              2026-09-04
+  e1_last_bar                2026-09-04
+  n_membership_snapshots     31
+  n_members_last             30
+  PASS                       True
+
+========================================================================================================
+SECTION 1 — FLOW SERIES + QC (PREREG §4)
+========================================================================================================
+  window 2015-01-05 .. 2026-08-28  VN30 sessions 2908  E1VFVN30 sessions 2886  (dropped 22 with no ETF print)
+  notices parse_ok&swap 3963  ETFs 12  no ETF close (dropped) 12  usable_from NaT 0
+  in-window notices 3950  sessions with >=1 notice: ALL 0.644  E1 0.510
+  ADV60 VN30 basket (ty VND): median 1,769  mean 3,402  last 7,887
+  dose dE15   sd 0.073  min -0.367  max +0.782  share>0 0.408  ac(20) +0.187
+  dose dE120  sd 0.212  min -0.609  max +1.382  share>0 0.449  ac(20) +0.362
+  dose dALL5  sd 0.097  min -0.353  max +0.782  share>0 0.455  ac(20) +0.265
+  dose dALL20 sd 0.286  min -0.658  max +1.382  share>0 0.517  ac(20) +0.469
+  dose dV305  sd 0.074  min -0.367  max +0.782  share>0 0.428  ac(20) +0.180
+  dose dV3020 sd 0.211  min -0.609  max +1.382  share>0 0.463  ac(20) +0.353
+  split: TRAIN 2015-01-05..2019-10-17 n=1194 (4.74 y) · TEST 2019-10-18..2026-08-28 n=1714 (6.80 y)
+
+========================================================================================================
+SECTION 2 — BAR-A: SIGNAL LEVEL (PREREG §7 A1-A6)
+========================================================================================================
+
+  [A1 d20^E1 h=20] quintile spread of forward VN30 return (Q5-Q1)
+    TRAIN n= 1194  spread +0.0198 (+28.0%/yr)  Q5 +0.0236 Q1 +0.0038 | null -0.0008 sd 0.0148 -> z +1.39
+    TEST  n= 1694  spread -0.0165 (-18.9%/yr)  Q5 -0.0047 Q1 +0.0118 | null -0.0003 sd 0.0146 -> z -1.10
+    ALL   n= 2888  spread +0.0031 (+4.0%/yr)  Q5 +0.0078 Q1 +0.0047 | null -0.0005 sd 0.0101 -> z +0.36
+
+  [A2 d5^E1 h=5] quintile spread of forward VN30 return (Q5-Q1)
+    TRAIN n= 1194  spread +0.0096 (+61.5%/yr)  Q5 +0.0063 Q1 -0.0033 | null +0.0003 sd 0.0034 -> z +2.70
+    TEST  n= 1709  spread -0.0058 (-25.4%/yr)  Q5 -0.0015 Q1 +0.0043 | null +0.0003 sd 0.0042 -> z -1.45
+    ALL   n= 2903  spread +0.0014 (+7.2%/yr)  Q5 +0.0022 Q1 +0.0009 | null +0.0003 sd 0.0030 -> z +0.37
+
+  [context] rotation null for A1: TRAIN -0.0011±0.0154 TEST +0.0009±0.0162
+
+  [A3] Spearman IC of the dose vs forward VN30 return
+    h=20 TRAIN IC +0.0866  null -0.0051 sd 0.1018 -> z +0.90
+    h=20 TEST  IC -0.0628  null -0.0000 sd 0.0793 -> z -0.79
+    h= 5 TRAIN IC +0.0953  null +0.0017 sd 0.0474 -> z +1.98
+    h= 5 TEST  IC -0.0125  null +0.0028 sd 0.0414 -> z -0.37
+
+  [A4] G2(g) PRICE-BASELINE CONTROL — can a price-only variable reproduce the spread?
+    mom20(VN30)  TRAIN spread -0.0034 vs flow +0.0198 -> reproduces -17%
+    mom20(VN30)  TEST  spread +0.0180 vs flow -0.0165 -> reproduces -109%   [NOT SCORABLE: flow gap <= 0 (rule 7k)]
+    mom20(VN30)  ALL   spread +0.0106 vs flow +0.0031 -> reproduces +337%
+    mom5(VN30)   TRAIN spread -0.0045 vs flow +0.0198 -> reproduces -23%
+    mom5(VN30)   TEST  spread +0.0017 vs flow -0.0165 -> reproduces -10%   [NOT SCORABLE: flow gap <= 0 (rule 7k)]
+    mom5(VN30)   ALL   spread +0.0004 vs flow +0.0031 -> reproduces +14%
+
+  [A5] residualise the dose on mom5 + mom20 + foreign20 (discretionary flow) and re-run A1
+    OLS d20 ~ 1 + mom5 + mom20 + foreign20 : R2 0.0136  beta [0.0404, 0.1388, 0.0664, 0.0109]  n=2888
+    TRAIN residual spread +0.0254 (null -0.0008 sd 0.0153 z +1.71) -> retains +128% of the raw gap
+    TEST  residual spread -0.0093 (null +0.0000 sd 0.0149 z -0.63) -> retains +56% of the raw gap
+    ALL   residual spread +0.0049 (null -0.0001 sd 0.0101 z +0.49) -> retains +155% of the raw gap
+    corr(d20, mom20) = +0.039 · corr(d20, mom5) = +0.025 · corr(d20, foreign20) = +0.112
+
+========================================================================================================
+SECTION 3 — BAR-B: THE BOOK (PREREG §7 B1-B11)
+========================================================================================================
+
+  [B1 flow d20^E1>0]
+    ALL   Sharpe +0.097  CAGR +0.31%  maxDD -45.5%  100tr -> 104 tr  expo 44.8%  switches 95 (8.3/yr)  T+2 blocked 1
+    TRAIN Sharpe +0.307  CAGR +3.59%  maxDD -21.6%  100tr -> 118 tr
+    TEST  Sharpe -0.044  CAGR -1.88%  maxDD -34.3%  100tr -> 88 tr
+        n  ret_pct  maxdd_pct
+      dt                           
+      2015  248     0.45     -12.75
+      2016  234    -6.36     -11.39
+      2017  245    37.77     -10.45
+      2018  248    -6.77     -19.66
+      2019  250    -7.32     -15.59
+      2020  252    -2.46     -32.57
+      2021  250    16.26     -13.79
+      2022  249   -19.44     -30.34
+      2023  249    -9.01     -20.07
+      2024  250    -7.57      -9.96
+      2025  249    10.10      -5.04
+      2026  162     9.36     -11.77
+
+  [B2 hold E1VFVN30]
+    ALL   Sharpe +0.661  CAGR +12.33%  maxDD -47.7%  100tr -> 379 tr  expo 100.0%  switches 1 (0.09/yr)  T+2 blocked 0
+    TRAIN Sharpe +0.643  CAGR +10.98%  maxDD -27.9%  100tr -> 162 tr
+    TEST  Sharpe +0.674  CAGR +13.26%  maxDD -42.3%  100tr -> 233 tr
+        n  ret_pct  maxdd_pct
+      dt                           
+      2015  248     1.92     -13.59
+      2016  234     5.94      -9.47
+      2017  245    59.10     -10.45
+      2018  248   -11.56     -26.94
+      2019  250     3.14      -9.65
+      2020  252    21.95     -36.08
+      2021  250    43.50     -13.79
+      2022  249   -32.91     -42.21
+      2023  249    12.12     -16.02
+      2024  250    20.84      -8.42
+      2025  249    53.71     -15.27
+      2026  162    -1.16     -15.91
+
+  [B3 SMA200(VN30) overlay]
+    ALL   Sharpe +0.743  CAGR +10.09%  maxDD -36.6%  100tr -> 301 tr  expo 60.3%  switches 65 (5.68/yr)  T+2 blocked 4
+    TRAIN Sharpe +0.520  CAGR +6.13%  maxDD -32.1%  100tr -> 132 tr
+    TEST  Sharpe +0.877  CAGR +12.88%  maxDD -18.8%  100tr -> 228 tr
+        n  ret_pct  maxdd_pct
+      dt                           
+      2015  248    -3.53     -10.62
+      2016  234     4.42      -8.64
+      2017  245    57.54     -10.45
+      2018  248   -13.45     -29.45
+      2019  250    -6.67      -6.67
+      2020  252    23.09     -11.55
+      2021  250    43.50     -13.79
+      2022  249    -4.92      -6.89
+      2023  249    -2.10     -16.72
+      2024  250    18.28      -8.42
+      2025  249    41.90     -10.08
+      2026  162   -15.00     -18.78
+
+  [B5 flow d20^ALL>0]
+    ALL   Sharpe +0.287  CAGR +3.45%  maxDD -44.9%  100tr -> 147 tr  expo 51.6%  switches 91 (7.95/yr)  T+2 blocked 0
+    TRAIN Sharpe +0.307  CAGR +3.59%  maxDD -21.6%  100tr -> 118 tr
+    TEST  Sharpe +0.276  CAGR +3.35%  maxDD -35.7%  100tr -> 125 tr
+
+  [B6 flow d20^V30>0]
+    ALL   Sharpe +0.144  CAGR +1.04%  maxDD -45.5%  100tr -> 113 tr  expo 46.4%  switches 96 (8.38/yr)  T+2 blocked 2
+    TRAIN Sharpe +0.307  CAGR +3.59%  maxDD -21.6%  100tr -> 118 tr
+    TEST  Sharpe +0.034  CAGR -0.68%  maxDD -32.6%  100tr -> 95 tr
+
+  [B7 flow d5^E1>0]
+    ALL   Sharpe -0.032  CAGR -1.54%  maxDD -40.4%  100tr -> 84 tr  expo 41.3%  switches 242 (21.13/yr)  T+2 blocked 14
+    TRAIN Sharpe +0.023  CAGR -0.65%  maxDD -22.6%  100tr -> 97 tr
+    TEST  Sharpe -0.065  CAGR -2.14%  maxDD -33.6%  100tr -> 86 tr
+
+  [B8b SMA200 AND flow>0]
+    ALL   Sharpe +0.254  CAGR +2.12%  maxDD -29.1%  100tr -> 127 tr  expo 24.6%  switches 87 (7.6/yr)  T+2 blocked 4
+    TRAIN Sharpe +0.373  CAGR +3.56%  maxDD -22.9%  100tr -> 118 tr
+    TEST  Sharpe +0.165  CAGR +1.15%  maxDD -20.6%  100tr -> 108 tr
+
+  [B8c SMA200 OR flow>0]
+    ALL   Sharpe +0.523  CAGR +8.23%  maxDD -50.9%  100tr -> 247 tr  expo 80.6%  switches 69 (6.02/yr)  T+2 blocked 1
+    TRAIN Sharpe +0.439  CAGR +6.16%  maxDD -31.4%  100tr -> 132 tr
+    TEST  Sharpe +0.576  CAGR +9.66%  maxDD -32.6%  100tr -> 187 tr
+
+  [R1 flow d20^E1<0 (H-reverse)]
+    ALL   Sharpe +0.571  CAGR +7.14%  maxDD -25.6%  100tr -> 220 tr  expo 50.5%  switches 94 (8.21/yr)  T+2 blocked 5
+    TRAIN Sharpe +0.361  CAGR +3.12%  maxDD -18.0%  100tr -> 115 tr
+    TEST  Sharpe +0.679  CAGR +9.97%  maxDD -25.6%  100tr -> 191 tr
+
+  [C1 price control mom20(VN30)>0]
+    ALL   Sharpe +0.568  CAGR +7.32%  maxDD -32.4%  100tr -> 225 tr  expo 60.9%  switches 217 (18.95/yr)  T+2 blocked 28
+    TRAIN Sharpe +0.670  CAGR +7.96%  maxDD -13.6%  100tr -> 143 tr
+    TEST  Sharpe +0.513  CAGR +6.88%  maxDD -32.4%  100tr -> 157 tr
+
+  [B4] MATCHED NULL (7k): the PRIMARY state's spells re-ordered — identical exposure days AND identical switch count; 200 seeds
+    ALL   book CAGR +0.31% vs null +3.14% (sd 3.21%) -> excess -2.83%, z -0.88 · Sharpe +0.097 vs null +0.292
+    TRAIN book CAGR +3.59% vs null +2.50% (sd 4.65%) -> excess +1.09%, z +0.23 · Sharpe +0.307 vs null +0.264
+    TEST  book CAGR -1.88% vs null +3.66% (sd 4.61%) -> excess -5.54%, z -1.20 · Sharpe -0.044 vs null +0.314
+    turnover check (7k): book switches 95 · null switches 95.5 (identical by construction) · book exposure 0.448 vs null 0.449
+
+  [B8a] REDUNDANCY with the franchise SMA200(VN30) overlay
+    corr(states) -0.102 · agreement 0.440 · flow long 0.449 / SMA long 0.605 · n=2908
+    corr(daily net pnl) +0.486
+    B8b SMA200 AND flow>0: vs overlay alone  ALL -7.97%/yr  TEST -11.73%/yr  maxDD -29.1% vs -36.6%
+    B8c SMA200 OR flow>0: vs overlay alone  ALL -1.86%/yr  TEST -3.22%/yr  maxDD -50.9% vs -36.6%
+
+  [C1 vs B1] book-level price control (G2(g) at the money level)
+    ALL   flow CAGR +0.31% (Sharpe +0.097) vs price-only mom20 +7.32% (Sharpe +0.568)
+    TRAIN flow CAGR +3.59% (Sharpe +0.307) vs price-only mom20 +7.96% (Sharpe +0.670)
+    TEST  flow CAGR -1.88% (Sharpe -0.044) vs price-only mom20 +6.88% (Sharpe +0.513)
+    corr(flow state, mom20 state) -0.116 · agreement 0.434
+
+  [B9] SENSITIVITY (nested cells — not counted as independent trials)
+    cost RT 70bps              Sharpe +0.044  CAGR -0.53%  TEST -2.76%  maxDD -46.3%  100tr -> 94 tr
+    lag FAST(shift1)           Sharpe +0.268  CAGR +2.96%  TEST -0.60%  maxDD -36.6%  100tr -> 140 tr
+    lag SLOW(shift3)=delay+1   Sharpe +0.176  CAGR +1.53%  TEST -0.59%  maxDD -40.7%  100tr -> 119 tr
+    T+2 OFF                    Sharpe +0.119  CAGR +0.65%  TEST -1.31%  maxDD -45.5%  100tr -> 108 tr
+    zero cost (gross)          Sharpe +0.232  CAGR +2.41%  TEST +0.35%  maxDD -43.2%  100tr -> 131 tr
+    rule 7i trigger: SLOW-minus-BASE +1.23%/yr · T+2-OFF-minus-BASE +0.34%/yr -> friction helps = True
+
+  [B10] 7i FILL BRACKET (always reported)
+    fill CLOSE       CAGR +0.31%  TEST -1.88%  Sharpe +0.097  100tr -> 104 tr
+    fill OPEN        CAGR +2.69%  TEST -1.12%  Sharpe +0.250  100tr -> 136 tr
+    fill ADVERSE     CAGR -4.90%  TEST -9.47%  Sharpe -0.239  100tr -> 56 tr
+    fill FAVOURABLE  CAGR +8.01%  TEST +6.40%  Sharpe +0.577  100tr -> 242 tr
+
+  [B11] ex-2020&21 (calendar years dropped, remainder re-compounded) + crash-strip (7g)
+    ex-2020&21 CAGR: book -0.95% · hold +8.50% · overlay +5.78% · matched null +1.37% (sd 3.42%)
+    crash-strip TEST (drop 20 best days): book -13.19%/yr vs STRIPPED null -7.39% (sd 4.22%) -> z -1.37
+    [context] crash-strip of hold -1.98%/yr
+
+========================================================================================================
+SECTION 4 — PARALLEL FOREIGN CHANNELS (PREREG §4, P1/P2)
+========================================================================================================
+  P-VNM dose: sd 0.0412 share>0 0.446  n=2908
+  P-FOR dose: sd 0.1967 share>0 0.491  n=2908
+  corr(d20^E1, P-VNM) +0.351 · corr(d20^E1, P-FOR) +0.944
+
+  [P1 VNM AUM flow>0]
+    ALL   Sharpe +0.264  CAGR +2.86%  maxDD -37.5%  100tr -> 138 tr  expo 46.2%  switches 204 (17.81/yr)  T+2 blocked 43
+    TRAIN Sharpe -0.290  CAGR -4.54%  maxDD -31.3%  100tr -> 81 tr
+    TEST  Sharpe +0.579  CAGR +8.24%  maxDD -21.0%  100tr -> 171 tr
+    quintile spread h=20: TRAIN -0.0034 · TEST -0.0003
+
+  [P2 E1 own foreign net>0]
+    ALL   Sharpe +0.468  CAGR +5.83%  maxDD -29.6%  100tr -> 191 tr  expo 49.3%  switches 108 (9.43/yr)  T+2 blocked 8
+    TRAIN Sharpe +0.599  CAGR +8.72%  maxDD -18.7%  100tr -> 147 tr
+    TEST  Sharpe +0.361  CAGR +3.90%  maxDD -24.7%  100tr -> 130 tr
+    quintile spread h=20: TRAIN +0.0262 · TEST -0.0072
+
+========================================================================================================
+SECTION 5 — H-REVERSE (PREREG §7 R1/R2; prior AGAINST)
+========================================================================================================
+  R1 book reported in SECTION 3. R2 = the A1 spread with the sort reversed:
+    TRAIN: Q1-Q5 = -0.0198 (-22.3%/yr)
+    TEST: Q1-Q5 = +0.0165 (+22.9%/yr)
+    R1 vs matched null: ALL +4.00% · TEST +6.31% (the null is exposure/turnover-matched to the PRIMARY, whose mirror this is)
+
+========================================================================================================
+SECTION 6 — CROSS-SECTION (PREREG §7 X1-X4, secondary)
+========================================================================================================
+  mini panel: 76 symbols x 4847 sessions 2000-07-28..2026-09-04
+  [X1 top-tercile dose after heavy CREATION] rebalances 318  turnover 11.53x/yr
+      ALL CAGR +4.93% Sharpe +0.34 DD -54.5% · TRAIN -0.18% · TEST +8.13%
+  [X2 mirror: after heavy REDEMPTION] rebalances 322  turnover 11.61x/yr
+      ALL CAGR +10.71% Sharpe +0.60 DD -47.5% · TRAIN +1.29% · TEST +16.91%
+  [X3 X1 with hold=5] rebalances 186  turnover 11.79x/yr
+      ALL CAGR +5.57% Sharpe +0.36 DD -53.6% · TRAIN +2.54% · TEST +7.44%
+  [X4 price control: rank by mom20] rebalances 318  turnover 10.85x/yr
+      ALL CAGR +14.17% Sharpe +0.71 DD -54.1% · TRAIN +13.17% · TEST +14.80%
+  [X1 vs matched null, 60 seeds] ALL +4.93% vs +8.70% (sd 1.25%) · TEST +8.13% vs +10.83% (sd 1.30%) · turnover book 11.53 vs null 8.29 (7k)
+
+========================================================================================================
+SECTION 7 — DSR (PREREG §7, rule 7j)
+========================================================================================================
+  PRIMARY excess-vs-hold, n_trials=  4: DSR 0.000 -> FAIL
+  PRIMARY excess-vs-hold, n_trials= 10: DSR 0.000 -> FAIL
+  PRIMARY excess-vs-hold, n_trials= 17: DSR 0.000 -> FAIL
+  trial pool = 17 cells; declared INDEPENDENT trials (7j) = 10; bar is n=10
+
+========================================================================================================
+SECTION 8 — BARS SCORED MECHANICALLY (PREREG §7, §8)
+========================================================================================================
+  A-i   spread>0 & >null both halves (dead zone ±0.0074): TRAIN +0.0198 vs null -0.0008 (inconclusive=False) · TEST -0.0165 vs null -0.0003  -> False
+  A-ii  residual retains +56% (bar >=50%)  -> False
+  A-iii price control mom20 reproduces -109% (bar <70%; scorable=False)  -> False
+  A-iv  crash-strip -13.19% vs stripped null -7.39% (z -1.37)  -> False
+  B-i   beats hold both halves (Sharpe AND maxDD) = False · beats SMA200 overlay = False  -> False
+  B-ii  TEST CAGR at RT 70bps -2.76% vs matched null ALSO at 70bps +2.80%  -> False
+  B-iii ex-2020&21 excess over hold -9.45%/yr  -> False
+  B-iv  DSR(n=10) 0.000  -> False
+
+  BAR-A 0/4  {'A_i': False, 'A_ii': False, 'A_iii': False, 'A_iv': False}
+  BAR-B 0/4  {'B_i': False, 'B_ii': False, 'B_iii': False, 'B_iv': False}
+
+  ===> VERDICT: KILL  kill-type 1+3+4
+
+========================================================================================================
+SECTION 9 — CURRENT STATE (for the Vietnamese section of FINDINGS)
+========================================================================================================
+              d20_E1   d20_ALL  state_flow  state_sma
+dt                                                   
+2026-08-17  0.011227  0.023778           1          0
+2026-08-18  0.012539  0.023845           1          0
+2026-08-19  0.013000  0.024017           1          0
+2026-08-20  0.012693  0.034995           1          0
+2026-08-21  0.008542  0.026219           1          0
+2026-08-24  0.008521  0.018510           1          0
+2026-08-25  0.005126  0.014435           1          0
+2026-08-26  0.002500  0.012113           1          1
+2026-08-27  0.000748  0.011741           1          1
+2026-08-28 -0.000008  0.007154           0          1
+2026-09-03 -0.000452  0.009108           0          1
+2026-09-04 -0.000898  0.010596           0          1
+
+  E1VFVN30 units outstanding (last notice): 172,400,000 CCQ @ 2026-09-04
+
+wrote results.csv (17 rows) and verdict.json · 18.7s

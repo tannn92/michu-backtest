@@ -1,0 +1,23 @@
+PRE-REGISTRATION — alpha family: VOLATILITY DYNAMICS (researcher #7)
+Frozen BEFORE any backtest. Factory-standard harness (PIT top-50 ADV30 from the
+survivorship-free 684-perp panel, daily XS dollar-neutral tercile L/S EW gross 1.0,
+costs 6.5bps/side on turnover, TRAIN 2021-01..2023-12, TEST 2024-01..2026-08 run once,
+PASS = TEST net Sharpe>=1.0 AND sign-consistent TRAIN/TEST AND |corr to 7d-XS-momentum
+factor|<0.5 AND |beta to EW market|<0.3). Full pool reported.
+
+FAMILY BOUNDARY: this family ranks the TIME-STRUCTURE of volatility (ratios, trends,
+vol-of-vol, composition), NOT vol LEVELS — plain IVOL/skew/kurt levels belong to the
+higher-moments researcher. Any alpha whose TEST rank-corr with plain 20d vol level
+exceeds |0.8| is declared redundant-with-level and killed regardless of Sharpe.
+
+ALPHAS (orientation DECLARED here; post-hoc sign flips are not allowed):
+A1 volratio_5_60 = std(ret,5)/std(ret,60). LONG LOW (quiet-regime coins).
+A2 volofvol = std over 30d of rolling std(ret,5). LONG LOW.
+A3 parkinson_ratio = Parkinson vol 20d / close-close vol 20d. LONG LOW (jumpy intrabar
+   tails = lottery-ish; long the smooth).
+A4 voltrend = OLS slope of rolling std(ret,5) over last 30d. LONG LOW (falling vol).
+A5 volmrd = std(ret,5) / rolling 90d median of std(ret,5). LONG LOW.
+A6 avolcorr = corr(|ret|, volume) over 30d. LONG HIGH (participation-backed vol).
+
+Variants: weekly-rebalance version of the best 2 by TEST Sharpe (declared here, not a
+new family). Pool = 6 daily + 2 weekly = 8 evaluations.

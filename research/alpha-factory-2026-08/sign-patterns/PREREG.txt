@@ -1,0 +1,28 @@
+PRE-REGISTRATION — alpha-factory researcher #8: SIGN/CONSISTENCY PATTERNS
+Frozen 2026-08-26 BEFORE any backtest. Factory-standard harness (PIT top-50 by
+trailing-30d ADV, survivorship-free 684-perp panel, daily XS dollar-neutral tercile
+L/S EW, costs 6.5bps/side on traded weight, TRAIN 2021-2023 / TEST 2024->2026-08 run
+once, PASS = TEST net Sharpe>=1.0 AND sign-consistent TRAIN/TEST AND |corr to 7d
+XS-momentum factor|<0.5 AND |beta to EW market|<0.3).
+
+SCOPE BOUNDARY: this family ranks the SEQUENCING OF RETURN SIGNS, magnitude-free.
+Magnitude/path shapes (drawdown depth, smoothness of cumulative return) belong to the
+path-drawdown researcher. REDUNDANCY RULE: mean daily cross-sectional Spearman corr of
+alpha ranks with 7d-momentum ranks > 0.8 -> KILL as redundant regardless of Sharpe.
+
+DECLARED ALPHAS + LONG-LEG SIGN (fixed a priori; a wrong sign = negative Sharpe =
+KILL, we do NOT flip post-hoc):
+A1 upfrac20      = rolling 20d fraction of up days.            LONG HIGH (grinders).
+A2 streak        = signed current consecutive-day streak.      LONG LOW  (reversal prior: long the deepest down-streaks).
+A3 sign_entropy30= binary entropy of up-fraction over 30d.     LONG LOW  (structured/predictable coins).
+A4 upfrac_cond   = upfrac20 ONLY among coins with |ret20| below the daily XS median
+                   (consistency without trend); others excluded that day. LONG HIGH.
+A5 maxstreak30   = rolling 30d max of |streak| (streakiness).  LONG LOW  (avoid streaky/lottery).
+A6 fliprate20    = rolling 20d mean of sign(ret_t)!=sign(ret_{t-1}). LONG HIGH (choppy).
+
+Weekly-rebalance variant: computed for the best 2 alphas BY TRAIN net Sharpe (declared
+to avoid TEST-picking). Definitions: day counts only where quote-volume>0 (real
+trading); streak/rolling windows computed on real-day series per coin. maxstreak30 =
+rolling 30d max of running-streak length (longest streak ENDING in window — declared
+definition). Zero returns count as non-up for sign purposes.
+Full pool reported: 6 alphas + 2 weekly variants = 8 evaluations, one declared sign each.

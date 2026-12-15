@@ -1,0 +1,43 @@
+==========================================================================================
+1. no forward-looking operator in the new code
+==========================================================================================
+  [PASS] pead_data.py: no shift(-n) on prices  []
+  [PASS] pead_lib.py: no shift(-n) on prices  []
+  [PASS] harness.py: no shift(-n) on prices  []
+==========================================================================================
+2. rank_in_cohort == pandas rank(pct=True) on the same cohort
+==========================================================================================
+  [PASS] rank matches pandas on 25 random events  max|err|=0.00e+00
+  [PASS] cohort is strictly backward-looking  
+==========================================================================================
+3. active_sets / episodes_of window semantics
+==========================================================================================
+  [PASS] event held exactly `hold` sessions from i_t  
+  [PASS] next announcement truncates the window  
+  [PASS] episodes split on an empty rebalance  2
+==========================================================================================
+4. run_book vs a hand-computed buy-and-hold on the real panel
+==========================================================================================
+  [PASS] single-name book reproduces price x costs  hand -11.6989% vs book -11.6991%
+  [PASS] first return carries the entry cost  -0.001248
+  [PASS] book exits at the fill of the first empty rebalance  2021-02-01 vs 2021-02-01
+==========================================================================================
+5. car_matrix alignment (day 0 == the announcement session `a`)
+==========================================================================================
+  [PASS] column for day 0 is the anchor session's abnormal return  +0.00481 vs +0.00481
+==========================================================================================
+6. PIT assertions on the real event table
+==========================================================================================
+  [PASS] signal session t is STRICTLY after the effective date  n=19158
+  [PASS] anchor session a is the session before t  
+  [PASS] a <= effective date < t  
+  [PASS] publish-dated events only from fiscal 2018Q1  min fiscal year with publish_date = 2018
+==========================================================================================
+7. SUE construction: complete quarterly grid, strictly prior scale
+==========================================================================================
+  [PASS] sue == (X_q - X_q-4)/sd(prior 8 seasonal diffs)  
+  [PASS] period grid has no gaps  2004Q4..2026Q2
+  [PASS] scale uses STRICTLY prior quarters (drop the last row -> same sue elsewhere)  
+==========================================================================================
+SMOKE: 19/19 PASS
+==========================================================================================

@@ -1,0 +1,166 @@
+==============================================================================================================
+WYCKOFF-VN-PANEL-2026-09 — frozen daily S2-SOS-long, drop-in on the full VN panel
+detector research/wyckoff_swing_test.py (ZERO edits) | panel vn_store.py (ZERO edits)
+verdict unit: S2_sos dir=+1, cell B (flat state), guard 1 ty VND, COST-PRIMARY 15/25bps, NET
+PREREG.md sha256 = 2ee883d4058c63ec954ceff3b0bf5a4bf6c4d41386dc63a07bd14b52049a15f0
+==============================================================================================================
+[frames] 1499 symbols with >= 250 real bars (skipped 109); real bars total 3,488,339
+
+##############################################################################################################
+# PREREG §6E ABORT-CHECK — vn_walk() in CRYPTO-PARITY MODE vs wst.simulate()
+##############################################################################################################
+    [precompute] 250/1499 symbols · parity checked 55 · mismatches 0
+    [precompute] 500/1499 symbols · parity checked 104 · mismatches 0
+    [precompute] 750/1499 symbols · parity checked 155 · mismatches 0
+    [precompute] 1000/1499 symbols · parity checked 203 · mismatches 0
+    [precompute] 1250/1499 symbols · parity checked 252 · mismatches 0
+  parity sample: 300 symbols, 7695 reference trades, mismatching symbols = 0
+  -> MATCH. Port is bit-identical in parity mode; VN rules are the only difference.
+
+##############################################################################################################
+# PRIMARY RUN — inherited sequential book (shorts occupy the slot), VN execution ON
+##############################################################################################################
+  [PRIMARY] raw trades (all families/sides) = 34267
+  [L4_delay+1] raw trades (all families/sides) = 32502
+  [L6_longs_only_book] raw trades (all families/sides) = 25083
+  [L9_no_settle] raw trades (all families/sides) = 37178
+  [L9_no_limits] raw trades (all families/sides) = 34357
+  [L9_crypto_exec] raw trades (all families/sides) = 37325
+
+[PRIMARY] longs-only S1+S2 primary events (pre-guard) = 21833
+
+  ===== VN-ALL :: liquidity guard 1 ty PRIMARY: n=5921 =====
+    cell A  :: S1_spring                 n= 1034 sym= 405 win=0.27 PFg= 1.55 PFn= 1.40 expRg=+0.343 expRn=+0.269 medRn=-0.689 sumfrac=   +7.48 ShA=+0.43
+    cell A  :: S2_sos                    n= 2203 sym= 450 win=0.26 PFg= 1.94 PFn= 1.60 expRg=+1.018 expRn=+0.744 medRn=-1.089 sumfrac=   +6.08 ShA=+0.47
+    cell A  :: S1+S2 pool                n= 3237 sym= 515 win=0.26 PFg= 1.86 PFn= 1.56 expRg=+0.802 expRn=+0.592 medRn=-0.973 sumfrac=  +13.56 ShA=+0.54
+    cell B1 :: S1_spring                 n=  120 sym=  80 win=0.16 PFg= 0.42 PFn= 0.37 expRg=-0.513 expRn=-0.616 medRn=-0.808 sumfrac=   -3.18 ShA=-0.72
+    cell B1 :: S2_sos                    n=   46 sym=  40 win=0.26 PFg= 1.13 PFn= 0.93 expRg=+0.156 expRn=-0.089 medRn=-1.080 sumfrac=   -0.63 ShA=-0.04
+    cell B1 :: S1+S2 pool                n=  166 sym= 108 win=0.19 PFg= 0.66 PFn= 0.56 expRg=-0.328 expRn=-0.470 medRn=-0.825 sumfrac=   -3.80 ShA=-0.51
+    cell B2 :: S1_spring                 n= 2382 sym= 479 win=0.19 PFg= 0.93 PFn= 0.80 expRg=-0.054 expRn=-0.156 medRn=-0.684 sumfrac=  -23.23 ShA=-0.52
+    cell B2 :: S2_sos                    n=  136 sym= 108 win=0.29 PFg= 2.25 PFn= 1.86 expRg=+1.508 expRn=+1.183 medRn=-1.082 sumfrac=   +1.39 ShA=+0.22
+    cell B2 :: S1+S2 pool                n= 2518 sym= 486 win=0.20 PFg= 1.04 PFn= 0.90 expRg=+0.030 expRn=-0.084 medRn=-0.694 sumfrac=  -21.84 ShA=-0.21
+    cell B  :: S1_spring                 n= 2502 sym= 501 win=0.19 PFg= 0.90 PFn= 0.78 expRg=-0.076 expRn=-0.179 medRn=-0.691 sumfrac=  -26.41 ShA=-0.61
+    cell B  :: S2_sos                    n=  182 sym= 138 win=0.28 PFg= 1.97 PFn= 1.64 expRg=+1.166 expRn=+0.861 medRn=-1.082 sumfrac=   +0.76 ShA=+0.22
+    cell B  :: S1+S2 pool                n= 2684 sym= 511 win=0.20 PFg= 1.01 PFn= 0.87 expRg=+0.008 expRn=-0.108 medRn=-0.704 sumfrac=  -25.65 ShA=-0.28
+
+  ===== VN-ALL :: liquidity guard 5 ty robust: n=3132 =====
+    cell A  :: S1_spring                 n=  573 sym= 250 win=0.25 PFg= 1.20 PFn= 1.09 expRg=+0.129 expRn=+0.060 medRn=-0.693 sumfrac=   +1.37 ShA=+0.15
+    cell A  :: S2_sos                    n= 1223 sym= 268 win=0.24 PFg= 2.42 PFn= 1.97 expRg=+1.376 expRn=+1.088 medRn=-1.096 sumfrac=   -0.24 ShA=+0.47
+    cell A  :: S1+S2 pool                n= 1796 sym= 304 win=0.24 PFg= 2.13 PFn= 1.77 expRg=+0.978 expRn=+0.760 medRn=-1.016 sumfrac=   +1.13 ShA=+0.48
+    cell B1 :: S1_spring                 n=   40 sym=  30 win=0.17 PFg= 0.74 PFn= 0.67 expRg=-0.177 expRn=-0.241 medRn=-0.760 sumfrac=   -1.06 ShA=-0.23
+    cell B1 :: S2_sos                    n=   19 sym=  17 win=0.37 PFg= 2.35 PFn= 1.84 expRg=+1.037 expRn=+0.735 medRn=-1.084 sumfrac=   -0.10 ShA=+0.30
+    cell B1 :: S1+S2 pool                n=   59 sym=  40 win=0.24 PFg= 1.30 PFn= 1.10 expRg=+0.214 expRn=+0.073 medRn=-0.775 sumfrac=   -1.16 ShA=+0.05
+    cell B2 :: S1_spring                 n= 1215 sym= 266 win=0.21 PFg= 1.06 PFn= 0.91 expRg=+0.045 expRn=-0.071 medRn=-0.672 sumfrac=   -7.36 ShA=-0.13
+    cell B2 :: S2_sos                    n=   62 sym=  50 win=0.21 PFg= 1.94 PFn= 1.60 expRg=+0.852 expRn=+0.631 medRn=-1.113 sumfrac=   +0.14 ShA=+0.26
+    cell B2 :: S1+S2 pool                n= 1277 sym= 270 win=0.21 PFg= 1.11 PFn= 0.96 expRg=+0.084 expRn=-0.037 medRn=-0.685 sumfrac=   -7.23 ShA=-0.07
+    cell B  :: S1_spring                 n= 1255 sym= 275 win=0.21 PFg= 1.05 PFn= 0.91 expRg=+0.038 expRn=-0.077 medRn=-0.675 sumfrac=   -8.43 ShA=-0.14
+    cell B  :: S2_sos                    n=   81 sym=  63 win=0.25 PFg= 2.03 PFn= 1.65 expRg=+0.896 expRn=+0.655 medRn=-1.113 sumfrac=   +0.04 ShA=+0.33
+    cell B  :: S1+S2 pool                n= 1336 sym= 282 win=0.21 PFg= 1.12 PFn= 0.96 expRg=+0.090 expRn=-0.032 medRn=-0.691 sumfrac=   -8.39 ShA=-0.06
+
+  ===== VN-ALL :: liquidity guard 20 ty robust: n=1532 =====
+    cell A  :: S1_spring                 n=  311 sym= 147 win=0.23 PFg= 0.90 PFn= 0.81 expRg=-0.066 expRn=-0.131 medRn=-0.693 sumfrac=   -2.07 ShA=-0.33
+    cell A  :: S2_sos                    n=  605 sym= 159 win=0.22 PFg= 2.39 PFn= 1.90 expRg=+1.328 expRn=+1.004 medRn=-1.104 sumfrac=   +0.31 ShA=+0.35
+    cell A  :: S1+S2 pool                n=  916 sym= 183 win=0.22 PFg= 2.01 PFn= 1.64 expRg=+0.855 expRn=+0.618 medRn=-0.979 sumfrac=   -1.76 ShA=+0.30
+    cell B1 :: S1_spring                 n=   14 sym=  11 win=0.21 PFg= 1.34 PFn= 1.18 expRg=+0.188 expRn=+0.110 medRn=-0.652 sumfrac=   -0.41 ShA=+0.05
+    cell B1 :: S2_sos                    n=    7 sym=   6 win=0.43 PFg= 3.07 PFn= 2.52 expRg=+1.361 expRn=+1.157 medRn=-1.136 sumfrac=   +0.17 ShA=+0.47
+    cell B1 :: S1+S2 pool                n=   21 sym=  16 win=0.29 PFg= 1.98 PFn= 1.70 expRg=+0.579 expRn=+0.459 medRn=-0.685 sumfrac=   -0.24 ShA=+0.22
+    cell B2 :: S1_spring                 n=  568 sym= 150 win=0.22 PFg= 0.91 PFn= 0.79 expRg=-0.079 expRn=-0.194 medRn=-0.685 sumfrac=   -0.67 ShA=-0.36
+    cell B2 :: S2_sos                    n=   27 sym=  22 win=0.11 PFg= 0.77 PFn= 0.64 expRg=-0.229 expRn=-0.413 medRn=-1.120 sumfrac=   -0.37 ShA=-0.25
+    cell B2 :: S1+S2 pool                n=  595 sym= 152 win=0.22 PFg= 0.90 PFn= 0.78 expRg=-0.085 expRn=-0.204 medRn=-0.698 sumfrac=   -1.04 ShA=-0.39
+    cell B  :: S1_spring                 n=  582 sym= 154 win=0.22 PFg= 0.91 PFn= 0.80 expRg=-0.072 expRn=-0.186 medRn=-0.684 sumfrac=   -1.09 ShA=-0.36
+    cell B  :: S2_sos                    n=   34 sym=  27 win=0.18 PFg= 1.11 PFn= 0.92 expRg=+0.099 expRn=-0.089 medRn=-1.125 sumfrac=   -0.20 ShA=-0.06
+    cell B  :: S1+S2 pool                n=  616 sym= 157 win=0.22 PFg= 0.93 PFn= 0.80 expRg=-0.063 expRn=-0.181 medRn=-0.696 sumfrac=   -1.28 ShA=-0.35
+
+  ===== VN-ALL :: liquidity guard no-guard context: n=21833 =====
+    cell A  :: S1_spring                 n= 3602 sym=1040 win=0.30 PFg= 1.64 PFn= 1.48 expRg=+0.375 expRn=+0.301 medRn=-0.651 sumfrac=  +40.66 ShA=+0.94
+    cell A  :: S2_sos                    n= 6865 sym=1127 win=0.31 PFg= 1.37 PFn= 1.09 expRg=+1.144 expRn=+0.323 medRn=-1.070 sumfrac=   +4.26 ShA=+0.03
+    cell A  :: S1+S2 pool                n=10467 sym=1226 win=0.30 PFg= 1.40 PFn= 1.12 expRg=+0.879 expRn=+0.316 medRn=-0.827 sumfrac=  +44.92 ShA=+0.05
+    cell B1 :: S1_spring                 n=  553 sym= 373 win=0.24 PFg= 0.86 PFn= 0.76 expRg=-0.112 expRn=-0.209 medRn=-0.668 sumfrac=   -3.24 ShA=-0.34
+    cell B1 :: S2_sos                    n=  209 sym= 158 win=0.41 PFg= 1.92 PFn= 1.66 expRg=+1.743 expRn=+1.357 medRn=-0.967 sumfrac=   +2.45 ShA=+0.28
+    cell B1 :: S1+S2 pool                n=  762 sym= 488 win=0.28 PFg= 1.36 PFn= 1.19 expRg=+0.397 expRn=+0.221 medRn=-0.678 sumfrac=   -0.79 ShA=+0.16
+    cell B2 :: S1_spring                 n=10183 sym=1199 win=0.23 PFg= 1.30 PFn= 1.12 expRg=+0.209 expRn=+0.089 medRn=-0.655 sumfrac=  -81.40 ShA=+0.26
+    cell B2 :: S2_sos                    n=  421 sym= 312 win=0.28 PFg= 1.06 PFn= 0.92 expRg=+0.166 expRn=-0.263 medRn=-1.080 sumfrac=   -1.75 ShA=-0.05
+    cell B2 :: S1+S2 pool                n=10604 sym=1204 win=0.23 PFg= 1.27 PFn= 1.09 expRg=+0.207 expRn=+0.075 medRn=-0.660 sumfrac=  -83.15 ShA=+0.19
+    cell B  :: S1_spring                 n=10736 sym=1245 win=0.23 PFg= 1.28 PFn= 1.10 expRg=+0.192 expRn=+0.074 medRn=-0.655 sumfrac=  -84.64 ShA=+0.22
+    cell B  :: S2_sos                    n=  630 sym= 423 win=0.32 PFg= 1.27 PFn= 1.10 expRg=+0.689 expRn=+0.275 medRn=-1.064 sumfrac=   +0.71 ShA=+0.07
+    cell B  :: S1+S2 pool                n=11366 sym=1258 win=0.23 PFg= 1.27 PFn= 1.10 expRg=+0.220 expRn=+0.085 medRn=-0.661 sumfrac=  -83.93 ShA=+0.22
+
+==============================================================================================================
+DECISIVE CELL — S2_sos long, cell B (flat), guard 1 ty VND, COST-PRIMARY, NET
+==============================================================================================================
+    DECISIVE                             n=  182 sym= 138 win=0.28 PFg= 1.97 PFn= 1.64 expRg=+1.166 expRn=+0.861 medRn=-1.082 sumfrac=   +0.76 ShA=+0.22
+    [NULL DECISIVE] n=182 dropped=0 | actual expRn=+0.861 vs null -0.677 (sd 0.994) -> excess +1.538, p=0.055
+    [NULL DECISIVE] crash-strip top-10: actual -0.706 vs null-strip -1.600 (sd 0.808) -> z=+1.11, p_strip=0.085
+
+  -- exit-reason mix (decisive cell) --
+    SL-DELAYED=87 · SL=53 · TP=27 · struct=8 · struct-DELAYED=5 · TP-DELAYED=2
+
+  -- halves (bar 4) --
+    H1_2004-2015                         n=   15 sym=  15 win=0.27 PFg= 0.30 PFn= 0.27 expRg=-3.120 expRn=-3.568 medRn=-1.056 sumfrac=   +0.07 ShA=-0.35
+    H2_2015-2026                         n=  167 sym= 126 win=0.28 PFg= 2.71 PFn= 2.22 expRg=+1.551 expRn=+1.259 medRn=-1.084 sumfrac=   +0.70 ShA=+0.40
+
+  -- L2 cohorts (survivorship control) --
+    cohort HSX                           n=  127 sym=  95 win=0.24 PFg= 1.79 PFn= 1.47 expRg=+1.095 expRn=+0.732 medRn=-1.113 sumfrac=   +0.09 ShA=+0.13
+    cohort HNX+UPCOM                     n=   52 sym=  40 win=0.37 PFg= 2.72 PFn= 2.35 expRg=+1.334 expRn=+1.157 medRn=-1.034 sumfrac=   +0.54 ShA=+0.37
+    cohort DELISTED                      n=    3 sym=   3 win=0.33 PFg= 3.12 PFn= 2.80 expRg=+1.289 expRn=+1.196 medRn=-0.908 sumfrac=   +0.14 ShA=+0.19
+
+  -- L3 cost bracket (same trades, re-costed) --
+    cost ZERO                            n=  182 sym= 138 win=0.28 PFg= 1.97 PFn= 1.97 expRg=+1.166 expRn=+1.166 medRn=-1.000 sumfrac=   +1.50 ShA=+0.27
+    cost PRIMARY 15/25                   n=  182 sym= 138 win=0.28 PFg= 1.97 PFn= 1.64 expRg=+1.166 expRn=+0.861 medRn=-1.082 sumfrac=   +0.76 ShA=+0.22
+    cost BRACKET 25/25                   n=  182 sym= 138 win=0.27 PFg= 1.97 PFn= 1.57 expRg=+1.166 expRn=+0.786 medRn=-1.104 sumfrac=   +0.58 ShA=+0.20
+    cost 2X 30/50                        n=  182 sym= 138 win=0.26 PFg= 1.97 PFn= 1.37 expRg=+1.166 expRn=+0.556 medRn=-1.167 sumfrac=   +0.03 ShA=+0.15
+
+  -- L5 guard legs --
+    guard 1 ty PRIMARY                   n=  182 sym= 138 win=0.28 PFg= 1.97 PFn= 1.64 expRg=+1.166 expRn=+0.861 medRn=-1.082 sumfrac=   +0.76 ShA=+0.22
+    guard 5 ty robust                    n=   81 sym=  63 win=0.25 PFg= 2.03 PFn= 1.65 expRg=+0.896 expRn=+0.655 medRn=-1.113 sumfrac=   +0.04 ShA=+0.33
+    guard 20 ty robust                   n=   34 sym=  27 win=0.18 PFg= 1.11 PFn= 0.92 expRg=+0.099 expRn=-0.089 medRn=-1.125 sumfrac=   -0.20 ShA=-0.06
+    guard no-guard context               n=  630 sym= 423 win=0.32 PFg= 1.27 PFn= 1.10 expRg=+0.689 expRn=+0.275 medRn=-1.064 sumfrac=   +0.71 ShA=+0.07
+
+  -- L4/L6/L9 execution legs (cell B, S2, 1 ty, PRIMARY cost) --
+    L4_delay+1                           n=  182 sym= 141 win=0.31 PFg= 2.01 PFn= 1.52 expRg=+1.061 expRn=+0.642 medRn=-1.052 sumfrac=   -0.90 ShA=+0.20
+    [NULL L4_delay+1] n=182 dropped=0 | actual expRn=+0.642 vs null -0.975 (sd 1.674) -> excess +1.617, p=0.145
+    [NULL L4_delay+1] crash-strip top-10: actual -0.764 vs null-strip -2.439 (sd 1.364) -> z=+1.23, p_strip=0.015
+    L6_longs_only_book                   n=  206 sym= 153 win=0.26 PFg= 1.91 PFn= 1.58 expRg=+1.054 expRn=+0.762 medRn=-1.082 sumfrac=   +0.63 ShA=+0.21
+    [NULL L6_longs_only_book] n=206 dropped=0 | actual expRn=+0.762 vs null -0.513 (sd 1.006) -> excess +1.274, p=0.095
+    [NULL L6_longs_only_book] crash-strip top-10: actual -0.660 vs null-strip -1.434 (sd 0.735) -> z=+1.05, p_strip=0.075
+    L9_no_settle                         n=  205 sym= 137 win=0.20 PFg= 1.41 PFn= 1.03 expRg=+0.324 expRn=+0.035 medRn=-1.112 sumfrac=   +0.54 ShA=+0.03
+    L9_no_limits                         n=  181 sym= 137 win=0.28 PFg= 2.01 PFn= 1.66 expRg=+1.184 expRn=+0.878 medRn=-1.082 sumfrac=   +0.88 ShA=+0.22
+    L9_crypto_exec                       n=  204 sym= 136 win=0.20 PFg= 1.41 PFn= 1.03 expRg=+0.319 expRn=+0.029 medRn=-1.111 sumfrac=   +0.58 ShA=+0.03
+
+  -- L7 VNINDEX market-state lens (sensitivity, cannot create the verdict) --
+    VNINDEX M-FLAT                       n=  377 sym= 206 win=0.30 PFg= 1.86 PFn= 1.55 expRg=+0.852 expRn=+0.619 medRn=-1.076 sumfrac=   +3.70 ShA=+0.40
+    VNINDEX M-LONG                       n= 2008 sym= 454 win=0.26 PFg= 1.96 PFn= 1.61 expRg=+1.063 expRn=+0.778 medRn=-1.090 sumfrac=   +3.14 ShA=+0.44
+    VNINDEX NA                           n=0
+    VNINDEX M-FLAT x cell B              n=   69 sym=  63 win=0.28 PFg= 0.85 PFn= 0.72 expRg=-0.249 expRn=-0.532 medRn=-1.117 sumfrac=   +0.42 ShA=-0.13
+    VNINDEX M-LONG x cell B              n=  113 sym=  90 win=0.28 PFg= 3.28 PFn= 2.69 expRg=+2.031 expRn=+1.712 medRn=-1.051 sumfrac=   +0.35 ShA=+0.29
+
+  -- diagnostics: leave-top-name-out + era breakdown + vnindex 3-state (cell B) --
+    B/S2 minus top name (DLG)            n=  180 sym= 137 win=0.27 PFg= 1.94 PFn= 1.61 expRg=+1.135 expRn=+0.827 medRn=-1.083 sumfrac=   +0.37 ShA=+0.20
+    era 2004-2009                        n=    3 sym=   3 win=0.33 PFg= 0.65 PFn= 0.52 expRg=-0.231 expRn=-0.344 medRn=-1.065 sumfrac=   -0.08 ShA=-0.38
+    era 2010-2014                        n=   12 sym=  12 win=0.25 PFg= 0.29 PFn= 0.26 expRg=-3.842 expRn=-4.374 medRn=-1.052 sumfrac=   +0.15 ShA=-0.45
+    era 2015-2019                        n=   57 sym=  48 win=0.25 PFg= 1.67 PFn= 1.39 expRg=+0.718 expRn=+0.466 medRn=-1.117 sumfrac=   -0.31 ShA=+0.30
+    era 2020-2026                        n=  110 sym=  83 win=0.30 PFg= 3.42 PFn= 2.77 expRg=+1.983 expRn=+1.670 medRn=-1.060 sumfrac=   +1.01 ShA=+0.49
+    vnindex_state up                     n=   97 sym=  80 win=0.29 PFg= 4.01 PFn= 3.26 expRg=+2.421 expRn=+2.087 medRn=-1.051 sumfrac=   +0.32 ShA=+0.31
+    vnindex_state side                   n=   63 sym=  60 win=0.33 PFg= 1.78 PFn= 1.47 expRg=+0.794 expRn=+0.547 medRn=-1.117 sumfrac=   +1.27 ShA=+0.22
+    vnindex_state down                   n=   22 sym=  21 win=0.09 PFg= 0.04 PFn= 0.03 expRg=-3.299 expRn=-3.644 medRn=-1.098 sumfrac=   -0.84 ShA=-0.33
+    vnindex_state na                     n=0
+
+  -- L8 benchmark context --
+    EW buy-and-hold CAGR of the 138 signalling names (own full window): median +3.17% · mean +0.51%
+    VNINDEX CAGR 2004-01-05..2026-08-28 (22.6y): +11.09%
+
+==============================================================================================================
+FROZEN JUDGMENT RULE (PREREG §8)
+==============================================================================================================
+  [PASS] 1 n>=30                            182
+  [PASS] 2 PF_net>1.3                       1.638
+  [PASS] 3 expR_net>+0.30                   0.861
+  [FAIL] 4 both halves >0                   H1 n=15 expRn=-3.568 | H2 n=167 expRn=+1.259
+  [PASS] 5 beats drift null (p<=0.10)       excess=+1.538 p=0.055
+  [PASS] 6 crash-strip vs null (p<=0.10)    strip=-0.706 vs null -1.600 p=0.085
+
+  VERDICT = PARKED
+
+[write] ./research/wyckoff-vn-panel-2026-09/results.csv rows=78
+[write] ./research/wyckoff-vn-panel-2026-09/per_event.csv rows=21833
+[write] ./research/wyckoff-vn-panel-2026-09/null_summary.txt

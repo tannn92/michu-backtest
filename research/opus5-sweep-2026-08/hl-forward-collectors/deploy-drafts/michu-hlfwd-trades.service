@@ -1,0 +1,15 @@
+[Unit]
+Description=michu HL forward-collector — WS trades stream (read-only public data)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/michu
+Environment=PYTHONPATH=/home/ec2-user/michu:/home/ec2-user/michu/research/opus5-sweep-2026-08/hl-forward-collectors
+ExecStart=/home/ec2-user/michu/.venv/bin/python research/opus5-sweep-2026-08/hl-forward-collectors/hl_trades_ws.py --flush 60
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

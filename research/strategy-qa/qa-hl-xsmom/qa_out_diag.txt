@@ -1,0 +1,79 @@
+=== TAIL CONCENTRATION (best look L2 mom14 h5 +, full sample) ===
+n days = 1218, total sum = +0.9357
+  top- 5 days sum = +0.3011 ( 32.2% of total)  strip-Sharpe = +0.862
+  top-10 days sum = +0.5325 ( 56.9% of total)  strip-Sharpe = +0.568
+  top-20 days sum = +0.8896 ( 95.1% of total)  strip-Sharpe = +0.068
+  top-30 days sum = +1.1645 (124.5% of total)  strip-Sharpe = -0.349
+  top-50 days sum = +1.6314 (174.4% of total)  strip-Sharpe = -1.120
+  top-20 days:
+    2024-12-02  +0.0658
+    2024-03-04  +0.0631
+    2026-02-11  +0.0617
+    2024-03-17  +0.0589
+    2024-03-14  +0.0517
+    2024-03-03  +0.0506
+    2025-02-01  +0.0485
+    2024-03-08  +0.0480
+    2024-03-01  +0.0429
+    2025-10-12  +0.0414
+    2025-01-20  +0.0410
+    2025-01-18  +0.0406
+    2024-11-13  +0.0378
+    2025-08-11  +0.0373
+    2025-01-28  +0.0363
+    2025-01-24  +0.0359
+    2024-02-28  +0.0356
+    2024-12-12  +0.0328
+    2023-11-14  +0.0298
+    2024-12-06  +0.0298
+
+=== CRASH-STRIP AMBIGUITY SENSITIVITY ===
+  drop 20 (mine)          : +0.068
+  zero 20 instead of drop : +0.068
+  winsorize at 21st       : +0.884
+  strip top20 ABS-moves   : +0.384
+  strip top20 on P2 only  : +0.143
+  strip top20 on P1 only  : -1.620
+
+=== FUNDING ALIGNMENT SENSITIVITY (AMBIG-4) ===
+  funding shift -1: full=+1.213 p2=+1.845 fund_ann=-0.0262
+  funding shift +0: full=+1.205 p2=+1.843 fund_ann=-0.0284
+  funding shift +1: full=+1.188 p2=+1.830 fund_ann=-0.0318
+  funding accrual MEAN*24 instead of SUM (AMBIG-2 wrong-way check):
+    funding=0: full=+1.323
+
+=== AGE FILTER (e) — direction matters ===
+  keep age>=120 (my reading: drop young): full=+0.988 p1=+0.593 p2=+1.417 members/day=25.1
+  keep age<=120 (alpha_lib max_age_days semantics = KEEP young): full=+0.428 members/day=3.3
+  min_age=  60: full=+1.205 p2=+1.843 members/day=28.4
+  min_age=  90: full=+0.834 p2=+1.360 members/day=26.8
+  min_age= 120: full=+0.988 p2=+1.417 members/day=25.1
+  min_age= 180: full=+1.315 p2=+1.691 members/day=22.5
+  min_age= 240: full=+1.034 p2=+1.179 members/day=19.8
+  min_age= 365: full=+1.040 p2=+1.817 members/day=15.7
+
+=== PER-YEAR ===
+  2023: sharpe=-0.66 ann=-11.37% n=309
+  2024: sharpe=+1.27 ann=+36.03% n=366
+  2025: sharpe=+2.09 ann=+59.06% n=365
+  2026: sharpe=+1.43 ann=+31.76% n=242
+
+=== PHASE BREAKDOWN (alpha_lib helpers) ===
+      phase   n  sharpe    ann
+H00-06@2024 183   -1.70 -0.310
+H06-18@2024 365    2.38  0.774
+H18-24@2024 183    0.16  0.011
+H24-36@2024 133    2.97  0.776
+H36-48@2020 343    1.10  0.272
+phase   n  sharpe   ann
+ down 315    0.55 0.093
+ side 173    0.74 0.141
+   up 595    2.08 0.688
+
+=== FUNDING COVERAGE of members ===
+  member-days with zero/missing funding: 0.33%
+
+=== LEG DECOMPOSITION (who pays funding) ===
+  avg funding rate winners (long leg)  = +13.11%/yr
+  avg funding rate losers  (short leg) = +5.64%/yr
+  book funding = -0.5*(long - short)   = -3.73%/yr (expected)

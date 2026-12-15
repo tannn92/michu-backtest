@@ -1,0 +1,15 @@
+[Unit]
+Description=michu HL forward-collector — asset contexts funding/OI/premium (5 min, read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/michu
+Environment=PYTHONPATH=/home/ec2-user/michu:/home/ec2-user/michu/research/opus5-sweep-2026-08/hl-forward-collectors
+ExecStart=/home/ec2-user/michu/.venv/bin/python research/opus5-sweep-2026-08/hl-forward-collectors/hl_ctx_poll.py --interval 300
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

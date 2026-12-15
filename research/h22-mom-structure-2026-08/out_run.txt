@@ -1,0 +1,150 @@
+== H22 MOMENTUM-STRUCTURE MAP: loading canonical panel ==
+panel: 678 syms x 2545 days; members/day 2024+ ~50; last day 2026-08-26
+mom7-hold1 benchmark (alpha_lib): TRAIN +0.15 TEST +0.12
+F= 1 H= 1 dir + | TRAIN med -1.20 | TEST med -0.77 [-0.77,-0.77] gross +0.21 | turn 482x
+F= 1 H= 5 dir + | TRAIN med +0.06 | TEST med +0.20 [-0.10,+0.73] gross +0.41 | turn 99x
+F= 1 H=10 dir + | TRAIN med +0.03 | TEST med +0.12 [-0.20,+1.04] gross +0.25 | turn 51x
+F= 1 H= 1 dir - | TRAIN med -1.30 | TEST med -1.13 [-1.13,-1.13] gross -0.15 | turn 483x
+F= 1 H= 5 dir - | TRAIN med -0.50 | TEST med -0.56 [-1.17,-0.26] gross -0.34 | turn 99x
+F= 1 H=10 dir - | TRAIN med -0.35 | TEST med -0.32 [-1.22,-0.03] gross -0.20 | turn 51x
+F= 3 H= 1 dir + | TRAIN med -0.34 | TEST med -1.06 [-1.06,-1.06] gross -0.49 | turn 281x
+F= 3 H= 5 dir + | TRAIN med +0.05 | TEST med -0.23 [-0.38,+0.66] gross -0.03 | turn 98x
+F= 3 H=10 dir + | TRAIN med +0.04 | TEST med +0.26 [-0.10,+0.80] gross +0.37 | turn 51x
+F= 3 H= 1 dir - | TRAIN med -0.95 | TEST med -0.08 [-0.08,-0.08] gross +0.49 | turn 281x
+F= 3 H= 5 dir - | TRAIN med -0.52 | TEST med -0.23 [-1.03,-0.11] gross -0.03 | turn 98x
+F= 3 H=10 dir - | TRAIN med -0.30 | TEST med -0.46 [-0.95,-0.13] gross -0.35 | turn 51x
+F= 7 H= 1 dir + | TRAIN med +0.15 | TEST med +0.12 [+0.12,+0.12] gross +0.48 | turn 188x
+F= 7 H= 5 dir + | TRAIN med -0.17 | TEST med +0.59 [+0.10,+0.80] gross +0.76 | turn 84x
+F= 7 H=10 dir + | TRAIN med -0.61 | TEST med +0.87 [-0.03,+1.61] gross +0.98 | turn 50x
+F= 7 H= 1 dir - | TRAIN med -1.10 | TEST med -0.77 [-0.77,-0.77] gross -0.41 | turn 188x
+F= 7 H= 5 dir - | TRAIN med -0.32 | TEST med -0.90 [-1.27,-0.50] gross -0.73 | turn 84x
+F= 7 H=10 dir - | TRAIN med +0.31 | TEST med -1.11 [-1.74,-0.18] gross -1.00 | turn 50x
+F=14 H= 1 dir + | TRAIN med +0.06 | TEST med +0.71 [+0.71,+0.71] gross +0.97 | turn 133x
+F=14 H= 5 dir + | TRAIN med +0.03 | TEST med +0.77 [+0.28,+1.28] gross +0.90 | turn 61x
+F=14 H=10 dir + | TRAIN med -0.30 | TEST med +0.93 [+0.05,+1.30] gross +1.03 | turn 44x
+F=14 H= 1 dir - | TRAIN med -0.73 | TEST med -1.31 [-1.31,-1.31] gross -1.06 | turn 132x
+F=14 H= 5 dir - | TRAIN med -0.27 | TEST med -0.97 [-1.46,-0.57] gross -0.85 | turn 61x
+F=14 H=10 dir - | TRAIN med +0.03 | TEST med -1.09 [-1.49,-0.25] gross -1.00 | turn 44x
+F=30 H= 1 dir + | TRAIN med +0.40 | TEST med +0.12 [+0.12,+0.12] gross +0.30 | turn 93x
+F=30 H= 5 dir + | TRAIN med +0.54 | TEST med +0.03 [-0.26,+0.45] gross +0.12 | turn 44x
+F=30 H=10 dir + | TRAIN med +0.44 | TEST med +0.10 [-0.13,+0.35] gross +0.17 | turn 32x
+F=30 H= 1 dir - | TRAIN med -0.95 | TEST med -0.42 [-0.42,-0.42] gross -0.24 | turn 91x
+F=30 H= 5 dir - | TRAIN med -0.77 | TEST med -0.14 [-0.61,+0.08] gross -0.06 | turn 44x
+F=30 H=10 dir - | TRAIN med -0.55 | TEST med -0.21 [-0.61,+0.06] gross -0.15 | turn 32x
+F=90 H= 1 dir + | TRAIN med +0.26 | TEST med -0.49 [-0.49,-0.49] gross -0.37 | turn 62x
+F=90 H= 5 dir + | TRAIN med +0.23 | TEST med -0.60 [-0.87,-0.29] gross -0.54 | turn 30x
+F=90 H=10 dir + | TRAIN med +0.21 | TEST med -0.74 [-1.03,-0.45] gross -0.69 | turn 22x
+F=90 H= 1 dir - | TRAIN med -0.53 | TEST med +0.25 [+0.25,+0.25] gross +0.37 | turn 61x
+F=90 H= 5 dir - | TRAIN med -0.41 | TEST med +0.54 [+0.09,+0.71] gross +0.60 | turn 29x
+F=90 H=10 dir - | TRAIN med -0.35 | TEST med +0.71 [+0.32,+0.84] gross +0.76 | turn 22x
+
+== '+' direction (long high past return) — net TRAIN Sharpe (median-offset) ==
+H     1     5     10
+F                   
+1  -1.20  0.06  0.02
+3  -0.34  0.05  0.04
+7   0.15 -0.17 -0.61
+14  0.06  0.03 -0.30
+30  0.40  0.54  0.44
+90  0.26  0.22  0.21
+
+== '+' direction (long high past return) — net TEST Sharpe (median-offset) ==
+H     1     5     10
+F                   
+1  -0.77  0.20  0.12
+3  -1.06 -0.23  0.26
+7   0.12  0.59  0.87
+14  0.71  0.77  0.93
+30  0.12  0.03  0.10
+90 -0.49 -0.60 -0.74
+
+== '+' direction (long high past return) — net TEST gross Sharpe (median-offset) ==
+H     1     5     10
+F                   
+1   0.21  0.41  0.25
+3  -0.49 -0.03  0.37
+7   0.48  0.76  0.98
+14  0.97  0.90  1.03
+30  0.30  0.12  0.17
+90 -0.37 -0.54 -0.69
+
+== '-' direction — net TEST Sharpe (median-offset) [near-mirror of '+' minus 2x cost drag] ==
+H     1     5     10
+F                   
+1  -1.13 -0.56 -0.32
+3  -0.08 -0.23 -0.46
+7  -0.77 -0.90 -1.11
+14 -1.31 -0.97 -1.09
+30 -0.42 -0.14 -0.22
+90  0.25  0.54  0.71
+
+== '-' direction — net TRAIN Sharpe (median-offset) ==
+H     1     5     10
+F                   
+1  -1.30 -0.50 -0.35
+3  -0.95 -0.52 -0.30
+7  -1.10 -0.32  0.31
+14 -0.73 -0.27  0.03
+30 -0.96 -0.77 -0.55
+90 -0.53 -0.41 -0.36
+
+== phase breakdown: 3 cells with largest |TEST| ('+' pnl, median offset, full sample) ==
+
+-- F3_H1: TRAIN -0.34 TEST -1.06 --
+      phase   n  sharpe    ann
+H00-06@2020 183    1.64  0.409
+H00-06@2024 183   -1.38 -0.263
+H06-18@2020 365    0.40  0.081
+H06-18@2024 365   -1.92 -0.485
+H18-24@2020 183    0.17  0.013
+H18-24@2024 183   -1.31 -0.455
+H24-36@2020 365   -1.95 -0.350
+H24-36@2024 129    2.01  1.025
+H36-48@2016 246   -1.70 -0.157
+H36-48@2020 343    0.03 -0.014
+phase    n  sharpe    ann
+ down  807   -0.64 -0.206
+ side  260   -2.49 -0.581
+   up 1279    0.18  0.012
+
+-- F14_H10: TRAIN -0.30 TEST +0.93 --
+      phase   n  sharpe    ann
+H00-06@2020 183    1.08  0.233
+H00-06@2024 183   -1.02 -0.187
+H06-18@2020 365    0.10 -0.022
+H06-18@2024 365    1.79  0.675
+H18-24@2020 183   -0.21 -0.061
+H18-24@2024 183   -0.54 -0.226
+H24-36@2020 365   -1.91 -0.311
+H24-36@2024 129    1.95  0.939
+H36-48@2016 246   -0.36 -0.039
+H36-48@2020 343    0.57  0.101
+phase    n  sharpe    ann
+ down  807    0.01 -0.032
+ side  260    0.75  0.204
+   up 1279    0.34  0.056
+
+-- F7_H10: TRAIN -0.61 TEST +0.87 --
+      phase   n  sharpe    ann
+H00-06@2020 183    0.41  0.069
+H00-06@2024 183    0.08 -0.005
+H06-18@2020 365   -1.10 -0.323
+H06-18@2024 365    1.65  0.484
+H18-24@2020 183    3.00  0.995
+H18-24@2024 183   -1.05 -0.307
+H24-36@2020 365   -1.24 -0.218
+H24-36@2024 129    3.10  2.324
+H36-48@2016 246   -1.02 -0.108
+H36-48@2020 343   -1.17 -0.214
+phase    n  sharpe    ann
+ down  807   -0.03 -0.042
+ side  260   -0.75 -0.175
+   up 1279    0.56  0.117
+
+== FROZEN benchmark-selection rule ==
+criterion per cell ('+' convention): |TRAIN| >= 0.5 AND |TEST| >= 0.5 AND sign(TRAIN) == sign(TEST)
+additional benchmark set:
+  F1_H1: TRAIN -1.20 TEST -0.77
+
+look count: 36 map-looks (18 cells x 2 directions; median-across-offsets = 1 look per cell x direction). NO candidate status possible by pre-registration.
+results.csv written.

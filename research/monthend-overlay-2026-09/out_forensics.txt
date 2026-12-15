@@ -1,0 +1,39 @@
+POST-TEST FORENSICS — locates in calendar time the drawdowns already reported
+====================================================================================================
+
+--- B-ERA ^GSPC 1970-1993 ---
+    D  Sharpe=0.680 ann=  6.83% maxDD= -18.58%  peak 1987-08-25 -> trough 1988-09-01
+    M  Sharpe=0.576 ann=  6.30% maxDD= -33.24%  peak 1987-08-25 -> trough 1987-10-19
+    hold                                maxDD= -48.20%  peak 1973-01-11 -> trough 1974-10-03
+
+--- A4 ^GSPC full 1970-2026 ---
+    D  Sharpe=0.675 ann=  7.15% maxDD= -23.37%  peak 2022-01-03 -> trough 2023-03-22
+    M  Sharpe=0.665 ann=  7.57% maxDD= -33.24%  peak 1987-08-25 -> trough 1987-10-19
+    hold                                maxDD= -56.78%  peak 2007-10-09 -> trough 2009-03-09
+
+--- M5 SPY 1993-2026 ---
+    D  Sharpe=0.757 ann=  8.81% maxDD= -23.76%  peak 2022-01-03 -> trough 2023-03-15
+    M  Sharpe=0.795 ann=  9.77% maxDD= -27.52%  peak 2022-01-03 -> trough 2023-03-13
+    hold                                maxDD= -55.20%  peak 2007-10-09 -> trough 2009-03-09
+
+--- M3 BTC 2018-2026 ---
+    D  Sharpe=0.786 ann= 27.92% maxDD= -54.19%  peak 2021-04-13 -> trough 2023-03-10
+    M  Sharpe=0.739 ann= 25.36% maxDD= -62.28%  peak 2021-04-13 -> trough 2023-03-10
+    hold                                maxDD= -76.63%  peak 2021-11-08 -> trough 2022-11-21
+
+--- M1 E1VFVN30 2016-2026 ---
+    D  Sharpe=0.753 ann= 10.81% maxDD= -38.03%  peak 2018-04-09 -> trough 2020-08-26
+    M  Sharpe=0.896 ann= 13.56% maxDD= -23.32%  peak 2018-04-09 -> trough 2018-05-28
+    hold                                maxDD= -47.67%  peak 2018-04-09 -> trough 2020-03-30
+
+--- A1 VN30 index 2012-2026 ---
+    D  Sharpe=0.581 ann=  7.43% maxDD= -39.75%  peak 2018-04-09 -> trough 2020-08-26
+    M  Sharpe=0.631 ann=  8.48% maxDD= -23.75%  peak 2018-04-09 -> trough 2018-05-28
+    hold                                maxDD= -48.14%  peak 2018-04-09 -> trough 2020-03-31
+
+--- ^GSPC 1970-1993: five worst days of the MONTH-END book, and the daily book's position on the same days ---
+    1987-10-19  M pnl  -20.47%   D pnl   -0.00%   M held 1  D held 0
+    1987-10-26  M pnl   -8.28%   D pnl   -0.00%   M held 1  D held 0
+    1989-10-13  M pnl   -6.12%   D pnl   -6.12%   M held 1  D held 1
+    1987-10-16  M pnl   -5.16%   D pnl   -5.18%   M held 1  D held 1
+    1986-09-11  M pnl   -4.81%   D pnl   -4.81%   M held 1  D held 1

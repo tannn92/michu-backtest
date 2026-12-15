@@ -1,0 +1,92 @@
+==============================================================================
+### G2 ANTI-ARTIFACT BATTERY — L13 VN30F1M Wednesday-long ###
+(run after the frozen TEST run; can only downgrade, never upgrade)
+==============================================================================
+
+BASELINE (repro of TEST run): Sharpe=1.270  maxDD=-14.81%  n_days=2206  n_wed=446
+
+-- B1 cost ladder (index points round trip) --
+   cost_RT=0.00pt  Sharpe=+1.516  net/exposure-day= +26.76bps  ann=+14.14%
+   cost_RT=0.25pt  Sharpe=+1.394  net/exposure-day= +24.52bps  ann=+12.85%
+   cost_RT=0.50pt  Sharpe=+1.270  net/exposure-day= +22.28bps  ann=+11.58%
+   cost_RT=0.75pt  Sharpe=+1.145  net/exposure-day= +20.05bps  ann=+10.31%
+   cost_RT=1.00pt  Sharpe=+1.019  net/exposure-day= +17.81bps  ann= +9.07%
+   cost_RT=1.50pt  Sharpe=+0.766  net/exposure-day= +13.34bps  ann= +6.61%
+   cost_RT=2.00pt  Sharpe=+0.510  net/exposure-day=  +8.87bps  ann= +4.21%
+   cost_RT=3.00pt  Sharpe=-0.004  net/exposure-day=  -0.08bps  ann= -0.43%
+   cost_RT=4.00pt  Sharpe=-0.518  net/exposure-day=  -9.02bps  ann= -4.87%
+   => BREAK-EVEN round-trip cost ~= 3.21 index points (26.76bps at avg entry price 1201)
+
+-- B2 crash-strip (drop the top-N pnl days) --
+   drop top- 5 days: Sharpe=+1.064  contribution of those days =  23.3% of total pnl
+   drop top-10 days: Sharpe=+0.882  contribution of those days =  39.2% of total pnl
+   drop top-20 days: Sharpe=+0.537  contribution of those days =  65.3% of total pnl
+   drop top-40 days: Sharpe=-0.126  contribution of those days = 107.4% of total pnl
+
+-- B2b crash-strip CONTROL: same statistic on all 5 weekday-long books --
+   Mon-long: Sharpe=-0.948 -> after top-20 strip -1.672   top-20 share of pnl =  -61.1%
+   Tue-long: Sharpe=+0.747 -> after top-20 strip -0.077   top-20 share of pnl =  108.6%
+   Wed-long: Sharpe=+1.270 -> after top-20 strip +0.537   top-20 share of pnl =   65.3%
+   Thu-long: Sharpe=-0.483 -> after top-20 strip -1.371   top-20 share of pnl = -143.0%
+   Fri-long: Sharpe=+0.124 -> after top-20 strip -0.740   top-20 share of pnl =  602.7%
+
+-- B3 holiday-gap strip (Wednesdays whose r_cc spans a market closure) --
+   n Wednesdays with a multi-day gap: 7 of 446; their mean r_cc = -6.13bps vs clean Wed +27.28bps
+   Sharpe with gap-Wednesdays removed = +1.314 (baseline +1.270)
+
+-- B4 neutralisation vs the franchise --
+   vs buy&hold VN30F1M  : corr=+0.379 beta=+0.143 resid Sharpe=+1.127 (raw +1.270)
+   vs SMA200 overlay    : corr=+0.233 beta=+0.138 resid Sharpe=+1.174 (raw +1.270)
+
+-- B5 sub-period thirds --
+   T1 2017-08-11..2020-07-20: Sharpe=+0.453 cum=+11.28%
+   T2 2020-07-21..2023-07-11: Sharpe=+1.200 cum=+39.17%
+   T3 2023-07-12..2026-07-03: Sharpe=+2.311 cum=+68.45%
+
+-- B6 instrument/universe change --
+   VNINDEX close-to-close mean by weekday (GROSS bps, cash index):
+     2009-04..2017-08 (period the futures sample does NOT cover)
+       Mon=  -1.59(t=-0.22) Tue=  -3.15(t=-0.51) Wed=  +7.47(t=+1.32) Thu=  +9.00(t=+1.54) Fri= +15.73(t=+2.68)  n=2084
+     2017-08..2026-07 (same period as futures)
+       Mon= -14.85(t=-1.99) Tue= +14.00(t=+2.55) Wed= +21.93(t=+4.32) Thu=  -0.74(t=-0.13) Fri=  +2.71(t=+0.54)  n=2222
+     FULL 2009-2026
+       Mon=  -8.43(t=-1.60) Tue=  +5.71(t=+1.38) Wed= +14.92(t=+3.93) Thu=  +3.98(t=+0.98) Fri=  +8.99(t=+2.33)  n=4306
+
+   26 VN large caps (SURVIVORSHIP-BIASED universe, declared):
+     Wed mean > 0            : 26/26
+     Wed mean > own all-day  : 24/26
+     Wed is the BEST weekday : 22/26   (best-weekday tally: {'Wed': 22, 'Fri': 2, 'Thu': 1, 'Mon': 1})
+     median Wed t-stat       : +2.953
+
+-- B7 mechanism: overnight vs intraday, per weekday (VN30F1M GROSS bps) --
+       n   r_cc  overnight(prevC->O)  t_on  intraday(O->C)  t_id
+     Mon  434 -20.18                -0.18 -0.05          -20.23 -2.83
+     Tue  447  19.25                10.51  4.42            8.70  1.42
+     Wed  446  26.76                 8.45  3.02           18.44  3.21
+     Thu  446  -5.46                 2.98  1.06           -8.51 -1.39
+     Fri  433   7.01                -1.11 -0.29            8.24  1.33
+
+-- B9 placebo: all 5 weekdays x both signs, net 0.50pt --
+dow  side  sharpe_ann  net_bps_exp  t_exp
+     Mon  LONG      -0.948       -24.65  -2.82
+     Mon SHORT       0.606        15.70   1.80
+     Tue  LONG       0.747        14.76   2.22
+     Tue SHORT      -1.192       -23.73  -3.56
+     Wed  LONG       1.270        22.28   3.80
+     Wed SHORT      -1.758       -31.23  -5.33
+     Thu  LONG      -0.483        -9.93  -1.43
+     Thu SHORT       0.049         0.99   0.14
+     Fri  LONG       0.124         2.53   0.37
+     Fri SHORT      -0.562       -11.49  -1.67
+
+-- B8 DSR (G3) with campaign multiplicity budget --
+   framing A — all 10 signed trials (PREREG budget; mirrors inflate the cross-trial variance, so this is the HARSH read):
+     n_trials= 10: SR_hat=0.1800 n=446 skew=+0.261 kurt=6.40 SR0=0.2120 PSR(vs 0)=0.9999 DSR=0.2497 FAIL
+     n_trials= 20: SR_hat=0.1800 n=446 skew=+0.261 kurt=6.40 SR0=0.2559 PSR(vs 0)=0.9999 DSR=0.0545 FAIL
+     n_trials= 40: SR_hat=0.1800 n=446 skew=+0.261 kurt=6.40 SR0=0.2948 PSR(vs 0)=0.9999 DSR=0.0077 FAIL
+   framing B — 5 long-side trials only (MOST GENEROUS defensible read):
+     n_trials=  5: SR0=0.1517 DSR=0.7253 FAIL
+     n_trials= 10: SR0=0.2003 DSR=0.3343 FAIL
+     n_trials= 20: SR0=0.2418 DSR=0.0960 FAIL
+
+written: results_g2_placebo.csv, results_g2_vnstocks.csv, pnl_L13_vn30f_wed_long.csv

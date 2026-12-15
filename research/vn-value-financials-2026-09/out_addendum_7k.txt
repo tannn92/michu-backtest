@@ -1,0 +1,31 @@
+====================================================================================================
+POST-TEST ADDENDUM — rule 7k turnover-matched null, power, TEST-half split
+====================================================================================================
+book turnover 2.43x/yr   (BM-F pool 1.32x/yr)
+
+1. STICKY NULL N1b — retention rho calibrated to the BOOK's realised turnover
+   rho 0.0 -> null turnover 5.43x/yr  (book 2.43)
+   rho 0.4 -> null turnover 3.98x/yr  (book 2.43)
+   rho 0.5 -> null turnover 3.51x/yr  (book 2.43)
+   rho 0.6 -> null turnover 2.98x/yr  (book 2.43)
+   rho 0.7 -> null turnover 2.47x/yr  (book 2.43)
+   rho 0.8 -> null turnover 1.90x/yr  (book 2.43)
+   => rho* = 0.7 (closest realised turnover to the book)
+
+   book selection: TRAIN -0.04% · TEST +17.48% · TEST crash-strip +11.29%
+   null                     turn  TRAIN mu     sd  z_book   TEST mu     sd  z_book  stripTE mu  z_strip
+   N1 (frozen, rho=0)       5.45    -0.21%  3.92%   +0.05    -1.31%  4.01%   +4.68      -6.31%    +4.55
+   N1b sticky rho=0.7       2.46    +0.44%  3.81%   -0.12    -1.09%  3.69%   +5.03      -6.08%    +4.81
+   TRAIN dead zone under each null: N1 (frozen, rho=0): True, N1b sticky rho=0.7: True
+
+2. MINIMUM DETECTABLE EFFECT (what TRAIN could ever have seen)
+   N1 (frozen, rho=0)     TRAIN MDE at z=2: +7.62%/yr  · TEST MDE: +6.71%/yr
+   N1b sticky rho=0.7     TRAIN MDE at z=2: +8.05%/yr  · TEST MDE: +6.28%/yr
+   observed selection TRAIN -0.04% · TEST +17.48%
+
+3. IS THE TEST HALF ITSELF ONE EPISODE? (TEST split at its own midpoint)
+   TEST-1st 2019-10-17..2023-03-24: selection +24.70%/yr · vs VN-Index +42.80%/yr
+   TEST-2nd 2023-03-24..2026-08-28: selection +10.47%/yr · vs VN-Index +14.00%/yr
+   sub-window 2020-2021: selection +40.43%/yr
+   sub-window 2022-2023: selection +3.00%/yr
+   sub-window 2024-2026: selection +14.24%/yr

@@ -1,0 +1,99 @@
+panel 678 syms x 2545 rows; members/day mean 45.3
+
+=== V0 REPLICATION GATE (phải khớp n=403 / ISO=79 / SYS=319 / car10 −0.0861) ===
+  n=403  ISOLATED=79  SYSTEMIC=319  OTHER=5  ISO car10 med=-0.0861  ev_ret med=-15.7%
+  -> REPLICATED
+
+=== V0_orig ===
+  V0_orig                ISOLATED car1 : n=  79 med -0.0171 [-0.1015,+0.0295]  net -0.0184
+  V0_orig                ISOLATED car2 : n=  79 med -0.0383 [-0.1161,+0.0195]  net -0.0396
+  V0_orig                ISOLATED car3 : n=  79 med -0.0399 [-0.1472,+0.0387]  net -0.0412
+  V0_orig                ISOLATED car5 : n=  79 med -0.0568 [-0.1790,+0.0435]  net -0.0581
+  V0_orig                ISOLATED car10: n=  79 med -0.0861 [-0.2386,+0.0244]  net -0.0874
+  V0_orig                SYSTEMIC car1 : n= 319 med -0.0100 [-0.0360,+0.0184]  net -0.0113
+  V0_orig                SYSTEMIC car2 : n= 319 med -0.0183 [-0.0510,+0.0263]  net -0.0196
+  V0_orig                SYSTEMIC car3 : n= 319 med -0.0155 [-0.0574,+0.0266]  net -0.0168
+  V0_orig                SYSTEMIC car5 : n= 319 med -0.0190 [-0.0648,+0.0327]  net -0.0203
+  V0_orig                SYSTEMIC car10: n= 319 med -0.0259 [-0.0828,+0.0419]  net -0.0272
+
+=== V1_loo_market ===
+  V1_loo_market          ISOLATED car1 : n=  79 med -0.0174 [-0.1036,+0.0301]  net -0.0187
+  V1_loo_market          ISOLATED car2 : n=  79 med -0.0391 [-0.1184,+0.0199]  net -0.0404
+  V1_loo_market          ISOLATED car3 : n=  79 med -0.0407 [-0.1502,+0.0395]  net -0.0420
+  V1_loo_market          ISOLATED car5 : n=  79 med -0.0580 [-0.1827,+0.0444]  net -0.0593
+  V1_loo_market          ISOLATED car10: n=  79 med -0.0879 [-0.2435,+0.0249]  net -0.0892
+  V1_loo_market          SYSTEMIC car1 : n= 319 med -0.0102 [-0.0367,+0.0188]  net -0.0115
+  V1_loo_market          SYSTEMIC car2 : n= 319 med -0.0191 [-0.0546,+0.0268]  net -0.0204
+  V1_loo_market          SYSTEMIC car3 : n= 319 med -0.0158 [-0.0599,+0.0272]  net -0.0171
+  V1_loo_market          SYSTEMIC car5 : n= 319 med -0.0197 [-0.0662,+0.0333]  net -0.0209
+  V1_loo_market          SYSTEMIC car10: n= 319 med -0.0265 [-0.0845,+0.0428]  net -0.0278
+
+=== V2_full10_only ===
+  V2_full10_only         ISOLATED car1 : n=  77 med -0.0148 [-0.0882,+0.0307]  net -0.0161
+  V2_full10_only         ISOLATED car2 : n=  77 med -0.0375 [-0.1044,+0.0202]  net -0.0388
+  V2_full10_only         ISOLATED car3 : n=  77 med -0.0350 [-0.1249,+0.0454]  net -0.0363
+  V2_full10_only         ISOLATED car5 : n=  77 med -0.0563 [-0.1752,+0.0437]  net -0.0576
+  V2_full10_only         ISOLATED car10: n=  77 med -0.0673 [-0.2064,+0.0379]  net -0.0686
+  V2_full10_only         SYSTEMIC car1 : n= 317 med -0.0090 [-0.0351,+0.0184]  net -0.0103
+  V2_full10_only         SYSTEMIC car2 : n= 317 med -0.0183 [-0.0508,+0.0259]  net -0.0196
+  V2_full10_only         SYSTEMIC car3 : n= 317 med -0.0155 [-0.0574,+0.0259]  net -0.0168
+  V2_full10_only         SYSTEMIC car5 : n= 317 med -0.0190 [-0.0643,+0.0332]  net -0.0203
+  V2_full10_only         SYSTEMIC car10: n= 317 med -0.0255 [-0.0812,+0.0426]  net -0.0268
+
+=== V2c_truncated ===
+  V2c_truncated          ISOLATED car1 : n=   2 med -0.2414 [-0.2728,-0.2100]  net -0.2427
+  V2c_truncated          ISOLATED car2 : n=   2 med -0.2524 [-0.2569,-0.2479]  net -0.2537
+  V2c_truncated          ISOLATED car3 : n=   2 med -0.2524 [-0.2569,-0.2479]  net -0.2537
+  V2c_truncated          ISOLATED car5 : n=   2 med -0.2524 [-0.2569,-0.2479]  net -0.2537
+  V2c_truncated          ISOLATED car10: n=   2 med -0.2524 [-0.2569,-0.2479]  net -0.2537
+  V2c_truncated          SYSTEMIC car1 : n=   2 med -0.4615 [-0.4661,-0.4569]  net -0.4628
+  V2c_truncated          SYSTEMIC car2 : n=   2 med -0.4341 [-0.7826,-0.0855]  net -0.4354
+  V2c_truncated          SYSTEMIC car3 : n=   2 med -0.9995 [-1.5197,-0.4792]  net -1.0008
+  V2c_truncated          SYSTEMIC car5 : n=   2 med -1.2064 [-1.6232,-0.7896]  net -1.2077
+  V2c_truncated          SYSTEMIC car10: n=   2 med -1.1775 [-1.6087,-0.7463]  net -1.1788
+
+=== V3_chained_dc ===
+  V3_chained_dc          ISOLATED car1 : n=  79 med -0.0171 [-0.1015,+0.0295]  net -0.0184
+  V3_chained_dc          ISOLATED car2 : n=  79 med -0.0383 [-0.1161,+0.0195]  net -0.0396
+  V3_chained_dc          ISOLATED car3 : n=  79 med -0.0399 [-0.1472,+0.0387]  net -0.0412
+  V3_chained_dc          ISOLATED car5 : n=  79 med -0.0568 [-0.1790,+0.0435]  net -0.0581
+  V3_chained_dc          ISOLATED car10: n=  79 med -0.0861 [-0.2386,+0.0244]  net -0.0874
+  V3_chained_dc          SYSTEMIC car1 : n= 320 med -0.0095 [-0.0359,+0.0184]  net -0.0108
+  V3_chained_dc          SYSTEMIC car2 : n= 320 med -0.0176 [-0.0509,+0.0261]  net -0.0189
+  V3_chained_dc          SYSTEMIC car3 : n= 320 med -0.0164 [-0.0574,+0.0262]  net -0.0177
+  V3_chained_dc          SYSTEMIC car5 : n= 320 med -0.0190 [-0.0647,+0.0335]  net -0.0203
+  V3_chained_dc          SYSTEMIC car10: n= 320 med -0.0260 [-0.0826,+0.0416]  net -0.0273
+
+=== V1V2_clean ===
+  V1V2_clean             ISOLATED car1 : n=  77 med -0.0151 [-0.0901,+0.0313]  net -0.0164
+  V1V2_clean             ISOLATED car2 : n=  77 med -0.0383 [-0.1066,+0.0206]  net -0.0396
+  V1V2_clean             ISOLATED car3 : n=  77 med -0.0357 [-0.1275,+0.0464]  net -0.0370
+  V1V2_clean             ISOLATED car5 : n=  77 med -0.0575 [-0.1788,+0.0446]  net -0.0588
+  V1V2_clean             ISOLATED car10: n=  77 med -0.0686 [-0.2107,+0.0387]  net -0.0699
+  V1V2_clean             SYSTEMIC car1 : n= 317 med -0.0092 [-0.0358,+0.0188]  net -0.0105
+  V1V2_clean             SYSTEMIC car2 : n= 317 med -0.0191 [-0.0542,+0.0264]  net -0.0204
+  V1V2_clean             SYSTEMIC car3 : n= 317 med -0.0158 [-0.0596,+0.0264]  net -0.0171
+  V1V2_clean             SYSTEMIC car5 : n= 317 med -0.0194 [-0.0656,+0.0339]  net -0.0207
+  V1V2_clean             SYSTEMIC car10: n= 317 med -0.0260 [-0.0828,+0.0434]  net -0.0273
+
+=== (a) BENCHMARK TỰ THAM CHIẾU — kiểm đồng nhất thức CAR_in = (1−1/n)·CAR_ex ===
+  ISOLATED car3 : incl -0.0399  excl -0.0407  ratio 0.9801  (dự đoán ≈ 1−1/50 = 0.9800)
+  ISOLATED car10: incl -0.0861  excl -0.0879  ratio 0.9800  (dự đoán ≈ 1−1/50 = 0.9800)
+  SYSTEMIC car3 : incl -0.0155  excl -0.0158  ratio 0.9798  (dự đoán ≈ 1−1/50 = 0.9800)
+  SYSTEMIC car10: incl -0.0259  excl -0.0265  ratio 0.9800  (dự đoán ≈ 1−1/50 = 0.9800)
+
+=== (b) TRUNCATION / SURVIVORSHIP ===
+  ISOLATED: n=79  full-10=77  truncated=2 (2.5%)  trong đó panel-end=1, NaN-giữa-cửa-sổ=1  ngày NaN TB (nhóm cắt) 4.0
+  SYSTEMIC: n=319  full-10=317  truncated=2 (0.6%)  trong đó panel-end=0, NaN-giữa-cửa-sổ=2  ngày NaN TB (nhóm cắt) 5.5
+
+=== (c) DE-CLUSTER ===
+  orig-rule  n=403 (ISO 79)  chained-rule n=404 (ISO 79)  chênh +1 event
+
+=== HALF-SAMPLE (V1+V2 clean, ISOLATED car10) ===
+  2020-2023: n=32  med -0.1019  net -0.1032
+  2024-2099: n=45  med -0.0671  net -0.0684
+
+=== RIGHT-TAIL (V1+V2 clean, ISOLATED car10) ===
+  n=77  median -0.0686  mean -0.0805  p90 +0.3050  p95 +0.5411  max +1.8390  frac>0 31.2%
+
+DONE -> t2_results.csv, t2_events.csv

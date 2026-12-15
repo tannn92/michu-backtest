@@ -1,0 +1,60 @@
+# vn-foreign-index-add-2026-09 · mode=smoke · 2026-09-05T06:25:22Z
+# foreign_index_events.csv sha256 = d6eebcde90a0ea3425c21f39b8340a0fdfed3022e464c186c704dd84c494aed6
+# PREREG.md sha256 = 2ba3b0c0db49d30029ec1949cc91d449082c7ee428fbff6687865667464a0b68
+[dose] n có dose1 = 70 (bar 24) · n có dose0 = 86 · AUM VNM cuối = 522,239,240 USD
+# panel: 1608 mã · 4351 phiên · 2009-01-02..2026-08-28
+[GATE] ADD PIT FTSE_VIETNAM: 56 (bar ≥ 30) OK
+[GATE] ADD PIT MV_VIETNAM: 61 (bar ≥ 30) OK
+[GATE] bar cuối panel = 2026-08-28 (bar ≥ 2026-08-28) OK
+[GATE] cụm look chính = 35 (bar ≥ 15) OK
+
+==============================================================================
+QA-SMOKE (MÙ) — không có số nào của event thật xuất hiện dưới đây
+==============================================================================
+[DATE-MAP] sF/sR đúng quy ước PIT: 0 lệch PASS
+[DATE-MAP] FORECAST                 n=159 hold median=17 [2..30] phiên
+[DATE-MAP] FTSE+MV                  n=  9 hold median=10 [10..10] phiên
+[DATE-MAP] FTSE_VIETNAM             n= 92 hold median=10 [9..10] phiên
+[DATE-MAP] FTSE_VIETNAM_ALLSHARE    n=151 hold median=10 [9..10] phiên
+[DATE-MAP] MSCI_FRONTIER            n= 91 hold median=13 [8..15] phiên
+[DATE-MAP] MV_VIETNAM               n= 78 hold median=5 [5..5] phiên
+[POOL] 2016: pool control đủ điều kiện median = 87 mã
+[POOL] 2019: pool control đủ điều kiện median = 123 mã
+[POOL] 2022: pool control đủ điều kiện median = 229 mã
+[POOL] 2025: pool control đủ điều kiện median = 216 mã
+
+[PLUMB] event giả: 751 dòng · ok=703 · NO_CONTROL=48
+[PLUMB] sector_relaxed = 74
+[PLUMB] cửa sổ L1a   dùng được 695/703 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ L1b   dùng được 694/703 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ ann   dùng được 694/703 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ delay dùng được 695/703 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ eff   dùng được 701/703 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ post  dùng được 702/703 (min_obs 80%, luật 7b)
+[PLUMB] cửa sổ pre   dùng được 701/703 (min_obs 80%, luật 7b)
+[PLUMB] flag_L1a = {'ok': 692, 'settlement_forced': 11}
+[PLUMB] L1a_len median=9 min=2 max=29
+[PLUMB] tổng ngày control toàn-NaN (coi = 0): 0
+
+[NULL] 40 bộ ngày giả: mean of mean = -0.3255% sd=0.8185% t=-2.52 FAIL — có bias
+[NULL] khoảng [-2.1094%, +2.6169%] = trần nhiễu (luật 7f)
+
+[ORACLE] bơm 0.50%/phiên vào cửa sổ L1a (kỳ vọng thô ≈ +4.00%, median 8 phiên)
+   shift + 0 phiên: thu hồi = +3.5510%
+   shift + 1 phiên: thu hồi = +3.0390%
+   shift + 5 phiên: thu hồi = +1.1779%
+   shift +21 phiên: thu hồi = +0.4525%
+[ORACLE] tín hiệu đến P&L: PASS · [LAG-SHIFT] suy giảm đơn điệu (oracle decay): PASS
+
+[COST] cost×(0,1,1.5,3) ⇒ +0.7528% > +0.3528% > +0.1528% > -0.4472%   PASS
+[BRACKET] adverse=-3.1958% close=+0.3528% open=+0.1863% favorable=+4.0652% · suy biến 11/695 · thứ tự đúng: PASS
+
+[NO-LOOKAHEAD] dịch +60 phiên ⇒ control trùng 7.9% (phải THẤP)
+[NO-LOOKAHEAD] pick_controls chỉ đọc ADVL/MOM/ELIG/EVWIN tại hàng sF−1; bhar() chỉ đọc [t0..t1] với t0 ≥ sF ⇒ không có shift(-n) ở đâu cả.
+
+[BOOK] sổ NGÀY GIẢ: span 2015-09-30..2025-08-22 %thời-gian=10.8% n_ngày=2453 Sharpe(abn)=0.16 ⇒ đường ống sổ tiền chạy
+[BOOK] (số trên là NGÀY GIẢ — KHÔNG phải kết quả campaign)
+
+==============================================================================
+KẾT: DATE-MAP/NULL/ORACLE/LAG/COST/BRACKET/NO-LOOKAHEAD PASS ⇒ sẵn sàng TEST.
+==============================================================================

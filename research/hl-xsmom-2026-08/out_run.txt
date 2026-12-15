@@ -1,0 +1,24 @@
+panel 175 coins x 1282d; funding matched 175 coins; members/day 2025+ ~30
+{'row_type': 'LOOK', 'name': 'L1_mom7_h1', 'direction': '+', 'hold': 1, 'sh_full': 0.457, 'sh_A': 0.486, 'sh_B': 0.425, 'ann_full': 0.0821, 'dd_full': -0.219, 'turn_yr': 182.6, 'price_cum': 0.8539, 'fund_cum': -0.1055}
+{'row_type': 'LOOK', 'name': 'L1_mom7_h1', 'direction': '-', 'hold': 1, 'sh_full': -1.432, 'sh_A': -1.58, 'sh_B': -1.271, 'ann_full': -0.3049, 'dd_full': -0.72, 'turn_yr': 180.9, 'price_cum': -0.8254, 'fund_cum': 0.0967}
+{'row_type': 'LOOK', 'name': 'L4_mom7_h5', 'direction': '+', 'hold': 5, 'sh_full': 0.484, 'sh_A': 0.295, 'sh_B': 0.707, 'ann_full': 0.0879, 'dd_full': -0.315, 'turn_yr': 81.3, 'price_cum': 0.6384, 'fund_cum': -0.0953}
+{'row_type': 'LOOK', 'name': 'L4_mom7_h5', 'direction': '-', 'hold': 5, 'sh_full': -0.879, 'sh_A': -0.83, 'sh_B': -0.94, 'ann_full': -0.2051, 'dd_full': -0.601, 'turn_yr': 80.3, 'price_cum': -0.5862, 'fund_cum': 0.084}
+{'row_type': 'LOOK', 'name': 'L2_mom14_h5', 'direction': '+', 'hold': 5, 'sh_full': 1.205, 'sh_A': 0.613, 'sh_B': 1.843, 'ann_full': 0.2884, 'dd_full': -0.215, 'turn_yr': 58.1, 'price_cum': 1.1564, 'fund_cum': -0.0947}
+{'row_type': 'LOOK', 'name': 'L2_mom14_h5', 'direction': '-', 'hold': 5, 'sh_full': -1.662, 'sh_A': -1.221, 'sh_B': -2.126, 'ann_full': -0.3459, 'dd_full': -0.785, 'turn_yr': 57.4, 'price_cum': -1.2863, 'fund_cum': 0.0904}
+{'row_type': 'LOOK', 'name': 'L3_mom30_h5', 'direction': '+', 'hold': 5, 'sh_full': 0.258, 'sh_A': 0.241, 'sh_B': 0.275, 'ann_full': 0.0338, 'dd_full': -0.319, 'turn_yr': 41.0, 'price_cum': 0.3709, 'fund_cum': -0.0752}
+{'row_type': 'LOOK', 'name': 'L3_mom30_h5', 'direction': '-', 'hold': 5, 'sh_full': -0.58, 'sh_A': -0.539, 'sh_B': -0.623, 'ann_full': -0.16, 'dd_full': -0.522, 'turn_yr': 41.2, 'price_cum': -0.4623, 'fund_cum': 0.0726}
+
+BEST look (full-sample): L2_mom14_h5+ sh_full=1.205 sh_B=1.843
+  univ_top20                   sh +0.91 
+  univ_top50                   sh +1.05 
+  excl_age_lt120               sh +1.03 (B: +1.63)
+  excl_hlonly                  sh +1.20 (9 coin HL-only; B: +1.86)
+  crash_strip_top20            sh +0.07 
+  cost_x1.5                    sh +1.12 (B: +1.76)
+  delay_+1d                    sh +0.87 (B: +1.23)
+  offset_median                sh +1.03 (range [+0.69,+1.20])
+  phase[halving]: H00-06@2024:-1.7 H06-18@2024:+2.4 H18-24@2024:+0.2 H24-36@2024:+3.0 H36-48@2020:+1.1
+  phase[btc_state]: down:+0.6 side:+0.7 up:+2.1
+  DSR (n_trials=283): 0.001
+
+DONE -> results.csv

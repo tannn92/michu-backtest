@@ -1,0 +1,124 @@
+
+================ TRAIN ================
+
+-- BTC BENCH: sharpe 0.278 ret +7.2% dd -67.8% mar 0.04 funding +0.3686 
+   V1: cells improving sharpe 75% | median dSharpe +0.093 | median fund_saved +0.1615 | median trend_lost +0.1325 | median net_delta +0.1579
+     k=3 T=20% s=0.5: sh 0.379 (d+0.101) ret +24.0% dd -56.3% mar 0.14 | saved +0.1294 lost +0.1014 churn+ +0.0084 net +0.1680
+     k=3 T=20% s=0.0: sh 0.452 (d+0.174) ret +31.8% dd -43.0% mar 0.25 | saved +0.2588 lost +0.2028 churn+ +0.0169 net +0.2467
+     k=3 T=40% s=0.5: sh 0.229 (d-0.049) ret +4.0% dd -63.0% mar 0.02 | saved +0.1032 lost +0.2052 churn+ +0.0084 net -0.0322
+     k=3 T=40% s=0.0: sh 0.144 (d-0.134) ret -4.4% dd -59.0% mar -0.02 | saved +0.2064 lost +0.4104 churn+ +0.0169 net -0.1156
+     k=7 T=20% s=0.5: sh 0.529 (d+0.251) ret +45.2% dd -47.9% mar 0.31 | saved +0.1295 lost -0.0492 churn+ +0.0032 net +0.3805
+     k=7 T=20% s=0.0: sh 0.793 (d+0.515) ret +80.6% dd -28.7% mar 0.94 | saved +0.2590 lost -0.0985 churn+ +0.0065 net +0.7345
+     k=7 T=40% s=0.5: sh 0.333 (d+0.055) ret +17.5% dd -61.2% mar 0.10 | saved +0.0967 lost +0.0818 churn+ +0.0045 net +0.1029
+     k=7 T=40% s=0.0: sh 0.364 (d+0.086) ret +22.0% dd -59.0% mar 0.12 | saved +0.1934 lost +0.1637 churn+ +0.0091 net +0.1478
+   V2: cells improving sharpe 25% | median dSharpe +0.000 | median fund_saved +0.0001 | median trend_lost +0.0000 | median net_delta +0.0000
+     k=3 T=20% s=0.5: sh 0.268 (d-0.010) ret +5.7% dd -68.2% mar 0.03 | saved +0.0002 lost +0.0136 churn+ +0.0007 net -0.0147
+     k=3 T=20% s=0.0: sh 0.258 (d-0.020) ret +4.2% dd -68.7% mar 0.02 | saved +0.0004 lost +0.0273 churn+ +0.0013 net -0.0294
+     k=3 T=40% s=0.5: sh 0.278 (d+0.000) ret +7.2% dd -67.8% mar 0.04 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.0: sh 0.278 (d+0.000) ret +7.2% dd -67.8% mar 0.04 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.5: sh 0.313 (d+0.035) ret +12.5% dd -66.2% mar 0.06 | saved +0.0004 lost -0.0453 churn+ +0.0000 net +0.0533
+     k=7 T=20% s=0.0: sh 0.347 (d+0.069) ret +17.9% dd -64.6% mar 0.09 | saved +0.0008 lost -0.0907 churn+ +0.0000 net +0.1070
+     k=7 T=40% s=0.5: sh 0.278 (d+0.000) ret +7.2% dd -67.8% mar 0.04 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.0: sh 0.278 (d+0.000) ret +7.2% dd -67.8% mar 0.04 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+
+-- ETH BENCH: sharpe 0.936 ret +234.6% dd -58.3% mar 1.34 funding +0.4515 
+   V1: cells improving sharpe 0% | median dSharpe -0.110 | median fund_saved +0.2162 | median trend_lost +0.7549 | median net_delta -0.8849
+     k=3 T=20% s=0.5: sh 0.846 (d-0.090) ret +152.3% dd -44.4% mar 1.14 | saved +0.1686 lost +0.7019 churn+ +0.0071 net -0.8230
+     k=3 T=20% s=0.0: sh 0.565 (d-0.371) ret +60.0% dd -39.3% mar 0.51 | saved +0.3371 lost +1.4038 churn+ +0.0143 net -1.7459
+     k=3 T=40% s=0.5: sh 0.857 (d-0.079) ret +169.9% dd -57.2% mar 0.99 | saved +0.1319 lost +0.4876 churn+ +0.0065 net -0.6474
+     k=3 T=40% s=0.0: sh 0.686 (d-0.251) ret +97.4% dd -57.2% mar 0.57 | saved +0.2638 lost +0.9753 churn+ +0.0130 net -1.3723
+     k=7 T=20% s=0.5: sh 0.921 (d-0.015) ret +185.9% dd -44.4% mar 1.40 | saved +0.1643 lost +0.5673 churn+ +0.0046 net -0.4871
+     k=7 T=20% s=0.0: sh 0.741 (d-0.195) ret +106.6% dd -39.3% mar 0.90 | saved +0.3286 lost +1.1345 churn+ +0.0091 net -1.2805
+     k=7 T=40% s=0.5: sh 0.920 (d-0.016) ret +199.2% dd -54.7% mar 1.21 | saved +0.1326 lost +0.4039 churn+ +0.0042 net -0.3541
+     k=7 T=40% s=0.0: sh 0.807 (d-0.129) ret +139.9% dd -51.8% mar 0.90 | saved +0.2652 lost +0.8079 churn+ +0.0085 net -0.9467
+   V2: cells improving sharpe 0% | median dSharpe +0.000 | median fund_saved +0.0000 | median trend_lost +0.0000 | median net_delta +0.0000
+     k=3 T=20% s=0.5: sh 0.936 (d+0.000) ret +234.6% dd -58.3% mar 1.34 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=20% s=0.0: sh 0.936 (d+0.000) ret +234.6% dd -58.3% mar 1.34 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.5: sh 0.936 (d+0.000) ret +234.6% dd -58.3% mar 1.34 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.0: sh 0.936 (d+0.000) ret +234.6% dd -58.3% mar 1.34 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.5: sh 0.936 (d+0.000) ret +234.6% dd -58.3% mar 1.34 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.0: sh 0.936 (d+0.000) ret +234.6% dd -58.3% mar 1.34 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.5: sh 0.936 (d+0.000) ret +234.6% dd -58.3% mar 1.34 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.0: sh 0.936 (d+0.000) ret +234.6% dd -58.3% mar 1.34 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+
+-- SOL BENCH: sharpe 1.658 ret +2241.3% dd -67.3% mar 11.71 funding +0.2869 
+   V1: cells improving sharpe 0% | median dSharpe -0.195 | median fund_saved +0.1039 | median trend_lost +1.0609 | median net_delta -11.8355
+     k=3 T=20% s=0.5: sh 1.405 (d-0.253) ret +873.3% dd -67.5% mar 4.55 | saved +0.0924 lost +1.3004 churn+ +0.0120 net -13.6796
+     k=3 T=20% s=0.0: sh 0.918 (d-0.741) ret +221.8% dd -67.7% mar 1.15 | saved +0.1848 lost +2.6007 churn+ +0.0241 net -20.1952
+     k=3 T=40% s=0.5: sh 1.643 (d-0.015) ret +1827.6% dd -67.3% mar 9.54 | saved +0.0591 lost +0.4464 churn+ +0.0081 net -4.1366
+     k=3 T=40% s=0.0: sh 1.526 (d-0.132) ret +1284.6% dd -67.3% mar 6.70 | saved +0.1182 lost +0.8928 churn+ +0.0163 net -9.5666
+     k=7 T=20% s=0.5: sh 1.486 (d-0.172) ret +1020.4% dd -64.3% mar 5.58 | saved +0.0932 lost +1.1987 churn+ +0.0068 net -12.2083
+     k=7 T=20% s=0.0: sh 1.056 (d-0.602) ret +317.4% dd -66.0% mar 1.69 | saved +0.1863 lost +2.3974 churn+ +0.0136 net -19.2389
+     k=7 T=40% s=0.5: sh 1.580 (d-0.078) ret +1631.7% dd -67.3% mar 8.52 | saved +0.0573 lost +0.4615 churn+ +0.0042 net -6.0955
+     k=7 T=40% s=0.0: sh 1.441 (d-0.217) ret +1095.0% dd -67.3% mar 5.72 | saved +0.1146 lost +0.9230 churn+ +0.0084 net -11.4627
+   V2: cells improving sharpe 0% | median dSharpe +0.000 | median fund_saved +0.0000 | median trend_lost +0.0000 | median net_delta +0.0000
+     k=3 T=20% s=0.5: sh 1.658 (d+0.000) ret +2241.3% dd -67.3% mar 11.71 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=20% s=0.0: sh 1.658 (d+0.000) ret +2241.3% dd -67.3% mar 11.71 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.5: sh 1.658 (d+0.000) ret +2241.3% dd -67.3% mar 11.71 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.0: sh 1.658 (d+0.000) ret +2241.3% dd -67.3% mar 11.71 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.5: sh 1.658 (d+0.000) ret +2241.3% dd -67.3% mar 11.71 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.0: sh 1.658 (d+0.000) ret +2241.3% dd -67.3% mar 11.71 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.5: sh 1.658 (d+0.000) ret +2241.3% dd -67.3% mar 11.71 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.0: sh 1.658 (d+0.000) ret +2241.3% dd -67.3% mar 11.71 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+
+================ TEST ================
+
+-- BTC BENCH: sharpe 0.592 ret +48.4% dd -32.5% mar 0.56 funding +0.1552 
+   V1: cells improving sharpe 0% | median dSharpe -0.040 | median fund_saved +0.0213 | median trend_lost +0.0852 | median net_delta -0.0706
+     k=3 T=20% s=0.5: sh 0.480 (d-0.113) ret +31.9% dd -32.5% mar 0.37 | saved +0.0220 lost +0.1621 churn+ +0.0049 net -0.1654
+     k=3 T=20% s=0.0: sh 0.325 (d-0.268) ret +15.1% dd -33.0% mar 0.17 | saved +0.0441 lost +0.3241 churn+ +0.0097 net -0.3331
+     k=3 T=40% s=0.5: sh 0.579 (d-0.014) ret +45.6% dd -32.5% mar 0.53 | saved +0.0113 lost +0.0375 churn+ +0.0023 net -0.0281
+     k=3 T=40% s=0.0: sh 0.553 (d-0.039) ret +42.0% dd -32.5% mar 0.49 | saved +0.0226 lost +0.0750 churn+ +0.0045 net -0.0645
+     k=7 T=20% s=0.5: sh 0.552 (d-0.041) ret +40.7% dd -32.5% mar 0.47 | saved +0.0206 lost +0.0954 churn+ +0.0023 net -0.0768
+     k=7 T=20% s=0.0: sh 0.478 (d-0.115) ret +31.4% dd -32.5% mar 0.36 | saved +0.0413 lost +0.1908 churn+ +0.0045 net -0.1706
+     k=7 T=40% s=0.5: sh 0.584 (d-0.008) ret +46.4% dd -32.5% mar 0.54 | saved +0.0096 lost +0.0315 churn+ +0.0013 net -0.0204
+     k=7 T=40% s=0.0: sh 0.565 (d-0.028) ret +43.5% dd -32.5% mar 0.50 | saved +0.0192 lost +0.0631 churn+ +0.0026 net -0.0495
+   V2: cells improving sharpe 0% | median dSharpe +0.000 | median fund_saved +0.0000 | median trend_lost +0.0000 | median net_delta +0.0000
+     k=3 T=20% s=0.5: sh 0.592 (d+0.000) ret +48.4% dd -32.5% mar 0.56 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=20% s=0.0: sh 0.592 (d+0.000) ret +48.4% dd -32.5% mar 0.56 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.5: sh 0.592 (d+0.000) ret +48.4% dd -32.5% mar 0.56 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.0: sh 0.592 (d+0.000) ret +48.4% dd -32.5% mar 0.56 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.5: sh 0.592 (d+0.000) ret +48.4% dd -32.5% mar 0.56 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.0: sh 0.592 (d+0.000) ret +48.4% dd -32.5% mar 0.56 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.5: sh 0.592 (d+0.000) ret +48.4% dd -32.5% mar 0.56 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.0: sh 0.592 (d+0.000) ret +48.4% dd -32.5% mar 0.56 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+
+-- ETH BENCH: sharpe 0.503 ret +39.5% dd -38.6% mar 0.39 funding +0.1427 
+   V1: cells improving sharpe 50% | median dSharpe +0.004 | median fund_saved +0.0259 | median trend_lost +0.0374 | median net_delta +0.0017
+     k=3 T=20% s=0.5: sh 0.493 (d-0.010) ret +37.2% dd -38.6% mar 0.36 | saved +0.0260 lost +0.0749 churn+ +0.0036 net -0.0238
+     k=3 T=20% s=0.0: sh 0.457 (d-0.046) ret +31.7% dd -38.6% mar 0.31 | saved +0.0520 lost +0.1497 churn+ +0.0071 net -0.0784
+     k=3 T=40% s=0.5: sh 0.561 (d+0.059) ret +49.1% dd -38.6% mar 0.48 | saved +0.0129 lost -0.0448 churn+ +0.0023 net +0.0951
+     k=3 T=40% s=0.0: sh 0.614 (d+0.111) ret +58.1% dd -38.6% mar 0.57 | saved +0.0258 lost -0.0896 churn+ +0.0046 net +0.1856
+     k=7 T=20% s=0.5: sh 0.455 (d-0.048) ret +31.6% dd -38.6% mar 0.31 | saved +0.0269 lost +0.1184 churn+ +0.0036 net -0.0794
+     k=7 T=20% s=0.0: sh 0.378 (d-0.124) ret +21.1% dd -40.7% mar 0.20 | saved +0.0539 lost +0.2369 churn+ +0.0071 net -0.1841
+     k=7 T=40% s=0.5: sh 0.520 (d+0.018) ret +42.3% dd -38.6% mar 0.41 | saved +0.0118 lost +0.0000 churn+ +0.0013 net +0.0272
+     k=7 T=40% s=0.0: sh 0.533 (d+0.030) ret +44.2% dd -38.6% mar 0.43 | saved +0.0236 lost +0.0000 churn+ +0.0026 net +0.0464
+   V2: cells improving sharpe 0% | median dSharpe -0.014 | median fund_saved +0.0002 | median trend_lost +0.0167 | median net_delta -0.0228
+     k=3 T=20% s=0.5: sh 0.461 (d-0.042) ret +32.8% dd -39.5% mar 0.31 | saved +0.0004 lost +0.0517 churn+ +0.0013 net -0.0674
+     k=3 T=20% s=0.0: sh 0.417 (d-0.086) ret +26.1% dd -42.5% mar 0.23 | saved +0.0008 lost +0.1033 churn+ +0.0026 net -0.1341
+     k=3 T=40% s=0.5: sh 0.503 (d+0.000) ret +39.5% dd -38.6% mar 0.39 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.0: sh 0.503 (d+0.000) ret +39.5% dd -38.6% mar 0.39 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.5: sh 0.474 (d-0.028) ret +35.0% dd -38.6% mar 0.34 | saved +0.0007 lost +0.0335 churn+ +0.0013 net -0.0457
+     k=7 T=20% s=0.0: sh 0.446 (d-0.057) ret +30.5% dd -40.5% mar 0.28 | saved +0.0015 lost +0.0669 churn+ +0.0026 net -0.0905
+     k=7 T=40% s=0.5: sh 0.503 (d+0.000) ret +39.5% dd -38.6% mar 0.39 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.0: sh 0.503 (d+0.000) ret +39.5% dd -38.6% mar 0.39 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+
+-- SOL BENCH: sharpe 0.204 ret -12.5% dd -60.1% mar -0.08 funding +0.1337 
+   V1: cells improving sharpe 12% | median dSharpe -0.150 | median fund_saved +0.0371 | median trend_lost +0.2650 | median net_delta -0.1472
+     k=3 T=20% s=0.5: sh 0.204 (d+0.000) ret -8.5% dd -53.9% mar -0.06 | saved +0.0361 lost +0.0561 churn+ +0.0055 net +0.0400
+     k=3 T=20% s=0.0: sh 0.192 (d-0.012) ret -8.7% dd -52.2% mar -0.06 | saved +0.0721 lost +0.1123 churn+ +0.0111 net +0.0380
+     k=3 T=40% s=0.5: sh 0.013 (d-0.191) ret -33.0% dd -59.1% mar -0.21 | saved +0.0206 lost +0.3154 churn+ +0.0016 net -0.2051
+     k=3 T=40% s=0.0: sh -0.188 (d-0.392) ret -49.7% dd -61.0% mar -0.31 | saved +0.0413 lost +0.6309 churn+ +0.0033 net -0.3720
+     k=7 T=20% s=0.5: sh 0.095 (d-0.110) ret -21.1% dd -55.6% mar -0.14 | saved +0.0359 lost +0.2146 churn+ +0.0042 net -0.0862
+     k=7 T=20% s=0.0: sh -0.037 (d-0.241) ret -32.5% dd -55.6% mar -0.22 | saved +0.0719 lost +0.4293 churn+ +0.0084 net -0.2004
+     k=7 T=40% s=0.5: sh 0.111 (d-0.093) ret -22.1% dd -57.7% mar -0.14 | saved +0.0191 lost +0.1678 churn+ +0.0016 net -0.0966
+     k=7 T=40% s=0.0: sh 0.010 (d-0.194) ret -32.2% dd -55.8% mar -0.22 | saved +0.0382 lost +0.3356 churn+ +0.0033 net -0.1978
+   V2: cells improving sharpe 0% | median dSharpe +0.000 | median fund_saved +0.0000 | median trend_lost +0.0000 | median net_delta +0.0000
+     k=3 T=20% s=0.5: sh 0.204 (d+0.000) ret -12.5% dd -60.1% mar -0.08 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=20% s=0.0: sh 0.204 (d+0.000) ret -12.5% dd -60.1% mar -0.08 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.5: sh 0.204 (d+0.000) ret -12.5% dd -60.1% mar -0.08 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=3 T=40% s=0.0: sh 0.204 (d+0.000) ret -12.5% dd -60.1% mar -0.08 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.5: sh 0.204 (d+0.000) ret -12.5% dd -60.1% mar -0.08 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=20% s=0.0: sh 0.204 (d+0.000) ret -12.5% dd -60.1% mar -0.08 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.5: sh 0.204 (d+0.000) ret -12.5% dd -60.1% mar -0.08 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000
+     k=7 T=40% s=0.0: sh 0.204 (d+0.000) ret -12.5% dd -60.1% mar -0.08 | saved +0.0000 lost +0.0000 churn+ +0.0000 net +0.0000

@@ -1,0 +1,74 @@
+{
+  "BTC_15m_TRAIN": {
+    "tf": "15m",
+    "n_trades": 56,
+    "total_return": -0.1269,
+    "profit_factor": 0.573,
+    "expectancy_per_trade_usd": -17.289,
+    "win_rate": 0.2679,
+    "breakeven_wr": 0.3333,
+    "payoff": 1.565,
+    "max_drawdown": 0.1464,
+    "mar": -0.867
+  },
+  "BTC_15m_TEST": {
+    "tf": "15m",
+    "n_trades": 51,
+    "total_return": -0.0473,
+    "profit_factor": 1.012,
+    "expectancy_per_trade_usd": 0.452,
+    "win_rate": 0.4314,
+    "breakeven_wr": 0.3333,
+    "payoff": 1.335,
+    "max_drawdown": 0.072,
+    "mar": -0.656
+  },
+  "BTC_15m_TEST_H1": {
+    "tf": "15m",
+    "n_trades": 42,
+    "total_return": -0.009,
+    "profit_factor": 1.221,
+    "expectancy_per_trade_usd": 7.398,
+    "win_rate": 0.4762,
+    "breakeven_wr": 0.3333,
+    "payoff": 1.343,
+    "max_drawdown": 0.0482,
+    "mar": -0.186
+  },
+  "BTC_15m_TEST_H2": {
+    "tf": "15m",
+    "n_trades": 9,
+    "total_return": -0.0387,
+    "profit_factor": 0.37,
+    "expectancy_per_trade_usd": -32.25,
+    "win_rate": 0.2222,
+    "breakeven_wr": 0.3333,
+    "payoff": 1.294,
+    "max_drawdown": 0.0491,
+    "mar": -0.788
+  },
+  "BTC_5m_TRAIN": {
+    "tf": "5m",
+    "n_trades": 29,
+    "total_return": -0.1171,
+    "profit_factor": 0.462,
+    "expectancy_per_trade_usd": -22.875,
+    "win_rate": 0.3448,
+    "breakeven_wr": 0.3333,
+    "payoff": 0.877,
+    "max_drawdown": 0.1171,
+    "mar": -1.0
+  },
+  "BTC_5m_TEST": {
+    "tf": "5m",
+    "n_trades": 23,
+    "total_return": -0.1383,
+    "profit_factor": 0.16,
+    "expectancy_per_trade_usd": -47.267,
+    "win_rate": 0.1304,
+    "breakeven_wr": 0.3333,
+    "payoff": 1.069,
+    "max_drawdown": 0.1383,
+    "mar": -1.0
+  }
+}

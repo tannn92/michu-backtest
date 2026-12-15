@@ -1,0 +1,10 @@
+tag,sharpe,ret,dd,sw_yr,n,car_mean,car_median
+T1_BTC_HL,1.06,1.566,-0.315,9.8,,,
+T1_BTC_Binance_sameperiod,1.06,1.554,-0.315,9.8,,,
+T1_ETH_HL,0.75,1.021,-0.382,7.8,,,
+T1_ETH_Binance_sameperiod,0.75,1.003,-0.381,7.8,,,
+T2_mom7_full,0.59,,,,,,
+T2_mom7_2024plus,0.81,,,,,,
+T3_listing_CAR120,,,,,163.0,-0.0087,-0.258
+T4_clv10_wk_full,0.88,,,,,,
+T4_clv10_wk_2024plus,1.14,,,,,,

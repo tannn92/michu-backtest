@@ -1,0 +1,10 @@
+(a) pool = 1554 VN equities; series that END early (delisted/suspended/demoted) = 319 (21%)
+(b) venue mix over all 189 rebalances: {'HSX': 75.3, 'HNX': 10.4, 'UPCOM': 10.3, 'DELISTED': 4.0}
+    current universe: {'HSX': 87, 'HNX': 8, 'UPCOM': 5}
+(c) implausible returns while the name is IN the universe:
+    |ret| > 20%: 3 stock-days, 2 symbols ['CNT', 'UNI']
+    |ret| > 35%: 2 stock-days, 1 symbols ['CNT']
+    |ret| > 50%: 2 stock-days, 1 symbols ['CNT']
+    MOM     rebalances whose long leg held a flagged name: 4
+    REV     rebalances whose long leg held a flagged name: 32
+    LOWVOL  rebalances whose long leg held a flagged name: 0

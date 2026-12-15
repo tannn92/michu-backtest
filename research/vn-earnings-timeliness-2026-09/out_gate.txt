@@ -1,0 +1,45 @@
+####################################################################################################
+# vn-earnings-timeliness-2026-09 — TEST RUN
+# PREREG frozen sha256 3122373cfd2722905c13117754a17f59ce4a4f4b5b9b31f77e5cd914437e94d3
+# started 2026-09-04T04:22:10.843113+00:00  section=gate
+####################################################################################################
+./research/vn-pead-2026-09/pead_data.py:149: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  ev = pd.concat(frames, ignore_index=True)
+====================================================================================================
+SECTION 0 — DATA GATE (PREREG §3d)
+====================================================================================================
+  [OK ] price store symbol dirs                      1770   want >= 1400
+  [OK ] panel symbols                                1608   want >= 1500
+  [OK ] panel sessions                               5636   want >= 5500
+  [OK ] panel last session                     2026-08-28   want == 2026-08-28
+  [OK ] filled share                                20.3%   want in [15%, 25%]
+  [OK ] lock UP / DOWN                      1.51% / 1.26%   want both in [1%, 2%]
+  [OK ] VNINDEX bars                                 5636   want >= 5000
+  [OK ] VNINDEX last session                   2026-08-28   want == 2026-08-28
+  [OK ] financials dirs                              1422   want >= 1350
+  [OK ] publish_date cov HSX/HNX 2018+              99.1%   want >= 95%
+  [OK ] primary events, finite T1                    2936   want >= 2500
+  [OK ] median LONG-leg names H=60                   17.0   want >= 8
+  [OK ] median same-day candidates                    8.0   want >= 2
+  [OK ] W0                                     2019-04-18   want == 2019-04-18
+  [OK ] split cut / end                  2022-06-30 / 2026-08-28   want frozen PREREG §4d
+
+====================================================================================================
+SECTION 1 — events, pool, split, exposure (no signal->return number here)
+====================================================================================================
+panel 1608 names x 5636 sessions 2004-01-05..2026-08-28
+events after the §3b sanity window: 71,264 symbol-periods (6,241 in the PIT top-100 pool)
+PRIMARY WINDOW W0 = 2019-04-18 .. 2026-08-28   TRAIN 2019-04-18..2022-06-30  TEST 2022-06-30..2026-08-28
+primary events (pool + publish_date + t >= W0): 2,946
+   T1        : finite  2936 · ranked  2900 (98%) · long-leg events  598
+   T2raw     : finite  2946 · ranked  2487 (84%) · long-leg events    0
+   S4_parent : finite  2946 · ranked  2908 (99%) · long-leg events  518
+   T1_lag1   : finite  2491 · ranked  2445 (83%) · long-leg events  540
+   T1_strict : finite  2510 · ranked  2464 (84%) · long-leg events  486
+   events/yr: 2019:291 2020:407 2021:390 2022:395 2023:396 2024:396 2025:386 2026:285
+   by fiscal quarter: Q1:789 Q2:773 Q3:681 Q4:703
+weekly rebalance dates in the primary window: 382
+  H=60: all-announcer active median  97.0 · LONG-leg median  17.0 (p10 3 p90 32) · sessions with 0 long names 4%
+  H=20: all-announcer active median  10.0 · LONG-leg median   1.0 (p10 0 p90 21) · sessions with 0 long names 45%
+
+GATE-ONLY DONE in 56s

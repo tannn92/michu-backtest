@@ -1,0 +1,37 @@
+==============================================================================================================
+[J] SHUFFLED-SIGNAL NULL CHECK  (random ranking, same machinery — should be ~0 minus costs)
+==============================================================================================================
+   TRAIN: 30 random rankings -> price+cost SR mean=+0.10 sd=0.51 min=-0.70 max=+0.92 | ann ret mean=-6.6%
+        real funding ranking -> price+cost SR=+1.20  (z vs random = +2.16)
+   TEST: 30 random rankings -> price+cost SR mean=-0.13 sd=0.49 min=-0.98 max=+0.90 | ann ret mean=-29.8%
+        real funding ranking -> price+cost SR=+0.58  (z vs random = +1.47)
+
+==============================================================================================================
+[K] DRAWDOWN ANATOMY (primary spec)
+==============================================================================================================
+
+   TRAIN: worst DD -19.5%  from 2023-11-10 to 2023-12-22 (42d)
+      over the episode: funding=+0.89%  price=-17.48%  cost=-0.42%
+      most-held LONG (low-funding) names : AXSx7, BCHx7, ATOMx7, AAVEx6, APTx4, DOTx4, SNXx4, ADAx2
+      most-held SHORT (high-funding) names: PEPEx7, OPx6, SEIx5, TIAx5, IMXx4, ARBx4, SUIx3, LDOx3
+
+   TEST: worst DD -35.3%  from 2024-01-03 to 2024-05-11 (129d)
+      over the episode: funding=+3.98%  price=-44.86%  cost=-1.02%
+      most-held LONG (low-funding) names : BNBx17, AXSx16, BCHx15, AAVEx10, ATOMx9, TIAx7, SEIx7, IMXx7
+      most-held SHORT (high-funding) names: JTOx15, WLDx13, LDOx13, PEPEx12, JUPx9, TIAx7, ZECx7, WIFx7
+
+==============================================================================================================
+[L] WHAT YOU ACTUALLY HARVEST — carry vs the price risk you must wear
+==============================================================================================================
+
+   TRAIN
+      carry net of cost : +11.46%/yr  vol= 0.85%  DD= -0.37%
+      price component   : +43.42%/yr  vol=31.65%  DD=-22.07%
+      total             : +59.82%/yr  vol=31.71%  DD=-19.53%
+      leverage needed for a 15%/yr carry-only target: 1.3x gross => price-component DD would become ~-29%
+
+   TEST
+      carry net of cost :  +5.81%/yr  vol= 1.01%  DD= -1.90%
+      price component   : +13.59%/yr  vol=19.25%  DD=-37.20%
+      total             : +20.19%/yr  vol=19.29%  DD=-35.33%
+      leverage needed for a 15%/yr carry-only target: 2.6x gross => price-component DD would become ~-96%

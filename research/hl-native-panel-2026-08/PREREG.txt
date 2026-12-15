@@ -1,0 +1,26 @@
+PRE-REGISTRATION — HL-NATIVE-PANEL: panel giá daily HL đầu tiên + transfer-check
+Frozen 2026-08-30 TRƯỚC khi chạy phần B (phần A = hạ tầng fetch, không phải thí nghiệm).
+
+PHẦN A (hạ tầng): fetch daily candleSnapshot cho toàn bộ perp HL (universe = coin list
+data_store/funding/hyperliquid/), qua hl_collector.fetch_candle_snapshot_paged (lọc n>0 —
+candle backfill giả bị drop sẵn), pacing sleep>=1.2s/request + retrying_post backoff.
+Lưu scratch/hl_klines_1d/<COIN>.json rows [ts,o,h,l,c,v,qv=v*c] (qv xấp xỉ = volume-base ×
+close — KHAI BÁO: HL trả v theo base unit; quote-volume thật không có trong candle, dùng
+proxy v*c cho ADV ranking). coverage.csv: coin, first, last, n_days.
+
+PHẦN B — TRANSFER-CHECK (4 câu hỏi ĐÓNG, ~10 look mô tả, KHÔNG cấp verdict alpha mới):
+T1: SMA200 daily long/flat trên HL BTC+ETH (accounting chuẩn: cost 6.5bps/switch,
+    close-to-close, shift-1) so với số Binance đã có (BTC 0.98/−64%, ETH 1.14/−58% từ
+    wuyx-state baseline; kỳ khác nhau → so trên KỲ CHUNG của HL data). Đạt = cùng dấu,
+    Sharpe lệch <0.3, DD cùng cỡ.
+T2: mom7 XS tercile L/S (alpha_lib semantics, universe PIT top-30 theo ADV30 proxy v*c
+    shift-1, min-history 60d) trên panel HL — kỳ vọng ≈ 0 như Binance. Đạt = |Sharpe| < 0.5.
+T3: Event-study CAR listing: ngày 0 = candle thật đầu tiên của coin (loại BTC/ETH và coin
+    có data từ ngày đầu panel — không phải listing thật); CAR excess-vs-EW-panel cửa sổ
+    [0, 120d]. So dấu với listing-drift Binance (−14.9% excess). Chỉ mô tả CAR + n.
+T4: A1_clv10_wk (clv 10d, tercile, hold 7 — đúng ohlc-geometry semantics) trên panel HL,
+    kỳ có đủ dữ liệu — cùng DẤU với Binance (TEST +1.54) không? Sanity cho monitor M1,
+    KHÔNG phải bằng chứng mới (kỳ ngắn, trùng in-sample).
+Phase-breakdown (halving_band + btc_state) cho mọi số |Sharpe|>=0.7. Không thêm câu hỏi
+sau khi thấy số. Output: results.csv + FINDINGS.md (coverage + 4 trả lời + khuyến nghị
+có chuyển panel vào data_store không).

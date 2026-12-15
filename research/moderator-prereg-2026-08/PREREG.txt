@@ -1,0 +1,375 @@
+================================================================================
+PREREG — moderator-prereg-2026-08  (F1 tier x F2 book-structure x F4 no_spot)
+Alpha Researcher (opus). FROZEN 2026-08-30, BEFORE any pnl/Sharpe was computed.
+Only the DESCRIPTIVE pre-check (descriptive.py / out_descriptive.txt) was run before
+this freeze — F1 REQUIRES it (universe mapping decides the hypothesis NAME). It
+contains no pnl, no Sharpe, no alpha. Everything below is closed; nothing may be
+added after the first number of the main harness is seen.
+================================================================================
+
+## 0. QUESTION
+
+The Lab has run 700+ XS looks holding FOUR design constants fixed: universe = PIT
+top-50 ADV Binance; book = tercile L/S on individual names, EW, gross 1.0; cost =
+flat 6.5bps/side; trading = daily(-ish) rebalance. This campaign varies THREE of
+them (tier, book structure, arbitrage-constraint subset) on a CLOSED signal list.
+No new signal is invented.
+
+Secondary and equally important: this is the ONLY feasible true out-of-sample test
+of forward-monitors M7 (mom14 h5, HL top-30) and M8 (upfrac20 h5, HL top-30). Those
+live on a 2.3-year / 1-halving-cycle HL panel that is also lifecycle-blind. The
+Binance-678 panel covers 2019-09 -> 2026-08, TWO halving cycles, survivorship-free.
+If the "HL universe effect" is a LIQUIDITY-TIER effect, it must reproduce on Binance
+at the equivalent tier.
+
+## 1. DESCRIPTIVE PRE-CHECK (run BEFORE this freeze; F1 mandates it) — RESULT
+
+F1 froze two branches in advance: "where do the 30 top-ADV HL coins sit in the
+Binance ADV rank? If they fall around rank ~5-80, the story is CLIENTELE/VENUE, not
+TIER, and the hypothesis must be renamed BEFORE running."
+
+MEASURED (out_descriptive.txt, D1; HL PIT top-30 member-days mapped to same-day
+Binance PIT ADV rank; k-prefix mapped k<X> -> 1000<X>):
+
+    window        p25   median   p75   p95   <=30    31-50   51-150  >150  no-BN
+    2023-05+       8     19      35     68   69.3%   19.1%   11.5%   0.1%  1.9%
+    2024+          8     19      34     66   70.3%   19.0%   10.7%   0.0%  2.2%
+    2025+          8     18      33     73   71.8%   17.4%   10.7%   0.0%  1.8%
+
+=> BRANCH B FIRES. The HL top-30 IS, to ~89%, the Binance top-50 and to ~70% the
+Binance top-30. It is NOT a lower liquidity tier. Therefore, per the pre-frozen
+rule, the hypothesis is RENAMED here, before any pnl is computed:
+
+  H-A (TIER, weakened by D1): factor performance improves in the mid-liquidity tier
+      (ADV rank 31-150) relative to the top tier. D1 does NOT bear on this; it is
+      still an open, testable moderator question on its own merit.
+  H-B (M7/M8 mechanism, SHARPENED by D1): because HL top-30 ~= Binance top-30/50 by
+      ADV rank, a TIER mechanism predicts M7/M8 must already work at Binance top-30
+      / top-50. If they do not, the M7/M8 "universe effect" cannot be a tier effect
+      and must be CLIENTELE/VENUE (different traders, different flow, HL-specific
+      funding) or a 2024-regime artifact. D1 has already removed "tier" as the
+      explanation of the HL result; the harness now measures how far the remaining
+      candidate ("same tier, different venue") is from zero.
+
+Both branches were written down before computation. The verdict rules in §8 are
+stated for both.
+
+Other descriptive facts frozen into the design (D2/D3):
+ - members/day: top30 = 30.0 (TRAIN and TEST); top50 = 50.0; mid31-150 = 97.0 mean
+   (min 40) in TRAIN, 120.0 in TEST. The mid tier is THINNER THAN 120 in early 2021
+   — declared, not a defect.
+ - ADV30 level 2024+ (median): top30 $332M, top50 $200M, mid31-150 $42M. The mid
+   tier is ~8x less liquid; flat 6.5bps is optimistic there => the x1.5 cost
+   sensitivity is a first-class read for mid-tier cells, not a footnote.
+ - no_spot: Binance SPOT exchangeInfo fetched ONCE (1 request, cached to
+   scratch/binance_spot_exchangeinfo.json, 3645 spot symbols). 209/678 perp (30.8%)
+   have no spot pair. Cross-check vs the in-repo spot_first.json: 228 no-spot,
+   agreement 209/228 = 91.7%; the exchangeInfo no-spot set is a strict SUBSET of the
+   spot_first no-spot set (0 symbols the other way). The 19-symbol difference is
+   spot pairs that exist today but were absent in spot_first (e.g. FTMUSDT, KSMUSDT,
+   FRAXUSDT).
+ - no_spot share of member-days: top30 9.0%, top50 8.7%, mid31-150 10.6%. In the mid
+   tier that is ~12.7 names/day -> ~4 names/leg. POWER IS THIN; declared in §7.
+
+## 2. MECHANISM
+
+H-A (tier). Limits of arbitrage: arbitrage capital concentrates where it can be
+deployed at scale; the small tier is left alone because operating cost/capacity does
+not justify it for a large desk, but is ample for a $10k-$100k book. [LIT] Shleifer
+& Vishny (1997); McLean & Pontiff (2016) (decay concentrated in easy-to-arb names);
+Chordia-Subrahmanyam-Tong (2014). Crypto: Liu-Tsyvinski-Wu (2022) find momentum/size
+on a broad, small cross-section; Grobys-Sapkota (2019) find none on a different
+sample — reconcilable if the effect is a TIER effect.
+COUNTER-MECHANISM, frozen in advance: Hou-Xue-Zhang (2020) — many equity anomalies
+evaporate when microcaps are handled properly (value-weighting). Hence EVERY primary
+cell is reported EW *and* liquidity-weighted; an EW-only survivor is by construction
+capped at "microcap/EW artifact".
+
+H-B (book structure, F2). Stambaugh-Yu-Yuan (2012): in equity the short leg carries
+most of the anomaly profit BECAUSE shorting is constrained. Perp removes the
+constraint (anyone can short, anyone can lever), so the SOURCE of the short-leg
+premium is gone while the right tail (squeeze) is not. Barroso & Santa-Clara (2015):
+factor risk concentrates in short-leg rebounds. Lab precedent: listing-drift SHORT
+died on a single 60x COAI squeeze. => on perp, a tercile short leg on individual
+names may be pure unrewarded right-tail risk; replacing it with a short EW INDEX of
+the same universe keeps dollar-/beta-neutrality but removes the idiosyncratic right
+tail.
+
+H-C (no_spot, F4). A perp with no spot market cannot be carry-arbed, has no borrow
+to short spot and no external price anchor; mispricing must survive longer there.
+[LIT] Shleifer-Vishny (1997); Makarov-Schoar (2020). The perp-specific application is
+[SPEC] — declared as speculation, not literature.
+
+## 3. GRAVEYARD-CHECK (registry/GRAVEYARD.md read in full 2026-08-30)
+
+Nearest corpses and why this is not a re-run of them:
+ - ALL of alpha-factory-2026-08 (134 looks, 10 families, 0 PASS) and H28 (24) and
+   H22 (36): every one of them held universe=top-50, book=tercile-L/S-EW fixed. This
+   campaign ADDS NO SIGNAL — it takes the already-dead list and moves exactly the
+   variables those campaigns never moved. Universe was previously varied only as a
+   G2d robustness check (top-30/top-80/drop-top-5) — top-80 is still the top tier.
+ - Amihud illiquidity premium (volume-liquidity, KILL type-4 regime-luck, TRAIN
+   +0.87 -> TEST -1.01). Categorically different: Amihud asks "do illiquid coins
+   earn more?" (a FACTOR). This asks "do factors work better inside the illiquid
+   group?" (a MODERATOR). Amihud dying of small-cap-beta regime luck says nothing
+   about the moderator question. Guard: the mid-tier book is dollar-neutral WITHIN
+   the tier, so a tier-level beta premium cannot be the source (checked by beta_mkt
+   vs the tier's own EW market).
+ - hl-xsmom (M7) and hl-universe-factors (M8): those are the objects under test, not
+   competitors. Both are peeked, single-cycle, and on a lifecycle-blind panel; both
+   carry a permanent FORWARD-WATCH ceiling. Nothing here can promote them; this can
+   only re-label them.
+ - Beta-structure x7 (0/18) / higher-moments x6 / sign-patterns x6 / ohlc-geometry:
+   the four secondary signals come from these corpses, in their FROZEN definitions
+   and FROZEN listed orientations. They are carried as moderator probes, not as
+   resurrected candidates. Any survivor is capped at PROMISING (§8).
+ - XS funding-carry / H08 / funding-dynamics (3-strike direction closed): this
+   campaign touches NO funding data at all. F4 runs the no-funding version only.
+ - H29 A1 avg-trade-size "size-tilt in disguise": the exact failure mode threatening
+   F4 (no_spot correlates with size/age). Guard: F4 runs INSIDE one tier (rank
+   31-150), so the size range is already conditioned, and a breadth-matched control
+   is mandatory (§7).
+ - H23 coin-age filter: NOT applied here (would change the universe definition being
+   tested). Declared omission.
+
+## 4. DATA
+
+Panel: Binance 678 USDT-perp daily klines, survivorship-free, 2019-09-08 ->
+2026-08-26, via alpha_lib.load_panel(fields=("close","high","low","qvol")); rows kept
+where base_volume>0 AND trades>0, >=60 valid days per symbol. Canonical alpha_lib
+semantics otherwise (PIT ADV30 mean shift-1; membership additionally requires >=60
+prior valid returns and ret.notna() that day).
+Spot flag: scratch/binance_spot_exchangeinfo.json (fetched once, cached).
+NO funding, NO OI, NO order book. Price/volume only.
+DELIBERATE DEVIATION, declared: the HL books behind M7/M8 were FUNDING-AWARE; this
+Binance book is PRICE-ONLY (no funding series for the 678-panel). Direction of the
+bias is knowable but not measured here: HL member-basket funding was +11.6%/yr paid
+by longs (hl-universe-factors), i.e. a dollar-neutral HL book with a long tilt in
+the top tercile was CHARGED, so the HL numbers are, if anything, funding-conservative
+and the Binance price-only comparison is not flattered by this choice.
+
+## 5. SIGNALS — CLOSED LIST (6). No additions under any circumstance.
+
+Reimplemented VERBATIM from their frozen family harnesses (H22 for momentum, H28
+weekly-horizon for the other four; H28 itself reimplemented them from the family
+harnesses on the canonical panel). "+" always = long HIGH value of the expression
+below; "-" = the mirror. Both directions are always run (2 looks per cell).
+
+ S1 mom14        = close.pct_change(14, fill_method=None)          [M7 signal]
+                   prior/declared direction: "+"
+ S2 upfrac20     = per_coin(ret, (r>0).rolling(20,min_periods=20).mean())  [M8]
+                   prior/declared direction: "+"
+ S3 mom7         = close.pct_change(7, fill_method=None)   prior "+"  [T2 signal]
+ S4 clv10        = ((close-low)/(high-low)).rolling(10,min_periods=8).mean(), with
+                   (high-low)<=0 -> NaN                    prior "+"
+ S5 ivol20       = -std20( ret - beta60*mkt ), beta60 = rolling60 cov(ret,mkt)/var(mkt),
+                   min_periods=60; mkt = the TIER's OWN member-EW return.
+                   Already sign-oriented long-LOW-ivol (H28 convention) => "+" = long
+                   low ivol.                                prior "+"
+ S6 corr_btc60   = ts_corr(ret, ret["BTCUSDT"], 60, min_periods=40) (RAW, H28
+                   convention)                              prior "+"
+
+Notes frozen now:
+ - S5 is TIER-DEPENDENT by construction (mkt = the tier's own EW). This is faithful
+   to H28 and is the economically correct market for each book, but it means S5 is
+   not literally the same number across tiers. Declared.
+ - No |ret|<3 winsorisation (higher-moments used one; alpha_lib does not). Declared
+   deviation; the count of |ret|>3 observations will be printed as a data note.
+ - per_coin = the sign-patterns helper: fn applied to each column's dropna()'d
+   series, then reindexed (so "20 days" = 20 REAL trading days, not calendar).
+
+## 6. DESIGN GRID — the three moderators
+
+M-1 UNIVERSE TIER (PIT, ADV30 mean shift-1, rank ascending=False among symbols with
+    >=60 prior valid returns):
+      T-top30 : rank <= 30
+      T-top50 : rank <= 50            <- the OLD Lab control; MUST be recomputed here
+      T-mid   : 30 < rank <= 150      ("mid-tier", 120 names)
+    T-top30 and T-mid are disjoint by construction. T-top50 overlaps T-top30; it is
+    kept because it is the constant every prior campaign used.
+
+M-2 BOOK STRUCTURE (both dollar-neutral, gross 1.0):
+      B-terc : canonical tercile L/S. long = pct-rank >= 2/3 (EW, +0.5 total),
+               short = pct-rank <= 1/3 among a.notna() (EW, -0.5 total).
+      B-lidx : long = top tercile exactly as above (+0.5 total); short = EW INDEX of
+               ALL eligible members that day (members with a.notna()), -0.5 total.
+               Names in the long tercile net to (+0.5/nL - 0.5/nM).
+
+M-3 no_spot (applied INSIDE T-mid only): the tier is split by the static flag
+      no_spot(sym) = sym NOT in the fetched SPOT exchangeInfo symbol set.
+      Subsets: U-nospot, U-hasspot. Ranking/terciles are computed WITHIN the subset.
+      The flag is STATIC (not point-in-time) — declared limitation; direction of the
+      resulting error is known from D3 (exchangeInfo no-spot is a strict subset of
+      the historical no-spot set, so a few true-no-spot-at-time-t names are
+      mislabelled has_spot, biasing the two groups TOWARD each other, i.e. against
+      finding an effect).
+
+WEIGHTING (Hou-Xue-Zhang check): every leg is built EW and, separately,
+    LIQUIDITY-WEIGHTED = weights within each leg proportional to that day's PIT ADV30
+    (shift-1), normalised to the leg's 0.5 gross. No cap, no winsorisation.
+
+PORTFOLIO / EXECUTION CONVENTIONS (identical to alpha_lib unless stated):
+ - hold = 5 for every look. Weights refresh on index positions where
+   arange(n) % 5 == offset, held (ffill) in between; EVERY offset 0..4 is computed
+   and the REPORTED number is the MEDIAN ACROSS THE 5 OFFSETS (H28 rule). min/max
+   across offsets is reported alongside. Exception: the T2 control (§6 F-block) is
+   hold=1 because the number it reproduces was hold=1.
+ - signal uses data through close t, position earns close-to-close t -> t+1 (shift 1).
+ - cost 6.5 bps/side on turnover sum|dW|. Sensitivity x1.5 (9.75bps) in the battery.
+ - a book day requires >= 9 eligible members with non-NaN alpha; otherwise weights
+   are 0 that day. This binds ONLY in the no_spot subsets (top30/top50/mid always
+   exceed it after warm-up). Declared.
+ - TRAIN 2021-01-01..2023-12-31, TEST 2024-01-01..end of panel. TEST is run ONCE.
+
+## 7. LOOK BUDGET — 78 looks (counted cell x direction; declared honestly)
+
+  A. PRIMARY, EW      : {mom14, upfrac20} x {top30,top50,mid} x {B-terc,B-lidx} x 2 = 24
+  B. PRIMARY, LIQ-W   : {mom14, upfrac20} x 3 tiers x {B-terc} x 2                  = 12
+  C. SECONDARY, EW    : {mom7,clv10,ivol20,corr_btc60} x 3 tiers x {B-terc} x 2     = 24
+  D. SECONDARY, LIQ-W : same 4 signals x {mid} x {B-terc} x 2                       =  8
+  E. F4 no_spot, EW   : {mom14,upfrac20} x {U-nospot,U-hasspot} x {B-terc} x 2      =  8
+  F. T2 CONTROL       : mom7, top30, B-terc, EW, hold=1, window 2023-05-01+ x 2     =  2
+  TOTAL                                                                            = 78
+
+This exceeds the ~40 the campaign brief suggested; the grid is multiplicative
+(3 tiers x 2 structures x 2 weightings) and the honest count is 78. The defence is
+NOT a smaller number, it is that the PRIMARY QUESTION is decided by a
+PRE-SPECIFIED 4-CELL SUBSET fixed before any computation (§8.1): mom14 and upfrac20,
+direction "+", B-terc, EW, at T-mid and T-top30. Multiplicity in the other 74 looks
+cannot contaminate that test. All 78 enter the DSR trial count.
+
+DSR (G3) will be reported with n_trials = 78 (family) and n_trials = 390
+(78 + 312 sweep-wide, per hl-universe-factors PREREG) as the conservative figure.
+
+BATTERY — computed for reporting, NOT counted as looks (lab precedent: hl-xsmom
+"battery khong phai look"; these are robustness/controls and cannot be claimed as
+alphas):
+  (b1) cost x1.5 on every reported cell;
+  (b2) crash-strip: TEST Sharpe after dropping the 20 largest pnl days, for every
+       cell with |TEST median-offset Sharpe| >= 0.7;
+  (b3) phase-breakdown (alpha_lib.halving_band and btc_state) for every cell with
+       |TEST median-offset Sharpe| >= 0.7 — MANDATORY even when the verdict is KILL;
+  (b4) offset min/max alongside every median;
+  (b5) corr with mom7-h1 pnl on the same tier; beta vs the tier's own EW market;
+       resid Sharpe after OLS-neutralising on the FROZEN benchmark set {mom7-h1,
+       mom1-h1} on the same tier (H22 decision), 2-factor, full-sample fit
+       (diagnostic only — noted as in-sample-contaminated per PREREG-CHECKLIST);
+  (b6) BREADTH-MATCHED CONTROL for E (mandatory, PREREG-CHECKLIST rule 6): for each
+       day, draw at random from U-hasspot the SAME number of names that U-nospot has
+       that day; 20 independent draws, seed 20260830; report the MEDIAN Sharpe of
+       the 20 as the control and no_spot minus control as the LIFT. Any claim about
+       no_spot must be stated as a lift vs this control, never as a raw level.
+  (b7) harness validation vs already-published numbers (§7.1).
+
+### 7.1 PEEK DISCLOSURE (mandatory honesty item)
+
+Five of the six signals have ALREADY been run at hold=5, median-across-offsets, on
+the Binance PIT top-50 EW tercile book — i.e. the T-top50/B-terc/EW cells of block
+A/C are REPRODUCTIONS, not fresh looks. Published numbers (TRAIN med / TEST med):
+    mom14  (H22 F14_H5 "+")            : +0.028 / +0.768   [range 0.285..1.279]
+    mom7   (H22 F7_H5  "+")            : -0.172 / +0.592   [0.105..0.802]
+    upfrac20 (H28 A1_upfrac20 h5)      : +0.131 / +0.919   [0.881..1.290]
+    clv10    (H28 A1_clv10 h5)         : +0.456 / +0.107   [-0.070..0.939]
+    ivol20   (H28 A3_ivol20 h5)        : +0.001 / +0.802   [0.605..1.068]
+    corr_btc60 (H28 A3_corr_btc60 h5)  : -0.037 / +0.949   [0.501..1.039]
+These are used as a HARNESS VALIDATION target: my T-top50/B-terc/EW "+" numbers must
+match them to within rounding/implementation noise. A material mismatch invalidates
+the whole run and will be reported as such rather than explained away. Because they
+are peeked, NO top-50 cell can carry a verdict above the ceiling already assigned to
+it by its own campaign.
+
+## 8. VERDICT RULES — FROZEN
+
+### 8.1 THE M7/M8 OUT-OF-SAMPLE QUESTION (pre-specified, 4 cells)
+
+Cells: mom14 "+" and upfrac20 "+", B-terc, EW, hold=5 median-offset, at T-mid and
+T-top30, on the Binance-678 panel.
+DECISION RULE (verbatim from the campaign brief):
+  YES  <=> the signal shows TRAIN-period (2021-2023, the PRIOR halving cycle) NET
+           Sharpe >= +0.5 AND sign(TRAIN) == sign(TEST).
+  If YES for a signal at either tier -> that mechanism gains a REAL second-cycle leg;
+       record an UPGRADE NOTE on M7/M8 in the registry (still forward-only; an
+       upgrade note is not a promotion).
+  If NO for a signal at both tiers -> M7 (resp. M8) is FORMALLY RE-LABELLED in the
+       registry as a "2024-REGIME BET", not a universe/tier effect.
+Reported per signal, per tier, with no reinterpretation permitted after the fact.
+Because D1 already established that HL top-30 sits at Binance rank median 19, a NO
+answer additionally means the "tier" reading of M7/M8 is dead and only
+clientele/venue or regime remain.
+
+### 8.2 ALL OTHER CELLS — standard G1, ceiling PROMISING
+
+G1 PASS <=> TEST median-offset net Sharpe >= 1.0 AND sign(TRAIN)==sign(TEST) AND
+|corr with mom7-h1 pnl| < 0.5 AND |beta vs tier EW mkt| < 0.3.
+Ceiling for anything that passes: PROMISING (G2 battery + G3 DSR + G4 QA still owed).
+Nothing in this campaign can reach VALIDATED. Any cell that "rescues" a graveyard
+signal is a NEW LOOK ON OLD DATA and is additionally capped at FORWARD-ONLY.
+A tier/structure effect is only claimable if it holds EW AND liquidity-weighted; an
+EW-only survivor is labelled "microcap/EW artifact (Hou-Xue-Zhang)".
+For F2 (B-lidx) specifically: an improvement over B-terc is only meaningful if
+|beta vs tier EW mkt| stays < 0.3 (otherwise it is a disguised long/beta bet, the
+kill-type-4 failure mode that F2 itself predicted).
+
+### 8.3 KILL-TYPE (mandatory in FINDINGS for every KILL)
+1 zero-info-gross · 2 killed-by-costs/fill · 3 killed-by-tail ·
+4 redundant-with-franchise/momentum · 5 self-gating.
+
+## 9. EXPECTED FAILURE MODES (written before seeing results)
+
+ 1. kill-type 2 dominates the mid tier: true cost at ADV rank 31-150 is well above
+    6.5bps; if the x1.5 sensitivity flips the sign, the honest read is "the tier
+    effect, if any, is a cost illusion".
+ 2. kill-type 3 in the mid tier: extreme right-tail skew; crash-strip should be
+    brutal there.
+ 3. Hou-Xue-Zhang: EW-only survivors = microcap artifact.
+ 4. F2 (B-lidx) collapses to a beta bet (kill-type 4) — caught by beta_mkt.
+ 5. no_spot = size/age in disguise (kill-type 4) — caught by running inside one tier
+    plus the breadth-matched control.
+ 6. Breadth: no_spot has ~12.7 names/day (~4 per leg). Sharpe differences of the
+    size we care about are within noise at that breadth; a NULL there is
+    BLOCKED-POWER, not evidence of absence, and must be reported as such.
+ 7. Mid-tier TRAIN thinness (97 mean, min 40 members) makes early-2021 TRAIN noisy.
+ 8. Panel is BINANCE while the money runs on HL — nothing here is executable
+    evidence for HL without a G5 impact/capacity check.
+
+## 10. PREREG-CHECKLIST (all 7 rules answered)
+
+ 1. Pool of every XS statistic = MEMBERS of the tier/subset being tested (never the
+    full panel). Ranks, terciles and the EW index are all member-pool.
+ 2. "Weekly" = hold 5, integer index positions on the daily calendar (alpha_lib
+    convention), all 5 offsets, median reported.
+ 3. "Best-N by TRAIN" is NOT USED anywhere. No post-hoc selection: all 78 looks are
+    reported, and the primary verdict rests on 4 cells fixed in §8.1.
+ 4. Gap days: alpha_lib convention — membership requires ret.notna() that day; a
+    coin missing data is simply not a member.
+ 5. sign(0): upfrac20 uses (ret > 0), so a zero-return day counts as NOT-up
+    (identical to sign-patterns/H28).
+ 6. Every hit-rate-style claim carries a control and a LIFT: the only such claim in
+    this campaign is F4/no_spot, whose control is the breadth-matched has_spot draw
+    (b6). No raw no_spot level may be quoted as a finding.
+ 7. The HL-native panel lifecycle-blindness caveat applies to the COMPARISON TARGET,
+    not to this panel: M7/M8's +1.21/+1.28 are upper bounds measured on a panel with
+    zero delistings. This campaign's panel is survivorship-free, so a Binance number
+    BELOW the HL number is a conservative comparison, and a Binance number ABOVE it
+    would be the surprising direction.
+
+## 11. ORTHOGONALITY-CLAIM (F7 field)
+
+Every book here is dollar-neutral within its universe, so it is orthogonal to the
+franchise (SMA200 long/flat) BY CONSTRUCTION, not by measurement. This is a
+structural claim, not an empirical one, and it is NOT evidence of value: the
+empty-seat campaign already showed 0/13 dollar-neutral series actually pay when the
+franchise sits flat. beta vs the tier's own EW market is reported as the check that
+the construction holds.
+
+## 12. DELIVERABLES
+
+PREREG.txt (this file) · harness.py · out_run.txt (single run, tee'd) ·
+results.csv · FINDINGS.md. No git operations. Nothing outside
+research/moderator-prereg-2026-08/ is written except the read-only reuse of existing
+panels and the one cached spot exchangeInfo fetch (inside this campaign's scratch/).
+
+================================================================================
+END PREREG — FROZEN. Any deviation discovered during implementation must be written
+into FINDINGS.md as a DECLARED DEVIATION, never silently absorbed.
+================================================================================

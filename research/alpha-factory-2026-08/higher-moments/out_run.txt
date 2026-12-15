@@ -1,0 +1,17 @@
+A1_skew20   trainSh -0.60  testSh -0.67  testRet  -21.4%  DD -53.4%  turn    99x  beta -0.02
+A2_max20    trainSh -0.36  testSh +0.59  testRet  +15.5%  DD -38.7%  turn    56x  beta -0.12
+A3_ivol20   trainSh -0.05  testSh +0.86  testRet  +27.1%  DD -35.5%  turn    51x  beta -0.09
+A4_kurt20   trainSh +0.40  testSh +0.25  testRet   +3.1%  DD -44.0%  turn   110x  beta +0.01
+A5_ac1_30   trainSh +0.21  testSh +0.22  testRet   +2.4%  DD -39.7%  turn   101x  beta +0.02
+A6_dsemi20  trainSh +0.65  testSh +0.42  testRet   +8.3%  DD -39.8%  turn   104x  beta +0.03
+REF_mom7    trainSh +0.33  testSh -0.08  testRet   -7.5%  DD -50.6%  turn   188x  beta -0.06
+     alpha  train_sh  test_sh  train_ret  test_ret  test_dd  turn_yr  beta_mkt  corr_mom_test  pass
+ A1_skew20    -0.599   -0.666     -0.133    -0.214   -0.534   99.477    -0.017         -0.282 False
+  A2_max20    -0.361    0.591     -0.109     0.155   -0.387   56.021    -0.118         -0.162 False
+ A3_ivol20    -0.051    0.857     -0.042     0.271   -0.355   50.722    -0.094         -0.152 False
+ A4_kurt20     0.399    0.247      0.061     0.031   -0.440  110.314     0.006         -0.132 False
+ A5_ac1_30     0.211    0.224      0.023     0.024   -0.397  100.632     0.019          0.205 False
+A6_dsemi20     0.646    0.421      0.121     0.083   -0.398  104.275     0.025          0.366 False
+  REF_mom7     0.327   -0.077      0.052    -0.075   -0.506  188.084    -0.064          1.000 False
+WEEKLY A3_ivol20   trainSh -0.15 testSh +0.94 turn 29x
+WEEKLY A2_max20    trainSh -0.36 testSh +0.59 turn 36x

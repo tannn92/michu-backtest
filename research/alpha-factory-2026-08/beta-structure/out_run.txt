@@ -1,0 +1,19 @@
+panel: 678 syms, 2545 days, members/day~50
+A1_beta60_BAB             + hold1 | TRAIN +0.28 | TEST -0.20 ann -35.1% dd -81.1% to 86x | b_mkt +0.55 c_mom +0.09 | KILL
+A1_beta60_BAB             - hold1 | TRAIN -0.59 | TEST +0.16 ann -16.3% dd -80.9% to 88x | b_mkt -0.55 c_mom -0.10 | KILL
+A1n_BAB_neutral           + hold1 | TRAIN -0.44 | TEST +0.24 ann -37.0% dd -95.7% to 161x | b_mkt -0.54 c_mom +0.14 | KILL
+A1n_BAB_neutral           - hold1 | TRAIN -0.80 | TEST +0.45 ann -80.4% dd -99.7% to 168x | b_mkt -2.06 c_mom -0.04 | KILL
+A2_beta_migration         + hold1 | TRAIN +1.15 | TEST -0.47 ann -40.0% dd -83.1% to 214x | b_mkt +0.10 c_mom +0.12 | KILL
+A2_beta_migration         - hold1 | TRAIN -1.95 | TEST +0.03 ann -19.0% dd -85.6% to 212x | b_mkt -0.12 c_mom -0.12 | KILL
+A3_corr_btc60             + hold1 | TRAIN -0.34 | TEST +0.90 ann +45.6% dd -70.8% to 80x | b_mkt -0.25 c_mom -0.06 | KILL
+A3_corr_btc60             - hold1 | TRAIN +0.11 | TEST -1.18 ann -66.5% dd -94.7% to 78x | b_mkt +0.26 c_mom +0.06 | KILL
+A4_corr_instability       + hold1 | TRAIN +0.15 | TEST -1.10 ann -54.9% dd -91.3% to 73x | b_mkt +0.04 c_mom +0.13 | KILL
+A4_corr_instability       - hold1 | TRAIN -0.24 | TEST +1.02 ann +51.4% dd -44.2% to 73x | b_mkt -0.05 c_mom -0.16 | KILL
+A5_idio_share             + hold1 | TRAIN -0.04 | TEST -0.90 ann -56.8% dd -89.6% to 81x | b_mkt +0.14 c_mom +0.08 | KILL
+A5_idio_share             - hold1 | TRAIN -0.17 | TEST +0.66 ann +21.3% dd -69.2% to 83x | b_mkt -0.14 c_mom -0.09 | KILL
+A6_beta_asymmetry         + hold1 | TRAIN +0.24 | TEST -0.12 ann -22.1% dd -67.8% to 129x | b_mkt +0.00 c_mom -0.10 | KILL
+A6_beta_asymmetry         - hold1 | TRAIN -0.72 | TEST -0.16 ann -23.7% dd -68.7% to 127x | b_mkt -0.02 c_mom +0.08 | KILL
+A3_corr_btc60_w           + hold5 | TRAIN -0.05 | TEST +0.89 ann +43.5% dd -55.4% to 46x | b_mkt -0.24 c_mom -0.03 | KILL
+A3_corr_btc60_w           - hold5 | TRAIN -0.04 | TEST -1.04 ann -60.2% dd -91.7% to 45x | b_mkt +0.24 c_mom +0.02 | KILL
+A4_corr_instability_w     + hold5 | TRAIN +0.03 | TEST -1.16 ann -52.1% dd -88.3% to 49x | b_mkt +0.05 c_mom +0.12 | KILL
+A4_corr_instability_w     - hold5 | TRAIN -0.13 | TEST +0.88 ann +37.1% dd -41.0% to 49x | b_mkt -0.06 c_mom -0.11 | KILL

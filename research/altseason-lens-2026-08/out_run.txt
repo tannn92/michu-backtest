@@ -1,0 +1,149 @@
+=== ALTSEASON-LENS (PREREG frozen 2026-08-30) — DIAGNOSTIC, ceiling = LENS-NOTE ===
+20 conditional looks (5 series x 2 states x 2 sides), CLOSED. TEST runs once.
+
+--- STEP 1: panels
+binance: 678 syms x 2545 days (2019-09-08 -> 2026-08-26)
+HL     : 175 coins x 1282 days (2023-02-26 -> 2026-08-30)
+
+--- STEP 2: series (net pnl)
+  P1_M7_mom14_h5_HL          n= 1218  2023-05-01 -> 2026-08-30  uncond Sharpe +1.205  ann +28.84%
+  P2_M8_upfrac20_h5_HL       n= 1218  2023-05-01 -> 2026-08-30  uncond Sharpe +1.519  ann +33.72%
+  P3_mom14_h5_BN50           n= 2379  2020-02-21 -> 2026-08-26  uncond Sharpe +0.871  ann +22.21%
+  P4_REF_mom7_BN50           n= 2382  2020-02-18 -> 2026-08-26  uncond Sharpe +0.282  ann +4.05%
+  P5_franchise_BTC_SMA200    n= 2344  2020-03-27 -> 2026-08-26  uncond Sharpe +1.000  ann +40.35%
+
+  ANCHOR P1 vs hl-xsmom L2_mom14_h5+ sh_full +1.205 : +1.205 -> OK
+  ANCHOR P2 vs hl-universe G3_upfrac20 h5+ full +1.519: +1.519 -> OK
+  DIAG corr(M7,M8) daily net pnl, common n=1218: +0.571
+
+--- STEP 3: states
+  ST1 ETHBTC vs SMA100: defined 2020-03-05 -> 2026-08-26, n=2366, alt-on share 0.443
+  ST2 alt-breadth      : defined 2020-04-14 -> 2026-08-26, n=2326, alts-leading share 0.362; pool/day median 49
+
+==============================================================================
+=== [1] ECHO TEST FIRST (PREREG §6): agreement(state, franchise long/flat) ===
+==============================================================================
+  agreement(ST1_ethbtc_trend  , franchise) [FULL n=2345] = 0.539   -> not an echo (<=0.7)
+  agreement(ST1_ethbtc_trend  , franchise) [HL   n=1214] = 0.568   -> not an echo (<=0.7)
+  agreement(ST2_alt_breadth   , franchise) [FULL n=2325] = 0.517   -> not an echo (<=0.7)
+  agreement(ST2_alt_breadth   , franchise) [HL   n=1214] = 0.471   -> not an echo (<=0.7)
+
+  redundancy detail (frac of days franchise is LONG, by state side):
+  state                side                n  frac-long  episodes>=30d
+  ST1_ethbtc_trend     alt-on           1032      0.638             12
+  ST1_ethbtc_trend     alt-off          1313      0.539             13
+  ST2_alt_breadth      alts-leading      843      0.644              2
+  ST2_alt_breadth      btc-leading      1482      0.555             18
+
+  DIAG state-vs-state agreement(ST1, ST2) [n=2325] = 0.615
+  DIAG halving-band composition of each state side (share of that side's days):
+    ST1_ethbtc_trend     alt-on         H00-06@2020:0.13  H00-06@2024:0.06  H06-18@2020:0.23  H06-18@2024:0.16  H18-24@2020:0.10  H18-24@2024:0.02  H24-36@2020:0.14  H24-36@2024:0.04  H36-48@2016:0.04  H36-48@2020:0.07
+    ST1_ethbtc_trend     alt-off        H00-06@2020:0.03  H00-06@2024:0.09  H06-18@2020:0.09  H06-18@2024:0.15  H18-24@2020:0.06  H18-24@2024:0.12  H24-36@2020:0.17  H24-36@2024:0.06  H36-48@2016:0.02  H36-48@2020:0.21
+    ST2_alt_breadth      alts-leading   H00-06@2020:0.09  H00-06@2024:0.06  H06-18@2020:0.20  H06-18@2024:0.13  H18-24@2020:0.08  H18-24@2024:0.05  H24-36@2020:0.17  H24-36@2024:0.06  H36-48@2016:0.02  H36-48@2020:0.14
+    ST2_alt_breadth      btc-leading    H00-06@2020:0.07  H00-06@2024:0.09  H06-18@2020:0.13  H06-18@2024:0.17  H18-24@2020:0.08  H18-24@2024:0.09  H24-36@2020:0.15  H24-36@2024:0.05  H36-48@2016:0.01  H36-48@2020:0.15
+
+==============================================================================
+=== [2] THE 20 CONDITIONAL LOOKS (5 series x 2 states x 2 sides) ===
+==============================================================================
+  series                     state              side               n   Sharpe      ann  ep>=30  ep<30  episode Sharpes
+  P1_M7_mom14_h5_HL          ST1_ethbtc_trend   alt-on           365   +2.175  +65.34%       4     22  [-2.27, 5.05, 3.19, 4.44]
+  P1_M7_mom14_h5_HL          ST1_ethbtc_trend   alt-off          849   +0.741  +15.35%       7     19  [-0.47, -0.16, -0.59, 1.95, 0.06, 0.73, 2.25]
+  P1_M7_mom14_h5_HL          ST2_alt_breadth    alts-leading     374   +0.938  +23.21%       0     75  []
+  P1_M7_mom14_h5_HL          ST2_alt_breadth    btc-leading      840   +1.330  +30.98%      10     66  [-2.9, -4.57, 1.0, -3.62, -0.91, 2.09, 5.4, 1.95, 1.72, 1.89]
+  P2_M8_upfrac20_h5_HL       ST1_ethbtc_trend   alt-on           365   +3.075  +80.43%       4     22  [-0.14, 8.51, 3.67, 0.49]
+  P2_M8_upfrac20_h5_HL       ST1_ethbtc_trend   alt-off          849   +0.876  +17.43%       7     19  [-0.83, 0.79, 0.76, 1.71, 1.42, 5.2, 1.79]
+  P2_M8_upfrac20_h5_HL       ST2_alt_breadth    alts-leading     374   +1.486  +36.66%       0     75  []
+  P2_M8_upfrac20_h5_HL       ST2_alt_breadth    btc-leading      840   +1.534  +32.28%      10     66  [3.15, -9.19, -0.2, -3.01, 3.17, 4.8, 3.38, 2.97, 4.05, -0.64]
+  P3_mom14_h5_BN50           ST1_ethbtc_trend   alt-on          1048   +0.839  +21.92%      12     42  [0.81, -0.68, 0.09, 1.7, 2.17, 0.23, 0.51, 2.36, -2.99, 2.28, 3.57, -2.04]
+  P3_mom14_h5_BN50           ST1_ethbtc_trend   alt-off         1317   +0.910  +22.82%      13     40  [2.18, 8.66, 0.46, -3.67, -0.71, -1.04, 0.31, -1.6, 0.12, 1.74, 2.7, 2.06, 1.42]
+  P3_mom14_h5_BN50           ST2_alt_breadth    alts-leading     843   +0.800  +22.79%       2    129  [-1.37, 1.2]
+  P3_mom14_h5_BN50           ST2_alt_breadth    btc-leading     1482   +1.068  +26.02%      18    113  [-0.4, 1.59, 7.37, 4.32, 1.02, -2.01, -3.52, 2.29, -2.78, -0.74, -2.89, -3.04, -5.5, 7.53, 3.76, 2.21, 2.56, 0.83]
+  P4_REF_mom7_BN50           ST1_ethbtc_trend   alt-on          1048   +1.166  +35.57%      12     42  [2.77, 1.16, 0.24, -2.05, 0.23, 3.28, 1.08, 7.21, 0.91, -1.77, 0.89, 4.2]
+  P4_REF_mom7_BN50           ST1_ethbtc_trend   alt-off         1317   -0.480  -16.36%      13     40  [3.18, 3.27, -1.35, -1.27, -2.63, -2.35, 0.38, -4.76, -2.02, 0.15, -1.26, 1.35, 0.55]
+  P4_REF_mom7_BN50           ST2_alt_breadth    alts-leading     843   +0.455  +10.00%       2    129  [1.42, 0.13]
+  P4_REF_mom7_BN50           ST2_alt_breadth    btc-leading     1482   +0.278   +3.94%      18    113  [-3.05, 2.54, 3.98, 0.04, -1.5, 2.36, -3.57, 0.78, -1.21, -1.65, -5.28, 0.39, -4.51, 3.6, 1.49, -2.06, 0.35, -1.92]
+  P5_franchise_BTC_SMA200    ST1_ethbtc_trend   alt-on          1032   +0.544  +15.68%      12     41  [1.25, 4.23, -3.02, -1.13, -2.81, nan, nan, 4.88, -0.95, -0.88, 0.87, 4.13]
+  P5_franchise_BTC_SMA200    ST1_ethbtc_trend   alt-off         1312   +1.431  +63.41%      13     40  [8.46, 6.45, nan, nan, -1.43, 5.27, 2.72, 0.16, 0.19, -1.08, -2.55, nan, nan]
+  P5_franchise_BTC_SMA200    ST2_alt_breadth    alts-leading     843   -0.050  -14.31%       2    129  [2.02, -3.66]
+  P5_franchise_BTC_SMA200    ST2_alt_breadth    btc-leading     1482   +1.819  +86.65%      18    113  [3.38, 8.28, 9.33, 4.55, nan, nan, 2.96, -0.94, 3.9, -4.42, -3.46, -6.45, 0.12, 7.68, -2.06, 1.66, -1.79, nan]
+
+==============================================================================
+=== [3] EPISODE CONSISTENCY + [4] LENS-NOTE GATE ===
+==============================================================================
+  series                     state                    D favourable          Sh  ep>=30  cons  agree  verdict
+  P1_M7_mom14_h5_HL          ST1_ethbtc_trend    +1.434 alt-on          +2.175       4  0.75  0.568  INSUFFICIENT-EPISODES   [L1 P | L2 F | L3 P]
+  P1_M7_mom14_h5_HL          ST2_alt_breadth     -0.392 btc-leading     +1.330      10  0.60  0.471  NULL   [L1 F | L2 F | L3 P]
+  P2_M8_upfrac20_h5_HL       ST1_ethbtc_trend    +2.199 alt-on          +3.075       4  0.75  0.568  INSUFFICIENT-EPISODES   [L1 P | L2 F | L3 P]
+  P2_M8_upfrac20_h5_HL       ST2_alt_breadth     -0.048 btc-leading     +1.534      10  0.60  0.471  NULL   [L1 F | L2 F | L3 P]
+  P3_mom14_h5_BN50           ST1_ethbtc_trend    -0.070 alt-off         +0.910      13  0.69  0.539  NULL   [L1 F | L2 F | L3 P]
+  P3_mom14_h5_BN50           ST2_alt_breadth     -0.267 btc-leading     +1.068      18  0.56  0.517  NULL   [L1 F | L2 F | L3 P]
+  P4_REF_mom7_BN50           ST1_ethbtc_trend    +1.646 alt-on          +1.166      12  0.83  0.539  INSUFFICIENT-EPISODES   [L1 P | L2 F | L3 P]
+  P4_REF_mom7_BN50           ST2_alt_breadth     +0.177 alts-leading    +0.455       2  1.00  0.517  NULL   [L1 F | L2 P | L3 P]
+  P5_franchise_BTC_SMA200    ST1_ethbtc_trend    -0.886 alt-off         +1.431      13  0.46  0.539  INSUFFICIENT-EPISODES   [L1 P | L2 F | L3 P]
+  P5_franchise_BTC_SMA200    ST2_alt_breadth     -1.868 btc-leading     +1.819      18  0.50  0.517  INSUFFICIENT-EPISODES   [L1 P | L2 F | L3 P]
+
+==> LENS-NOTES attaching to M7/M8: 0  (none — no monitor text is proposed)
+
+DONE -> results.csv
+
+==============================================================================
+=== ADDENDUM (episode_dates.py) — POST-HOC DESCRIPTIVE, DECLARED DEVIATION ===
+=== labels dates onto episode Sharpes already printed above; NO new look,   ===
+=== NO new test, NO verdict may change (LENS-NOTE count fixed at 0 above).  ===
+==============================================================================
+=== POST-HOC DESCRIPTIVE: dates of the >=30d ST1 episodes already reported ===
+(labels only; no new look, no verdict may change)
+
+--- P1_M7_mom14_h5_HL
+    alt-off  2023-06-15 -> 2024-01-10 n= 210  Sharpe  -0.47
+    alt-off  2024-03-15 -> 2024-05-21 n=  68  Sharpe  -0.16
+    alt-on   2024-05-22 -> 2024-07-21 n=  61  Sharpe  -2.27
+    alt-off  2024-07-25 -> 2024-11-09 n= 108  Sharpe  -0.59
+    alt-off  2024-12-15 -> 2025-05-10 n= 147  Sharpe  +1.95
+    alt-on   2025-05-11 -> 2025-06-22 n=  43  Sharpe  +5.05
+    alt-on   2025-06-24 -> 2025-10-10 n= 109  Sharpe  +3.19
+    alt-off  2025-10-22 -> 2025-12-09 n=  49  Sharpe  +0.06
+    alt-off  2026-01-21 -> 2026-04-01 n=  71  Sharpe  +0.73
+    alt-off  2026-04-20 -> 2026-07-13 n=  85  Sharpe  +2.25
+    alt-on   2026-07-14 -> 2026-08-26 n=  44  Sharpe  +4.44
+
+--- P2_M8_upfrac20_h5_HL
+    alt-off  2023-06-15 -> 2024-01-10 n= 210  Sharpe  -0.83
+    alt-off  2024-03-15 -> 2024-05-21 n=  68  Sharpe  +0.79
+    alt-on   2024-05-22 -> 2024-07-21 n=  61  Sharpe  -0.14
+    alt-off  2024-07-25 -> 2024-11-09 n= 108  Sharpe  +0.76
+    alt-off  2024-12-15 -> 2025-05-10 n= 147  Sharpe  +1.71
+    alt-on   2025-05-11 -> 2025-06-22 n=  43  Sharpe  +8.51
+    alt-on   2025-06-24 -> 2025-10-10 n= 109  Sharpe  +3.67
+    alt-off  2025-10-22 -> 2025-12-09 n=  49  Sharpe  +1.42
+    alt-off  2026-01-21 -> 2026-04-01 n=  71  Sharpe  +5.20
+    alt-off  2026-04-20 -> 2026-07-13 n=  85  Sharpe  +1.79
+    alt-on   2026-07-14 -> 2026-08-26 n=  44  Sharpe  +0.49
+
+--- P4_REF_mom7_BN50
+    alt-on   2020-05-30 -> 2020-10-16 n= 140  Sharpe  +2.77
+    alt-off  2020-10-20 -> 2020-11-23 n=  35  Sharpe  +3.18
+    alt-off  2020-11-25 -> 2021-01-04 n=  41  Sharpe  +3.27
+    alt-on   2021-01-05 -> 2021-02-22 n=  49  Sharpe  +1.16
+    alt-on   2021-04-03 -> 2021-07-13 n= 102  Sharpe  +0.24
+    alt-on   2021-08-02 -> 2021-10-06 n=  66  Sharpe  -2.05
+    alt-on   2021-10-29 -> 2022-01-08 n=  72  Sharpe  +0.23
+    alt-off  2022-01-19 -> 2022-03-30 n=  71  Sharpe  -1.35
+    alt-on   2022-03-31 -> 2022-05-12 n=  43  Sharpe  +3.28
+    alt-off  2022-05-13 -> 2022-07-17 n=  66  Sharpe  -1.27
+    alt-on   2022-07-18 -> 2022-09-21 n=  66  Sharpe  +1.08
+    alt-on   2022-12-21 -> 2023-01-21 n=  32  Sharpe  +7.21
+    alt-off  2023-01-22 -> 2023-03-11 n=  49  Sharpe  -2.63
+    alt-off  2023-03-14 -> 2023-04-16 n=  34  Sharpe  -2.35
+    alt-off  2023-06-15 -> 2024-01-10 n= 210  Sharpe  +0.38
+    alt-off  2024-03-15 -> 2024-05-21 n=  68  Sharpe  -4.76
+    alt-on   2024-05-22 -> 2024-07-21 n=  61  Sharpe  +0.91
+    alt-off  2024-07-25 -> 2024-11-09 n= 108  Sharpe  -2.02
+    alt-off  2024-12-15 -> 2025-05-10 n= 147  Sharpe  +0.15
+    alt-on   2025-05-11 -> 2025-06-22 n=  43  Sharpe  -1.77
+    alt-on   2025-06-24 -> 2025-10-10 n= 109  Sharpe  +0.89
+    alt-off  2025-10-22 -> 2025-12-09 n=  49  Sharpe  -1.26
+    alt-off  2026-01-21 -> 2026-04-01 n=  71  Sharpe  +1.35
+    alt-off  2026-04-20 -> 2026-07-13 n=  85  Sharpe  +0.55
+    alt-on   2026-07-14 -> 2026-08-26 n=  44  Sharpe  +4.20
+

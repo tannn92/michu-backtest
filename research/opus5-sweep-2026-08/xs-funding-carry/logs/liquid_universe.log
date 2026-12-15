@@ -1,0 +1,41 @@
+broad panel: 778 symbols ever listed
+
+========================================================================================================================
+RISK CONVENTION: constant units (buy-and-hold)
+========================================================================================================================
+
+--- TRAIN ---
+   michu-43 (curated/survivor-selected) n=1095 ret=  59.82% vol= 31.71% SR=  1.64 DD= -19.53% wD= -8.92% wW= -8.16% skew= 1.20 kurt=   9.3 hit= 50.4% | fund=+14.05% px= +41.02% turn=49x spread= 11.2bps crashSR=+0.60
+   surv-free PIT top-30 liquid        n=1095 ret=  63.36% vol= 35.36% SR=  1.56 DD= -34.24% wD= -7.95% wW=-14.50% skew= 0.85 kurt=   5.0 hit= 52.7% | fund=+24.39% px= +34.61% turn=57x spread= 23.7bps crashSR=+0.60
+   surv-free PIT top-50 liquid        n=1095 ret=  32.60% vol= 27.33% SR=  1.17 DD= -47.35% wD= -6.35% wW=-13.11% skew= 0.40 kurt=   5.1 hit= 52.4% | fund=+21.44% px= +14.15% turn=56x spread= 21.0bps crashSR=+0.24
+   surv-free PIT top-100 liquid       n=1095 ret=  35.32% vol= 19.32% SR=  1.66 DD= -30.32% wD= -4.71% wW= -5.85% skew= 0.57 kurt=   4.3 hit= 52.3% | fund=+16.84% px= +18.89% turn=56x spread= 16.5bps crashSR=+0.85
+   surv-free PIT top-200 liquid       n=1095 ret=  30.20% vol= 16.81% SR=  1.65 DD= -17.05% wD= -3.67% wW= -4.47% skew= 0.95 kurt=   7.1 hit= 50.6% | fund=+14.62% px= +16.69% turn=54x spread= 13.9bps crashSR=+0.76
+   surv-free ALL names                n=1095 ret=  29.68% vol= 16.75% SR=  1.64 DD= -17.05% wD= -3.67% wW= -4.47% skew= 0.98 kurt=   7.2 hit= 50.1% | fund=+14.62% px= +16.27% turn=54x spread= 13.9bps crashSR=+0.74
+
+--- TEST ---
+   michu-43 (curated/survivor-selected) n= 968 ret=  20.19% vol= 19.29% SR=  1.05 DD= -35.33% wD= -6.20% wW=-13.88% skew=-0.21 kurt=   5.7 hit= 54.3% | fund= +9.05% px= +14.60% turn=52x spread=  7.2bps crashSR=+0.23
+   surv-free PIT top-30 liquid        n= 968 ret=-100.00% vol=104.77% SR= -0.07 DD=-122.65% wD=-117.25% wW=-116.32% skew=-9.37 kurt= 223.8 hit= 51.3% | fund=+58.94% px= -65.60% turn=7650183910x spread= 67.3bps crashSR=-0.97
+   surv-free PIT top-50 liquid        n= 968 ret= -29.07% vol= 64.80% SR= -0.11 DD= -73.14% wD=-63.14% wW=-63.77% skew=-6.41 kurt= 127.5 hit= 50.8% | fund=+69.62% px= -73.25% turn=55x spread= 61.8bps crashSR=-0.95
+   surv-free PIT top-100 liquid       n= 968 ret=  -2.96% vol= 39.78% SR=  0.13 DD= -43.09% wD=-30.86% wW=-32.50% skew=-3.10 kurt=  52.4 hit= 51.8% | fund=+56.75% px= -48.03% turn=52x spread= 52.5bps crashSR=-0.70
+   surv-free PIT top-200 liquid       n= 968 ret=  -1.13% vol= 27.20% SR=  0.10 DD= -42.89% wD=-15.83% wW=-22.32% skew=-1.42 kurt=  19.4 hit= 50.9% | fund=+46.69% px= -40.88% turn=49x spread= 40.0bps crashSR=-0.83
+   surv-free ALL names                n= 968 ret= -10.78% vol= 19.67% SR= -0.48 DD= -51.86% wD= -9.05% wW=-15.03% skew=-1.59 kurt=  15.1 hit= 49.2% | fund=+30.98% px= -37.64% turn=43x spread= 23.8bps crashSR=-1.40
+
+========================================================================================================================
+RISK CONVENTION: daily_reset (bounded per-name risk)
+========================================================================================================================
+
+--- TRAIN ---
+   michu-43 (curated/survivor-selected) n=1095 ret=  53.07% vol= 29.06% SR=  1.61 DD= -18.67% wD= -7.92% wW= -7.47% skew= 0.99 kurt=   6.7 hit= 50.7% | fund=+13.86% px= +36.89% turn=61x spread= 11.2bps crashSR=+0.62
+   surv-free PIT top-30 liquid        n=1095 ret=  48.57% vol= 33.24% SR=  1.36 DD= -28.75% wD= -7.27% wW=-11.62% skew= 0.58 kurt=   3.2 hit= 52.2% | fund=+24.67% px= +25.03% turn=71x spread= 23.7bps crashSR=+0.47
+   surv-free PIT top-50 liquid        n=1095 ret=  29.65% vol= 25.39% SR=  1.15 DD= -40.56% wD= -6.45% wW= -9.32% skew= 0.15 kurt=   2.7 hit= 51.6% | fund=+21.56% px= +12.15% turn=70x spread= 21.0bps crashSR=+0.36
+   surv-free PIT top-100 liquid       n=1095 ret=  27.55% vol= 18.25% SR=  1.42 DD= -26.56% wD= -3.97% wW= -8.46% skew= 0.28 kurt=   2.4 hit= 51.7% | fund=+16.99% px= +13.47% turn=69x spread= 16.5bps crashSR=+0.61
+   surv-free PIT top-200 liquid       n=1095 ret=  23.61% vol= 15.93% SR=  1.41 DD= -17.48% wD= -3.04% wW= -6.70% skew= 0.64 kurt=   4.1 hit= 49.6% | fund=+14.76% px= +12.00% turn=66x spread= 13.9bps crashSR=+0.48
+   surv-free ALL names                n=1095 ret=  22.94% vol= 15.90% SR=  1.38 DD= -17.48% wD= -3.04% wW= -6.70% skew= 0.65 kurt=   4.1 hit= 49.7% | fund=+14.75% px= +11.45% turn=66x spread= 13.9bps crashSR=+0.44
+
+--- TEST ---
+   michu-43 (curated/survivor-selected) n= 968 ret=  22.45% vol= 17.77% SR=  1.23 DD= -31.37% wD= -4.64% wW= -8.68% skew=-0.01 kurt=   3.2 hit= 54.4% | fund= +9.23% px= +16.65% turn=62x spread=  7.2bps crashSR=+0.43
+   surv-free PIT top-30 liquid        n= 968 ret= -20.64% vol= 71.28% SR=  0.04 DD= -75.10% wD=-37.31% wW=-33.54% skew= 0.56 kurt=  45.2 hit= 51.0% | fund=+56.25% px= -48.55% turn=77x spread= 67.3bps crashSR=-1.01
+   surv-free PIT top-50 liquid        n= 968 ret= -10.10% vol= 51.55% SR=  0.05 DD= -49.50% wD=-23.45% wW=-20.50% skew= 0.17 kurt=  21.2 hit= 49.8% | fund=+64.13% px= -56.80% turn=71x spread= 61.8bps crashSR=-1.00
+   surv-free PIT top-100 liquid       n= 968 ret=   3.83% vol= 34.03% SR=  0.28 DD= -37.03% wD=-12.49% wW=-13.30% skew= 0.21 kurt=  11.6 hit= 50.3% | fund=+52.44% px= -38.48% turn=68x spread= 52.5bps crashSR=-0.58
+   surv-free PIT top-200 liquid       n= 968 ret=  -7.74% vol= 23.20% SR= -0.23 DD= -48.47% wD= -8.05% wW=-12.10% skew=-0.05 kurt=   6.7 hit= 50.3% | fund=+42.64% px= -43.86% turn=64x spread= 40.0bps crashSR=-1.17
+   surv-free ALL names                n= 968 ret= -10.79% vol= 16.26% SR= -0.62 DD= -50.05% wD= -4.86% wW= -6.82% skew=-0.02 kurt=   3.6 hit= 48.0% | fund=+29.04% px= -35.61% turn=54x spread= 23.8bps crashSR=-1.63

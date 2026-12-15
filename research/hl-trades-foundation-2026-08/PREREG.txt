@@ -1,0 +1,154 @@
+CAMPAIGN: hl-trades-foundation-2026-08
+ROLE: Foundation/Data Researcher (opus) — michu Alpha Lab
+FROZEN: 2026-08-30, TRƯỚC khi tính bất kỳ thống kê F1-F5 nào.
+LOẠI: DESCRIPTIVE / FOUNDATION. KHÔNG có return-prediction claim.
+
+=====================================================================
+0. TUYÊN BỐ PHẠM VI (đọc trước mọi con số)
+=====================================================================
+Campaign này KHÔNG test alpha. Sản phẩm là (a) mô tả cấu trúc dữ liệu trades HL
+và (b) DESIGN SPEC + yêu cầu độ sâu dữ liệu cho H14/H15/H16 (AGENDA nhóm B).
+
+CẤM tuyệt đối trong campaign này:
+  - Bất kỳ số nào dạng "signal X dự báo return Y" (Sharpe, IC, hit-rate forward,
+    PnL). Dữ liệu sâu ~1 phút; mọi con số như vậy = nhiễu, vi phạm §6 ARCHITECTURE.
+  - Bất kỳ ngoại suy nào không ghi rõ giả định.
+Mọi horizon trong campaign = CONTEMPORANEOUS (cùng thời điểm) hoặc mô tả tĩnh.
+
+=====================================================================
+1. DỮ LIỆU (kiểm kê local, xác nhận trước khi đóng băng)
+=====================================================================
+PATH: data_store/hl_forward/trades/<COIN>/YYYYMMDD.parquet
+CỘT (verified): tid:int64, ts:int64(ms), coin:str, side:str{A,B}, px:float,
+                sz:float, hash:str, user_buyer:str, user_seller:str
+
+THỰC TẾ LOCAL (đã verify, KHÔNG chạm box):
+  BTC/20260826.parquet  178 rows  span 51.9s  10:41:03.706 -> 10:41:55.577 UTC
+  ETH/20260826.parquet  145 rows  span 60.0s  10:40:57.063 -> 10:41:57.062 UTC
+  SOL/20260826.parquet  109 rows  span 45.6s  10:41:10.356 -> 10:41:55.916 UTC
+  TỔNG = 432 trades, MỘT cửa sổ ~60 giây, 2026-08-26 ~10:41 UTC.
+
+=> Đây ĐÚNG BẰNG run smoke-test `--seconds 45` ghi trong README collectors
+   (432 trades: BTC 178 / ETH 145 / SOL 109). Local copy KHÔNG có ngày nào của
+   collector chạy trên box. Box đang ACTIVE từ 2026-08-26 (per DATA.md §3) nhưng
+   data_store/ KHÔNG được rsync (README bước 1 nói rõ). Local = 56 KB.
+
+HỆ QUẢ ĐÓNG BĂNG (quyết định TRƯỚC khi thấy số):
+  n=432, một cửa sổ 60s, một thời điểm trong ngày (10:41 UTC), một ngày.
+  => KHÔNG có: biến thiên theo giờ (diurnal), theo ngày, cross-day retention.
+  => Mọi thống kê dưới đây là POINT-ESTIMATE của MỘT cửa sổ, KHÔNG phải của
+     "một ngày điển hình". Bắt buộc kèm CI và kèm nhãn n.
+  => Các đại lượng mà n=432 KHÔNG đủ để đo được khai báo BLOCKED ngay tại đây,
+     KHÔNG được "cố tính ra số" sau khi thấy dữ liệu:
+       (i)  cross-day address retention  -> BLOCKED (chỉ có 1 ngày)
+       (ii) volume/trade-count PER DAY   -> chỉ được báo dạng RATE ngoại suy có
+            giả định ghi rõ, KHÔNG được báo như "đo được"
+       (iii) share of volume in top-1% prints: n=178/coin => top-1% ~ 2 prints
+            => estimator vô nghĩa ở coin-level. Chỉ báo ở pooled level kèm CI,
+            và báo thêm top-5%/top-10% (ổn định hơn) làm số chính.
+
+=====================================================================
+2. KẾ HOẠCH ĐO — F1..F5 (đóng băng)
+=====================================================================
+F1 — VOLUME & TRADE-SIZE DISTRIBUTION
+  F1.1 Per coin: n_trades, span_s, trades/s, sum(sz), notional = sum(px*sz),
+       notional/s. Ngoại suy /ngày = rate * 86400 kèm nhãn "GIẢ ĐỊNH: arrival
+       rate hằng số; thực tế có diurnal => coi là ORDER-OF-MAGNITUDE".
+  F1.2 Phân phối size: percentile của notional (USD) tại p1,p5,p10,p25,p50,p75,
+       p90,p95,p99 + min/max. Báo log10-scale. Per coin + pooled.
+  F1.3 Concentration của size: share of total notional nằm ở top-1%, top-5%,
+       top-10% prints (pooled = số chính; per-coin = phụ, kèm cảnh báo n).
+       Bootstrap CI 95% (B=10000, resample trades có hoàn lại).
+  F1.4 Gini coefficient của notional per print (mô tả độ lệch), per coin.
+
+F2 — ADDRESS STRUCTURE
+  F2.1 Đếm: unique user_buyer, unique user_seller, unique union, per coin + pooled.
+  F2.2 Concentration: share of notional của top-10 address (theo union role:
+       một address tính notional ở CẢ hai vai). Báo top-1/top-5/top-10 + HHI.
+  F2.3 Address role asymmetry: với mỗi address tính
+         n_as_buyer, n_as_seller, và role_skew = (n_buy - n_sell)/(n_buy+n_sell).
+       Mục đích: nhận diện ứng viên market-maker (xuất hiện nhiều, role cân bằng)
+       vs directional taker (ít lần, một chiều).
+  F2.4 SIDE SEMANTICS (bắt buộc — quyết định H14/H16 có well-posed không):
+       Xác định `side` thuộc về ai. Test CONTEMPORANEOUS (không có horizon):
+         (a) Tick test: với mỗi trade so px vs px của trade liền trước cùng coin;
+             tính P(side='B' | uptick) và P(side='B' | downtick). Nếu side là
+             phía AGGRESSOR/taker thì B (bid/buy-aggressor) phải lệch mạnh về
+             uptick. Báo bảng contingency + Fisher/chi2 p-value.
+         (b) Role-consistency test: với address xuất hiện >= 5 lần, tính tỉ lệ
+             trade mà nó đứng ở vai "phe được side chỉ tới". Nếu side = taker-side
+             thì các MM lớn phải LUÔN ở vai ngược lại.
+       Kết luận ghi 1 trong 3: SIDE=TAKER / SIDE=MAKER / UNRESOLVED(n quá nhỏ).
+       Đây là semantics kiểm chứng, KHÔNG phải prediction.
+  F2.5 Maker/taker inference khả thi? Ghi rõ dùng được quy tắc nào để gán
+       taker_address cho từng print (dựa trên kết luận F2.4), hoặc BLOCKED.
+
+F3 — POWER ANALYSIS cho H16 (repeat-address PnL scoring) — DELIVERABLE CHÍNH
+  Mô hình hoá tường minh, mọi tham số khai báo:
+  F3.1 Đơn vị quan sát = 1 "round-trip-ish" trade của 1 address. Giả định scoring
+       dùng per-trade forward-return proxy (mark-to-market sau h) => mỗi trade là
+       1 quan sát nhiễu về "kỹ năng" của address.
+  F3.2 Số quan sát cần cho MỘT address, để phân biệt kỹ năng thật khỏi may rủi:
+       dùng one-sample t-test trên per-trade PnL đã chuẩn hoá.
+         n_req = ((z_{1-a/2} + z_{1-b}) / d)^2,  d = per-trade Sharpe (effect size)
+       Báo bảng n_req cho d ∈ {0.02,0.05,0.10,0.20} × a ∈ {0.05, 0.05/m (Bonferroni
+       với m = số address được score)} × power 0.80.
+  F3.3 Trades/address/ngày: ước từ dữ liệu quan sát (rate quan sát × 86400/span),
+       theo bậc hoạt động (top-10 / top-50 / median address). GIẢ ĐỊNH ghi rõ.
+  F3.4 Retention r = P(address hoạt động ngày t+1 | hoạt động ngày t):
+       KHÔNG ĐO ĐƯỢC (1 ngày). => Tham số hoá, sensitivity r ∈ {0.2,0.4,0.6,0.8}.
+       Số ngày cần: D = n_req / (trades_per_addr_per_day * r_eff), r_eff = tỉ lệ
+       ngày mà address còn active trong cửa sổ D ngày (mô hình hình học).
+  F3.5 Báo: bảng D (ngày) theo (d, r, bậc hoạt động), + số address có thể score
+       được ở mỗi độ sâu, + KẾT LUẬN "H16 cần >= X ngày" với X lấy từ kịch bản
+       trung tính đã khai báo TRƯỚC: d=0.05, r=0.4, bậc top-50 address, a=0.05
+       Bonferroni theo m, power 0.80.
+  F3.6 Multiplicity: m = số address được score => Bonferroni là bắt buộc; ghi rõ
+       vì sao (mỗi address = 1 test, đây chính là forking-paths quy mô lớn).
+
+F4 — ZERO-HASH PRINTS (tài liệu hoá, KHÔNG phải signal)
+  Zero hash := hash == '0x' + '0'*64.
+  F4.1 Share of prints và share of notional, per coin + pooled, + CI 95%
+       (Wilson cho tỉ lệ prints; bootstrap cho notional share).
+  F4.2 So sánh size profile zero-hash vs normal: median/mean notional,
+       Mann-Whitney U (two-sided) trên notional, + KS test trên log-notional.
+       Đây là mô tả phân phối, KHÔNG phải claim dự báo.
+  F4.3 Cấu trúc: zero-hash có đi thành cụm cùng ts không (nhiều print cùng
+       timestamp/cùng hash)? đếm prints per (ts) group cho hai nhóm.
+  F4.4 Address: zero-hash prints có tập address khác biệt không (overlap Jaccard
+       giữa address-set của hai nhóm).
+  F4.5 KẾT LUẬN chỉ được ở dạng: "nhất quán / không nhất quán với giả thuyết
+       liquidation", KHÔNG được kết luận liquidation. Prior của lab: KHÔNG dùng
+       được (DATA.md §3) — campaign này chỉ định lượng thêm.
+
+F5 — DATA QUALITY
+  F5.1 Duplicate tid (trong file, và chéo coin).
+  F5.2 ts monotonic? đếm số lần ts giảm; phân phối inter-arrival gap (ms);
+       gap lớn nhất (dấu hiệu mất kết nối WS).
+  F5.3 Clock sanity: ts so với span file, so với ngày trong tên file (UTC).
+  F5.4 Field sanity: px>0, sz>0, address đúng 42 ký tự hex, side ∈ {A,B},
+       số NULL mỗi cột.
+  F5.5 Self-trade (user_buyer == user_seller) count.
+
+=====================================================================
+3. TIÊU CHÍ BÁO CÁO (đóng băng — chống kể chuyện sau khi thấy số)
+=====================================================================
+- Mọi tỉ lệ kèm CI 95% và n. Mọi ngoại suy kèm dòng "GIẢ ĐỊNH: ...".
+- Nếu một mục F không đủ n để có kết luận: ghi "UNRESOLVED (n=...)"; CẤM diễn
+  giải xu hướng từ điểm ước lượng không có CI tách khỏi null.
+- SPEC cho H14/H15/H16 phải viết được KỂ CẢ khi F1-F5 ra kết quả nhàm chán;
+  spec phụ thuộc vào semantics (F2.4) và power (F3), không phụ thuộc "kết quả đẹp".
+
+=====================================================================
+4. SẢN PHẨM
+=====================================================================
+- FINDINGS.md: F1-F5 + 3 spec (H14/H15/H16), mỗi spec gồm:
+    (a) features chính xác cần tính (công thức, cửa sổ, đơn vị)
+    (b) độ sâu dữ liệu tối thiểu (từ F3 / từ arrival-rate)
+    (c) câu chữ hypothesis pre-registerable (điều kiện, direction, gate)
+    (d) confounds đã biết + graveyard-check
+- scratch/*.py, scratch/*.json: code + số thô, tái chạy được.
+GRAVEYARD-CHECK: rsi2-maker (edge = fill artifact => mọi H nhóm B phải có
+  fill-realism gate), mechanical-PA (entry zero-info => H15 phải khai bar-level
+  cost), coinbase-premium (raw signal = artifact khác => H14 phải kiểm confound
+  với funding/basis).

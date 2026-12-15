@@ -1,0 +1,200 @@
+####################################################################################################
+# vn-earnings-timeliness-2026-09 — TEST RUN
+# PREREG frozen sha256 3122373cfd2722905c13117754a17f59ce4a4f4b5b9b31f77e5cd914437e94d3
+# started 2026-09-04T04:24:55.639740+00:00  section=all
+####################################################################################################
+====================================================================================================
+SECTION 0 — DATA GATE (PREREG §3d)
+====================================================================================================
+  [OK ] price store symbol dirs                      1770   want >= 1400
+  [OK ] panel symbols                                1608   want >= 1500
+  [OK ] panel sessions                               5636   want >= 5500
+  [OK ] panel last session                     2026-08-28   want == 2026-08-28
+  [OK ] filled share                                20.3%   want in [15%, 25%]
+  [OK ] lock UP / DOWN                      1.51% / 1.26%   want both in [1%, 2%]
+  [OK ] VNINDEX bars                                 5636   want >= 5000
+  [OK ] VNINDEX last session                   2026-08-28   want == 2026-08-28
+  [OK ] financials dirs                              1422   want >= 1350
+  [OK ] publish_date cov HSX/HNX 2018+              99.1%   want >= 95%
+  [OK ] primary events, finite T1                    2936   want >= 2500
+  [OK ] median LONG-leg names H=60                   17.0   want >= 8
+  [OK ] median same-day candidates                    8.0   want >= 2
+  [OK ] W0                                     2019-04-18   want == 2019-04-18
+  [OK ] split cut / end                  2022-06-30 / 2026-08-28   want frozen PREREG §4d
+
+====================================================================================================
+SECTION 1 — events, pool, split, exposure (no signal->return number here)
+====================================================================================================
+panel 1608 names x 5636 sessions 2004-01-05..2026-08-28
+events after the §3b sanity window: 71,264 symbol-periods (6,241 in the PIT top-100 pool)
+PRIMARY WINDOW W0 = 2019-04-18 .. 2026-08-28   TRAIN 2019-04-18..2022-06-30  TEST 2022-06-30..2026-08-28
+primary events (pool + publish_date + t >= W0): 2,946
+   T1 via rk_T1            : finite  2936 · ranked  2900 (98%) · long-leg events  598 · max rank 1.000
+   T2raw via rk_T2         : finite  2946 · ranked  2487 (84%) · long-leg events    0 · max rank 0.531
+   T2raw via rk_T2b        : finite  2946 · ranked  2908 (99%) · long-leg events  518 · max rank 1.000
+   S4_parent via rk_S4_parent: finite  2946 · ranked  2908 (99%) · long-leg events  518 · max rank 1.000
+   T1_lag1 via rk_T1_lag1  : finite  2491 · ranked  2445 (83%) · long-leg events  540 · max rank 1.000
+   T1_strict via rk_T1_strict: finite  2510 · ranked  2464 (84%) · long-leg events  486 · max rank 1.000
+   events/yr: 2019:291 2020:407 2021:390 2022:395 2023:396 2024:396 2025:386 2026:285
+   by fiscal quarter: Q1:789 Q2:773 Q3:681 Q4:703
+weekly rebalance dates in the primary window: 382
+  H=60: all-announcer active median  97.0 · LONG-leg median  17.0 (p10 3 p90 32) · sessions with 0 long names 4%
+  H=20: all-announcer active median  10.0 · LONG-leg median   1.0 (p10 0 p90 21) · sessions with 0 long names 45%
+
+====================================================================================================
+SECTION 2 — EVENT-TIME ABNORMAL RETURN PROFILE by TIMELINESS quintile (cadence-free)
+====================================================================================================
+  events with a complete [-5, +60] window: 2814 of 2900 (86 truncated, rule 7b)
+  day-0 session was limit-UP locked for 1.0% of events
+          window       Q1       Q2       Q3       Q4       Q5     Q5-Q1   (Q5 = EARLIEST)
+      CAR[-5,-1]   -0.43%   -0.19%   -0.08%   -0.59%   -0.84%    -0.40%
+       CAR[0,+1]   -0.13%   +0.00%   +0.18%   +0.17%   +0.16%    +0.29%
+      CAR[+2,+5]   -0.50%   -0.18%   -0.22%   -0.23%   -0.38%    +0.11%
+     CAR[+2,+20]   -0.42%   +0.55%   +1.36%   +0.61%   +0.83%    +1.25%
+     CAR[+2,+60]   -0.80%   +0.40%   +1.60%   -0.10%   -1.96%    -1.16%
+    CAR[+21,+60]   -0.38%   -0.15%   +0.24%   -0.71%   -2.79%    -2.41%
+  reachable CAR[+2,+60] Q5-Q1 = -1.16%  t = -0.89 (n 563/563, per-event, NOT adjusted for cross-event correlation)
+    TRAIN: CAR[+2,+60] Q5 -0.93% (n 273) Q1 +3.10% (n 244)  gap -4.03%
+    TEST: CAR[+2,+60] Q5 -2.93% (n 290) Q1 -3.79% (n 319)  gap +0.86%
+
+====================================================================================================
+SECTION 3 — THE BOOKS, in money on 100 trieu VND (rule 7h)
+====================================================================================================
+
+--- TRAIN 2019-05-06..2022-06-30 ---
+  book                           CAGR     vol  Sharpe    maxDD   100tr ->   vs BM1
+  L1c_early_long_idxpark       -8.89%  30.68%   -0.15   -52.0%        75tr  -17.87%
+  L1_early_long_cash           -8.93%  30.67%   -0.15   -51.9%        75tr  -17.92%
+  M1_late_mirror_cash         +11.07%  25.91%   +0.54   -42.1%       139tr   +2.09%
+  Z1_announcers_EW             +9.45%  25.58%   +0.48   -42.6%       133tr   +0.46%
+  BM1_index_hold               +8.98%  20.41%   +0.52   -35.3%       131tr   +0.00%
+  BM2_E1VFVN30_hold           +13.05%  24.31%   +0.63   -36.1%       147tr   +4.07%
+
+--- TEST  2022-06-30..2026-08-28 ---
+  book                           CAGR     vol  Sharpe    maxDD   100tr ->   vs BM1
+  L1c_early_long_idxpark       +2.07%  29.38%   +0.22   -46.9%       109tr  -10.47%
+  L1_early_long_cash           +1.68%  28.72%   +0.20   -46.9%       107tr  -10.86%
+  M1_late_mirror_cash          -4.46%  24.77%   -0.06   -53.3%        83tr  -16.99%
+  Z1_announcers_EW             +2.39%  25.64%   +0.22   -47.4%       110tr  -10.15%
+  BM1_index_hold              +12.54%  19.14%   +0.71   -29.0%       163tr   +0.00%
+  BM2_E1VFVN30_hold           +13.26%  19.37%   +0.74   -31.5%       167tr   +0.72%
+
+--- FULL  2019-05-06..2026-08-28 ---
+  book                           CAGR     vol  Sharpe    maxDD   100tr ->   vs BM1
+  L1c_early_long_idxpark       -2.82%  29.94%   +0.06   -66.5%        81tr  -13.81%
+  L1_early_long_cash           -3.06%  29.57%   +0.04   -66.5%        80tr  -14.04%
+  M1_late_mirror_cash          +1.97%  25.27%   +0.20   -65.6%       115tr   -9.01%
+  Z1_announcers_EW             +5.39%  25.60%   +0.33   -62.7%       146tr   -5.60%
+  BM1_index_hold              +10.99%  19.70%   +0.63   -39.6%       213tr   +0.00%
+  BM2_E1VFVN30_hold           +13.17%  21.64%   +0.68   -42.3%       246tr   +2.18%
+
+book mechanics (primary L1 = T1 long, H=60, weekly, base35):
+  entries 598 events · rebalances with a target 367 of 382 · episodes 4 · gap sessions 62
+  names held: median 17 p10 4 p90 32 · rebalances with >= 5 names 85.3%
+  turnover 17.08x/yr · blocked buys 256 · blocked sells 482 · forced liquidations 1
+
+====================================================================================================
+SECTION 4 — ZERO-LINES: THE SAME-DAY CALENDAR NULL (PREREG §6.5, rules 7g + 7k)
+====================================================================================================
+  N3 calendar book: 1708 events on the 254 signal sessions the signal book entered (book took 598 of them)
+
+  series                              turnover/yr  TRAIN %/yr   TEST %/yr
+  BOOK  T1 long H60                        17.08x      -4.65%      +5.80%
+  NULL  N1_sameday                         17.15x      +8.01%      +3.36%   (sd 5.67% / 3.28%)
+  NULL  N1b_pm2sess                        17.40x     +11.87%      +4.98%   (sd 7.72% / 5.26%)
+  NULL  N2_sameweek                        17.33x     +11.42%      +4.06%   (sd 7.84% / 4.46%)
+  N3    calendar book (all names)          16.20x      +9.09%      +1.46%
+  Z1    announcer EW basket                15.58x     +12.28%      +5.67%
+  (rule 7k: the null must match the BOOK's turnover; it is drawn at the book's own
+   entry sessions and held for the identical horizon — only the NAME is random)
+  same-day candidate sets on the book's 598 entries: median 8 · >=2 93% · >=3 85% · >=5 67%
+  -> scoring null (PREREG §6.5): N1_sameday
+
+====================================================================================================
+SECTION 5 — SENSITIVITY GRID (PREREG §10; run in full, reported in full, NEVER selected from)
+====================================================================================================
+
+-- the 20 declared trials (5 variants x 2 holds x 2 legs) + the 4 T2b cells (D1) --
+   NOTE T2 as frozen is DEGENERATE: rank_in_quarter_cohort of a variable that is
+   monotone in arrival order has a hard ceiling of ~0.5, so its long leg is EMPTY by
+   construction. It is run anyway (the empty/huge books are the evidence) and T2b —
+   the same -lag_days ranked in the trailing 365-day cohort — is the scored variant.
+  T T1 H60 long                                TRAIN  -8.93% (vs N -12.66%) | TEST  +1.68% (vs N +2.44%, vs BM1 -10.86%, DD -46.9%)  [median 17 names, 598 entries]
+  T T1 H60 mirror                              TRAIN +11.07% (vs N +5.82%) | TEST  -4.46% (vs N -4.83%, vs BM1 -16.99%, DD -53.3%)  [median 15 names, 648 entries]
+  T T1 H20 long                                TRAIN +21.40% (vs N +14.21%) | TEST -13.59% (vs N -14.81%, vs BM1 -26.13%, DD -49.4%)  [median 8 names, 598 entries]
+  T T1 H20 mirror                              TRAIN +19.75% (vs N +13.24%) | TEST  -8.08% (vs N -8.52%, vs BM1 -20.61%, DD -52.8%)  [median 7 names, 648 entries]
+  T T2 H60 long                                TRAIN  +0.00% (vs N -8.01%) | TEST  +0.00% (vs N -3.36%, vs BM1 -12.54%, DD   0.0%)  [median 0 names, 0 entries]
+  T T2 H60 mirror                              TRAIN +10.83% (vs N +5.02%) | TEST  -0.57% (vs N -0.76%, vs BM1 -13.10%, DD -49.5%)  [median 55 names, 1893 entries]
+  T T2 H20 long                                TRAIN  +0.00% (vs N -8.01%) | TEST  +0.00% (vs N -3.36%, vs BM1 -12.54%, DD   0.0%)  [median 0 names, 0 entries]
+  T T2 H20 mirror                              TRAIN +21.95% (vs N +14.23%) | TEST -16.07% (vs N -16.76%, vs BM1 -28.61%, DD -62.4%)  [median 16 names, 1893 entries]
+  T T2b H60 long                               TRAIN +14.06% (vs N +8.89%) | TEST  -0.69% (vs N +1.44%, vs BM1 -13.23%, DD -56.5%)  [median 25 names, 518 entries]
+  T T2b H60 mirror                             TRAIN -19.61% (vs N -24.51%) | TEST -17.78% (vs N -18.43%, vs BM1 -30.32%, DD -67.6%)  [median 3 names, 720 entries]
+  T T2b H20 long                               TRAIN +31.05% (vs N +20.56%) | TEST +18.80% (vs N +16.37%, vs BM1 +6.26%, DD -23.7%)  [median 18 names, 518 entries]
+  T T2b H20 mirror                             TRAIN -12.17% (vs N -18.00%) | TEST -20.28% (vs N -22.44%, vs BM1 -32.82%, DD -69.0%)  [median 2 names, 720 entries]
+  T T3 H60 long                                TRAIN  -3.60% (vs N -6.61%) | TEST  +5.58% (vs N +6.79%, vs BM1 -6.96%, DD -47.3%)  [median 10 names, 371 entries]
+  T T3 H60 mirror                              TRAIN +29.09% (vs N +21.35%) | TEST  -7.03% (vs N -7.49%, vs BM1 -19.56%, DD -53.3%)  [median 8 names, 372 entries]
+  T T3 H20 long                                TRAIN +22.34% (vs N +15.02%) | TEST -11.07% (vs N -11.50%, vs BM1 -23.61%, DD -47.0%)  [median 5 names, 371 entries]
+  T T3 H20 mirror                              TRAIN +30.68% (vs N +21.37%) | TEST  -6.91% (vs N -7.72%, vs BM1 -19.44%, DD -52.9%)  [median 4 names, 372 entries]
+  T S4_parent H60 long                         TRAIN  -1.99% (vs N -5.45%) | TEST  +7.94% (vs N +8.20%, vs BM1 -4.60%, DD -40.3%)  [median 12 names, 518 entries]
+  T S4_parent H60 mirror                       TRAIN  -5.53% (vs N -9.41%) | TEST  -5.93% (vs N -6.09%, vs BM1 -18.47%, DD -50.3%)  [median 17 names, 694 entries]
+  T S4_parent H20 long                         TRAIN +21.44% (vs N +13.42%) | TEST +15.64% (vs N +13.16%, vs BM1 +3.10%, DD -26.2%)  [median 8 names, 518 entries]
+  T S4_parent H20 mirror                       TRAIN  -3.67% (vs N -8.65%) | TEST -13.81% (vs N -14.73%, vs BM1 -26.34%, DD -57.5%)  [median 3 names, 694 entries]
+  T T1_lag1 H60 long                           TRAIN  +8.68% (vs N +3.71%) | TEST  -1.96% (vs N -0.83%, vs BM1 -14.50%, DD -53.9%)  [median 14 names, 540 entries]
+  T T1_lag1 H60 mirror                         TRAIN  +1.46% (vs N -3.11%) | TEST  +5.13% (vs N +6.19%, vs BM1 -7.41%, DD -49.9%)  [median 13 names, 478 entries]
+  T T1_lag1 H20 long                           TRAIN +17.22% (vs N +10.07%) | TEST  -7.80% (vs N -6.99%, vs BM1 -20.33%, DD -54.0%)  [median 7 names, 540 entries]
+  T T1_lag1 H20 mirror                         TRAIN +28.77% (vs N +20.11%) | TEST -10.03% (vs N -9.66%, vs BM1 -22.57%, DD -62.1%)  [median 5 names, 478 entries]
+
+-- S1 cadence: daily target sets (execution axis, not a trial) --
+  S1 daily cadence                             TRAIN -15.61% (vs N -20.66%) | TEST  -4.79% (vs N -4.13%, vs BM1 -17.32%, DD -47.2%)
+
+-- S2 pool: top-200 and ADV >= 5 ty VND (trials) --
+  S2 pool top200                               TRAIN +15.70% (vs N +11.07%) | TEST  -3.21% (vs N -2.88%, vs BM1 -15.75%, DD -51.7%)  [5684 events, 5616 ranked]
+  S2 pool ADV>=5ty                             TRAIN -14.74% (vs N -19.69%) | TEST  +1.68% (vs N +2.44%, vs BM1 -10.86%, DD -46.9%)  [2788 events, 2735 ranked]
+
+-- S3 ranking cohort: current fiscal period so far, for T1 (trial) --
+  S3 T1 in fiscal-period cohort                TRAIN  -7.00% (vs N -10.92%) | TEST  -7.65% (vs N -6.98%, vs BM1 -20.19%, DD -58.7%)
+
+-- S5 quarter: exclude Q2, exclude Q4 (trials) --
+  S5 exclude Q2                                TRAIN -13.50% (vs N -18.02%) | TEST  +9.08% (vs N +8.45%, vs BM1 -3.46%, DD -45.0%)
+  S5 exclude Q4                                TRAIN  -8.19% (vs N -13.29%) | TEST  +8.30% (vs N +7.96%, vs BM1 -4.24%, DD -46.9%)
+
+-- S6 own-history requirement >= 2 priors (trial) --
+  S6 T1 with >=2 priors                        TRAIN  -3.95% (vs N -8.39%) | TEST  +2.56% (vs N +3.54%, vs BM1 -9.98%, DD -48.4%)  [own window starts 2020-04]
+
+-- S7 exchange: HSX only (trial) --
+  S7 HSX only                                  TRAIN  +9.49% (vs N +5.38%) | TEST +10.19% (vs N +10.83%, vs BM1 -2.34%, DD -47.5%)
+
+-- S8 universe: non-financial only (model_type 1/2/3) (trial) --
+  S8 non-financial only                        TRAIN  -6.29% (vs N -9.57%) | TEST  -2.03% (vs N -1.28%, vs BM1 -14.57%, DD -46.7%)  [2277 of 2946 events]
+
+-- S9 cost bracket (same signal/universe: NOT counted as DSR trials) --
+  S9 cheap25                                   TRAIN  -8.20% (vs N -11.86%) | TEST  +2.61% (vs N +3.36%, vs BM1 -9.92%, DD -46.7%)
+  S9 base35                                    TRAIN  -8.93% (vs N -12.66%) | TEST  +1.68% (vs N +2.44%, vs BM1 -10.86%, DD -46.9%)
+  S9 exp50                                     TRAIN -10.02% (vs N -13.88%) | TEST  +0.29% (vs N +1.06%, vs BM1 -12.25%, DD -47.1%)
+  S9 x2_70                                     TRAIN -11.46% (vs N -15.49%) | TEST  -1.54% (vs N -0.78%, vs BM1 -14.08%, DD -47.3%)
+
+-- S10 execution: delay, limits off, entry-price bracket (rule 7i) --
+  S10 delay +1 session                         TRAIN  -9.07% (vs N -12.79%) | TEST  +0.44% (vs N +1.21%, vs BM1 -12.10%, DD -46.4%)
+  S10 CHEAT fill at close of t (lag=0)         TRAIN -12.31% (vs N -16.81%) | TEST  +0.05% (vs N +0.83%, vs BM1 -12.49%, DD -47.5%)
+     entry fills measured: 553 · mean open/close-1 +0.16% · high +2.19% · low -1.77%
+  S10 entry-price bracket LOW(best)            TRAIN  -8.02% (vs N -11.63%) | TEST  +2.85% (vs N +3.59%, vs BM1 -9.69%, DD -46.7%)
+  S10 entry-price bracket OPEN                 TRAIN -10.06% (vs N -13.94%) | TEST  +0.24% (vs N +1.02%, vs BM1 -12.30%, DD -47.1%)
+  S10 entry-price bracket HIGH(worst)          TRAIN -23.42% (vs N -30.44%) | TEST -16.60% (vs N -17.29%, vs BM1 -29.14%, DD -60.1%)
+  S10 limits OFF (buy the limit-up name)       TRAIN  -8.93% (vs N -12.65%) | TEST  +2.02% (vs N +2.79%, vs BM1 -10.51%, DD -46.7%)
+
+-- S11 cash policy --
+  S11 L1 true cash                             TRAIN  -8.93% (vs N -12.66%) | TEST  +1.68% (vs N +2.44%, vs BM1 -10.86%, DD -46.9%)
+  S11 L1c index-parked (PRIMARY money book)    TRAIN  -8.89% (vs N -12.61%) | TEST  +2.07% (vs N +3.02%, vs BM1 -10.47%, DD -46.9%)
+
+-- S12 concentration: drop the 5 most-held names --
+     most-held in TEST: VND(95) TCH(83) SHS(79) HDC(73) HUT(66) BCG(64) HCM(64) HAG(63)
+  S12 drop-5-most-held                         TRAIN  -8.18% (vs N -11.86%) | TEST  -5.75% (vs N -5.36%, vs BM1 -18.29%, DD -53.3%)
+
+-- the ZERO-LINES as scored cells --
+  Z1 announcer EW basket                       TRAIN  +9.45% (vs N +4.27%) | TEST  +2.39% (vs N +2.31%, vs BM1 -10.15%, DD -47.4%)
+  N3 CALENDAR BOOK (cash)                      TRAIN  +5.92% (vs N +1.08%) | TEST  -1.85% (vs N -1.90%, vs BM1 -14.38%, DD -47.1%)
+  N3c CALENDAR BOOK (index-parked)             TRAIN  +5.97% (vs N +1.13%) | TEST  -1.47% (vs N -1.32%, vs BM1 -14.00%, DD -47.1%)
+
+-- G2(g) PRICE-BASELINE CONTROL (standing lab rule) --
+  G2g price control mom20 long                 TRAIN +27.83% (vs N +20.23%) | TEST  -4.91% (vs N -4.29%, vs BM1 -17.45%, DD -47.0%)
+  G2g price control mom20 mirror               TRAIN  -7.43% (vs N -10.61%) | TEST -10.51% (vs N -8.68%, vs BM1 -23.05%, DD -61.6%)

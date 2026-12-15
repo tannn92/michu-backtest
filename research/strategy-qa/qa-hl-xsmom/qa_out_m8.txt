@@ -1,0 +1,51 @@
+=== M8 (G3_upfrac20 h5 '+') — conditions (a)-(e) at ALL 5 rebalance offsets ===
+    [TEST period = 2025-01-01.. ; their harness verbatim, only `offset` varies]
+
+ offset  a_TEST  a_FULL  b_crash  c_cost15  c_delay1  d_top20  d_top30  d_top50  e_age120
+      0   2.137   1.519    0.583     2.045     1.484    1.296    2.137    0.679     1.934
+      1   1.678   1.332   -0.179     1.588     1.557    1.372    1.678    0.196     1.256
+      2   1.044   1.271   -0.809     0.960     1.418    1.446    1.044    0.131     1.039
+      3   1.226   1.412   -0.480     1.140     1.003    1.668    1.226    0.164     1.512
+      4   1.279   1.201   -0.446     1.194     1.267    1.228    1.279    0.579     1.481
+
+MEDIAN over the 5 offsets:
+a_TEST      1.279
+a_FULL      1.332
+b_crash    -0.446
+c_cost15    1.194
+c_delay1    1.418
+d_top20     1.372
+d_top30     1.279
+d_top50     0.196
+e_age120    1.481
+
+=== FROZEN CONDITION VERDICTS: offset-0 (as published) vs MEDIAN (honest) ===
+condition                          offset-0 value                   median value              
+(a) TEST>=1.0 & FULL>=0            +2.137/+1.519              PASS  +1.279/+1.332              PASS
+(b) crash-strip TEST > 0           +0.583                     PASS  -0.446                     FAIL
+(c) cost x1.5 & delay+1d > 0.5     +2.045/+1.484              PASS  +1.194/+1.418              PASS
+(d) same sign 20/30/50             +1.296/+2.137/+0.679       PASS  +1.372/+1.279/+0.196       PASS
+(e) age>=120d, same sign & >0.5    +1.934                     PASS  +1.481                     PASS
+
+5-condition battery at offset 0 : ALL PASS -> FORWARD-WATCH
+5-condition battery at MEDIAN   : FAIL
+
+WORST offset per condition (min over the 5):
+a_TEST      1.044
+a_FULL      1.201
+b_crash    -0.809
+c_cost15    0.960
+c_delay1    1.003
+d_top20     1.228
+d_top30     1.044
+d_top50     0.131
+e_age120    1.039
+
+STRICTEST (must hold at ALL 5 offsets):
+  (a) True
+  (b) False
+  (c) True
+  (d) True
+  (e) True
+
+-> ./research/strategy-qa/qa-hl-xsmom/qa_m8_offsets.csv

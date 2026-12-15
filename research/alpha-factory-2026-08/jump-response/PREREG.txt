@@ -1,0 +1,38 @@
+PRE-REGISTRATION — alpha-factory researcher #9: JUMP / EXTREME-EVENT RESPONSE
+Frozen BEFORE any backtest. 2026-08-26.
+
+HARNESS (factory standard, no deviation):
+- Universe: PIT top-50 by trailing-30d mean quote-volume (ADV), from the 684-perp
+  survivorship-free panel (listing-drift scratch/klines_1d/*.json), real-trading days
+  only (quote_vol>0 AND trades>0), eligibility >=100 real-trading days of history.
+- Jump definition: |daily ret| > 2 * sigma60, sigma60 = rolling 60d std of ret,
+  shifted 1d (jump on day t judged against vol known at t-1).
+- Signal at close t (data through t only), positions earn ret t+1 (shift-1).
+- XS dollar-neutral: long top tercile / short bottom tercile of the SIGNED alpha,
+  equal weight per leg, gross 1.0. Daily rebalance; weekly (5-day) variant for the
+  best 2 by TEST net Sharpe.
+- Costs 6.5bps per side on traded notional: cost_t = sum|w_t - w_{t-1}| * 6.5e-4.
+- TRAIN 2021-01-01..2023-12-31 / TEST 2024-01-01..2026-08-25, TEST run once after
+  this whole list is frozen.
+- Metrics per alpha: TRAIN/TEST net Sharpe (sqrt365), ann ret, maxDD, turnover/yr,
+  TEST corr of factor returns to EW-universe market + to 7d XS-momentum factor
+  (same tercile construction, long winners), beta to market.
+- PASS bar (mechanical): TEST net Sharpe >= 1.0 AND sign(TRAIN Sharpe)==sign(TEST)
+  AND |corr_mom| < 0.5 AND |beta_mkt| < 0.3. Everything else KILL.
+- Redundancy check (boundary from directive): for any alpha near/above PASS, mean
+  daily XS Spearman rank-corr with 5d-reversal ranks (rank of -ret5) on TEST;
+  |corr| > 0.8 => KILL as reversal-in-disguise.
+
+ALPHA LIST + FROZEN SIGNS (long-high unless negated; sign fixed a priori):
+A1 jump_freq_30 : count of jump days in last 30d ................ sign -1 (long quiet)
+A2 post_jump_drift : mean over up-jump days s in [t-90,t-4] of
+   mean(ret_{s+1..s+3}) (>=2 events else NaN) ................... sign +1
+A3 post_crash_bounce : same over down-jump days ................. sign +1
+A4 jump_asym_60 : (#up-jumps - #down-jumps) over 60d ............ sign +1
+A5 days_since_jump (capped 90) .................................. sign +1 (long quiet)
+A6 jump_cluster_90 : fraction of jumps within 3d of a prior jump,
+   90d (>=2 jumps else NaN) ..................................... sign -1
+
+Pool = 6 alphas x 1 frozen sign + 2 weekly variants of the best 2 = 8 evaluations,
+plus 2 factory factors (market, momentum) as controls (not selectable).
+No additions or sign flips after first result. results.csv appended per alpha.

@@ -1,0 +1,232 @@
+====================================================================================================
+CAMPAIGN vn-cost-verify-2026-08 — TASK B (single execution)
+PREREG sha256 48889be13ea807b33f809331b77ca1b6b0465faaca660e4987ea815b15255fa2
+Parent PREREG sha256 3f1b04d7af2202bf26604289051f5b843b03643e014ae3ae12e23e58c7739116
+V1 LEG ONLY (L1/L2/L3). V2/V3/V4 NOT re-run. Machinery imported from parent harness.
+====================================================================================================
+
+====================================================================================================
+### 1. VERIFIED COST — POINTS PER ROUND TRIP, at the reference levels ###
+====================================================================================================
+  PIT round-trip = 0.1% x (IM/2) x 2 sides = 0.1% x IM = 1.70 bps of notional, CONSTANT in every era (IM=17%).
+                                        level                       case  fixed_pts  pit_pts  total_pts_RT  total_VND_RT  total_bps_RT
+         VN30F1M ~1785 (2026-08-13, searched)                       BEST     0.0795   0.3034        0.3830         38295         2.145
+         VN30F1M ~1785 (2026-08-13, searched)                     MEDIAN     0.1195   0.3034        0.4229         42295         2.369
+         VN30F1M ~1785 (2026-08-13, searched)                      WORST     0.2980   0.3034        0.6015         60145         3.369
+         VN30F1M ~1785 (2026-08-13, searched)                 WORST+TICK     0.4980   0.3034        0.8014         80145         4.490
+         VN30F1M ~1785 (2026-08-13, searched) [parent assumption 0.50pt]        NaN      NaN        0.5000         50000         2.801
+VN30F1M 2009.0 (2026-07-03, last bar in repo)                       BEST     0.0795   0.3415        0.4210         42103         2.096
+VN30F1M 2009.0 (2026-07-03, last bar in repo)                     MEDIAN     0.1195   0.3415        0.4610         46103         2.295
+VN30F1M 2009.0 (2026-07-03, last bar in repo)                      WORST     0.2980   0.3415        0.6395         63953         3.183
+VN30F1M 2009.0 (2026-07-03, last bar in repo)                 WORST+TICK     0.4980   0.3415        0.8395         83953         4.179
+VN30F1M 2009.0 (2026-07-03, last bar in repo) [parent assumption 0.50pt]        NaN      NaN        0.5000         50000         2.489
+                     sample mean close 1199.8                       BEST     0.0795   0.2040        0.2835         28347         2.363
+                     sample mean close 1199.8                     MEDIAN     0.1195   0.2040        0.3235         32347         2.696
+                     sample mean close 1199.8                      WORST     0.2980   0.2040        0.5020         50197         4.184
+                     sample mean close 1199.8                 WORST+TICK     0.4980   0.2040        0.7020         70197         5.851
+                     sample mean close 1199.8 [parent assumption 0.50pt]        NaN      NaN        0.5000         50000         4.167
+                                2017 low ~750                       BEST     0.0795   0.1275        0.2070         20700         2.760
+                                2017 low ~750                     MEDIAN     0.1195   0.1275        0.2470         24700         3.293
+                                2017 low ~750                      WORST     0.2980   0.1275        0.4255         42550         5.673
+                                2017 low ~750                 WORST+TICK     0.4980   0.1275        0.6255         62550         8.340
+                                2017 low ~750 [parent assumption 0.50pt]        NaN      NaN        0.5000         50000         6.667
+
+====================================================================================================
+### 2. V1 LEG at VERIFIED COST — [EXCL-ROLL(primary)] ###
+====================================================================================================
+  n_days=2098  n_up(exposure)=1146  n_down=925  window 2017-08-11 -> 2026-07-02
+  gross overnight: after-UP +8.395bps | after-DOWN +1.723bps | uncond +5.512bps   (UNCHANGED by cost)
+
+  --- L1 overnight LONG after up-day | COST CASE BEST (7,950 VND fixed + 1.70bps PIT) ---
+      broker 0 (negotiated/package), 1 position-day, big acct
+      avg RT cost charged = 2.412 bps (min 2.08 max 3.07) | parent charged 4.477 bps avg at 0.50pt
+      net/exposure-day = +5.983 bps  t = +3.910  win 56.4%   net/calendar-day = +3.268 bps
+      SHARPE = 1.351   ann = +8.38%   maxDD = -6.24%   halves 1.376 / 1.332
+      x2 THIS case: Sharpe 0.808 (halves 0.843 / 0.774)
+      parent gates: P1(Sh>=1.0)=True  P2(both halves>0)=True  P3(x2 cost)=True  P5(beats beta both halves)=False [incr +0.805 / -0.468 bps]
+
+  --- L1 overnight LONG after up-day | COST CASE MEDIAN (11,950 VND fixed + 1.70bps PIT) ---
+      broker 2,000/side, 1 position-day, big acct
+      avg RT cost charged = 2.770 bps (min 2.27 max 3.76) | parent charged 4.477 bps avg at 0.50pt
+      net/exposure-day = +5.626 bps  t = +3.676  win 56.0%   net/calendar-day = +3.073 bps
+      SHARPE = 1.271   ann = +7.85%   maxDD = -6.59%   halves 1.289 / 1.259
+      x2 THIS case: Sharpe 0.647 (halves 0.667 / 0.627)
+      parent gates: P1(Sh>=1.0)=True  P2(both halves>0)=True  P3(x2 cost)=False  P5(beats beta both halves)=False [incr +0.992 / -0.329 bps]
+      -- per-CALENDAR-YEAR (mandatory, |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+         dt                                    
+         2017   95       7.521   6.011    7.384
+         2018  238       2.175   0.918    5.136
+         2019  238       1.448   1.008    3.442
+         2020  240       4.893   1.130   11.828
+         2021  237       3.325   1.950    8.105
+         2022  235       0.799   0.328    1.717
+         2023  225       4.235   2.306    9.890
+         2024  238       0.652   0.484    1.508
+         2025  237       3.274   1.808    7.962
+         2026  115       7.270   1.862    8.481
+      -- VNINDEX trend-state --
+                      n  bps_calday  sharpe  cum_pct
+         VNI_UP(>SMA200)  1389.0       2.921   1.589   49.140
+         VNI_DOWN          709.0       3.371   1.031   25.794
+      -- legacy split IS<2022 / OOS>=2022 (comparability only) --
+         L1 IS : Sharpe=1.292 net/exp-day=+6.102bps t=+2.642 n_exp=580
+         L1 OOS: Sharpe=1.255 net/exp-day=+5.137bps t=+2.568 n_exp=566
+
+  --- L1 overnight LONG after up-day | COST CASE WORST (29,800 VND fixed + 1.70bps PIT) ---
+      broker 5,000/side, 2x VSDC line, 100k/mo acct minimum
+      avg RT cost charged = 4.368 bps (min 3.13 max 6.85) | parent charged 4.477 bps avg at 0.50pt
+      net/exposure-day = +4.029 bps  t = +2.633  win 54.7%   net/calendar-day = +2.201 bps
+      SHARPE = 0.912   ann = +5.51%   maxDD = -8.12%   halves 0.898 / 0.934
+      x2 THIS case: Sharpe -0.076 (halves -0.119 / -0.026)
+      parent gates: P1(Sh>=1.0)=False  P2(both halves>0)=True  P3(x2 cost)=False  P5(beats beta both halves)=True [incr +1.824 / +0.290 bps]
+
+  --- L1 overnight LONG after up-day | COST CASE WORST+TICK (49,800 VND fixed + 1.70bps PIT) ---
+      WORST + 1 tick (0.1pt) adverse auction fill per side
+      avg RT cost charged = 6.159 bps (min 4.08 max 10.31) | parent charged 4.477 bps avg at 0.50pt
+      net/exposure-day = +2.240 bps  t = +1.464  win 51.7%   net/calendar-day = +1.223 bps
+      SHARPE = 0.507   ann = +2.94%   maxDD = -11.40%   halves 0.458 / 0.569
+      x2 THIS case: Sharpe -0.886 (halves -1.000 / -0.758)
+      parent gates: P1(Sh>=1.0)=False  P2(both halves>0)=True  P3(x2 cost)=False  P5(beats beta both halves)=True [incr +2.757 / +0.984 bps]
+
+  --- L2 overnight SHORT after down-day (mirror) | COST CASE MEDIAN ---
+      SHARPE = -0.674  ann -5.13%  maxDD -41.82%  net/calendar-day -1.982 bps  net/exposure-day -4.495 bps
+
+  --- L3 overnight LONG unconditional (beta baseline) | COST CASE MEDIAN ---
+      SHARPE = 0.718  ann +6.66%  maxDD -25.12%  net/calendar-day +2.742 bps  net/exposure-day +2.742 bps
+
+  --- RECONCILIATION: parent flat-point model, [EXCL-ROLL(primary)] ---
+ flat_pts_RT  avg_bps  sharpe  net_bps_exp_day  ann_pct
+             0.00    0.000   1.890            8.395    12.04
+             0.10    0.895   1.691            7.500    10.67
+             0.20    1.791   1.491            6.605     9.31
+             0.30    2.686   1.290            5.711     7.98
+             0.40    3.581   1.089            4.816     6.66
+             0.50    4.477   0.888            3.922     5.35
+             0.60    5.372   0.685            3.027     4.06
+             0.75    6.715   0.382            1.685     2.16
+             1.00    8.953  -0.125           -0.551    -0.94
+             1.25   11.191  -0.631           -2.788    -3.94
+             1.50   13.430  -1.136           -5.024    -6.86
+
+     PARENT-RUN CHECK @0.50pt: Sharpe 0.888 (parent reported 0.888), net/exp-day 3.922 (parent 3.922), avg cost 4.477 bps (parent 4.477)
+
+  --- BREAK-EVEN COST, [EXCL-ROLL(primary)] ---
+     flat-point model: break-even = 0.938 index points RT (93,838 VND)
+     verified structure (fixed VND + 1.70bps PIT): break-even fixed leg = 74,835 VND RT (vs MEDIAN 11,950 / WORST 29,800)
+     at MEDIAN fixed leg, break-even PROPORTIONAL cost = 7.33 bps RT (actual PIT = 1.70 bps)
+
+====================================================================================================
+### 2. V1 LEG at VERIFIED COST — [ALL-DAYS(sensitivity)] ###
+====================================================================================================
+  n_days=2205  n_up(exposure)=1201  n_down=977  window 2017-08-11 -> 2026-07-02
+  gross overnight: after-UP +7.069bps | after-DOWN +0.403bps | uncond +4.187bps   (UNCHANGED by cost)
+
+  --- L1 overnight LONG after up-day | COST CASE BEST (7,950 VND fixed + 1.70bps PIT) ---
+      broker 0 (negotiated/package), 1 position-day, big acct
+      avg RT cost charged = 2.412 bps (min 2.08 max 3.07) | parent charged 4.477 bps avg at 0.50pt
+      net/exposure-day = +4.659 bps  t = +2.660  win 55.7%   net/calendar-day = +2.537 bps
+      SHARPE = 0.898   ann = +6.33%   maxDD = -11.63%   halves 0.886 / 0.936
+      x2 THIS case: Sharpe 0.434 (halves 0.455 / 0.417)
+      parent gates: P1(Sh>=1.0)=False  P2(both halves>0)=True  P3(x2 cost)=False  P5(beats beta both halves)=True [incr +0.734 / +0.789 bps]
+
+  --- L1 overnight LONG after up-day | COST CASE MEDIAN (11,950 VND fixed + 1.70bps PIT) ---
+      broker 2,000/side, 1 position-day, big acct
+      avg RT cost charged = 2.770 bps (min 2.27 max 3.76) | parent charged 4.477 bps avg at 0.50pt
+      net/exposure-day = +4.301 bps  t = +2.456  win 55.4%   net/calendar-day = +2.343 bps
+      SHARPE = 0.830   ann = +5.81%   maxDD = -11.83%   halves 0.816 / 0.868
+      x2 THIS case: Sharpe 0.296 (halves 0.313 / 0.281)
+      parent gates: P1(Sh>=1.0)=False  P2(both halves>0)=True  P3(x2 cost)=False  P5(beats beta both halves)=True [incr +0.923 / +0.928 bps]
+      -- per-CALENDAR-YEAR (mandatory, |Sharpe|>=0.7) --
+        n  bps_calday  sharpe  cum_pct
+         dt                                    
+         2017  100       8.227   6.040    8.546
+         2018  250       3.370   1.334    8.573
+         2019  250       0.965   0.526    2.334
+         2020  252       0.957   0.174    1.447
+         2021  249       2.977   1.413    7.545
+         2022  247      -2.416  -0.850   -6.030
+         2023  237       4.400   2.202   10.857
+         2024  250       2.327   1.493    5.910
+         2025  249       1.861   0.951    4.616
+         2026  121       6.493   1.694    7.932
+      -- VNINDEX trend-state --
+                      n  bps_calday  sharpe  cum_pct
+         VNI_UP(>SMA200)  1459.0       2.832   1.390   50.002
+         VNI_DOWN          746.0       1.387   0.353    9.276
+
+  --- L1 overnight LONG after up-day | COST CASE WORST (29,800 VND fixed + 1.70bps PIT) ---
+      broker 5,000/side, 2x VSDC line, 100k/mo acct minimum
+      avg RT cost charged = 4.367 bps (min 3.13 max 6.85) | parent charged 4.477 bps avg at 0.50pt
+      net/exposure-day = +2.707 bps  t = +1.546  win 54.0%   net/calendar-day = +1.475 bps
+      SHARPE = 0.523   ann = +3.52%   maxDD = -13.01%   halves 0.500 / 0.566
+      x2 THIS case: Sharpe -0.319 (halves -0.321 / -0.325)
+      parent gates: P1(Sh>=1.0)=False  P2(both halves>0)=True  P3(x2 cost)=False  P5(beats beta both halves)=True [incr +1.766 / +1.544 bps]
+
+  --- L1 overnight LONG after up-day | COST CASE WORST+TICK (49,800 VND fixed + 1.70bps PIT) ---
+      WORST + 1 tick (0.1pt) adverse auction fill per side
+      avg RT cost charged = 6.158 bps (min 4.08 max 10.31) | parent charged 4.477 bps avg at 0.50pt
+      net/exposure-day = +0.921 bps  t = +0.526  win 51.1%   net/calendar-day = +0.502 bps
+      SHARPE = 0.178   ann = +1.01%   maxDD = -18.49%   halves 0.145 / 0.226
+      x2 THIS case: Sharpe -1.008 (halves -1.029 / -1.003)
+      parent gates: P1(Sh>=1.0)=False  P2(both halves>0)=True  P3(x2 cost)=False  P5(beats beta both halves)=True [incr +2.710 / +2.234 bps]
+
+  --- L2 overnight SHORT after down-day (mirror) | COST CASE MEDIAN ---
+      SHARPE = -0.452  ann -3.78%  maxDD -36.04%  net/calendar-day -1.408 bps  net/exposure-day -3.177 bps
+
+  --- L3 overnight LONG unconditional (beta baseline) | COST CASE MEDIAN ---
+      SHARPE = 0.336  ann +3.05%  maxDD -26.68%  net/calendar-day +1.417 bps  net/exposure-day +1.417 bps
+
+  --- RECONCILIATION: parent flat-point model, [ALL-DAYS(sensitivity)] ---
+ flat_pts_RT  avg_bps  sharpe  net_bps_exp_day  ann_pct
+             0.00    0.000   1.361            7.069     9.90
+             0.10    0.895   1.190            6.175     8.57
+             0.20    1.790   1.018            5.282     7.24
+             0.30    2.685   0.847            4.389     5.94
+             0.40    3.580   0.675            3.496     4.65
+             0.50    4.476   0.503            2.603     3.37
+             0.60    5.371   0.330            1.710     2.11
+             0.75    6.713   0.072            0.370     0.25
+             1.00    8.951  -0.360           -1.862    -2.77
+             1.25   11.189  -0.790           -4.095    -5.71
+             1.50   13.427  -1.218           -6.328    -8.56
+
+  --- BREAK-EVEN COST, [ALL-DAYS(sensitivity)] ---
+     flat-point model: break-even = 0.791 index points RT (79,148 VND)
+     verified structure (fixed VND + 1.70bps PIT): break-even fixed leg = 60,113 VND RT (vs MEDIAN 11,950 / WORST 29,800)
+     at MEDIAN fixed leg, break-even PROPORTIONAL cost = 6.00 bps RT (actual PIT = 1.70 bps)
+
+====================================================================================================
+### 3. RESULTS TABLE (v1_results.csv) ###
+====================================================================================================
+look                  roll  cost_case  fixed_vnd_rt  avg_cost_bps_rt  n_days  n_exposure  net_bps_exposure_day  t_exposure  net_bps_calendar_day  sharpe  ann_pct  maxdd_pct  sharpe_h1  sharpe_h2  sharpe_x2    P1   P2    P3    P5
+  L1    EXCL-ROLL(primary)       BEST          7950            2.412    2098        1146                 5.983       3.910                 3.268   1.351     8.38      -6.24      1.376      1.332      0.808  True True  True False
+  L1    EXCL-ROLL(primary)     MEDIAN         11950            2.770    2098        1146                 5.626       3.676                 3.073   1.271     7.85      -6.59      1.289      1.259      0.647  True True False False
+  L1    EXCL-ROLL(primary)      WORST         29800            4.368    2098        1146                 4.029       2.633                 2.201   0.912     5.51      -8.12      0.898      0.934     -0.076 False True False  True
+  L1    EXCL-ROLL(primary) WORST+TICK         49800            6.159    2098        1146                 2.240       1.464                 1.223   0.507     2.94     -11.40      0.458      0.569     -0.886 False True False  True
+  L2    EXCL-ROLL(primary)     MEDIAN         11950            2.770    2098         925                -4.495      -1.948                -1.982  -0.674    -5.13     -41.82        NaN        NaN        NaN   NaN  NaN   NaN   NaN
+  L3    EXCL-ROLL(primary)     MEDIAN         11950            2.770    2098        2098                 2.742         NaN                 2.742   0.718     6.66     -25.12        NaN        NaN        NaN   NaN  NaN   NaN   NaN
+  L1 ALL-DAYS(sensitivity)       BEST          7950            2.412    2205        1201                 4.659       2.660                 2.537   0.898     6.33     -11.63      0.886      0.936      0.434 False True False  True
+  L1 ALL-DAYS(sensitivity)     MEDIAN         11950            2.770    2205        1201                 4.301       2.456                 2.343   0.830     5.81     -11.83      0.816      0.868      0.296 False True False  True
+  L1 ALL-DAYS(sensitivity)      WORST         29800            4.367    2205        1201                 2.707       1.546                 1.475   0.523     3.52     -13.01      0.500      0.566     -0.319 False True False  True
+  L1 ALL-DAYS(sensitivity) WORST+TICK         49800            6.158    2205        1201                 0.921       0.526                 0.502   0.178     1.01     -18.49      0.145      0.226     -1.008 False True False  True
+  L2 ALL-DAYS(sensitivity)     MEDIAN         11950            2.770    2205         977                -3.177      -1.338                -1.408  -0.452    -3.78     -36.04        NaN        NaN        NaN   NaN  NaN   NaN   NaN
+  L3 ALL-DAYS(sensitivity)     MEDIAN         11950            2.770    2205        2205                 1.417         NaN                 1.417   0.336     3.05     -26.68        NaN        NaN        NaN   NaN  NaN   NaN   NaN
+
+====================================================================================================
+### 4. VERDICT — mechanical application of PREREG §5 ###
+====================================================================================================
+  L1, EXCL-ROLL(primary), full sample:
+     BEST       Sharpe = 1.351
+     MEDIAN     Sharpe = 1.271   (R1 bar: >= 0.70)
+     WORST      Sharpe = 0.912   (R1 bar: > 0)
+     WORST+TICK Sharpe = 0.507   (declared, not part of the rule)
+
+     R1 (>=0.70 @MEDIAN and >0 @WORST) = True
+     R2 (<0.30 even @BEST)             = False
+  ==> V1 VERDICT: FORWARD-NOTE
+
+  BLOCKER (PREREG §0, restated whatever the numbers): michu has NO VN execution
+  infrastructure. This is a note for the human, NOT a build.
+
+written: ./research/vn-cost-verify-2026-08/v1_results.csv

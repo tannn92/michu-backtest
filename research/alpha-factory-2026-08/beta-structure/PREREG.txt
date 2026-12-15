@@ -1,0 +1,33 @@
+PRE-REGISTRATION — alpha-factory researcher #5: BETA / CORRELATION STRUCTURE
+Frozen 2026-08-26 BEFORE any backtest. Factory-standard harness.
+
+UNIVERSE: PIT top-50 by trailing-30d mean quote-volume (shifted 1 day; needs >=30 obs),
+from the 684-perp survivorship-free panel (listing-drift scratch, klines_1d, rows with
+base_volume>0 AND trades>0 only). Market = EW daily return of the PIT universe.
+
+PORTFOLIO: daily cross-sectional tercile long/short, equal weight within leg,
+dollar-neutral, positions formed at close t earn day t+1 (shift-1), costs 6.5bps/side
+on turnover. TRAIN 2021-01-01..2023-12-31, TEST 2024-01-01..end (run once after this
+list is frozen). Weekly-rebalance (5d hold) variant reported for best 2 by TEST Sharpe.
+
+DIRECTIONS: every alpha is evaluated as-defined (long TOP tercile of value) AND
+mirrored (long BOTTOM). Pool therefore counts 2 looks per alpha. Priors (for reading,
+not selection): A1 low-beta long; A3 low-corr long; A4 low-instability long; A5 high
+idio long; A6 high asymmetry long; A2 no prior.
+
+ALPHAS (computed with data through t, 60d windows unless stated, min_periods=40):
+A1 beta60: rolling beta vs EW market. VARIANT A1n: beta-neutralized BAB (long leg
+   scaled 1/mean_beta_long, short leg 1/mean_beta_short, ex-ante beta ~0) — the real
+   test; raw A1 is structurally short-beta and the beta gate is expected to catch it.
+A2 beta migration: beta20 - beta60.
+A3 corr60 to BTC daily returns.
+A4 corr instability: 60d std of rolling-20d corr to market.
+A5 idiosyncratic share: 1 - corr60(market)^2.
+A6 beta asymmetry: beta on market-up days minus beta on market-down days, 60d,
+   NaN unless >=15 obs each side.
+
+PASS BAR (mechanical): TEST net Sharpe >= 1.0 AND TRAIN/TEST same sign AND
+|TEST corr to 7d-XS-momentum factor| < 0.5 AND |TEST beta to EW market| < 0.3.
+Momentum factor built in the same harness (7d return, tercile L/S, same universe).
+Everything else = KILL. All looks reported in results.csv (incremental, one row per
+alpha x direction). No additions to this list after results are seen.

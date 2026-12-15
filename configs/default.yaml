@@ -1,0 +1,38 @@
+# michu default config — DRAFT (team refines per module)
+
+universe: [BTC, ETH]
+timeframe: 1m            # base candle interval (M1)
+
+data:
+  binance:
+    base_url: https://api.binance.com
+    symbols: { BTC: BTCUSDT, ETH: ETHUSDT }
+  hyperliquid:
+    info_url: https://api.hyperliquid.xyz/info
+    ws_url: wss://api.hyperliquid.xyz/ws
+  store:
+    backend: parquet      # parquet | sqlite  (decision open — data owns)
+    path: data_store/
+
+risk:
+  max_leverage: 5
+  risk_per_trade_pct: 1.5     # % of equity risked per trade
+  max_concurrent_positions: 2
+  stop_loss_pct: 1.0
+  take_profit_pct: 2.0
+
+# Safety net — enforced by the Guardian. Owner directive 2026-07-02: the fixed $200
+# session budget is REMOVED; the guard is a max drawdown of the model's starting equity.
+guardian:
+  max_drawdown_pct: 1.0       # halt at 100% drawdown of starting equity (no blow-up)
+  mark_to_market: true        # count unrealized PnL too
+  on_breach: cancel_close_halt
+
+execution:
+  mode: backtest              # backtest | paper | live
+  fees:
+    taker_bps: 4.5            # placeholder — data/risk to verify Hyperliquid fees
+    maker_bps: 1.5
+  slippage_bps: 2.0           # SimBroker assumption — core/risk to refine
+  funding:
+    enabled: false            # MVP: funding off (flat/zero). Data ships HL funding series later (#013)

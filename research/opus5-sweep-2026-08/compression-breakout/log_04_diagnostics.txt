@@ -1,0 +1,123 @@
+./research/opus5-sweep-2026-08/compression-breakout/04_diagnostics.py:115: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  "c_long_at_entry"]].round(4).to_string(index=False))
+==============================================================================================================
+1) IS A WORSE ONLY BECAUSE IT TRADES LESS?  mean daily log-ish return WHILE IN MARKET
+==============================================================================================================
+      days_in_mkt                  ret_per_mkt_day_bps                
+strat      A_long  B_long C_sma200              A_long B_long C_sma200
+sym                                                                   
+BNB         480.0  1172.0   1409.0               11.41  41.55    28.49
+BTC         491.0  1212.0   1285.0               34.09  22.41    21.07
+ETH         407.0  1038.0   1372.0               38.37  33.71    30.58
+SOL         212.0   820.0    985.0              -36.21  68.15    51.51
+XRP         367.0   874.0   1175.0               26.34  41.83    18.50
+
+pooled mean return per IN-MARKET day (bps):
+  A_long       +20.35 bps/day   (1957 market-days)
+  B_long       +39.74 bps/day   (5116 market-days)
+  C_sma200     +29.17 bps/day   (6226 market-days)
+>>> If A's bps/day < B's, the gate selects WORSE trades (not merely fewer).
+
+==============================================================================================================
+2) A_long TRADES SPLIT BY FRANCHISE STATE AT ENTRY
+==============================================================================================================
+
+-- A_long
+                  n    mean  median     sum  winrate
+c_long_at_entry                                     
+False            31  0.0053 -0.0703  0.1636   0.2903
+True             44  0.1539 -0.0113  6.7720   0.4773
+
+-- B_long
+                  n    mean  median      sum  winrate
+c_long_at_entry                                      
+False            78  0.0979 -0.0256   7.6326   0.3846
+True             87  0.3121  0.0019  27.1492   0.5172
+
+>>> franchise-FLAT entries = the only place A could add NEW information.
+
+==============================================================================================================
+3) P&L CONCENTRATION OF A_long (sum of per-trade returns)
+==============================================================================================================
+TRAIN n= 48  sum_ret=+6.198  top1=+3.625  top2sum=+6.682 (108% of total)  median=-0.0736  winrate=35.4%  ex-top2 sum=-0.484
+TEST  n= 27  sum_ret=+0.738  top1=+0.455  top2sum=+0.750 (102% of total)  median=-0.0177  winrate=48.1%  ex-top2 sum=-0.012
+ALL   n= 75  sum_ret=+6.936  top1=+3.625  top2sum=+6.682 (96% of total)  median=-0.0426  winrate=40.0%  ex-top2 sum=+0.254
+
+top 5 A_long trades:
+sym                  entry_dt                   exit_dt  days      ret split
+BTC 2020-10-11 00:00:00+00:00 2021-03-25 00:00:00+00:00   165 3.625404 TRAIN
+ETH 2020-10-23 00:00:00+00:00 2021-03-23 00:00:00+00:00   151 3.056109 TRAIN
+XRP 2020-11-15 00:00:00+00:00 2020-12-16 00:00:00+00:00    31 0.741854 TRAIN
+BTC 2024-10-16 00:00:00+00:00 2025-02-03 00:00:00+00:00   110 0.454714  TEST
+ETH 2020-01-15 00:00:00+00:00 2020-02-27 00:00:00+00:00    43 0.350779 TRAIN
+
+==============================================================================================================
+4) THE OWNER'S OWN EXAMPLE: BTC compression Jul-Aug 2026 -> expansion
+==============================================================================================================
+        dt    open    high     low   close  compressed  run  prolonged  C_long
+2026-07-15 65044.0 65600.0 64485.0 64756.0       False    0      False   False
+2026-07-16 64756.0 64998.0 63749.0 63830.0       False    0      False   False
+2026-07-17 63830.0 64388.0 62538.0 63932.0       False    0      False   False
+2026-07-18 63932.0 64865.0 63887.0 64834.0       False    0      False   False
+2026-07-19 64834.0 64967.0 64280.0 64723.0       False    0      False   False
+2026-07-20 64723.0 65799.0 63100.0 65256.0       False    0      False   False
+2026-07-21 65256.0 66956.0 65149.0 66556.0        True    1      False   False
+2026-07-22 66556.0 66740.0 65554.0 66114.0        True    2      False   False
+2026-07-23 66114.0 66313.0 64650.0 65099.0        True    3      False   False
+2026-07-24 65099.0 65809.0 63740.0 64140.0        True    4      False   False
+2026-07-25 64140.0 64475.0 63810.0 64375.0        True    5      False   False
+2026-07-26 64375.0 65577.0 64294.0 65400.0        True    6      False   False
+2026-07-27 65400.0 65745.0 63606.0 63756.0        True    7      False   False
+2026-07-28 63756.0 64100.0 62742.0 63915.0        True    8      False   False
+2026-07-29 63915.0 64745.0 63267.0 63984.0        True    9      False   False
+2026-07-30 63984.0 65177.0 63604.0 64780.0        True   10       True   False
+2026-07-31 64780.0 65410.0 62466.0 62888.0        True   11       True   False
+2026-08-01 62888.0 63150.0 62275.0 62824.0        True   12       True   False
+2026-08-02 62824.0 63796.0 62807.0 63570.0        True   13       True   False
+2026-08-03 63570.0 64080.0 62300.0 63520.0        True   14       True   False
+2026-08-04 63520.0 64549.0 63322.0 64107.0        True   15       True   False
+2026-08-05 64107.0 65025.0 63880.0 64665.0        True   16       True   False
+2026-08-06 64665.0 64999.0 64172.0 64324.0        True   17       True   False
+2026-08-07 64324.0 65391.0 64166.0 64923.0        True   18       True   False
+2026-08-08 64923.0 65193.0 64784.0 64963.0        True   19       True   False
+2026-08-09 64963.0 65474.0 64730.0 64902.0        True   20       True   False
+2026-08-10 64902.0 65391.0 63806.0 63970.0        True   21       True   False
+2026-08-11 63970.0 64515.0 63238.0 63600.0        True   22       True   False
+2026-08-12 63600.0 64500.0 63310.0 63480.0        True   23       True   False
+2026-08-13 63480.0 64010.0 62802.0 63491.0        True   24       True   False
+2026-08-14 63491.0 63617.0 62535.0 63044.0        True   25       True   False
+2026-08-15 63044.0 63188.0 62920.0 63086.0        True   26       True   False
+2026-08-16 63086.0 63390.0 62716.0 62900.0        True   27       True   False
+2026-08-17 62900.0 64610.0 62751.0 64532.0        True   28       True   False
+2026-08-18 64532.0 65059.0 64028.0 64725.0        True   29       True   False
+2026-08-19 64725.0 70000.0 64166.0 69335.0       False    0      False    True
+2026-08-20 69335.0 73400.0 68902.0 73025.0       False    0      False    True
+2026-08-21 73027.0 79500.0 73027.0 78338.0       False    0      False    True
+2026-08-22 78338.0 78828.0 76500.0 77075.0       False    0      False    True
+2026-08-23 77075.0 78053.0 75546.0 77734.0       False    0      False    True
+2026-08-24 77734.0 80000.0 76670.0 78993.0       False    0      False    True
+2026-08-25 78993.0 81273.0 77851.0 78539.0       False    0      False    True
+
+A_long trade(s) on BTC in that window:
+                 entry_dt                   exit_dt  days   entry_px    exit_px    ret  still_open  c_long_at_entry
+2026-08-20 00:00:00+00:00 2026-08-25 00:00:00+00:00     6 69379.8476 78488.0896 0.1313        True             True
+
+>>> NOTE: the position is STILL OPEN at the data edge (2026-08-25) -> marked to market,
+>>> and it is the single most recent event, i.e. exactly the one availability bias picks.
+
+==============================================================================================================
+5) CRITERION (iii): does A improve the franchise book?  U = C union A_long
+==============================================================================================================
+   label split  total_ret  cagr  maxdd   mar  sharpe
+C_sma200  FULL     16.782 0.541 -0.515 1.050   1.144
+C_sma200 TRAIN      9.369 0.794 -0.515 1.540   1.359
+C_sma200  TEST      0.705 0.223 -0.321 0.695   0.724
+ U_union  FULL     16.636 0.539 -0.515 1.046   1.129
+ U_union TRAIN      9.672 0.807 -0.515 1.565   1.356
+ U_union  TEST      0.644 0.206 -0.360 0.572   0.682
+ I_inter  FULL      1.111 0.119 -0.409 0.291   0.718
+ I_inter TRAIN      0.778 0.155 -0.407 0.380   0.795
+ I_inter  TEST      0.189 0.067 -0.118 0.572   0.597
+  FULL: U MAR 1.046 vs C MAR 1.050 -> -0.4%   (PREREG needs >= +15%)
+  TRAIN: U MAR 1.565 vs C MAR 1.540 -> +1.6%   (PREREG needs >= +15%)
+  TEST: U MAR 0.572 vs C MAR 0.695 -> -17.6%   (PREREG needs >= +15%)

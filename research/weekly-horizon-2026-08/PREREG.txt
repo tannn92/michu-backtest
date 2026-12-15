@@ -1,0 +1,34 @@
+PRE-REGISTRATION — H28: WEEKLY-HORIZON RE-RUN của near-miss alpha-factory
+Frozen 2026-08-29 TRƯỚC khi chạy. Động cơ (CAMPAIGN-SUMMARY meta-2): cost là killer #1
+ở daily (drag 7-19%/yr); mọi near-pass của factory đều nằm ở hold tuần.
+
+⚠️ TÍNH CHẤT: các signal dưới đây được CHỌN THEO TEST performance → với chúng TEST không
+còn là OOS. Campaign này vì vậy KHÔNG THỂ sản xuất verdict VALIDATED. Output hợp lệ duy
+nhất: (1) fact về cấu trúc chi phí (hold dài có cứu net-vs-gross không, định lượng);
+(2) watchlist FORWARD-ONLY với tiêu chí forward đóng băng. DSR chỉ để tham khảo mức trần.
+
+HARNESS: canonical alpha_lib. Hold h ∈ {5, 10} ngày. CHỐNG PHASE-LUCK (bài học H01):
+chạy đủ h offset rebalance, số báo cáo = MEDIAN qua các offset; mỗi (signal, h) = 1 look
+(luật gộp median cố định trước). Phase-breakdown (halving_band + btc_state, alpha_lib)
+bắt buộc cho mọi look có median TEST >= 0.8.
+
+SELECTION RULE (cơ học, đóng băng từ results.csv đã commit): mọi daily signal thuộc 8
+family panel-klines có TEST net Sharpe >= +0.5 ở một trong hai chiều (lấy chiều đó), dedup:
+1. A4_divergence (+0.95, vol-liq)          7. A4_corr_instability− (+1.02, beta)
+2. A6_nearhigh (+0.87, ohlc)               8. A5_idio_share− (+0.66, beta)
+3. A1_clv10 (+0.71, ohlc)                  9. A2_volofvol (+1.15, vol-dyn)
+4. A3_ivol20 (+0.86, moments)             10. A2_post_jump_drift− (+1.02, jump)
+5. A1_upfrac20 (+1.04, sign; dup B3)      11. A3_post_crash_bounce (+1.17, jump)
+6. A3_corr_btc60+ (+0.90, beta)           12. I1_mom30_in_lowvol20+ (+0.53, interactions)
+12 signal × 2 hold = 24 look mới. n_trials tham khảo DSR = 134 (factory) + 24 = 158.
+
+METRICS mỗi look: median-offset TRAIN/TEST net Sharpe + [min,max] qua offsets, gross
+TEST Sharpe (cost=0, để tách cost-effect), turnover/yr, corr_mom, beta_mkt, resid_sharpe,
+crash-strip TEST (bỏ top-20 ngày).
+
+TAG RULE (đóng băng) — FORWARD-WATCH khi và chỉ khi:
+(a) median-offset TEST net >= 1.0; (b) TRAIN net >= 0; (c) resid_sharpe >= 0.7 × TEST net;
+(d) crash-strip > 0; (e) |corr_mom| < 0.5 và |beta_mkt| < 0.3.
+FORWARD-WATCH nghĩa là: ghi registry, theo dõi $0 trên panel refresh hàng tháng, tiêu chí
+promote = 12 tháng forward median-offset net Sharpe >= 0.8 → mở G4. Không config change.
+Mọi thứ khác: ghi số, đóng. Không thêm hold khác, không thêm signal, không tuning.

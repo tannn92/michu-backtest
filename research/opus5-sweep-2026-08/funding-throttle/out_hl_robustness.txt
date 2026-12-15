@@ -1,0 +1,20 @@
+BTC HL-funding BENCH: sharpe 0.300 ret +11.6% funding_paid +0.3112
+  k=3 T=20% s=0.5: sh 0.239 (d-0.061) ret +7.0%
+  k=3 T=20% s=0.0: sh 0.127 (d-0.173) ret -0.8%
+  k=3 T=40% s=0.5: sh 0.347 (d+0.047) ret +16.5%
+  k=3 T=40% s=0.0: sh 0.382 (d+0.082) ret +20.0%
+  k=7 T=20% s=0.5: sh 0.253 (d-0.047) ret +8.2%
+  k=7 T=20% s=0.0: sh 0.153 (d-0.147) ret +1.2%
+  k=7 T=40% s=0.5: sh 0.322 (d+0.022) ret +14.1%
+  k=7 T=40% s=0.0: sh 0.326 (d+0.026) ret +14.5%
+  -> improving cells: 4/8
+ETH HL-funding BENCH: sharpe 0.336 ret +13.7% funding_paid +0.2515
+  k=3 T=20% s=0.5: sh 0.263 (d-0.073) ret +7.9%
+  k=3 T=20% s=0.0: sh 0.118 (d-0.218) ret -3.5%
+  k=3 T=40% s=0.5: sh 0.474 (d+0.138) ret +32.5%
+  k=3 T=40% s=0.0: sh 0.601 (d+0.266) ret +50.4%
+  k=7 T=20% s=0.5: sh 0.270 (d-0.066) ret +8.2%
+  k=7 T=20% s=0.0: sh 0.151 (d-0.185) ret -1.9%
+  k=7 T=40% s=0.5: sh 0.330 (d-0.006) ret +13.9%
+  k=7 T=40% s=0.0: sh 0.304 (d-0.032) ret +11.3%
+  -> improving cells: 2/8

@@ -1,0 +1,50 @@
+# Paper-trade config for the validated candidate (PM/Quant).
+# candlestick reversal, 15m + 1h trend, R:R 3, context filters, maker limit entry (1-bar).
+# Use: hlbot paper --strategy candlestick_reversal --config configs/candlestick_paper.yaml \
+#        --start 2026-05-30 --end 2026-06-29 --source binance --session-id paper-candle
+
+universe: [BTC, ETH]
+timeframe: 15m
+
+data:
+  binance:
+    base_url: https://api.binance.com
+    symbols: { BTC: BTCUSDT, ETH: ETHUSDT }
+  hyperliquid:
+    info_url: https://api.hyperliquid.xyz/info
+    ws_url: wss://api.hyperliquid.xyz/ws
+  store:
+    backend: parquet
+    path: data_store/
+
+strategy:
+  name: candlestick_reversal
+  params:
+    rr: 3.0
+    maker_entry: true        # post-only limit entry (pays maker fee)
+    # filters (the survival rule) on by default: trend(1h EMA200) + level + volume
+
+risk:
+  max_leverage: 5
+  risk_per_trade_pct: 0.2    # $20/trade so $200 cap = ~10R buffer (strategy is high-variance)
+  max_concurrent_positions: 2
+  stop_loss_pct: 1.0
+  take_profit_pct: 2.0
+
+guardian:
+  max_drawdown_pct: 1.0        # halt at 100% drawdown of starting equity (no blow-up)
+  mark_to_market: true
+  on_breach: cancel_close_halt
+
+execution:
+  mode: paper
+  limit_good_bars: 1         # maker limit valid exactly 1 bar then cancel (honest)
+  fees:
+    taker_bps: 4.5
+    maker_bps: 1.5           # limit fills pay maker
+  slippage_bps: 2.0
+  funding:
+    enabled: false
+
+backtest:
+  starting_equity: 10000.0

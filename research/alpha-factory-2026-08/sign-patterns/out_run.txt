@@ -1,0 +1,84 @@
+panel: 678 syms x 2545 days; members/day 2024+ ~50
+A1_upfrac20: spearman_vs_mom7 +0.299
+  {'family': 'sign-patterns', 'alpha': 'A1_upfrac20', 'direction': '+', 'hold': 1, 'train_sharpe': np.float64(-0.575), 'train_ann': np.float64(-0.1394), 'test_sharpe': np.float64(1.041), 'test_ann': np.float64(0.2893), 'test_dd': np.float64(-0.2337), 'turn_yr': np.float64(165.5), 'corr_mom': 0.219, 'beta_mkt': -0.025, 'resid_sharpe': np.float64(1.018), 'verdict': 'KILL'}
+  {'family': 'sign-patterns', 'alpha': 'A1_upfrac20', 'direction': '-', 'hold': 1, 'train_sharpe': np.float64(-0.341), 'train_ann': np.float64(-0.0951), 'test_sharpe': np.float64(-1.86), 'test_ann': np.float64(-0.4358), 'test_dd': np.float64(-0.7921), 'turn_yr': np.float64(167.3), 'corr_mom': -0.221, 'beta_mkt': 0.025, 'resid_sharpe': np.float64(-1.854), 'verdict': 'KILL'}
+    A1_upfrac20+ TEST 2024: sharpe +0.26  sum-pnl +0.052  n=366
+    A1_upfrac20+ TEST 2025: sharpe +0.60  sum-pnl +0.177  n=365
+    A1_upfrac20+ TEST 2026: sharpe +2.32  sum-pnl +0.550  n=238
+    A1_upfrac20- TEST 2024: sharpe -1.64  sum-pnl -0.319  n=366
+    A1_upfrac20- TEST 2025: sharpe -1.40  sum-pnl -0.415  n=365
+    A1_upfrac20- TEST 2026: sharpe -2.77  sum-pnl -0.674  n=238
+A2_streak: spearman_vs_mom7 -0.250
+  {'family': 'sign-patterns', 'alpha': 'A2_streak', 'direction': '+', 'hold': 1, 'train_sharpe': np.float64(-0.71), 'train_ann': np.float64(-0.3104), 'test_sharpe': np.float64(-0.795), 'test_ann': np.float64(-0.4147), 'test_dd': np.float64(-0.7905), 'turn_yr': np.float64(378.1), 'corr_mom': -0.293, 'beta_mkt': 0.046, 'resid_sharpe': np.float64(-0.796), 'verdict': 'KILL'}
+  {'family': 'sign-patterns', 'alpha': 'A2_streak', 'direction': '-', 'hold': 1, 'train_sharpe': np.float64(-0.458), 'train_ann': np.float64(-0.2462), 'test_sharpe': np.float64(0.186), 'test_ann': np.float64(-0.0309), 'test_dd': np.float64(-0.54), 'turn_yr': np.float64(374.3), 'corr_mom': 0.267, 'beta_mkt': -0.045, 'resid_sharpe': np.float64(0.16), 'verdict': 'KILL'}
+    A2_streak+ TEST 2024: sharpe -0.53  sum-pnl -0.189  n=366
+    A2_streak+ TEST 2025: sharpe -0.47  sum-pnl -0.246  n=365
+    A2_streak+ TEST 2026: sharpe -1.49  sum-pnl -0.634  n=238
+    A2_streak- TEST 2024: sharpe -0.83  sum-pnl -0.299  n=366
+    A2_streak- TEST 2025: sharpe +0.28  sum-pnl +0.149  n=365
+    A2_streak- TEST 2026: sharpe +0.95  sum-pnl +0.399  n=238
+A3_sign_entropy30: spearman_vs_mom7 -0.003
+  {'family': 'sign-patterns', 'alpha': 'A3_sign_entropy30', 'direction': '+', 'hold': 1, 'train_sharpe': np.float64(0.576), 'train_ann': np.float64(0.1031), 'test_sharpe': np.float64(-0.723), 'test_ann': np.float64(-0.2226), 'test_dd': np.float64(-0.6415), 'turn_yr': np.float64(216.9), 'corr_mom': -0.085, 'beta_mkt': 0.028, 'resid_sharpe': np.float64(-0.725), 'verdict': 'KILL'}
+  {'family': 'sign-patterns', 'alpha': 'A3_sign_entropy30', 'direction': '-', 'hold': 1, 'train_sharpe': np.float64(-2.125), 'train_ann': np.float64(-0.3678), 'test_sharpe': np.float64(-0.187), 'test_ann': np.float64(-0.0936), 'test_dd': np.float64(-0.3292), 'turn_yr': np.float64(208.8), 'corr_mom': 0.095, 'beta_mkt': -0.031, 'resid_sharpe': np.float64(-0.183), 'verdict': 'KILL'}
+    A3_sign_entropy30+ TEST 2024: sharpe -0.27  sum-pnl -0.046  n=366
+    A3_sign_entropy30+ TEST 2025: sharpe -1.95  sum-pnl -0.626  n=365
+    A3_sign_entropy30+ TEST 2026: sharpe +0.48  sum-pnl +0.117  n=238
+    A3_sign_entropy30- TEST 2024: sharpe -1.66  sum-pnl -0.287  n=366
+    A3_sign_entropy30- TEST 2025: sharpe +1.28  sum-pnl +0.415  n=365
+    A3_sign_entropy30- TEST 2026: sharpe -1.10  sum-pnl -0.274  n=238
+A4_upfrac_cond: spearman_vs_mom7 +0.154
+  {'family': 'sign-patterns', 'alpha': 'A4_upfrac_cond', 'direction': '+', 'hold': 1, 'train_sharpe': np.float64(-1.218), 'train_ann': np.float64(-0.2448), 'test_sharpe': np.float64(-0.779), 'test_ann': np.float64(-0.179), 'test_dd': np.float64(-0.4307), 'turn_yr': np.float64(273.7), 'corr_mom': 0.025, 'beta_mkt': -0.052, 'resid_sharpe': np.float64(-0.788), 'verdict': 'KILL'}
+  {'family': 'sign-patterns', 'alpha': 'A4_upfrac_cond', 'direction': '-', 'hold': 1, 'train_sharpe': np.float64(-0.274), 'train_ann': np.float64(-0.0792), 'test_sharpe': np.float64(-1.26), 'test_ann': np.float64(-0.2604), 'test_dd': np.float64(-0.6173), 'turn_yr': np.float64(276.2), 'corr_mom': -0.044, 'beta_mkt': 0.049, 'resid_sharpe': np.float64(-1.252), 'verdict': 'KILL'}
+    A4_upfrac_cond+ TEST 2024: sharpe -0.17  sum-pnl -0.035  n=366
+    A4_upfrac_cond+ TEST 2025: sharpe -1.43  sum-pnl -0.303  n=365
+    A4_upfrac_cond+ TEST 2026: sharpe -0.72  sum-pnl -0.120  n=238
+    A4_upfrac_cond- TEST 2024: sharpe -1.73  sum-pnl -0.365  n=366
+    A4_upfrac_cond- TEST 2025: sharpe -0.72  sum-pnl -0.147  n=365
+    A4_upfrac_cond- TEST 2026: sharpe -1.35  sum-pnl -0.225  n=238
+A5_maxstreak30: spearman_vs_mom7 +0.006
+  {'family': 'sign-patterns', 'alpha': 'A5_maxstreak30', 'direction': '+', 'hold': 1, 'train_sharpe': np.float64(-0.725), 'train_ann': np.float64(-0.1547), 'test_sharpe': np.float64(-0.078), 'test_ann': np.float64(-0.0552), 'test_dd': np.float64(-0.3689), 'turn_yr': np.float64(74.7), 'corr_mom': 0.003, 'beta_mkt': -0.035, 'resid_sharpe': np.float64(-0.075), 'verdict': 'KILL'}
+  {'family': 'sign-patterns', 'alpha': 'A5_maxstreak30', 'direction': '-', 'hold': 1, 'train_sharpe': np.float64(0.118), 'train_ann': np.float64(0.0032), 'test_sharpe': np.float64(-0.284), 'test_ann': np.float64(-0.1059), 'test_dd': np.float64(-0.42), 'turn_yr': np.float64(79.3), 'corr_mom': 0.006, 'beta_mkt': 0.039, 'resid_sharpe': np.float64(-0.288), 'verdict': 'KILL'}
+    A5_maxstreak30+ TEST 2024: sharpe -1.72  sum-pnl -0.328  n=366
+    A5_maxstreak30+ TEST 2025: sharpe +0.59  sum-pnl +0.131  n=365
+    A5_maxstreak30+ TEST 2026: sharpe +0.54  sum-pnl +0.142  n=238
+    A5_maxstreak30- TEST 2024: sharpe +0.97  sum-pnl +0.177  n=366
+    A5_maxstreak30- TEST 2025: sharpe -0.62  sum-pnl -0.141  n=365
+    A5_maxstreak30- TEST 2026: sharpe -0.90  sum-pnl -0.237  n=238
+A6_fliprate20: spearman_vs_mom7 -0.019
+  {'family': 'sign-patterns', 'alpha': 'A6_fliprate20', 'direction': '+', 'hold': 1, 'train_sharpe': np.float64(-0.159), 'train_ann': np.float64(-0.049), 'test_sharpe': np.float64(-0.384), 'test_ann': np.float64(-0.1258), 'test_dd': np.float64(-0.5262), 'turn_yr': np.float64(176.1), 'corr_mom': -0.069, 'beta_mkt': -0.047, 'resid_sharpe': np.float64(-0.377), 'verdict': 'KILL'}
+  {'family': 'sign-patterns', 'alpha': 'A6_fliprate20', 'direction': '-', 'hold': 1, 'train_sharpe': np.float64(-1.037), 'train_ann': np.float64(-0.1981), 'test_sharpe': np.float64(-0.183), 'test_ann': np.float64(-0.0781), 'test_dd': np.float64(-0.39), 'turn_yr': np.float64(172.8), 'corr_mom': 0.062, 'beta_mkt': 0.044, 'resid_sharpe': np.float64(-0.191), 'verdict': 'KILL'}
+    A6_fliprate20+ TEST 2024: sharpe -1.65  sum-pnl -0.293  n=366
+    A6_fliprate20+ TEST 2025: sharpe -0.61  sum-pnl -0.151  n=365
+    A6_fliprate20+ TEST 2026: sharpe +0.74  sum-pnl +0.178  n=238
+    A6_fliprate20- TEST 2024: sharpe +0.99  sum-pnl +0.176  n=366
+    A6_fliprate20- TEST 2025: sharpe -0.03  sum-pnl -0.007  n=365
+    A6_fliprate20- TEST 2026: sharpe -1.24  sum-pnl -0.295  n=238
+weekly variant for best-2 by TRAIN sharpe: ['A3_sign_entropy30', 'A6_fliprate20']
+  {'family': 'sign-patterns', 'alpha': 'A3_sign_entropy30_w7', 'direction': '+', 'hold': 7, 'train_sharpe': np.float64(1.262), 'train_ann': np.float64(0.2673), 'test_sharpe': np.float64(-0.456), 'test_ann': np.float64(-0.1564), 'test_dd': np.float64(-0.5214), 'turn_yr': np.float64(59.7), 'corr_mom': 0.013, 'beta_mkt': 0.037, 'resid_sharpe': np.float64(-0.465), 'verdict': 'KILL'}
+  {'family': 'sign-patterns', 'alpha': 'A3_sign_entropy30_w7', 'direction': '-', 'hold': 7, 'train_sharpe': np.float64(-1.613), 'train_ann': np.float64(-0.2951), 'test_sharpe': np.float64(-0.029), 'test_ann': np.float64(-0.0447), 'test_dd': np.float64(-0.3468), 'turn_yr': np.float64(57.5), 'corr_mom': 0.011, 'beta_mkt': -0.036, 'resid_sharpe': np.float64(-0.02), 'verdict': 'KILL'}
+    A3_sign_entropy30_w7+ TEST 2024: sharpe +0.20  sum-pnl +0.031  n=366
+    A3_sign_entropy30_w7+ TEST 2025: sharpe -2.00  sum-pnl -0.595  n=365
+    A3_sign_entropy30_w7+ TEST 2026: sharpe +0.87  sum-pnl +0.221  n=238
+    A3_sign_entropy30_w7- TEST 2024: sharpe -0.90  sum-pnl -0.144  n=366
+    A3_sign_entropy30_w7- TEST 2025: sharpe +1.73  sum-pnl +0.497  n=365
+    A3_sign_entropy30_w7- TEST 2026: sharpe -1.52  sum-pnl -0.375  n=238
+  {'family': 'sign-patterns', 'alpha': 'A6_fliprate20_w7', 'direction': '+', 'hold': 7, 'train_sharpe': np.float64(0.361), 'train_ann': np.float64(0.0521), 'test_sharpe': np.float64(-0.522), 'test_ann': np.float64(-0.143), 'test_dd': np.float64(-0.4408), 'turn_yr': np.float64(52.5), 'corr_mom': -0.031, 'beta_mkt': -0.043, 'resid_sharpe': np.float64(-0.514), 'verdict': 'KILL'}
+  {'family': 'sign-patterns', 'alpha': 'A6_fliprate20_w7', 'direction': '-', 'hold': 7, 'train_sharpe': np.float64(-0.805), 'train_ann': np.float64(-0.1545), 'test_sharpe': np.float64(0.215), 'test_ann': np.float64(0.0234), 'test_dd': np.float64(-0.249), 'turn_yr': np.float64(51.9), 'corr_mom': 0.017, 'beta_mkt': 0.039, 'resid_sharpe': np.float64(0.208), 'verdict': 'KILL'}
+    A6_fliprate20_w7+ TEST 2024: sharpe -1.71  sum-pnl -0.267  n=366
+    A6_fliprate20_w7+ TEST 2025: sharpe +0.47  sum-pnl +0.105  n=365
+    A6_fliprate20_w7+ TEST 2026: sharpe -0.75  sum-pnl -0.171  n=238
+    A6_fliprate20_w7- TEST 2024: sharpe +1.20  sum-pnl +0.189  n=366
+    A6_fliprate20_w7- TEST 2025: sharpe -0.43  sum-pnl -0.095  n=365
+    A6_fliprate20_w7- TEST 2026: sharpe +0.18  sum-pnl +0.038  n=238
+total looks (multiplicity): 16
+family DSR of top look A1_upfrac20+ (test_sharpe 1.041): DeflatedSharpe(sr_hat=0.0544996944119033, n=969, skew=1.4992394475668638, kurt=15.26763420876651, n_trials=16, var_across_trials=0.001174997579908676, sr0=0.0617163984076579, psr_vs_zero=0.9607403410994723, dsr=0.4078933359766392)
+CONTEXT mom7 benchmark: TRAIN +0.15 / TEST +0.12
+GROSS (cost=0) decomposition, declared (+) direction:
+  A1_upfrac20: TRAIN gross -0.07 net -0.58 | TEST gross +1.42 net +1.04
+  A2_streak: TRAIN gross -0.12 net -0.71 | TEST gross -0.31 net -0.80
+  A3_sign_entropy30: TRAIN gross +1.29 net +0.58 | TEST gross -0.24 net -0.72
+  A4_upfrac_cond: TRAIN gross -0.36 net -1.22 | TEST gross +0.02 net -0.78
+  A5_maxstreak30: TRAIN gross -0.48 net -0.73 | TEST gross +0.10 net -0.08
+  A6_fliprate20: TRAIN gross +0.41 net -0.16 | TEST gross +0.05 net -0.38
+  A3_sign_entropy30_w7: TRAIN gross +1.45 net +1.26 | TEST gross -0.32 net -0.46
+  A6_fliprate20_w7: TRAIN gross +0.53 net +0.36 | TEST gross -0.38 net -0.52

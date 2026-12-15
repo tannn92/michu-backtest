@@ -1,0 +1,74 @@
+{
+  "campaign": "pnf-2026-09",
+  "prereg_sha256": "42865e661cf17f18dfccfb640a0ea0466072aad537cf917a1ab4a349063a30f0",
+  "window": "2020-01-01..2026-08-31",
+  "train": "2020-01..2023-12",
+  "test": "2024-01..2026-08",
+  "n_trials_independent": {
+    "claimA": 18,
+    "claimB": 6
+  },
+  "n_cells_printed": {
+    "claimA": 480,
+    "claimB": 1120
+  },
+  "claimA_cells_passing_bar": 2,
+  "claimA_best_cell": {
+    "tf": "1h",
+    "look": "L1",
+    "box": "atr0.5",
+    "bars_passed": 6,
+    "gross_pf": 1.1880980408314583,
+    "net_pf": 1.115035551447648,
+    "redundancy": 0.2573680597890845,
+    "lift_pf": 1.1923219487596146
+  },
+  "horizontal_count": {
+    "l1_signals": 153577,
+    "hc_classic": 75417,
+    "hc_prereg_literal": 0
+  },
+  "L5_pnf_test_median_switches": 3.0,
+  "L5_pnf_test_median_in_mkt": 0.9387405886379192,
+  "L5_sma200_test_median_switches": 94.0,
+  "L5_dd_pnf_worse_or_equal_than_sma200_cells": 443,
+  "L5_total_cells": 480,
+  "donchian_best_by_tf": {
+    "1h": {
+      "N": 300,
+      "n": 396,
+      "gross_bps": 77.23073687918334,
+      "gross_pf": 1.2934844113999746,
+      "net_bps": 56.04117410140562
+    },
+    "4h": {
+      "N": 250,
+      "n": 103,
+      "gross_bps": 260.7282175750559,
+      "gross_pf": 1.4692252499853207,
+      "net_bps": 194.07501344884108
+    }
+  },
+  "pnf_best_by_tf": {
+    "1h": {
+      "look": "L3",
+      "box": "atr1.0",
+      "n_test": 40,
+      "gross_bps": 171.74609893695313,
+      "gross_pf": 2.095583041909124,
+      "redundancy": 0.4496797153310262
+    },
+    "4h": {
+      "look": "L1",
+      "box": "atr1.0",
+      "n_test": 141,
+      "gross_bps": 239.7367982252947,
+      "gross_pf": 1.5044093119596174,
+      "redundancy": 0.7678791266948565
+    }
+  },
+  "verdict_claimA": "KILL type 4 \u2014 redundant with a plain N-bar Donchian breakout; at the declared primary box the count-matched Donchian reproduces 104% (1h) of the P&F gross edge and a Donchian at its own best N beats every P&F cell on 1h",
+  "verdict_claimB": "KILL type 4 \u2014 the 45-degree P&F trend line degenerates into a permanent long on a multi-year arithmetic-scale crypto chart (1 switch, 99.9% in-market, maxDD = hold); SMA200 (#014) strictly dominates on maxDD in every asset x half x box cell",
+  "verdict_L6": "KILL type 1 \u2014 after the wrong-side guard (DISCLOSURES D11) the horizontal-count objective is indistinguishable from a plain 2R target (1h L1: 4.7 vs 4.6 gross bps) and BOTH truncated exits lose 65-95% of the edge of simply holding to the opposing signal / time stop",
+  "stage": "Tier-1 / STAGE 1 \u2014 no validation claim, nothing deployable"
+}

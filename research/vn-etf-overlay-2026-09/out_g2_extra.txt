@@ -1,0 +1,74 @@
+====================================================================================================
+E1 — DRAWDOWN-EPISODE DECOMPOSITION (hold benchmark defines the episodes)
+====================================================================================================
+      peak     trough  recovered  months  hold_dd_pct  overlay_ret_same_window_pct  overlay_maxdd_peak_to_recovery_pct  saved_pp
+2018-04-09 2020-03-30 2021-01-11    23.7       -47.67                       -32.94                              -38.03     14.73
+2021-11-26 2022-11-11 2025-07-08    11.5       -42.29                       -10.40                              -18.68     31.89
+2026-01-13 2026-03-23 2026-08-28     2.3       -15.91                       -15.87                              -18.65      0.04
+
+  episodes with hold DD >= 15%: 3   overlay ahead in 3/3
+
+====================================================================================================
+E2 — NO-LOOK-AHEAD PROBE (mandatory lab practice)
+====================================================================================================
+  CHEAT shift(0) — same-day close decides AND earns    Sharpe=1.615 ann= 25.76% maxDD= -19.17%   (GROSS, no cost)
+  FAST  shift(1)                                       Sharpe=0.763 ann= 10.95% maxDD= -37.59%   sw=63
+  BASE  shift(2) = PRIMARY                             Sharpe=0.753 ann= 10.81% maxDD= -38.03%   sw=63
+  SLOW  shift(3)                                       Sharpe=0.642 ann=  9.13% maxDD= -42.73%   sw=63
+  shift(5)                                             Sharpe=0.688 ann= 10.17% maxDD= -36.22%   sw=63
+  shift(10)                                            Sharpe=0.799 ann= 12.08% maxDD= -24.10%   sw=62
+  read: the cheat must be VASTLY better and the decay must be monotone-ish; a flat
+        profile across shifts would mean the signal is not actually timing anything.
+
+====================================================================================================
+E3 — ETF-vs-INDEX MICROSTRUCTURE (why the tracking error looks alarming)
+====================================================================================================
+  horizon   corr  te_ann_pct
+    daily 0.7589       13.12
+   weekly 0.9269        6.56
+  monthly 0.9740        3.67
+quarterly 0.9933        1.92
+  residual AR(1) = -0.4396  (strongly negative => mean-reverting microstructure noise, not persistent tracking failure)
+  ETF close unchanged on 7.45% of days vs index 0.11%  => the ETF close is a last-matched print, not NAV
+  ann vol: ETF 20.96%  index 19.72%  => +1.24 pp of NON-informative excess vol
+  per-year:
+    2016: corr=0.551 TE_ann%= 13.97 unchanged_close= 35.9%
+    2017: corr=0.489 TE_ann%= 13.20 unchanged_close=  6.5%
+    2018: corr=0.835 TE_ann%= 14.79 unchanged_close=  6.0%
+    2019: corr=0.751 TE_ann%=  9.63 unchanged_close=  5.6%
+    2020: corr=0.800 TE_ann%= 16.65 unchanged_close=  3.6%
+    2021: corr=0.773 TE_ann%= 16.31 unchanged_close=  3.6%
+    2022: corr=0.806 TE_ann%= 17.01 unchanged_close=  3.3%
+    2023: corr=0.817 TE_ann%= 10.74 unchanged_close=  5.2%
+    2024: corr=0.868 TE_ann%=  7.14 unchanged_close=  5.2%
+    2025: corr=0.888 TE_ann%= 10.28 unchanged_close=  3.6%
+    2026: corr=0.862 TE_ann%= 10.52 unchanged_close=  4.3%
+
+====================================================================================================
+E4 — COST BRACKET, WITH THE MATCHING HOLD BENCHMARK AND T1/T2 AT EACH LEVEL
+====================================================================================================
+    level  rt_cost_pct  ov_sharpe  hd_sharpe  ov_ann  hd_ann  ov_dd  hd_dd  cost_pct_yr   T1   T2
+     BEST         0.36      0.784      0.709   11.32   13.72 -36.88 -47.67         1.17 True True
+   MEDIAN         0.50      0.753      0.709   10.81   13.71 -38.03 -47.67         1.63 True True
+    WORST         0.90      0.665      0.708    9.37   13.68 -41.19 -47.67         2.93 True True
+MEDIAN x2         1.00      0.644      0.708    9.01   13.68 -41.95 -47.67         3.25 True True
+
+  break-even ladder (spread_half swept, commission fixed 0.15%, tax 0.10%):
+    half-spread  0.05% (RT  0.50%): overlay Sharpe 0.753 vs hold 0.709  T2=PASS  ann 10.81%
+    half-spread  0.20% (RT  0.80%): overlay Sharpe 0.687 vs hold 0.708  T2=PASS  ann  9.73%
+    half-spread  0.50% (RT  1.40%): overlay Sharpe 0.555 vs hold 0.707  T2=FAIL  ann  7.58%
+    half-spread  1.00% (RT  2.40%): overlay Sharpe 0.336 vs hold 0.704  T2=FAIL  ann  4.09%
+    half-spread  2.00% (RT  4.40%): overlay Sharpe -0.081 vs hold 0.699  T2=FAIL  ann -2.61%
+    half-spread  3.00% (RT  6.40%): overlay Sharpe -0.453 vs hold 0.694  T2=FAIL  ann -8.94%
+    half-spread  5.00% (RT 10.40%): overlay Sharpe -1.031 vs hold 0.683  T2=FAIL  ann -20.56%
+
+====================================================================================================
+E5 — 2026 YTD FORENSICS (the overlay's live-relevant bad year)
+====================================================================================================
+  2026 overlay -14.79%  vs hold -1.16%   time-in-market 77.2%
+  switches in 2026: 8  cost paid 2026 ~2.00%
+  state flips (first day of each new state):
+    2026-01-05->LONG, 2026-03-24->FLAT, 2026-04-03->LONG, 2026-04-07->FLAT, 2026-04-10->LONG, 2026-07-17->FLAT, 2026-07-20->LONG, 2026-07-22->FLAT, 2026-08-26->LONG
+
+  same for the S-IDX (VN30-signal) book:
+    2026 S-IDX overlay -15.00%  switches 10

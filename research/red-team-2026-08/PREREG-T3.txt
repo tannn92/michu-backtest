@@ -1,0 +1,55 @@
+PRE-REGISTRATION — RED-TEAM T3: audit hằng số phí 6.5 bps/side dùng trong ~400 look
+Campaign: red-team-2026-08. Frozen 2026-08-30 TRƯỚC mọi phép tính.
+Quyết định bị audit: alpha_lib.COST = 6.5e-4 (= taker 4.5 + slip 2.0), áp cho MỌI look Tier-1
+kể cả sổ HL-native của M7 (hl-xsmom L2_mom14_h5+) và M8 (hl-universe-factors G3_upfrac20 h5+).
+
+CƠ CHẾ NGHI NGỜ: 6.5 = 4.5 (phí taker HL, ĐÃ verify bằng 2 fill thật tới 4 chữ số) + 2.0
+(slip GIẢ ĐỊNH, không phải đo trên HL). Nhưng cấu trúc sổ HL rất phân tầng:
+impact-spread p50 = 0.27 bps (MAJORS) / 6.31 (MID) / 28.49 (TAIL) — hlctx C1.2-C1.3.
+⇒ với majors, 2.0bps slip có thể QUÁ ĐẮT (thực ~0.14 half-spread); với đuôi thì QUÁ RẺ.
+Một hằng số phẳng vừa phạt oan alpha majors vừa tha bổng alpha đuôi. Cả hai chiều đều nguy hiểm.
+
+MÔ HÌNH PHÍ (đóng băng TRƯỚC khi tính):
+  cost_side(coin) = fee_taker + 0.5 × impact_spread(coin)
+  fee_taker = 4.5 bps (nguồn: live-execution-audit, 2 fill 4.49992 / 4.49983 bps, base tier,
+              không có discount volume/staking trên tài khoản này)
+  impact_spread(coin) = median qua 2 poll ctx local của (impact_ask − impact_bid)/mid_px, bps
+              (data_store/hl_forward/ctx/all/20260826.parquet, 176 coin × 2 poll)
+Nửa spread mỗi chiều = quy ước chuẩn "trade từ mid" (mua ở ask ⇒ trả half-spread).
+
+KỊCH BẢN (5, đóng băng):
+  C-A: 6.5 phẳng (tái hiện baseline — phải khớp số cũ M7 +1.205 / M8 FULL +1.519)
+  C-B: per-coin theo công thức trên (CHÍNH — số quyết định verdict)
+  C-C: một số phẳng tương đương = trung bình cost_side có trọng số turnover trên member-day
+       giai đoạn TEST ⇒ "con số nào nên thay 6.5"
+  C-D: 4.5 phẳng (chỉ phí, spread = 0) — chặn DƯỚI ("size bé, luôn được giá tốt")
+  C-E: fee + FULL impact spread mỗi chiều (gấp đôi phần spread của C-B) — chặn TRÊN
+       ("ăn trọn dải impact mỗi lần vào/ra")
+Turnover cost = Σ_i |Δw_i,t| × cost_side(i). Coin thiếu trong ctx ⇒ fallback = median cost của
+universe, ĐẾM và báo cáo số member-day dùng fallback.
+
+RE-RUN (không sửa file của campaign gốc; import hàm qua importlib từ harness gốc):
+- M7 = hl-xsmom L2_mom14_h5 "+": FULL / A(2023-05→2024-12) / B(2025+) net Sharpe, ann, turnover.
+- M8 = hl-universe-factors G3_upfrac20 hold=5 "+": TRAIN / TEST(2025+) / FULL net Sharpe, ann.
+- Cả hai giữ nguyên funding-aware book của harness gốc; CHỈ đổi vector chi phí.
+- Trang số học (một trang): drag %/năm = turnover_yr × cost_side; ΔSharpe ≈ Δann / vol_năm.
+  Kiểm chéo với điểm cost×1.5 đã có của M7 (6.5→9.75 bps làm Sharpe 1.205→1.124).
+
+LOOK COUNT: 2 alpha × 5 kịch bản = 10 ô re-analysis. Không tín hiệu mới, không đổi tham số
+tín hiệu, không đổi universe.
+
+LUẬT VERDICT (đóng băng):
+- DECISION-STANDS: cả M7 và M8 giữ FULL net Sharpe ≥ 1.0 dưới C-B VÀ C-E, VÀ C-C nằm trong
+  6.5 ± 2.0 bps (hằng số cũ chấp nhận được cho rổ này).
+- DECISION-WEAKENED: headline sống nhưng C-C lệch > 2.0 bps so với 6.5 (hằng số SAI về giá trị
+  dù kết luận không đổi) HOẶC C-E đẩy một trong hai xuống dưới 1.0.
+- DECISION-REVERSED: C-B (kịch bản trung tâm) đẩy M7 hoặc M8 xuống dưới FULL 1.0.
+
+HẠN CHẾ PHẢI KHAI (không được giấu trong FINDINGS):
+1. Spread lấy từ MỘT snapshot 2026-08-26 (2 poll cách 124 s) → áp ngược cho 2023-2026.
+   Spread 2023 nhiều khả năng RỘNG HƠN ⇒ C-B là chặn DƯỚI của chi phí lịch sử.
+2. Impact notional của HL không verify được bằng dữ liệu local ⇒ impact-spread là PROXY;
+   với sổ nhỏ (mỗi coin ~3-5% gross) chi phí thật có thể gần top-of-book spread hơn.
+   Đối chứng rẻ: store l2 local có 13 coin × 1 dòng top-20 mức ⇒ so half-spread top-of-book
+   với half impact-spread trên đúng 13 coin đó (báo cáo, không phải look).
+3. Đây là chi phí TAKER. Mọi claim maker vẫn bị chặn bởi bài học fill-model (BRACKET, không bound).

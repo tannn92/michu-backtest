@@ -1,0 +1,9 @@
+frame,cycle,primary,side,n,verdict
+F-D,month,False,LONG,418,KILL
+F-D,month,False,SHORT,375,INCONCLUSIVE
+F-D,quarter,True,LONG,76,PASS
+F-D,quarter,True,SHORT,86,PASS
+F-H,day,True,LONG,2594,KILL
+F-H,day,True,SHORT,2189,KILL
+F-H,week,False,LONG,173,PASS
+F-H,week,False,SHORT,139,KILL

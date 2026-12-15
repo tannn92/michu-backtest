@@ -1,0 +1,78 @@
+                        Danh mục cổ phiếu thành phần rổ VN30 kỳ 1/2015
+
+                                                                               Tỷ lệ free     Giới hạn tỷ
+                                                            Khối lượng lưu
+STT   Mã CK                             Tên Công ty                              float      trọng vốn hóa
+                                                            hành tính chỉ số
+                                                                                  (%)            ( c%)
+
+ 1      FLC   CTCP TẬP ĐOÀN FLC                                  314.893.882      90%         100,00%
+ 2      VIC   TẬP ĐOÀN VINGROUP - CTCP                         1.454.555.098      35%          83,33%
+ 3      SSI   CTCP CHỨNG KHOÁN SÀI GÕN                           353.794.940      70%         100,00%
+ 4     HAG    CTCP HOÀNG ANH GIA LAI                             789.899.283      55%         100,00%
+DANH MỤC CỔ PHIẾU DỰ PHÒNG VN30
+ 1      SJS   CTCP ĐẦU TƯ PHÁT TRIỂN ĐÔ THỊ & KCN SÔNG ĐÀ         99.041.940      50%         100,00%
+ 2      DIG   TỔNG CTCP ĐẦU TƯ PHÁT TRIỂN XÂY DỰNG               178.743.620      40%         100,00%
+ 3      HT1   CTCP XI MĂNG HÀ TIÊN 1                             317.952.000      20%         100,00%
+ 4      EIB   NGÂN HÀNG TMCP XUẤT NHẬP KHẨU VIỆT NAM           1.229.432.904      70%         100,00%
+ 5     VHC    CTCP VĨNH HOÀN                                      92.403.943      40%         100,00%
+
+
+      Ghi chú: Cổ phiếu thêm vào: HVG, KBC
+
+SỞ GIAO DỊCH CHỨNG KHOÁN TP.HCM
+                CẬP NHẬT THÔNG TIN CỔ PHIẾU THÀNH PHẦN CHỈ SỐ VN30
+
+Kỳ 4/2026
+
+                                                                                 Tỷ lệ      Giới hạn
+                                                               Khối lượng
+      Mã Cổ                                                                    free-float   tỷ trọng   Ghi
+Stt                                Tên Công ty                  lưu hành
+      phiếu                                                                    làm tròn     vốn hóa    chú
+                                                               tính chỉ số
+                                                                                  (%)         (%)
+1     ACB      Ngân hàng TMCP Á Châu                           5,136,656,599     85%         43.42%
+2     BID      Ngân hàng TMCP Đầu Tư và Phát triển Việt Nam    7,021,361,917      6%         43.42%
+3     CTG      Ngân Hàng TMCP Công Thương Việt Nam             7,766,944,637     15%         43.42%
+4     DGC      CTCP Tập đoàn Hóa chất Đức Giang                  379,778,413     60%          100%
+
+              CÔNG BỐ THÔNG TIN DANH MỤC THÀNH PHẦN CHỈ SỐ VN DIAMOND
+              Kỳ: tháng 10/2023
+
+                                                                                     Tỷ lệ   Giới Giới hạn
+                                                                                     free -  hạn  trọng số Giới hạn
+                                                                       Khối lượng
+      Mã cổ                                                                           float trọng   theo   tỷ trọng Ghi
+Stt                               Tên công ty                           lưu hành
+      phiếu                                                                           làm số theo  thanh   vốn hóa chú
+                                                                       tính chỉ số
+                                                                                      tròn  FOL    khoản     (%)
+                                                                                       (%)   (%)     (%)
+
+ 1    ACB     Ngân hàng TMCP Á Châu                                3,884,050,358      90%   100%       50%    22.80%
+ 2    CTG     Ngân Hàng TMCP Công Thương Việt Nam                  4,805,750,609      15%    75%      100%    22.80%
+ 3    FPT     CTCP FPT                                             1,269,968,875      85%   100%       50%    54.66%
+
+              CẬP NHẬT THÔNG TIN CỔ PHIẾU THÀNH PHẦN CHỈ SỐ VN DIAMOND
+            Kỳ: tháng 1/2025
+                                                                                                      Giới hạn
+                                                                                         Giới hạn
+                                                                    Tỷ lệ free Giới hạn             trọng số cổ    Giới hạn
+     Mã                                             Khối lượng                           trọng số
+                                                                      float    trọng số              phiếu duy     tỷ trọng
+Stt  cổ                        Tên công ty           lưu hành                           theo thanh
+                                                                    làm tròn theo FOL              trì, lần đầu,   vốn hóa
+    phiếu                                           tính chỉ số                           khoản
+                                                                      (%)         (%)               chờ loại ra      (%)
+                                                                                            (%)
+                                                                                                        (%)
+1    ACB Ngân hàng TMCP Á Châu                      4,466,657,912     90%       100%       100%         100%       20.39%
+2    BMP CTCP Nhựa Bình Minh                           81,860,938     45%       75%        100%         100%        100%
+3    CTG Ngân Hàng TMCP Công Thương Việt Nam        5,369,991,748     15%       75%        100%         100%       20.39%
+1    ACB Ngân hàng TMCP Á Châu                      4,466,657,912     90%       100%       100%         100%       20.39%
+2    BMP CTCP Nhựa Bình Minh                           81,860,938     45%       75%        100%         100%        100%
+3    CTG Ngân Hàng TMCP Công Thương Việt Nam        5,369,991,748     15%       75%        100%         100%       20.39%
+
+        Bộ chỉ số ngành VNSector Indices kỳ tháng 1/2022
+ 1    ACB      Ngân hàng TMCP Á Châu       2,701,948,224       85%     100%

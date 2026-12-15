@@ -1,0 +1,37 @@
+BTC daily 2014-09-17 → 2026-08-26  n=4362
+
+== Phase profile per cycle (cum return %, phase = months since halving) ==
+cycle           0-6mo      6-12mo     12-18mo     18-24mo     24-48mo
+2016           +36.3%     +177.2%     +554.3%      -59.1%      +29.9%
+2020           +75.1%     +269.8%      +18.1%      -56.8%     +119.5%
+2024            +7.7%      +24.3%      +26.0%      -31.1%       +6.5%
+
+== Full 2014-09→2026-08 (3 completed halvings in-window) ==
+  calendar: long 6-18mo post-halving ret +11115.1%  Sharpe  1.21  maxDD -53.1%
+  SMA200 overlay (franchise analog)  ret +22167.4%  Sharpe  1.14  maxDD -70.0%
+  buy & hold                         ret +17097.6%  Sharpe  0.98  maxDD -83.4%
+
+== Per-cycle (halving → +30mo) ==
+ cycle 2016-07-09:
+    calendar 6-18mo                  ret  +1563.2%  Sharpe  2.15  maxDD -35.5%
+    SMA200 overlay                   ret   +777.0%  Sharpe  1.58  maxDD -70.0%
+    hold                             ret   +504.8%  Sharpe  1.29  maxDD -83.4%
+ cycle 2020-05-11:
+    calendar 6-18mo                  ret   +324.6%  Sharpe  1.38  maxDD -53.1%
+    SMA200 overlay                   ret   +161.3%  Sharpe  1.01  maxDD -64.0%
+    hold                             ret   +100.8%  Sharpe  0.75  maxDD -76.5%
+ cycle 2024-04-19:
+    calendar 6-18mo                  ret    +58.8%  Sharpe  0.82  maxDD -28.1%
+    SMA200 overlay                   ret    +15.0%  Sharpe  0.34  maxDD -31.6%
+    hold                             ret    +23.9%  Sharpe  0.43  maxDD -53.1%
+
+== Subsumption 2x2 (mean daily bp | n days | ann%) ==
+  calendar∧trend                 +47.9bp/d  n=  960  ann  +175.0%
+  calendar-only (trend flat)     +74.2bp/d  n=  135  ann  +270.7%
+  trend-only (calendar flat)     +15.3bp/d  n= 1561  ann   +56.0%
+  neither                         -1.2bp/d  n= 1706  ann    -4.4%
+  position agreement calendar vs SMA200: 61.1%
+
+== Overlay flat-phase accounting ==
+  days flat: 42.2%  | BTC mean while flat: +4.3bp/d (ann +15.8%)  vol 65%
+  days long: 57.8% | BTC mean while long: +27.8bp/d (ann +101.3%)  vol 67%

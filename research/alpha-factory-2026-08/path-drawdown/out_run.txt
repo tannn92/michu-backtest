@@ -1,0 +1,14 @@
+loading panel…
+panel: 664 syms x 2545 days
+A1_prox_high90   TRAIN Sh +0.13  TEST Sh +0.57 ann +35.7% dd -71.1% turn 149x corr_mom7 +0.43 beta -0.33
+A2_freshness     TRAIN Sh +0.17  TEST Sh -0.18 ann -12.0% dd -71.0% turn 83x corr_mom7 +0.11 beta +0.05
+A3_recovery      TRAIN Sh -0.08  TEST Sh +0.20 ann +11.8% dd -65.2% turn 331x corr_mom7 +0.64 beta -0.01
+A4_smooth_trend  TRAIN Sh +0.59  TEST Sh +0.45 ann +27.4% dd -56.0% turn 185x corr_mom7 +0.31 beta +0.01
+A5_neg_tuw       TRAIN Sh +0.45  TEST Sh -0.31 ann -21.7% dd -72.6% turn 84x corr_mom7 -0.01 beta +0.22
+A6_newhigh_freq  TRAIN Sh +0.16  TEST Sh -0.58 ann -36.8% dd -79.8% turn 135x corr_mom7 +0.08 beta +0.24
+
+best-2 controls: ['A1_prox_high90', 'A4_smooth_trend']
+A1_prox_high90 WEEKLY: TRAIN Sh +0.48  TEST Sh +0.57 ann +33.9% turn 67x
+A1_prox_high90 MOM-NEUTRAL: TRAIN Sh +0.53  TEST Sh +0.25 ann +15.5%
+A4_smooth_trend WEEKLY: TRAIN Sh +1.10  TEST Sh +0.18 ann +10.1% turn 86x
+A4_smooth_trend MOM-NEUTRAL: TRAIN Sh +0.85  TEST Sh -0.38 ann -22.2%

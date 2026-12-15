@@ -1,0 +1,48 @@
+panel: 678 syms x 2545 days (2019-09-08..2026-08-26); members/day 2024+ ~50
+mask: window 2021-01-01..2026-08-26  BTC-flat 0.457  BTC-long 0.543  (n_days 2064); ETH-flat 0.481; both-flat 0.403
+  built S01 volume-liquidity/A4_divergence         TRAIN -0.63  TEST +0.91
+  built S02 ohlc-geometry/A1_clv10                 TRAIN +0.47  TEST +0.19
+  built S03 ohlc-geometry/A6_nearhigh              TRAIN -0.06  TEST +0.50
+  built S04 sign-patterns/A1_upfrac20              TRAIN -0.58  TEST +1.04
+  built S05 jump-response/A3_post_crash_bounce     TRAIN +0.41  TEST +1.17
+  built S06 beta-structure/A3_corr_btc60           TRAIN -0.20  TEST +0.70
+  built S07 higher-moments/A3_ivol20(long-low)     TRAIN +0.21  TEST +0.42
+  built S08 vol-dynamics/A2_volofvol(long-low)     TRAIN -0.31  TEST +0.76
+  built S09 interactions/I1_mom30_in_lowvol20      TRAIN +0.21  TEST +0.53
+  built S10 REF/mom7                               TRAIN +0.15  TEST +0.12
+  built S11 REF/mom1                               TRAIN -1.20  TEST -0.77
+  built S12 REF/lowvol20(long-low)                 TRAIN -0.22  TEST +0.51
+  loaded S13 ohlc-geometry/A1_clv10_wk (verbatim)     TRAIN +0.61  TEST +1.53
+
+== CONTROL: EW PIT-universe market return (beta anchor, NOT a candidate) ==
+   mkt flat: sharpe  +0.01  ann  -0.317  n=944
+   mkt long: sharpe  +0.42  ann  -0.021  n=1120
+   mkt full: sharpe  +0.23  ann  -0.169  n=2064
+
+== SCREEN: flat vs long vs full (window 2021-01-01..end) ==
+id   series                                      FLATsh  LONGsh  FULLsh   fl_H1   fl_H2  n_fl  n_lg    flAnn   betaF  verdict
+-----------------------------------------------------------------------------------------------------------------------------
+S01  volume-liquidity/A4_divergence              -0.13  +0.51  +0.20  -2.00  +1.30   944  1120  -0.065  +0.01  no (C1,C2,C3 fail)
+S02  ohlc-geometry/A1_clv10                      -0.01  +0.59  +0.32  +0.23  -0.20   944  1120  -0.031  -0.05  no (C1,C2,C3 fail)
+S03  ohlc-geometry/A6_nearhigh                   -0.53  +0.95  +0.25  -1.50  +0.22   944  1120  -0.199  -0.17  no (C1,C2,C3 fail)
+S04  sign-patterns/A1_upfrac20                   +0.28  +0.29  +0.28  -0.35  +0.76   944  1120  +0.040  -0.01  no (C1,C2,C3 fail)
+S05  jump-response/A3_post_crash_bounce          +0.58  +1.00  +0.81  +0.69  +0.55   944  1120  +0.145  -0.02  no (C1,C3 fail)
+S06  beta-structure/A3_corr_btc60                +0.13  +0.52  +0.32  +0.50  -0.09   944  1120  -0.012  -0.11  no (C1,C2,C3 fail)
+S07  higher-moments/A3_ivol20(long-low)          +0.18  +0.45  +0.32  +0.51  -0.01   944  1120  +0.003  -0.14  no (C1,C2,C3 fail)
+S08  vol-dynamics/A2_volofvol(long-low)          -0.16  +0.73  +0.30  -0.12  -0.20   944  1120  -0.102  -0.15  no (C1,C3 fail)
+S09  interactions/I1_mom30_in_lowvol20           -0.74  +1.01  +0.34  -0.36  -1.27   944  1120  -0.143  -0.10  no (C1,C3 fail)
+S10  REF/mom7                                    -0.13  +0.36  +0.13  +0.22  -0.42   944  1120  -0.082  -0.07  no (C1,C2,C3 fail)
+S11  REF/mom1                                    -1.16  -0.80  -0.96  -2.00  -0.61   944  1120  -0.307  -0.06  no (C1,C3 fail)
+S12  REF/lowvol20(long-low)                      -0.23  +0.58  +0.19  -0.12  -0.33   944  1120  -0.137  -0.18  no (C1,C3 fail)
+S13  ohlc-geometry/A1_clv10_wk [STORED/legacy]   +0.94  +1.22  +1.10  +0.44  +1.38   944  1120  +0.204  -0.03  no (C1,C3 fail)
+
+wrote 13 rows -> research/empty-seat-2026-08/results.csv (multiplicity: 13 series x 1 mask = 13 screen looks)
+
+== FLAT-PAYER hits: NONE ==
+
+== descriptive: mean |Sharpe| gap flat-minus-long across the 13 ==
+   flat-minus-long Sharpe: mean -0.647  median -0.497  min -1.759  max -0.007  n_positive 0/13
+   flat  Sharpe: mean -0.076 median -0.128
+   long  Sharpe: mean +0.571 median +0.581
+   full  Sharpe: mean +0.278 median +0.300
+   corr(flat_sharpe, long_sharpe) across the 13 = +0.559

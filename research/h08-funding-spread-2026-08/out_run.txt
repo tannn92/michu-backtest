@@ -1,0 +1,48 @@
+=== H08 FUNDING-SPREAD harness (PREREG frozen 2026-08-29) ===
+split: TRAIN 2023-05-01..2024-12-31 / TEST 2025-01-01.. (short + ~half a halving cycle each -> ceiling PROMISING, declared)
+
+--- STEP 1: HL funding coverage (data_store/funding/hyperliquid) ---
+coins in store: 175  (with data: 175)
+first-date distribution: min 2023-05-12, median 2024-04-08, max 2026-07-11
+coins with data from <= 2023-05-01 +30d: 21
+coins with data covering full TRAIN (first<= 2023-05-01+30d): see FINDINGS
+coins starting only in TEST (>= 2025-01-01): 55
+last-date: min 2024-07-04, max 2026-08-29 (panel/backfill end)
+fill (n_hours/span): min 0.943, median 1.000 -> gaps are small where a coin exists; the incompleteness is mostly SHORT HISTORY (late listing/backfill start).
+full per-coin table -> coverage_hl.csv
+
+Binance fapi cache: 69 symbols, 2021-01-01 .. 2026-08-29
+matched (HL bare -> +USDT in Binance-funding AND panel): 33 coins
+   AAVE ADA ALGO ATOM AVAX AXS BCH BNB BTC COMP CRV DOGE DOT ETC ETH FIL HBAR LINK LTC NEAR NEO RUNE SAND SNX SOL SUSHI TRB TRX UNI XLM XMR XRP ZEC
+unmatched note: k-prefixed HL coins ['kBONK', 'kFLOKI', 'kLUNC', 'kNEIRO', 'kPEPE', 'kSHIB'] have no literal +USDT match (Binance uses 1000-prefix) -> excluded per literal mapping rule
+members/day (PIT top-50 ∩ matched): TRAIN ~19, TEST ~19
+member-days with BOTH funding series: TRAIN 16/day, TEST 18/day
+HL member-days with full 24 hourly samples: 98.4% (partial days: book uses SUM of available hours, PREREG-literal)
+
+weekly variants (best-2 alphas by TRAIN sharpe): ['S1_spread_level', 'S3_hl_fund_level']
+
+=== RESULTS (all looks) ===
+            family               alpha direction  hold  train_sharpe  train_ann  test_sharpe  test_ann  test_dd  turn_yr  corr_mom  beta_mkt  resid_sharpe verdict  fund_pnl_share  price_pnl_share
+h08-funding-spread     S1_spread_level         +     1         0.303     0.0409       -0.601   -0.1119  -0.2575    172.5     0.045    -0.010        -0.603    KILL          -8.722            9.722
+h08-funding-spread     S1_spread_level         -     1        -0.900    -0.1803       -1.049   -0.1855  -0.3806    178.9    -0.066     0.001        -1.048    KILL          -0.908            1.908
+h08-funding-spread    S2_spread_delta3         +     1        -1.064    -0.2085       -1.608   -0.2586  -0.4151    394.6    -0.019     0.025        -1.608    KILL           0.809            0.191
+h08-funding-spread    S2_spread_delta3         -     1        -0.887    -0.1714       -1.447   -0.2428  -0.4282    397.9     0.000    -0.022        -1.447    KILL          -5.186            6.186
+h08-funding-spread    S3_hl_fund_level         +     1         0.078    -0.0039       -0.158   -0.0469  -0.2370    133.7     0.069     0.038        -0.160    KILL          -1.707            2.707
+h08-funding-spread    S3_hl_fund_level         -     1        -1.011    -0.2020       -0.909   -0.1714  -0.3202    142.0    -0.076    -0.044        -0.908    KILL          -1.147            2.147
+h08-funding-spread  S1_spread_level_w5         +     5         0.216     0.0233       -0.227   -0.0485  -0.2104     76.1     0.259    -0.001        -0.236    KILL          -4.468            5.468
+h08-funding-spread  S1_spread_level_w5         -     5        -0.767    -0.1562       -0.175   -0.0429  -0.3246     79.4    -0.277    -0.007        -0.171    KILL           2.278           -1.278
+h08-funding-spread S3_hl_fund_level_w5         +     5         0.105     0.0008       -0.518   -0.1021  -0.2816     61.3     0.063     0.014        -0.522    KILL           1.552           -0.552
+h08-funding-spread S3_hl_fund_level_w5         -     5        -0.501    -0.1162        0.326    0.0445  -0.1740     63.2    -0.040    -0.018         0.329    KILL           0.730            0.270
+
+multiplicity: 10 looks (3 alphas x 2 dirs + 2 weekly x 2 dirs = 10)
+
+=== S1 vs S3 REDUNDANCY (does SPREAD add info beyond HL funding LEVEL?) ===
+daily xs rank-corr(S1,S3): full 0.693, TRAIN 0.792, TEST 0.595
+pnl corr S1(+) vs S3(+): full 0.741, TEST 0.626
+pnl corr S1(-) vs S3(-): full 0.722, TEST 0.578
+
+=== DIAGNOSTICS (TEST sharpe >= 0.8): crash-strip, cost x1.5, phases, decomp ===
+none
+
+DSR (reference, best look S3_hl_fund_level_w5 -, n_trials=168): DeflatedSharpe(sr_hat=0.017047174692203987, n=603, skew=0.7109296233995552, kurt=14.609805664490942, n_trials=168, var_across_trials=0.0010339355859969562, sr0=0.08707633381014218, psr_vs_zero=0.6629806162329117, dsr=0.042006973846224316)
+mom7 benchmark (restricted universe, price-only): TRAIN +0.93 TEST +0.12

@@ -1,0 +1,10 @@
+alpha,reb,train_sharpe,train_ann,test_sharpe,test_ann,test_dd,turn_yr,corr_mom,beta_mkt,verdict
+A1a_volz,D,-0.63,-0.175,-0.15,-0.099,-0.298,102.5,0.34,0.01,KILL
+A1b_volz_neg,D,0.09,-0.01,-0.09,-0.084,-0.508,102.3,-0.36,-0.01,KILL
+A2_amihud,D,0.87,0.19,-1.01,-0.351,-0.753,38.5,0.16,0.18,KILL
+A3_turnover_trend,D,-0.79,-0.214,0.35,0.064,-0.353,89.2,0.36,0.01,KILL
+A4_divergence,D,-0.68,-0.161,0.95,0.259,-0.246,249.3,0.29,0.04,KILL
+A5_advrank_delta,D,-0.44,-0.128,-0.68,-0.249,-0.684,86.1,0.17,0.02,KILL
+A6_hivol_reversal,D,-1.6,-0.446,0.22,-0.068,-0.617,122.6,-0.34,-0.15,KILL
+A2_amihud,W,0.84,0.172,-0.66,-0.246,-0.617,22.5,,,KILL
+A1b_volz_neg,W,0.15,0.008,-0.07,-0.066,-0.48,51.4,,,KILL

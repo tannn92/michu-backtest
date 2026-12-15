@@ -1,0 +1,10 @@
+panel: 678 symbols, 2545 days
+{'alpha': 'A1a_volz', 'reb': 'D', 'train_sharpe': -0.63, 'train_ann': -0.175, 'test_sharpe': -0.15, 'test_ann': -0.099, 'test_dd': -0.298, 'turn_yr': 102.5, 'corr_mom': 0.34, 'beta_mkt': 0.01, 'verdict': 'KILL'}
+{'alpha': 'A1b_volz_neg', 'reb': 'D', 'train_sharpe': 0.09, 'train_ann': -0.01, 'test_sharpe': -0.09, 'test_ann': -0.084, 'test_dd': -0.508, 'turn_yr': 102.3, 'corr_mom': -0.36, 'beta_mkt': -0.01, 'verdict': 'KILL'}
+{'alpha': 'A2_amihud', 'reb': 'D', 'train_sharpe': 0.87, 'train_ann': 0.19, 'test_sharpe': -1.01, 'test_ann': -0.351, 'test_dd': -0.753, 'turn_yr': 38.5, 'corr_mom': 0.16, 'beta_mkt': 0.18, 'verdict': 'KILL'}
+{'alpha': 'A3_turnover_trend', 'reb': 'D', 'train_sharpe': -0.79, 'train_ann': -0.214, 'test_sharpe': 0.35, 'test_ann': 0.064, 'test_dd': -0.353, 'turn_yr': 89.2, 'corr_mom': 0.36, 'beta_mkt': 0.01, 'verdict': 'KILL'}
+{'alpha': 'A4_divergence', 'reb': 'D', 'train_sharpe': -0.68, 'train_ann': -0.161, 'test_sharpe': 0.95, 'test_ann': 0.259, 'test_dd': -0.246, 'turn_yr': 249.3, 'corr_mom': 0.29, 'beta_mkt': 0.04, 'verdict': 'KILL'}
+{'alpha': 'A5_advrank_delta', 'reb': 'D', 'train_sharpe': -0.44, 'train_ann': -0.128, 'test_sharpe': -0.68, 'test_ann': -0.249, 'test_dd': -0.684, 'turn_yr': 86.1, 'corr_mom': 0.17, 'beta_mkt': 0.02, 'verdict': 'KILL'}
+{'alpha': 'A6_hivol_reversal', 'reb': 'D', 'train_sharpe': -1.6, 'train_ann': -0.446, 'test_sharpe': 0.22, 'test_ann': -0.068, 'test_dd': -0.617, 'turn_yr': 122.6, 'corr_mom': -0.34, 'beta_mkt': -0.15, 'verdict': 'KILL'}
+{'alpha': 'A2_amihud', 'reb': 'W', 'train_sharpe': 0.84, 'train_ann': 0.172, 'test_sharpe': -0.66, 'test_ann': -0.246, 'test_dd': -0.617, 'turn_yr': 22.5, 'corr_mom': nan, 'beta_mkt': nan, 'verdict': 'KILL'}
+{'alpha': 'A1b_volz_neg', 'reb': 'W', 'train_sharpe': 0.15, 'train_ann': 0.008, 'test_sharpe': -0.07, 'test_ann': -0.066, 'test_dd': -0.48, 'turn_yr': 51.4, 'corr_mom': nan, 'beta_mkt': nan, 'verdict': 'KILL'}

@@ -1,0 +1,65 @@
+====================================================================================================
+POST-TEST ADDENDUM — the calendar controls applied to THE LEAD (S4_parent, H=20 long)
+====================================================================================================
+  window 2019-04-18..2026-08-28 · pool events 2946 · ranked S4_parent 2908
+
+  series                                 turnover/yr  TRAIN %/yr   TEST %/yr
+  LEAD  S4_parent H20 long                    12.95x     +23.34%     +16.52%
+  N1 same-CALENDAR-DAY null (50 seeds)        12.98x     +23.74%     +16.38%   (sd 0.51% / 0.19%)
+  N2 same-week null (50 seeds)                14.53x     +21.26%     +14.42%   (sd 6.06% / 2.27%)
+  N3 CALENDAR BOOK (all same-day names)       12.97x     +23.79%     +16.54%
+  Z1 announcer EW basket                      36.95x     +22.08%      -6.74%
+  entries 518 · N3 holds 524 events on the same 160 sessions
+
+  book (money, 100tr VND)             TRAIN CAGR  TRAIN DD  TEST CAGR   TEST DD  FULL 100tr
+  LEAD cash                              +23.62%    -21.2%    +15.64%    -26.2%        335tr
+  LEAD index-parked                      +24.84%    -37.5%    +20.26%    -32.8%        405tr
+  N3 calendar book cash                  +24.19%    -21.1%    +15.65%    -26.2%        340tr
+  N3c calendar idx-parked                +25.41%    -37.2%    +20.27%    -32.8%        411tr
+  Z1 announcer basket                    +20.36%    -35.2%    -10.53%    -56.7%        108tr
+  BM1 VN-Index +1.5%/yr                   +9.08%    -35.3%    +12.54%    -29.0%        205tr
+
+====================================================================================================
+BAR-A (PREREG §8 thresholds unchanged) APPLIED TO THE LEAD
+====================================================================================================
+  A1 vs the SAME-DAY null: TRAIN -0.39% (dead zone +-0.26%) · TEST +0.15%  -> False
+     [vs the same-week null] TRAIN +2.09% · TEST +2.10%
+     [vs the EW announcer basket Z1] TRAIN +1.27% · TEST +23.26%   <- the parent's zero-line
+  A2 at x2_70 vs the x2_70 same-day null +0.15%  -> True
+  A3 crash-strip -5.77% vs stripped null -5.90% (sd 0.18%) z +0.76  -> True
+  A5 lead vs BM1 +7.72% · calendar book N3c vs BM1 +7.73% · the calendar book alone reproduces 100% of it -> False
+
+  RULE 7i — entry-price bracket on the lead (H=20 turnover is the risk)
+    495 entry fills · mean open/close-1 +0.37% · high +2.28% · low -1.65%
+    LOW(best)     TEST CAGR +22.18%  (vs BM1 +9.65%)
+    CLOSE(model)  TEST CAGR +20.26%  (vs BM1 +7.72%)
+    OPEN          TEST CAGR +14.74%  (vs BM1 +2.21%)
+    HIGH(worst)   TEST CAGR  -9.86%  (vs BM1 -22.40%)
+    -> a bracket, not a bound: the LOW end is the best case, the OPEN end is where a retail
+       click lands, and rule 7i says the LOWER end must stay positive to certify.
+
+  COST LADDER on the lead (TEST CAGR, index-parked)
+    cheap25   +21.80%  (vs BM1 +9.26%)
+    base35    +20.26%  (vs BM1 +7.72%)
+    exp50     +17.98%  (vs BM1 +5.45%)
+    x2_70     +15.01%  (vs BM1 +2.48%)
+
+  T2b (RAW LAG, no de-seasoning) vs S4_parent — is the 'own-history' term doing anything?
+    rank-corr(-lag_days, S4_parent) = +0.5911  (n 2946)
+    long-leg overlap S4_parent vs T2b: 213 of 518 events (41%)
+    T2b H20 long TEST CAGR +21.64% (vs BM1 +9.10%)
+
+  IS EARLINESS A FIRM TRAIT? year-over-year persistence of the RAW publish lag
+    rank-corr(lag_days this year, lag_days SAME QUARTER next year) = +0.657  (n 1951 pairs)
+    rank-corr(deviation from THIS season's pool median, same firm+quarter one year earlier) = +0.448  (n 1951 pairs)
+
+  WHERE IN THE SEASON: 'day of season' = sessions after the FIRST announcement of that fiscal period
+    LEAD long leg: median 5 · p90 19   |   pool: median 9 · p90 30
+    month      1      2      3      4      5      6      7      8      9     10     11     12
+    lead      56      7     24     67      0      0     80    197      0     87      0      0
+    pool     310    215    112    370    442      3     90    481    193    509    179      4
+    share    18%     3%    21%    18%     0%     0%    89%    41%     0%    17%     0%     0%
+
+  DSR of the LEAD vs BM1 over TEST (rule 7j; the trial budget charges the parent's 16)
+    [note] the cross-trial variance here is a placeholder; the harness's own DSR on the
+    primary book uses the real 32-cell trial pool. Reported for scale only: n=3:0.724 n=28:0.428 n=44:0.382 n=48:0.374

@@ -1,0 +1,202 @@
+== PHASE-LENS run ==
+panel: 678 syms x 2545 days (2019-09-08..2026-08-26); members/day 2024+ ~50
+btc_state today (2026-08-26): up; halving band today: H24-36@2024
+state runs >= 60 calendar days: up 2020-04-29..2021-05-18; up 2021-10-01..2021-12-08; down 2022-01-05..2022-03-26; down 2022-04-05..2023-01-11; up 2023-03-12..2023-08-16; up 2023-10-20..2024-06-23; up 2024-10-15..2025-02-25; up 2025-05-06..2025-09-24; down 2025-11-11..2026-05-03; down 2026-05-26..2026-08-18
+signals built: 34 (32 suspects + 2 reference)
+[anchor] A2_amihud              hold1 canonical TRAIN +0.95 TEST -0.76 | legacy TRAIN +0.87 TEST -1.01 | live from 2020-02-18
+  [story-FAIL] A2_amihud [decl] band H36-48: SR 0.875 n 426 off -0.17 occ [H36-48@2016:n=83,SR=+0.08; H36-48@2020:n=343,SR=+1.08] -> failed (a)
+  [story-FAIL] A2_amihud [decl] state side: SR 1.562 n 260 off -0.244 occ [] -> failed (b)
+[anchor] A3_turnover_trend      hold1 canonical TRAIN -0.96 TEST +0.81 | legacy TRAIN -0.79 TEST +0.35 | live from 2020-02-18
+  [story-FAIL] A3_turnover_trend [decl] band H00-06: SR 0.937 n 366 off 0.082 occ [H00-06@2020:n=183,SR=+2.39; H00-06@2024:n=183,SR=-0.51] -> failed (a,b)
+  [story-FAIL] A3_turnover_trend [decl] band H18-24: SR 1.293 n 366 off -0.093 occ [H18-24@2020:n=183,SR=-0.00; H18-24@2024:n=183,SR=+2.16] -> failed (b)
+  [story-FAIL] A3_turnover_trend [mirr] band H24-36: SR 0.968 n 494 off -0.454 occ [H24-36@2020:n=365,SR=+1.29; H24-36@2024:n=129,SR=+0.70] -> failed (a)
+*** PHASE-LOCAL-CANDIDATE A3_turnover_trend [mirr] band H36-48: SR 1.175 n 426 off -0.363 occ [H36-48@2016:n=83,SR=+1.93; H36-48@2020:n=343,SR=+1.02]
+[anchor] A4_divergence          hold1 canonical TRAIN -0.63 TEST +0.91 | legacy TRAIN -0.68 TEST +0.95 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A4_divergence [decl] band H06-18: SR 1.009 n 730 off -0.166 occ [H06-18@2020:n=365,SR=+0.72; H06-18@2024:n=365,SR=+1.33]
+  [story-FAIL] A4_divergence [mirr] band H24-36: SR 1.146 n 494 off -0.594 occ [H24-36@2020:n=365,SR=+2.28; H24-36@2024:n=129,SR=-0.33] -> failed (b,d)
+[anchor] A6_hivol_reversal      hold1 canonical TRAIN -1.48 TEST -0.54 | legacy TRAIN -1.60 TEST +0.22 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A6_hivol_reversal [mirr] band H00-06: SR 1.34 n 366 off 0.889 occ [H00-06@2020:n=183,SR=+2.22; H00-06@2024:n=183,SR=+0.47]
+*** PHASE-LOCAL-CANDIDATE A6_hivol_reversal [mirr] band H06-18: SR 1.173 n 730 off 0.784 occ [H06-18@2020:n=365,SR=+1.99; H06-18@2024:n=365,SR=+0.75]
+*** PHASE-LOCAL-CANDIDATE A6_hivol_reversal [mirr] band H18-24: SR 1.375 n 366 off 0.804 occ [H18-24@2020:n=183,SR=+2.92; H18-24@2024:n=183,SR=+0.92]
+  [story-FAIL] A6_hivol_reversal [mirr] state down: SR 0.812 n 807 off 1.023 occ [down#9 2022-01-05..2022-03-26:n=81,SR=+2.70; down#12 2022-04-05..2023-01-11:n=282,SR=+1.21; down#26 2025-11-11..2026-05-03:n=174,SR=+0.45; down#29 2026-05-26..2026-08-18:n=85,SR=+0.72] -> failed (a)
+  [story-FAIL] A6_hivol_reversal [mirr] state side: SR 1.889 n 260 off 0.758 occ [] -> failed (b)
+[anchor] A3_ivol20              hold1 canonical TRAIN +0.21 TEST +0.42 | legacy TRAIN -0.05 TEST +0.86 | live from 2020-03-08
+  [story-FAIL] A3_ivol20 [mirr] state side: SR 1.706 n 260 off -0.559 occ [] -> failed (b,d)
+[anchor] A1_clv10               hold1 canonical TRAIN +0.47 TEST +0.19 | legacy TRAIN +0.71 TEST +0.71 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A1_clv10 [decl] band H06-18: SR 2.196 n 730 off -0.497 occ [H06-18@2020:n=365,SR=+2.59; H06-18@2024:n=365,SR=+1.75]
+  [story-FAIL] A1_clv10 [decl] state up: SR 1.182 n 1279 off -0.433 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.93; up#8 2021-10-01..2021-12-08:n=69,SR=-0.85; up#12 2023-03-12..2023-08-16:n=158,SR=-1.17; up#13 2023-10-20..2024-06-23:n=248,SR=-0.81; up#17 2024-10-15..2025-02-25:n=134,SR=+4.24; up#22 2025-05-06..2025-09-24:n=142,SR=+0.90] -> failed (b)
+  [story-FAIL] A1_clv10 [mirr] band H36-48: SR 1.506 n 426 off -0.734 occ [H36-48@2016:n=83,SR=+2.08; H36-48@2020:n=343,SR=+1.39] -> failed (d)
+  [story-FAIL] A1_clv10 [mirr] state side: SR 3.211 n 260 off -0.904 occ [] -> failed (b,d)
+[anchor] A1_clv10_wk            hold7 canonical TRAIN +0.35 TEST +0.86 | legacy TRAIN +0.61 TEST +1.54 | live from 2020-02-24
+*** PHASE-LOCAL-CANDIDATE A1_clv10_wk [decl] band H06-18: SR 2.064 n 730 off -0.007 occ [H06-18@2020:n=365,SR=+2.00; H06-18@2024:n=365,SR=+2.13]
+  [story-FAIL] A1_clv10_wk [decl] band H18-24: SR 0.852 n 366 off 0.734 occ [H18-24@2020:n=183,SR=-1.44; H18-24@2024:n=183,SR=+2.34] -> failed (a,b)
+  [story-FAIL] A1_clv10_wk [decl] state up: SR 1.671 n 1279 off -0.405 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.11; up#8 2021-10-01..2021-12-08:n=69,SR=-0.66; up#12 2023-03-12..2023-08-16:n=158,SR=-0.26; up#13 2023-10-20..2024-06-23:n=248,SR=-0.00; up#17 2024-10-15..2025-02-25:n=134,SR=+5.24; up#22 2025-05-06..2025-09-24:n=142,SR=+4.75] -> failed (b)
+  [story-FAIL] A1_clv10_wk [mirr] state side: SR 2.927 n 260 off -1.3 occ [] -> failed (b,d)
+[anchor] A6_nearhigh            hold1 canonical TRAIN -0.06 TEST +0.50 | legacy TRAIN +0.07 TEST +0.87 | live from 2020-02-18
+  [story-FAIL] A6_nearhigh [decl] band H06-18: SR 0.972 n 730 off -0.096 occ [H06-18@2020:n=365,SR=+1.01; H06-18@2024:n=365,SR=+0.94] -> failed (a)
+  [story-FAIL] A6_nearhigh [decl] state up: SR 1.28 n 1279 off -0.715 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.15; up#8 2021-10-01..2021-12-08:n=69,SR=-0.10; up#12 2023-03-12..2023-08-16:n=158,SR=-0.24; up#13 2023-10-20..2024-06-23:n=248,SR=+0.50; up#17 2024-10-15..2025-02-25:n=134,SR=+4.08; up#22 2025-05-06..2025-09-24:n=142,SR=+1.36] -> failed (b,d)
+  [story-FAIL] A6_nearhigh [mirr] state side: SR 2.902 n 260 off -0.775 occ [] -> failed (b,d)
+[anchor] A6_nearhigh_wk         hold7 canonical TRAIN -0.08 TEST +0.90 | legacy TRAIN -0.20 TEST +1.43 | live from 2020-02-24
+  [story-FAIL] A6_nearhigh_wk [decl] band H18-24: SR 0.938 n 366 off 0.393 occ [H18-24@2020:n=183,SR=+0.47; H18-24@2024:n=183,SR=+1.26] -> failed (a)
+  [story-FAIL] A6_nearhigh_wk [decl] band H24-36: SR 1.061 n 494 off 0.339 occ [H24-36@2020:n=365,SR=-0.08; H24-36@2024:n=129,SR=+2.80] -> failed (b)
+  [story-FAIL] A6_nearhigh_wk [decl] state up: SR 1.304 n 1279 off -0.257 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.40; up#8 2021-10-01..2021-12-08:n=69,SR=-2.06; up#12 2023-03-12..2023-08-16:n=158,SR=-0.40; up#13 2023-10-20..2024-06-23:n=248,SR=+0.08; up#17 2024-10-15..2025-02-25:n=134,SR=+4.19; up#22 2025-05-06..2025-09-24:n=142,SR=+2.96] -> failed (b)
+  [story-FAIL] A6_nearhigh_wk [mirr] state side: SR 2.656 n 260 off -1.033 occ [] -> failed (b,d)
+[anchor] A3_quiet               hold1 canonical TRAIN -0.81 TEST -1.33 | legacy TRAIN -0.86 TEST -0.69 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A3_quiet [mirr] band H00-06: SR 1.477 n 366 off 1.1 occ [H00-06@2020:n=183,SR=+1.94; H00-06@2024:n=183,SR=+0.98]
+*** PHASE-LOCAL-CANDIDATE A3_quiet [mirr] band H06-18: SR 1.293 n 730 off 1.058 occ [H06-18@2020:n=365,SR=+1.21; H06-18@2024:n=365,SR=+1.37]
+*** PHASE-LOCAL-CANDIDATE A3_quiet [mirr] band H18-24: SR 2.238 n 366 off 0.894 occ [H18-24@2020:n=183,SR=+1.97; H18-24@2024:n=183,SR=+2.54]
+  [story-FAIL] A3_quiet [mirr] state up: SR 1.337 n 1279 off 0.996 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+1.38; up#8 2021-10-01..2021-12-08:n=69,SR=+2.14; up#12 2023-03-12..2023-08-16:n=158,SR=-0.18; up#13 2023-10-20..2024-06-23:n=248,SR=+0.75; up#17 2024-10-15..2025-02-25:n=134,SR=+1.36; up#22 2025-05-06..2025-09-24:n=142,SR=+2.07] -> failed (b)
+  [story-FAIL] A3_quiet [mirr] state side: SR 1.919 n 260 off 1.04 occ [] -> failed (b)
+[anchor] A5_gap10               hold1 canonical TRAIN -0.95 TEST +0.15 | legacy TRAIN -1.24 TEST +0.28 | live from 2020-02-18
+  [story-FAIL] A5_gap10 [mirr] band H06-18: SR 0.965 n 730 off 0.017 occ [H06-18@2020:n=365,SR=+2.71; H06-18@2024:n=365,SR=-0.53] -> failed (a,b)
+  [story-FAIL] A5_gap10 [mirr] state side: SR 1.073 n 260 off 0.171 occ [] -> failed (b)
+[anchor] A1n_BAB_neutral        hold1 canonical TRAIN -0.42 TEST -0.04 | legacy TRAIN -0.44 TEST +0.24 | live from 2020-02-18
+  [story-FAIL] A1n_BAB_neutral [decl] band H18-24: SR 1.616 n 366 off -0.759 occ [H18-24@2020:n=183,SR=+3.51; H18-24@2024:n=183,SR=+1.16] -> failed (d)
+*** PHASE-LOCAL-CANDIDATE A1n_BAB_neutral [mirr] band H06-18: SR 1.836 n 730 off -0.379 occ [H06-18@2020:n=365,SR=+2.87; H06-18@2024:n=365,SR=+0.77]
+  [story-FAIL] A1n_BAB_neutral [mirr] state up: SR 1.48 n 1279 off -0.622 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.47; up#8 2021-10-01..2021-12-08:n=69,SR=-2.61; up#12 2023-03-12..2023-08-16:n=158,SR=+0.93; up#13 2023-10-20..2024-06-23:n=248,SR=-0.93; up#17 2024-10-15..2025-02-25:n=134,SR=+4.45; up#22 2025-05-06..2025-09-24:n=142,SR=+1.44] -> failed (b,d)
+[anchor] A2_beta_migration      hold1 canonical TRAIN +1.13 TEST -0.28 | legacy TRAIN +1.15 TEST -0.47 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A2_beta_migration [decl] band H18-24: SR 1.133 n 366 off 0.334 occ [H18-24@2020:n=183,SR=+3.18; H18-24@2024:n=183,SR=+0.43]
+*** PHASE-LOCAL-CANDIDATE A2_beta_migration [decl] band H36-48: SR 1.656 n 426 off 0.296 occ [H36-48@2016:n=83,SR=+3.54; H36-48@2020:n=343,SR=+1.24]
+  [story-FAIL] A2_beta_migration [mirr] band H24-36: SR 0.864 n 494 off -0.862 occ [H24-36@2020:n=365,SR=-1.23; H24-36@2024:n=129,SR=+3.49] -> failed (a,b,d)
+[anchor] A3_corr_btc60          hold1 canonical TRAIN -0.20 TEST +0.70 | legacy TRAIN -0.34 TEST +0.90 | live from 2020-02-18
+  [story-FAIL] A3_corr_btc60 [decl] state up: SR 0.93 n 1279 off -0.325 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+0.02; up#8 2021-10-01..2021-12-08:n=69,SR=-2.55; up#12 2023-03-12..2023-08-16:n=158,SR=-0.69; up#13 2023-10-20..2024-06-23:n=248,SR=+2.62; up#17 2024-10-15..2025-02-25:n=134,SR=+1.82; up#22 2025-05-06..2025-09-24:n=142,SR=+2.06] -> failed (a,b)
+  [story-FAIL] A3_corr_btc60 [mirr] state side: SR 1.258 n 260 off -0.507 occ [] -> failed (b,d)
+[anchor] A4_corr_instability    hold1 canonical TRAIN +0.12 TEST -0.80 | legacy TRAIN +0.15 TEST -1.10 | live from 2020-02-18
+  [story-FAIL] A4_corr_instability [decl] state side: SR 1.376 n 260 off -0.365 occ [] -> failed (b)
+[anchor] A5_idio_share          hold1 canonical TRAIN -0.18 TEST -0.68 | legacy TRAIN -0.04 TEST -0.90 | live from 2020-02-18
+  [story-FAIL] A5_idio_share [decl] state side: SR 1.012 n 260 off -0.573 occ [] -> failed (b,d)
+*** PHASE-LOCAL-CANDIDATE A5_idio_share [mirr] band H00-06: SR 1.028 n 366 off 0.301 occ [H00-06@2020:n=183,SR=+0.91; H00-06@2024:n=183,SR=+1.17]
+  [story-FAIL] A5_idio_share [mirr] band H24-36: SR 0.849 n 494 off 0.249 occ [H24-36@2020:n=365,SR=+1.67; H24-36@2024:n=129,SR=+0.16] -> failed (a)
+*** PHASE-LOCAL-CANDIDATE A5_idio_share [mirr] band H36-48: SR 1.004 n 426 off 0.294 occ [H36-48@2016:n=83,SR=+0.69; H36-48@2020:n=343,SR=+1.07]
+  [story-FAIL] A5_idio_share [mirr] state up: SR 0.981 n 1279 off -0.167 occ [up#1 2020-04-29..2021-05-18:n=385,SR=-0.53; up#8 2021-10-01..2021-12-08:n=69,SR=-0.25; up#12 2023-03-12..2023-08-16:n=158,SR=-0.20; up#13 2023-10-20..2024-06-23:n=248,SR=+2.46; up#17 2024-10-15..2025-02-25:n=134,SR=+2.52; up#22 2025-05-06..2025-09-24:n=142,SR=+2.63] -> failed (a,b)
+[anchor] A1_volratio_5_60       hold1 canonical TRAIN -0.91 TEST -1.00 | legacy TRAIN -0.92 TEST -0.68 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A1_volratio_5_60 [mirr] band H00-06: SR 2.458 n 366 off 0.951 occ [H00-06@2020:n=183,SR=+2.60; H00-06@2024:n=183,SR=+2.30]
+*** PHASE-LOCAL-CANDIDATE A1_volratio_5_60 [mirr] band H06-18: SR 1.6 n 730 off 0.852 occ [H06-18@2020:n=365,SR=+1.15; H06-18@2024:n=365,SR=+2.10]
+*** PHASE-LOCAL-CANDIDATE A1_volratio_5_60 [mirr] band H24-36: SR 1.11 n 494 off 1.118 occ [H24-36@2020:n=365,SR=+1.44; H24-36@2024:n=129,SR=+0.95]
+  [story-FAIL] A1_volratio_5_60 [mirr] state up: SR 1.69 n 1279 off 0.584 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.25; up#8 2021-10-01..2021-12-08:n=69,SR=-0.83; up#12 2023-03-12..2023-08-16:n=158,SR=+0.83; up#13 2023-10-20..2024-06-23:n=248,SR=+0.80; up#17 2024-10-15..2025-02-25:n=134,SR=+1.24; up#22 2025-05-06..2025-09-24:n=142,SR=+1.64] -> failed (b)
+  [story-FAIL] A1_volratio_5_60 [mirr] state side: SR 1.209 n 260 off 1.151 occ [] -> failed (b)
+[anchor] A5_volmrd              hold1 canonical TRAIN -0.97 TEST -0.40 | legacy TRAIN -0.95 TEST -0.11 | live from 2020-03-23
+*** PHASE-LOCAL-CANDIDATE A5_volmrd [mirr] band H00-06: SR 2.91 n 366 off 0.584 occ [H00-06@2020:n=183,SR=+2.70; H00-06@2024:n=183,SR=+3.14]
+  [story-FAIL] A5_volmrd [mirr] band H18-24: SR 0.9 n 366 off 0.819 occ [H18-24@2020:n=183,SR=+0.90; H18-24@2024:n=183,SR=+0.97] -> failed (a)
+  [story-FAIL] A5_volmrd [mirr] band H36-48: SR 1.055 n 392 off 0.808 occ [H36-48@2020:n=343,SR=+1.34] -> failed (b)
+  [story-FAIL] A5_volmrd [mirr] state up: SR 1.206 n 1279 off 0.483 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.67; up#8 2021-10-01..2021-12-08:n=69,SR=+1.52; up#12 2023-03-12..2023-08-16:n=158,SR=+0.89; up#13 2023-10-20..2024-06-23:n=248,SR=+0.95; up#17 2024-10-15..2025-02-25:n=134,SR=+0.34; up#22 2025-05-06..2025-09-24:n=142,SR=-1.61] -> failed (b)
+  [story-FAIL] A5_volmrd [mirr] state side: SR 0.835 n 260 off 0.824 occ [] -> failed (a,b)
+[anchor] A6_avolcorr            hold1 canonical TRAIN -1.17 TEST -1.07 | legacy TRAIN -0.97 TEST -1.14 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A6_avolcorr [mirr] band H24-36: SR 2.932 n 494 off 0.48 occ [H24-36@2020:n=365,SR=+2.16; H24-36@2024:n=129,SR=+4.49]
+  [story-FAIL] A6_avolcorr [mirr] band H36-48: SR 1.165 n 426 off 0.92 occ [H36-48@2016:n=83,SR=-2.00; H36-48@2020:n=343,SR=+1.94] -> failed (b)
+  [story-FAIL] A6_avolcorr [mirr] state down: SR 1.286 n 807 off 0.878 occ [down#9 2022-01-05..2022-03-26:n=81,SR=-2.89; down#12 2022-04-05..2023-01-11:n=282,SR=+1.25; down#26 2025-11-11..2026-05-03:n=174,SR=+2.28; down#29 2026-05-26..2026-08-18:n=85,SR=+3.60] -> failed (b)
+  [story-FAIL] A6_avolcorr [mirr] state side: SR 1.416 n 260 off 0.963 occ [] -> failed (b)
+[anchor] A1_upfrac20            hold1 canonical TRAIN -0.58 TEST +1.04 | legacy TRAIN -0.57 TEST +1.04 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A1_upfrac20 [decl] band H06-18: SR 1.219 n 730 off -0.203 occ [H06-18@2020:n=365,SR=+1.11; H06-18@2024:n=365,SR=+1.37]
+*** PHASE-LOCAL-CANDIDATE A1_upfrac20 [mirr] band H00-06: SR 1.196 n 366 off -0.483 occ [H00-06@2020:n=183,SR=+0.69; H00-06@2024:n=183,SR=+1.78]
+*** PHASE-LOCAL-CANDIDATE A1_upfrac20 [mirr] band H36-48: SR 1.023 n 426 off -0.476 occ [H36-48@2016:n=83,SR=+1.24; H36-48@2020:n=343,SR=+0.99]
+  [story-FAIL] A1_upfrac20 [mirr] state side: SR 0.966 n 260 off -0.504 occ [] -> failed (a,b,d)
+[anchor] A2_streak              hold1 canonical TRAIN -0.71 TEST -0.80 | legacy TRAIN -0.71 TEST -0.80 | live from 2020-02-21
+*** PHASE-LOCAL-CANDIDATE A2_streak [mirr] band H06-18: SR 1.349 n 730 off 0.267 occ [H06-18@2020:n=365,SR=+1.01; H06-18@2024:n=365,SR=+1.69]
+*** PHASE-LOCAL-CANDIDATE A2_streak [mirr] band H24-36: SR 1.989 n 494 off 0.302 occ [H24-36@2020:n=365,SR=+1.60; H24-36@2024:n=129,SR=+2.89]
+  [story-FAIL] A2_streak [mirr] state up: SR 1.066 n 1279 off 0.22 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+0.30; up#8 2021-10-01..2021-12-08:n=69,SR=-1.25; up#12 2023-03-12..2023-08-16:n=158,SR=+1.10; up#13 2023-10-20..2024-06-23:n=248,SR=+1.19; up#17 2024-10-15..2025-02-25:n=134,SR=+1.54; up#22 2025-05-06..2025-09-24:n=142,SR=+2.44] -> failed (b)
+[anchor] A3_sign_entropy30      hold1 canonical TRAIN +0.58 TEST -0.72 | legacy TRAIN +0.58 TEST -0.72 | live from 2020-02-18
+[anchor] A4_upfrac_cond         hold1 canonical TRAIN -1.22 TEST -0.78 | legacy TRAIN -1.22 TEST -0.78 | live from 2020-03-10
+*** PHASE-LOCAL-CANDIDATE A4_upfrac_cond [mirr] band H00-06: SR 2.003 n 366 off 0.919 occ [H00-06@2020:n=183,SR=+3.03; H00-06@2024:n=183,SR=+0.97]
+*** PHASE-LOCAL-CANDIDATE A4_upfrac_cond [mirr] band H18-24: SR 1.934 n 366 off 0.89 occ [H18-24@2020:n=183,SR=+2.44; H18-24@2024:n=183,SR=+1.54]
+  [story-FAIL] A4_upfrac_cond [mirr] band H24-36: SR 0.954 n 494 off 1.099 occ [H24-36@2020:n=365,SR=+0.95; H24-36@2024:n=129,SR=+1.01] -> failed (a)
+*** PHASE-LOCAL-CANDIDATE A4_upfrac_cond [mirr] band H36-48: SR 1.665 n 405 off 0.97 occ [H36-48@2016:n=62,SR=+1.18; H36-48@2020:n=343,SR=+1.75]
+  [story-FAIL] A4_upfrac_cond [mirr] state up: SR 1.093 n 1279 off 1.055 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+1.31; up#8 2021-10-01..2021-12-08:n=69,SR=-0.00; up#12 2023-03-12..2023-08-16:n=158,SR=+2.67; up#13 2023-10-20..2024-06-23:n=248,SR=+1.24; up#17 2024-10-15..2025-02-25:n=134,SR=-0.90; up#22 2025-05-06..2025-09-24:n=142,SR=-0.74] -> failed (b)
+*** PHASE-LOCAL-CANDIDATE A4_upfrac_cond [mirr] state down: SR 1.139 n 807 off 1.04 occ [down#9 2022-01-05..2022-03-26:n=81,SR=+2.93; down#12 2022-04-05..2023-01-11:n=282,SR=+1.41; down#26 2025-11-11..2026-05-03:n=174,SR=+0.68; down#29 2026-05-26..2026-08-18:n=85,SR=+0.96]
+[anchor] A1_jump_freq_30        hold1 canonical TRAIN -0.72 TEST +0.24 | legacy TRAIN -0.72 TEST +0.24 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A1_jump_freq_30 [mirr] band H00-06: SR 1.511 n 366 off 0.158 occ [H00-06@2020:n=183,SR=+1.98; H00-06@2024:n=183,SR=+1.12]
+  [story-FAIL] A1_jump_freq_30 [mirr] band H36-48: SR 1.07 n 426 off 0.196 occ [H36-48@2016:n=83,SR=-0.95; H36-48@2020:n=343,SR=+1.42] -> failed (b)
+  [story-FAIL] A1_jump_freq_30 [mirr] state side: SR 0.977 n 260 off 0.167 occ [] -> failed (a,b)
+[anchor] A2_post_jump_drift     hold1 canonical TRAIN +0.36 TEST -1.16 | legacy TRAIN +0.36 TEST -1.16 | live from 2020-03-24
+  [story-FAIL] A2_post_jump_drift [decl] band H06-18: SR 0.825 n 730 off -0.927 occ [H06-18@2020:n=365,SR=+1.06; H06-18@2024:n=365,SR=+0.62] -> failed (a,d)
+  [story-FAIL] A2_post_jump_drift [decl] band H36-48: SR 0.822 n 391 off -0.532 occ [H36-48@2020:n=343,SR=+1.15] -> failed (a,b,d)
+  [story-FAIL] A2_post_jump_drift [decl] state side: SR 1.692 n 260 off -0.733 occ [] -> failed (b,d)
+*** PHASE-LOCAL-CANDIDATE A2_post_jump_drift [mirr] band H18-24: SR 2.322 n 366 off -0.099 occ [H18-24@2020:n=183,SR=+0.47; H18-24@2024:n=183,SR=+3.43]
+*** PHASE-LOCAL-CANDIDATE A2_post_jump_drift [mirr] band H24-36: SR 1.602 n 494 off 0.001 occ [H24-36@2020:n=365,SR=+0.80; H24-36@2024:n=129,SR=+2.88]
+  [story-FAIL] A2_post_jump_drift [mirr] state down: SR 2.005 n 807 off -0.631 occ [down#9 2022-01-05..2022-03-26:n=81,SR=+0.78; down#12 2022-04-05..2023-01-11:n=282,SR=+1.19; down#26 2025-11-11..2026-05-03:n=174,SR=+4.02; down#29 2026-05-26..2026-08-18:n=85,SR=+3.22] -> failed (d)
+[anchor] A3_post_crash_bounce   hold1 canonical TRAIN +0.41 TEST +1.17 | legacy TRAIN +0.41 TEST +1.17 | live from 2020-03-17
+  [story-FAIL] A3_post_crash_bounce [decl] band H06-18: SR 1.25 n 730 off 0.453 occ [H06-18@2020:n=365,SR=-0.01; H06-18@2024:n=365,SR=+2.72] -> failed (b)
+*** PHASE-LOCAL-CANDIDATE A3_post_crash_bounce [decl] band H18-24: SR 1.789 n 366 off 0.589 occ [H18-24@2020:n=183,SR=+1.82; H18-24@2024:n=183,SR=+1.85]
+  [story-FAIL] A3_post_crash_bounce [decl] state up: SR 0.861 n 1279 off 0.687 occ [up#1 2020-04-29..2021-05-18:n=385,SR=-0.76; up#8 2021-10-01..2021-12-08:n=69,SR=+7.20; up#12 2023-03-12..2023-08-16:n=158,SR=+2.16; up#13 2023-10-20..2024-06-23:n=248,SR=+0.68; up#17 2024-10-15..2025-02-25:n=134,SR=+1.80; up#22 2025-05-06..2025-09-24:n=142,SR=+3.93] -> failed (a,b)
+  [story-FAIL] A3_post_crash_bounce [decl] state down: SR 1.156 n 807 off 0.613 occ [down#9 2022-01-05..2022-03-26:n=81,SR=-0.11; down#12 2022-04-05..2023-01-11:n=282,SR=+0.98; down#26 2025-11-11..2026-05-03:n=174,SR=+2.27; down#29 2026-05-26..2026-08-18:n=85,SR=+0.42] -> failed (b)
+[anchor] A4_jump_asym_60        hold1 canonical TRAIN +0.70 TEST +0.59 | legacy TRAIN +0.70 TEST +0.59 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE A4_jump_asym_60 [decl] band H06-18: SR 1.044 n 730 off 0.407 occ [H06-18@2020:n=365,SR=+1.20; H06-18@2024:n=365,SR=+0.90]
+  [story-FAIL] A4_jump_asym_60 [decl] band H36-48: SR 1.406 n 426 off 0.507 occ [H36-48@2016:n=83,SR=-0.51; H36-48@2020:n=343,SR=+1.89] -> failed (b)
+  [story-FAIL] A4_jump_asym_60 [decl] state up: SR 0.865 n 1279 off 0.398 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+1.30; up#8 2021-10-01..2021-12-08:n=69,SR=-0.50; up#12 2023-03-12..2023-08-16:n=158,SR=+0.44; up#13 2023-10-20..2024-06-23:n=248,SR=+1.44; up#17 2024-10-15..2025-02-25:n=134,SR=+0.90; up#22 2025-05-06..2025-09-24:n=142,SR=-0.44] -> failed (a,b)
+  [story-FAIL] A4_jump_asym_60 [decl] state side: SR 1.895 n 260 off 0.386 occ [] -> failed (b)
+[anchor] A6_jump_cluster_90     hold1 canonical TRAIN -1.18 TEST -0.43 | legacy TRAIN -1.18 TEST -0.43 | live from 2020-03-14
+  [story-FAIL] A6_jump_cluster_90 [mirr] band H00-06: SR 0.822 n 366 off 0.723 occ [H00-06@2020:n=183,SR=+1.30; H00-06@2024:n=183,SR=+0.35] -> failed (a)
+  [story-FAIL] A6_jump_cluster_90 [mirr] band H06-18: SR 0.957 n 730 off 0.617 occ [H06-18@2020:n=365,SR=+1.33; H06-18@2024:n=365,SR=+0.55] -> failed (a)
+  [story-FAIL] A6_jump_cluster_90 [mirr] band H36-48: SR 1.353 n 401 off 0.63 occ [H36-48@2020:n=343,SR=+1.92] -> failed (b)
+  [story-FAIL] A6_jump_cluster_90 [mirr] state up: SR 1.101 n 1279 off 0.405 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+1.30; up#8 2021-10-01..2021-12-08:n=69,SR=+0.10; up#12 2023-03-12..2023-08-16:n=158,SR=+2.11; up#13 2023-10-20..2024-06-23:n=248,SR=+2.24; up#17 2024-10-15..2025-02-25:n=134,SR=+3.31; up#22 2025-05-06..2025-09-24:n=142,SR=-2.98] -> failed (b)
+[anchor] B2_rev5rev             hold1 canonical TRAIN -1.22 TEST -0.61 | legacy TRAIN -1.22 TEST -0.61 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE B2_rev5rev [mirr] band H00-06: SR 1.502 n 366 off 1.067 occ [H00-06@2020:n=183,SR=+2.78; H00-06@2024:n=183,SR=+0.19]
+*** PHASE-LOCAL-CANDIDATE B2_rev5rev [mirr] band H06-18: SR 1.533 n 730 off 0.875 occ [H06-18@2020:n=365,SR=+2.05; H06-18@2024:n=365,SR=+0.97]
+  [story-FAIL] B2_rev5rev [mirr] band H24-36: SR 0.831 n 494 off 1.179 occ [H24-36@2020:n=365,SR=+0.07; H24-36@2024:n=129,SR=+2.10] -> failed (a)
+*** PHASE-LOCAL-CANDIDATE B2_rev5rev [mirr] state up: SR 1.706 n 1279 off 0.503 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.95; up#8 2021-10-01..2021-12-08:n=69,SR=+1.50; up#12 2023-03-12..2023-08-16:n=158,SR=+0.00; up#13 2023-10-20..2024-06-23:n=248,SR=+1.05; up#17 2024-10-15..2025-02-25:n=134,SR=+2.01; up#22 2025-05-06..2025-09-24:n=142,SR=+0.72]
+  [story-FAIL] B2_rev5rev [mirr] state down: SR 0.851 n 807 off 1.275 occ [down#9 2022-01-05..2022-03-26:n=81,SR=-1.08; down#12 2022-04-05..2023-01-11:n=282,SR=+0.77; down#26 2025-11-11..2026-05-03:n=174,SR=+0.32; down#29 2026-05-26..2026-08-18:n=85,SR=+2.61] -> failed (a,b)
+[anchor] B4_crashbounce         hold1 canonical TRAIN -0.73 TEST -0.15 | legacy TRAIN -0.73 TEST -0.15 | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE B4_crashbounce [mirr] band H00-06: SR 1.134 n 366 off 0.45 occ [H00-06@2020:n=183,SR=+1.03; H00-06@2024:n=183,SR=+1.23]
+  [story-FAIL] B4_crashbounce [mirr] band H18-24: SR 0.947 n 366 off 0.413 occ [H18-24@2020:n=183,SR=+1.28; H18-24@2024:n=183,SR=+0.88] -> failed (a)
+*** PHASE-LOCAL-CANDIDATE B4_crashbounce [mirr] band H36-48: SR 1.201 n 426 off 0.412 occ [H36-48@2016:n=83,SR=+4.07; H36-48@2020:n=343,SR=+0.60]
+  [story-FAIL] B4_crashbounce [mirr] state down: SR 0.876 n 807 off 0.233 occ [down#9 2022-01-05..2022-03-26:n=81,SR=-0.81; down#12 2022-04-05..2023-01-11:n=282,SR=+0.44; down#26 2025-11-11..2026-05-03:n=174,SR=+1.56; down#29 2026-05-26..2026-08-18:n=85,SR=+0.97] -> failed (a,b)
+[anchor] I1_mom30_in_lowvol20   hold1 canonical TRAIN +0.21 TEST +0.53 | legacy TRAIN +0.21 TEST +0.53 | live from 2020-03-10
+  [story-FAIL] I1_mom30_in_lowvol20 [decl] band H00-06: SR 0.829 n 366 off 0.388 occ [H00-06@2020:n=183,SR=+1.59; H00-06@2024:n=183,SR=+0.21] -> failed (a)
+*** PHASE-LOCAL-CANDIDATE I1_mom30_in_lowvol20 [decl] band H06-18: SR 1.025 n 730 off 0.022 occ [H06-18@2020:n=365,SR=+0.69; H06-18@2024:n=365,SR=+1.68]
+  [story-FAIL] I1_mom30_in_lowvol20 [decl] state up: SR 1.303 n 1279 off -0.737 occ [up#1 2020-04-29..2021-05-18:n=385,SR=+2.16; up#8 2021-10-01..2021-12-08:n=69,SR=+0.59; up#12 2023-03-12..2023-08-16:n=158,SR=-0.32; up#13 2023-10-20..2024-06-23:n=248,SR=+0.67; up#17 2024-10-15..2025-02-25:n=134,SR=+1.96; up#22 2025-05-06..2025-09-24:n=142,SR=+2.07] -> failed (b,d)
+  [story-FAIL] I1_mom30_in_lowvol20 [mirr] state side: SR 1.733 n 260 off -0.762 occ [] -> failed (b,d)
+[anchor] I2_mom30_in_hivolz     hold1 canonical TRAIN +0.88 TEST -0.73 | legacy TRAIN +0.88 TEST -0.73 | live from 2020-03-09
+  [story-FAIL] I2_mom30_in_hivolz [decl] band H36-48: SR 0.821 n 406 off -0.088 occ [H36-48@2016:n=63,SR=-4.91; H36-48@2020:n=343,SR=+1.54] -> failed (a,b)
+  [story-FAIL] I2_mom30_in_hivolz [mirr] band H18-24: SR 0.89 n 366 off -0.248 occ [H18-24@2020:n=183,SR=-1.39; H18-24@2024:n=183,SR=+2.27] -> failed (a,b)
+[anchor] REF_mom7               hold1 canonical TRAIN +0.15 TEST +0.12 | legacy TRAIN +0.33 TEST -0.08 | live from 2020-02-18
+  [story-FAIL] REF_mom7 [decl] band H24-36: SR 0.807 n 494 off 0.137 occ [H24-36@2020:n=365,SR=+0.19; H24-36@2024:n=129,SR=+1.72] -> failed (a)
+  [story-FAIL] REF_mom7 [mirr] state side: SR 1.625 n 260 off -0.579 occ [] -> failed (b,d)
+[anchor] REF_lowvol20           hold1 canonical TRAIN -0.22 TEST +0.51 | legacy TRAIN +nan TEST +nan | live from 2020-02-18
+*** PHASE-LOCAL-CANDIDATE REF_lowvol20 [mirr] band H00-06: SR 1.351 n 366 off -0.227 occ [H00-06@2020:n=183,SR=+1.53; H00-06@2024:n=183,SR=+1.16]
+  [story-FAIL] REF_lowvol20 [mirr] state side: SR 2.073 n 260 off -0.32 occ [] -> failed (b)
+
+wrote 2482 rows -> research/alpha-lab/phase-lens/results_phase.csv
+conditional verdict looks burned: 544 (= signals x 2 directions x 8 band/state buckets)
+candidates tagged: 41
+   {'signal': 'A3_turnover_trend', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H36-48', 'sharpe': 1.175, 'n': 426, 'off_sharpe': -0.363, 'occ_detail': 'H36-48@2016:n=83,SR=+1.93; H36-48@2020:n=343,SR=+1.02'}
+   {'signal': 'A4_divergence', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.009, 'n': 730, 'off_sharpe': -0.166, 'occ_detail': 'H06-18@2020:n=365,SR=+0.72; H06-18@2024:n=365,SR=+1.33'}
+   {'signal': 'A6_hivol_reversal', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 1.34, 'n': 366, 'off_sharpe': 0.889, 'occ_detail': 'H00-06@2020:n=183,SR=+2.22; H00-06@2024:n=183,SR=+0.47'}
+   {'signal': 'A6_hivol_reversal', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.173, 'n': 730, 'off_sharpe': 0.784, 'occ_detail': 'H06-18@2020:n=365,SR=+1.99; H06-18@2024:n=365,SR=+0.75'}
+   {'signal': 'A6_hivol_reversal', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H18-24', 'sharpe': 1.375, 'n': 366, 'off_sharpe': 0.804, 'occ_detail': 'H18-24@2020:n=183,SR=+2.92; H18-24@2024:n=183,SR=+0.92'}
+   {'signal': 'A1_clv10', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 2.196, 'n': 730, 'off_sharpe': -0.497, 'occ_detail': 'H06-18@2020:n=365,SR=+2.59; H06-18@2024:n=365,SR=+1.75'}
+   {'signal': 'A1_clv10_wk', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 2.064, 'n': 730, 'off_sharpe': -0.007, 'occ_detail': 'H06-18@2020:n=365,SR=+2.00; H06-18@2024:n=365,SR=+2.13'}
+   {'signal': 'A3_quiet', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 1.477, 'n': 366, 'off_sharpe': 1.1, 'occ_detail': 'H00-06@2020:n=183,SR=+1.94; H00-06@2024:n=183,SR=+0.98'}
+   {'signal': 'A3_quiet', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.293, 'n': 730, 'off_sharpe': 1.058, 'occ_detail': 'H06-18@2020:n=365,SR=+1.21; H06-18@2024:n=365,SR=+1.37'}
+   {'signal': 'A3_quiet', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H18-24', 'sharpe': 2.238, 'n': 366, 'off_sharpe': 0.894, 'occ_detail': 'H18-24@2020:n=183,SR=+1.97; H18-24@2024:n=183,SR=+2.54'}
+   {'signal': 'A1n_BAB_neutral', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.836, 'n': 730, 'off_sharpe': -0.379, 'occ_detail': 'H06-18@2020:n=365,SR=+2.87; H06-18@2024:n=365,SR=+0.77'}
+   {'signal': 'A2_beta_migration', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H18-24', 'sharpe': 1.133, 'n': 366, 'off_sharpe': 0.334, 'occ_detail': 'H18-24@2020:n=183,SR=+3.18; H18-24@2024:n=183,SR=+0.43'}
+   {'signal': 'A2_beta_migration', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H36-48', 'sharpe': 1.656, 'n': 426, 'off_sharpe': 0.296, 'occ_detail': 'H36-48@2016:n=83,SR=+3.54; H36-48@2020:n=343,SR=+1.24'}
+   {'signal': 'A5_idio_share', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 1.028, 'n': 366, 'off_sharpe': 0.301, 'occ_detail': 'H00-06@2020:n=183,SR=+0.91; H00-06@2024:n=183,SR=+1.17'}
+   {'signal': 'A5_idio_share', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H36-48', 'sharpe': 1.004, 'n': 426, 'off_sharpe': 0.294, 'occ_detail': 'H36-48@2016:n=83,SR=+0.69; H36-48@2020:n=343,SR=+1.07'}
+   {'signal': 'A1_volratio_5_60', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 2.458, 'n': 366, 'off_sharpe': 0.951, 'occ_detail': 'H00-06@2020:n=183,SR=+2.60; H00-06@2024:n=183,SR=+2.30'}
+   {'signal': 'A1_volratio_5_60', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.6, 'n': 730, 'off_sharpe': 0.852, 'occ_detail': 'H06-18@2020:n=365,SR=+1.15; H06-18@2024:n=365,SR=+2.10'}
+   {'signal': 'A1_volratio_5_60', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H24-36', 'sharpe': 1.11, 'n': 494, 'off_sharpe': 1.118, 'occ_detail': 'H24-36@2020:n=365,SR=+1.44; H24-36@2024:n=129,SR=+0.95'}
+   {'signal': 'A5_volmrd', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 2.91, 'n': 366, 'off_sharpe': 0.584, 'occ_detail': 'H00-06@2020:n=183,SR=+2.70; H00-06@2024:n=183,SR=+3.14'}
+   {'signal': 'A6_avolcorr', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H24-36', 'sharpe': 2.932, 'n': 494, 'off_sharpe': 0.48, 'occ_detail': 'H24-36@2020:n=365,SR=+2.16; H24-36@2024:n=129,SR=+4.49'}
+   {'signal': 'A1_upfrac20', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.219, 'n': 730, 'off_sharpe': -0.203, 'occ_detail': 'H06-18@2020:n=365,SR=+1.11; H06-18@2024:n=365,SR=+1.37'}
+   {'signal': 'A1_upfrac20', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 1.196, 'n': 366, 'off_sharpe': -0.483, 'occ_detail': 'H00-06@2020:n=183,SR=+0.69; H00-06@2024:n=183,SR=+1.78'}
+   {'signal': 'A1_upfrac20', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H36-48', 'sharpe': 1.023, 'n': 426, 'off_sharpe': -0.476, 'occ_detail': 'H36-48@2016:n=83,SR=+1.24; H36-48@2020:n=343,SR=+0.99'}
+   {'signal': 'A2_streak', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.349, 'n': 730, 'off_sharpe': 0.267, 'occ_detail': 'H06-18@2020:n=365,SR=+1.01; H06-18@2024:n=365,SR=+1.69'}
+   {'signal': 'A2_streak', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H24-36', 'sharpe': 1.989, 'n': 494, 'off_sharpe': 0.302, 'occ_detail': 'H24-36@2020:n=365,SR=+1.60; H24-36@2024:n=129,SR=+2.89'}
+   {'signal': 'A4_upfrac_cond', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 2.003, 'n': 366, 'off_sharpe': 0.919, 'occ_detail': 'H00-06@2020:n=183,SR=+3.03; H00-06@2024:n=183,SR=+0.97'}
+   {'signal': 'A4_upfrac_cond', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H18-24', 'sharpe': 1.934, 'n': 366, 'off_sharpe': 0.89, 'occ_detail': 'H18-24@2020:n=183,SR=+2.44; H18-24@2024:n=183,SR=+1.54'}
+   {'signal': 'A4_upfrac_cond', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H36-48', 'sharpe': 1.665, 'n': 405, 'off_sharpe': 0.97, 'occ_detail': 'H36-48@2016:n=62,SR=+1.18; H36-48@2020:n=343,SR=+1.75'}
+   {'signal': 'A4_upfrac_cond', 'direction': 'mirr', 'scheme': 'verdict_state', 'bucket': 'down', 'sharpe': 1.139, 'n': 807, 'off_sharpe': 1.04, 'occ_detail': 'down#9 2022-01-05..2022-03-26:n=81,SR=+2.93; down#12 2022-04-05..2023-01-11:n=282,SR=+1.41; down#26 2025-11-11..2026-05-03:n=174,SR=+0.68; down#29 2026-05-26..2026-08-18:n=85,SR=+0.96'}
+   {'signal': 'A1_jump_freq_30', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 1.511, 'n': 366, 'off_sharpe': 0.158, 'occ_detail': 'H00-06@2020:n=183,SR=+1.98; H00-06@2024:n=183,SR=+1.12'}
+   {'signal': 'A2_post_jump_drift', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H18-24', 'sharpe': 2.322, 'n': 366, 'off_sharpe': -0.099, 'occ_detail': 'H18-24@2020:n=183,SR=+0.47; H18-24@2024:n=183,SR=+3.43'}
+   {'signal': 'A2_post_jump_drift', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H24-36', 'sharpe': 1.602, 'n': 494, 'off_sharpe': 0.001, 'occ_detail': 'H24-36@2020:n=365,SR=+0.80; H24-36@2024:n=129,SR=+2.88'}
+   {'signal': 'A3_post_crash_bounce', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H18-24', 'sharpe': 1.789, 'n': 366, 'off_sharpe': 0.589, 'occ_detail': 'H18-24@2020:n=183,SR=+1.82; H18-24@2024:n=183,SR=+1.85'}
+   {'signal': 'A4_jump_asym_60', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.044, 'n': 730, 'off_sharpe': 0.407, 'occ_detail': 'H06-18@2020:n=365,SR=+1.20; H06-18@2024:n=365,SR=+0.90'}
+   {'signal': 'B2_rev5rev', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 1.502, 'n': 366, 'off_sharpe': 1.067, 'occ_detail': 'H00-06@2020:n=183,SR=+2.78; H00-06@2024:n=183,SR=+0.19'}
+   {'signal': 'B2_rev5rev', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.533, 'n': 730, 'off_sharpe': 0.875, 'occ_detail': 'H06-18@2020:n=365,SR=+2.05; H06-18@2024:n=365,SR=+0.97'}
+   {'signal': 'B2_rev5rev', 'direction': 'mirr', 'scheme': 'verdict_state', 'bucket': 'up', 'sharpe': 1.706, 'n': 1279, 'off_sharpe': 0.503, 'occ_detail': 'up#1 2020-04-29..2021-05-18:n=385,SR=+2.95; up#8 2021-10-01..2021-12-08:n=69,SR=+1.50; up#12 2023-03-12..2023-08-16:n=158,SR=+0.00; up#13 2023-10-20..2024-06-23:n=248,SR=+1.05; up#17 2024-10-15..2025-02-25:n=134,SR=+2.01; up#22 2025-05-06..2025-09-24:n=142,SR=+0.72'}
+   {'signal': 'B4_crashbounce', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 1.134, 'n': 366, 'off_sharpe': 0.45, 'occ_detail': 'H00-06@2020:n=183,SR=+1.03; H00-06@2024:n=183,SR=+1.23'}
+   {'signal': 'B4_crashbounce', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H36-48', 'sharpe': 1.201, 'n': 426, 'off_sharpe': 0.412, 'occ_detail': 'H36-48@2016:n=83,SR=+4.07; H36-48@2020:n=343,SR=+0.60'}
+   {'signal': 'I1_mom30_in_lowvol20', 'direction': 'decl', 'scheme': 'verdict_halving', 'bucket': 'H06-18', 'sharpe': 1.025, 'n': 730, 'off_sharpe': 0.022, 'occ_detail': 'H06-18@2020:n=365,SR=+0.69; H06-18@2024:n=365,SR=+1.68'}
+   {'signal': 'REF_lowvol20', 'direction': 'mirr', 'scheme': 'verdict_halving', 'bucket': 'H00-06', 'sharpe': 1.351, 'n': 366, 'off_sharpe': -0.227, 'occ_detail': 'H00-06@2020:n=183,SR=+1.53; H00-06@2024:n=183,SR=+1.16'}
+seductive failed stories (pooled SR >= 0.8, no tag): 76

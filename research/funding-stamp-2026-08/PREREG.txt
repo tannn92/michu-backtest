@@ -1,0 +1,27 @@
+PRE-REGISTRATION — F11 FUNDING-STAMP: drift cơ học quanh stamp funding cực đoan (PM tự chạy
+sau khi opus-agent treo ở step-0 WebFetch; kill lúc 11:06, chưa nhìn số nào)
+Frozen 2026-08-31 TRƯỚC khi tính.
+
+STEP-0 (cơ chế settle — evidence NỘI BỘ thay docs): HL settle funding RỜI RẠC theo giờ —
+đã verify bằng dữ liệu thật ở true-pnl-2026-08 (stamp đóng dấu 57ms sau giờ tròn, raw ts
+1787756400057, FINDINGS §B3) + funding store 3.33M coin-hour là chuỗi print giờ rời rạc.
+Giả thuyết F11 hợp lệ. GRAVEYARD-CHECK: funding LEVEL/DELTA XS chết 3×; đây là hiệu ứng
+DÒNG TIỀN CÓ LỊCH quanh sự kiện settle, không phải signal xếp hạng. ctx-foundation: 58%
+giờ funding GHIM tại interest-rate → event phải loại giờ ghim; dùng funding từ 2024-01
+(regime-break).
+
+DATA: funding HL hourly (data_store/funding/hyperliquid) BTC/ETH/SOL, 2024-01-01→2026-08-29;
+giá Binance 15m (proxy khai báo). Nhãn ts của print = thời điểm stamp (đầu-phút-giờ +57ms;
+bar 15m [H-15m,H) là bar NGAY TRƯỚC stamp giờ H).
+
+EVENT (đóng băng): giờ có |rate| ≥ p95 trailing-90d (rolling, per-coin) VÀ không ghim
+(|rate − 1.25e-5| > 1e-9). De-cluster: giữ event đầu, bỏ event trong 4h sau đó.
+
+ĐO (đóng băng): signed return mỗi bar 15m = ret × (−sign(rate)) (dương = thuận cơ chế:
+long-trả → bán trước stamp). Cửa sổ PRE = 4 bar trước stamp, POST = 4 bar sau. Baseline =
+cùng cửa sổ quanh mọi stamp không-event không-ghim (signed theo rate của stamp đó).
+Cell: 3 coin × {PRE, POST}; halves 2024 / 2025+. Look = 6 cell chính (+ baseline không đếm).
+
+VERDICT (đóng băng): MECHANISM-PRESENT nếu PRE signed-drift vượt baseline ≥ 2bps/15m,
+cùng dấu 2 nửa, n ≥ 100/cell. Ghi chú kinh tế bắt buộc: 2bps/15m < taker cost → standalone
+chết từ đầu; giá trị nếu có = EXECUTION TIMING cho franchise/monitor. Khác đi: NULL.

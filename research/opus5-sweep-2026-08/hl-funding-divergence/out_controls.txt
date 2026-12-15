@@ -1,0 +1,17 @@
+# Post-hoc controls (disclosed; H2 already FAILED its pre-registered gate)
+
+## Momentum-control on the pooled FM slope (s_momctrl logic; ret1 on z_s + z_fhl [+ past3d ret])
+TRAIN FM ret1 z_s slope no-mom-ctrl:  +29.54bp/z t=+2.36 n=813
+TRAIN FM ret1 z_s slope with-mom-ctrl: +33.61bp/z t=+2.34 n=813
+TEST  FM ret1 z_s slope no-mom-ctrl:  +15.60bp/z t=+2.17 n=360
+TEST  FM ret1 z_s slope with-mom-ctrl: +15.82bp/z t=+2.44 n=360
+-> does NOT collapse under own-funding + momentum controls, but sign is OPPOSITE to the
+   pre-registered hypothesis and per-coin time-series signs are incoherent (6-8/14).
+
+## Exploratory XS tercile book (long top-z_s / short bottom-z_s, EW, 1d hold, 6.5bps/side)
+TRAIN GROSS: ann_ret=+38.7% SR=+0.83 n=813
+TRAIN NET:   ann_ret=-4.4%  SR=-0.09 n=813
+TEST  GROSS: ann_ret=+43.7% SR=+1.28 n=361
+TEST  NET:   ann_ret=-7.2%  SR=-0.21 n=361
+-> gross pattern consistent across splits; DAILY rotation turnover (~43-46%/yr of cost)
+   annihilates it. Spread half-life 1.4-3.4d => slower holds surrender most of the signal.

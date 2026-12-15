@@ -1,0 +1,213 @@
+PRE-REGISTRATION — HL-UNIVERSE-FACTORS: ba tín hiệu NON-MOMENTUM mạnh nhất của
+graveyard, chạy lại trên universe HL-NATIVE (bar-geometry + grinding).
+
+FROZEN 2026-08-30T14:06Z — viết TRƯỚC mọi phép tính alpha/pnl.
+Phép tính duy nhất đã chạy trước file này (khai báo đầy đủ, không chạm return/pnl):
+kiểm tra cấu trúc dữ liệu — 176 file panel HL vs 176 thư mục funding HL, ánh xạ tên
+coin 1-1 (giao = 176, không có coin lệch tên). Không đọc giá, không tính alpha.
+
+================================================================================
+1. CÂU HỎI & CƠ CHẾ (Foundation Analyst)
+================================================================================
+CÂU HỎI: hiệu ứng UNIVERSE mà hl-native-panel phát hiện ở momentum (T2: mom7 top-30
+trên rổ HL +0.59 full / +0.81 từ 2024, trong khi cùng-kỳ cùng-top-30 trên rổ Binance
++0.22/+0.03) có mở rộng sang ba tín hiệu NON-MOMENTUM mạnh nhất trong graveyard
+alpha-factory không? Ba tín hiệu đó đều TEST-dương-nhưng-bị-giết trên rổ Binance:
+  - A1_clv10   (ohlc-geometry): daily KILL; bản weekly A1_clv10_wk = FORWARD-ONLY
+                (TRAIN +0.61 / TEST +1.54, resid +1.05, DSR 0.577 FAIL, crash-strip +0.43).
+  - A6_nearhigh (ohlc-geometry): daily TEST +0.87 nhưng TRAIN +0.07; bản weekly
+                TEST +1.43 với TRAIN −0.20 → KILL vì sign-inconsistent (kill-type 1).
+  - A1_upfrac20 (sign-patterns): TEST +1.04 / TRAIN −0.58 → KILL sign-inconsistent;
+                TEST là "regime 2026" (2024 +0.26, 2025 +0.60, 2026 +2.32), DSR 0.41.
+
+CƠ CHẾ (nêu TRUNG THỰC, có thể sai): rổ HL-native gồm coin mới niêm yết 2023+, meme
+k-prefix và coin HL-only (HYPE, PURR…) mà panel Binance không có. Nếu dòng lệnh trên
+rổ này bị chi phối bởi retail (under-reaction, herding, ít market-maker chuyên nghiệp
+chạy factor), thì các tín hiệu HÌNH HỌC-CỦA-BAR (áp lực mua trong bar: close nằm đâu
+trong range — clv; giá sát đỉnh 10 ngày — nearhigh) và tín hiệu GRINDING (tỉ lệ ngày
+tăng — upfrac) có thể còn chưa bị arbitrage hết, trong khi trên rổ large-cap Binance
+chúng đã bị san phẳng. Đây CÙNG MỘT cơ chế giả định với lead momentum, nên nếu đúng
+thì ba tín hiệu này phải cùng dấu-dương với mom trên rổ HL.
+
+FALSIFIABLE (nêu trước): (a) nếu edge biến mất khi bỏ coin tuổi <120 ngày → đây là
+listing-drift/coin-mới mặc áo bar-geometry, không phải hiệu ứng universe (đã có tiền
+lệ: listing-drift SHORT chết vì right-tail; T3 trên HL median CAR120 −25.8%);
+(b) nếu |corr pnl vs mom7| ≥ 0.5 hoặc resid_sharpe sụp → đây chỉ là momentum HL đội
+lốt (kill-type 4) và câu chuyện thuộc về campaign hl-xsmom, không phải campaign này;
+(c) nếu fund_pnl_share > 0.5 → cái sinh tiền là CARRY funding trên chân short meme,
+không phải tín hiệu (và carry-level đã chết ở H08 trên chính HL) → kill-type 4/artifact.
+
+================================================================================
+2. GRAVEYARD-CHECK (bắt buộc — đối chiếu registry/GRAVEYARD.md)
+================================================================================
+Corpse liên quan trực tiếp:
+ - "OHLC-geometry daily ×6 + A6_nearhigh_wk | kill-type 1 | daily dưới bar; nearhigh_wk
+   TRAIN −0.2 vi phạm pass-bar | A1_clv10_wk = FORWARD-ONLY (không phải corpse)".
+ - "Sign-patterns XS daily ×6 (upfrac/streak/entropy/fliprate…) | kill-type 1 | 0/16
+   look; A1-long-high chỉ là quan sát '2026 grinders regime', không phải candidate".
+ - "Amihud illiquidity premium | 4 (regime luck)" và "Higher-moments ×6 | 1" — cùng
+   HÌNH DẠNG rủi ro (TRAIN ~0 / TEST một-regime) mà campaign này phải tự soi.
+ - "XS funding-carry (level) | 3+survivorship" và "Funding-spread HL-only ×3 | 1+2":
+   lý do phải tách bạch fund_pnl_share (điều kiện (c) ở trên).
+ - "Listing-drift SHORT | 3": lý do có filter coin-age (điều kiện (e)).
+
+VÌ SAO ĐÂY KHÔNG PHẢI LẶP XÁC:
+ 1. Đổi UNIVERSE, KHÔNG đổi công thức/tham số. Ba formula giữ nguyên bit-for-bit như
+    bản Binance (kể cả min_periods và quy ước sign(0)); không thêm biến thể, không
+    quét tham số. Corpse cũ là mệnh đề "không có thông tin TRÊN RỔ BINANCE 684";
+    câu hỏi ở đây là mệnh đề khác: "trên rổ HL-native thì sao" — và rổ đó đã chứng
+    minh khác biệt đo được ở momentum (T2).
+ 2. Sổ khác: book có FUNDING HL thật (rổ meme funding cực đoan), split khác.
+ 3. TRẦN VERDICT = FORWARD-WATCH (mục 7). Campaign này KHÔNG có cửa hồi sinh corpse
+    thành candidate; kết quả tốt nhất chỉ đủ để mở monitor chấm bằng dữ liệu tương lai.
+KHÔNG TRÙNG hl-xsmom-2026-08 (đang chạy song song): campaign đó test MOMENTUM
+(mom7/mom14/mom30). Campaign này KHÔNG có look momentum nào; mom7 chỉ xuất hiện với
+tư cách BENCHMARK neutralization/G1-control, không tính vào 12 look.
+
+================================================================================
+3. PEEK-DECLARATION (trung thực về in-sample-by-observation)
+================================================================================
+ - Universe HL đã bị "nhìn" qua T2 (mom7 dương) → mọi số trên panel này mang tính
+   thăm dò; đó là lý do trần verdict bị hạ trước khi chạy.
+ - A1_clv10 ĐÃ TỪNG được chấm trên chính panel HL này ở transfer-check T4, cấu hình
+   khác (hold=7, top-30, KHÔNG funding, chia kỳ full vs 2024+): +0.88 full / +1.14
+   2024+. ĐÃ NHÌN → look clv10 trong campaign này là in-sample-by-observation ở mức
+   "biết dấu trước". A6_nearhigh và A1_upfrac20 CHƯA từng chạy trên panel HL.
+ - Hệ quả đóng băng: ngay cả khi clv10 qua đủ 5 điều kiện, verdict trần vẫn là
+   FORWARD-WATCH và FINDINGS phải ghi rõ nó là look bị peek.
+
+================================================================================
+4. DỮ LIỆU
+================================================================================
+ - Panel giá: research/hl-native-panel-2026-08/scratch/hl_klines_1d/<COIN>.json,
+   rows [ts, o, h, l, c, v_base, qv_proxy = v*c]. 176 file, 175 coin dùng được
+   (1 coin <60 ngày), 2023-02-26 → 2026-08-30. KHAI BÁO: HL candle không có
+   quote-volume thật → qvol = v×c là PROXY cho ADV ranking.
+ - Funding: data_store/funding/hyperliquid/<COIN>/<YYYYMM>.parquet (rate theo GIỜ,
+   dương = long trả). 176 coin. Ánh xạ tên panel↔funding là 1-1 (đã verify, mục 0).
+ - RỦI RO SURVIVORSHIP (khai báo trước, không sửa được trong campaign này): universe
+   panel lấy từ danh sách coin ĐANG niêm yết trên HL → thiếu coin đã bị delist khỏi HL.
+   Mọi kết luận long-leg có thể bị thổi lên. Đây là lý do độc lập nữa để trần verdict
+   là FORWARD-WATCH.
+ - Loader: theo mẫu research/hl-native-panel-2026-08/transfer_check.py::load_hl_panel
+   (giữ nguyên: bỏ coin <60 dòng, asfreq("D")).
+
+================================================================================
+5. SỔ / HARNESS (đóng băng)
+================================================================================
+ - Universe PIT: top-30 theo ADV30 = rolling(30, min_periods=30).mean() của qvol,
+   SHIFT 1 NGÀY, đòi hỏi ≥60 ngày lịch sử return (al.build_base(panel, top_n=30)).
+ - Sổ: tercile theo pct-rank trong MEMBERS, mỗi leg EW, leg = ±0.5 → gross 1.0,
+   dollar-neutral. Tín hiệu đến hết ngày t → shift 1 → ăn return t→t+1.
+ - Chi phí: 6.5 bps/side trên turnover sum|Δw|.
+ - FUNDING (khác alpha_lib chuẩn): pnl_t = Σ(pos·ret) − Σ(pos·funding_daily) − cost·turnover,
+   với funding_daily = TỔNG các rate theo giờ có sẵn trong ngày (thiếu → 0, đúng
+   ngữ nghĩa FundingStore). Tái dùng nguyên văn mẫu book_returns của
+   research/h08-funding-spread-2026-08/harness.py (KHÔNG sửa alpha_lib).
+ - hold=N: refresh weight mỗi N ngày (index-based), giữa kỳ ffill (chuẩn alpha_lib).
+ - SPLIT: TRAIN 2023-05-01..2024-12-31 / TEST 2025-01-01..hết panel (theo coverage
+   funding, GIỐNG hl-xsmom để hai campaign so được với nhau). KHAI BÁO: mẫu NGẮN
+   (~20 tháng / ~20 tháng), mỗi kỳ chưa tới nửa chu kỳ halving.
+ - "full" = toàn bộ kỳ có pnl (TRAIN+TEST).
+ - Benchmark: mom7 = close.pct_change(7) trên CÙNG universe, sổ price-only (không
+   funding) — dùng cho corr_mom (G1) và resid_sharpe. KHÔNG phải look.
+
+================================================================================
+6. ALPHA & LOOK (ĐÓNG — 12 look, không thêm sau khi thấy số)
+================================================================================
+Ba tín hiệu, viết theo alpha-expression language, orientation sao cho "+" = chiều
+declared (long-high) như bản Binance:
+
+  G1_clv10    = ts_mean( (C − L) / (H − L), 10, min_periods=8 )        [long HIGH]
+                (H−L) ≤ 0 → NaN (đúng bản gốc: rng.where(rng>0)).
+  G2_nearhigh = − ( ts_max(H, 10, min_periods=8) − C ) / C             [long HIGH]
+                (dấu trừ nằm TRONG công thức, đúng bản gốc A6_nearhigh).
+  G3_upfrac20 = per_coin( ret → (ret > 0).rolling(20, min_periods=20).mean() ) [long HIGH]
+                per_coin = tính trên chuỗi NGÀY THẬT đã nén (dropna) rồi reindex về
+                lịch — đúng hàm per_coin của sign-patterns/harness.py.
+
+LOOK = 3 alpha × hold {1, 5} × 2 chiều {+, −} = 12. Hết. Không thêm formation window,
+không thêm hold, không thêm threshold, không thêm biến thể conditioned.
+
+BATTERY ROBUSTNESS (không phải look mới; chạy trên PRIMARY LOOK, xem mục 7):
+ crash-strip (bỏ top-20 ngày pnl TEST) · cost ×1.5 · delay +1 ngày · universe top-20
+ và top-50 · loại coin tuổi <120 ngày · per-year · phase-breakdown (halving_band ×
+ btc_state) · fund_pnl_share · rank-corr chéo giữa 3 tín hiệu và với mom7 · DSR tham khảo.
+
+MULTIPLICITY BUDGET: 12 look campaign + 2 look đã peek (T2 mom, T4 clv10 trên HL)
++ 30 look tiền lệ của chính hai family này trên Binance (ohlc-geometry 14 +
+sign-patterns 16) = 44. DSR tham khảo báo cả n_trials=44 và bản sweep-wide 44+268=312.
+DSR ở đây CHỈ để tham khảo/hạ nhiệt, KHÔNG phải cửa promote (trần đã là FORWARD-WATCH).
+
+================================================================================
+7. LUẬT VERDICT (ĐÓNG BĂNG — cùng kiểu 5 điều kiện với hl-xsmom)
+================================================================================
+PRIMARY LOOK (định nghĩa TRƯỚC khi thấy số, tránh cherry-pick): look có NET SHARPE
+FULL-SAMPLE lớn nhất trong 12 (so trên toàn 12 look, gồm cả hai chiều). Verdict của
+campaign được phán trên ĐÚNG look này.
+
+FORWARD-WATCH khi và chỉ khi PRIMARY LOOK đạt TẤT CẢ:
+ (a) net Sharpe ≥ 1.0 trên nửa sau (TEST 2025+) VÀ ≥ 0 trên full-sample;
+ (b) crash-strip (bỏ top-20 ngày pnl TEST) > 0;
+ (c) sống qua cost ×1.5 VÀ delay +1 ngày — cả hai cho TEST net Sharpe > 0.5;
+ (d) CÙNG DẤU ở cả universe top-20 lẫn top-50 (TEST);
+ (e) KHÔNG SỤP khi loại coin tuổi <120 ngày — định nghĩa cơ học: TEST net Sharpe vẫn
+     cùng dấu VÀ > 0.5. Nếu sụp → re-label "listing-drift/coin-mới mặc áo bar-geometry"
+     → KILL (kill-type 4/artifact), vì listing-LONG chưa bao giờ là edge và
+     listing-SHORT đã chết vì right-tail.
+Mọi trường hợp khác: KILL hoặc NULL, ghi kill-type theo taxonomy
+(1 zero-info-gross · 2 costs/fill · 3 tail · 4 redundant-with-franchise/momentum ·
+5 self-gating).
+
+Look KHÔNG phải primary: được báo cáo đầy đủ trong bảng 12 look và (nếu |Sharpe| ≥ 0.7)
+có phase-breakdown, nhưng KHÔNG được cấp verdict nào cao hơn NULL/observation —
+kể cả nếu số của chúng đẹp hơn. (Luật này tồn tại để chặn best-of-12.)
+
+FORWARD-WATCH nghĩa là: mở monitor $0, chấm hàng tháng trên panel HL refresh; tiêu chí
+promote định trước = 12 tháng forward net Sharpe ≥ 0.8 (median-phase, không phải
+best-phase) → mới mở G4 QA + Tier-2. Không config nào đổi.
+
+================================================================================
+8. KHAI BÁO MƠ HỒ (theo PREREG-CHECKLIST.md — đóng băng)
+================================================================================
+ 1. Pool của mọi thống kê XS (rank, median, rank-corr): MEMBERS (PIT top-30), không
+    phải full panel.
+ 2. "Weekly" = hold = 5 ngày nguyên (chuẩn alpha_lib), KHÔNG phải 7. (Lưu ý: T4 trên
+    HL dùng hold=7 → số của campaign này KHÔNG so trực tiếp được với T4.)
+ 3. "Best/primary" = argmax net Sharpe FULL-SAMPLE trên toàn bộ 12 look (gộp cả hai
+    chiều — vì mirror đã nằm sẵn trong 12).
+ 4. Ngày gap (coin mất dữ liệu giữa chừng): theo alpha_lib — member đòi ret.notna().
+ 5. sign(0): return = 0 tính là NON-UP (giống sign-patterns), tức (ret > 0).
+ 6. min_periods: clv 10/8, nearhigh 10/8, upfrac 20/20 — y hệt bản Binance.
+ 7. Ngày funding thiếu giờ: book dùng TỔNG số giờ CÓ SẴN (không nội suy, không scale).
+ 8. Tuổi coin (điều kiện e): age_t = số ngày có close không-NaN tính đến t
+    (close.notna().cumsum()); coin đã tồn tại từ đầu panel được coi là già.
+ 9. offset của hold=5: neo tại đầu panel (chuẩn alpha_lib). Bài học H28/luật
+    median-qua-offsets: nếu primary look là hold=5, PHẢI báo Sharpe của cả 5 offset
+    và dùng MEDIAN offset cho điều kiện (a) — con số neo-đầu-panel chỉ là tham khảo.
+10. Chi phí tính trên ngày earn (chuẩn alpha_lib, không lệch pha như harness cũ của
+    ohlc-geometry) → số Binance trích trong FINDINGS chỉ dùng để so DẤU/CỠ.
+
+================================================================================
+9. FAILURE MODE DỰ KIẾN (viết trước để không bịa hậu kỳ)
+================================================================================
+ - Ba tín hiệu có thể trùng nhau (đều là bar-geometry) → báo rank-corr chéo; nếu
+   rank-corr > 0.8 thì coi như 1 tín hiệu, ghi redundant.
+ - G2_nearhigh về cấu trúc GẦN momentum (khoảng cách tới đỉnh 10 ngày). Trên rổ HL
+   nơi mom dương, nó rất dễ là momentum đội lốt → gate corr_mom (G1) + resid_sharpe
+   phán; nếu vậy = kill-type 4, và tín dụng thuộc về hl-xsmom.
+ - Mẫu ngắn + universe đã peek → mọi Sharpe đẹp đều có thể là "regime 2025-26" giống
+   hệt cách A1_upfrac20 chết trên Binance (2026-only). Per-year + phase-breakdown là
+   bắt buộc, kể cả khi KILL.
+ - Funding trên meme rất lớn → chân short có thể thu carry và LÀM ĐẸP mọi tín hiệu
+   long-high (vì short leg = coin "yếu"). fund_pnl_share là cột bắt buộc trong
+   results.csv; >0.5 → tuyên bố thẳng là carry, không phải bar-geometry.
+ - Survivorship của panel HL (mục 4) không khắc phục được trong campaign này.
+
+================================================================================
+10. DELIVERABLES
+================================================================================
+PREREG.txt (file này, đóng băng) · harness.py (chạy MỘT LẦN) · out_run.txt (log đầy đủ)
+· results.csv (RESULTS_COLUMNS của alpha_lib + full_sharpe + fund_pnl_share +
+price_pnl_share) · FINDINGS.md (bảng 12 look, battery điều-kiện-theo-điều-kiện của
+primary look, verdict + kill-type, anomalies).

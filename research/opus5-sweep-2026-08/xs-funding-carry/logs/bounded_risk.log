@@ -1,0 +1,18 @@
+=== BOUNDED PER-NAME RISK (daily_reset=True): positions re-set to target weight every day ===
+Gives the hypothesis its FAIREST shot: no runaway short notional. Extra turnover IS charged.
+
+--- A) michu 43 (curated, survivor-selected) ---
+   TRAIN                              n=1095 ret=  53.07% vol= 29.06% SR=  1.61 DD= -18.67% wD= -7.92% wW= -7.47% skew= 0.99 kurt=   6.7 hit= 50.7% | fund=+13.86% px= +36.89% turn=61x crashSR=+0.62
+   TEST                               n= 968 ret=  22.45% vol= 17.77% SR=  1.23 DD= -31.37% wD= -4.64% wW= -8.68% skew=-0.01 kurt=   3.2 hit= 54.4% | fund= +9.23% px= +16.65% turn=62x crashSR=+0.43
+
+--- B) survivorship-free, PIT top-N most liquid Binance perps ---
+  TRAIN:
+     top-30                             n=1095 ret=  48.57% vol= 33.24% SR=  1.36 DD= -28.75% wD= -7.27% wW=-11.62% skew= 0.58 kurt=   3.2 hit= 52.2% | fund=+24.67% px= +25.03% turn=71x crashSR=+0.47
+     top-50                             n=1095 ret=  29.65% vol= 25.39% SR=  1.15 DD= -40.56% wD= -6.45% wW= -9.32% skew= 0.15 kurt=   2.7 hit= 51.6% | fund=+21.56% px= +12.15% turn=70x crashSR=+0.36
+     top-100                            n=1095 ret=  27.55% vol= 18.25% SR=  1.42 DD= -26.56% wD= -3.97% wW= -8.46% skew= 0.28 kurt=   2.4 hit= 51.7% | fund=+16.99% px= +13.47% turn=69x crashSR=+0.61
+     top-200                            n=1095 ret=  23.61% vol= 15.93% SR=  1.41 DD= -17.48% wD= -3.04% wW= -6.70% skew= 0.64 kurt=   4.1 hit= 49.6% | fund=+14.76% px= +12.00% turn=66x crashSR=+0.48
+  TEST:
+     top-30                             n= 968 ret= -20.64% vol= 71.28% SR=  0.04 DD= -75.10% wD=-37.31% wW=-33.54% skew= 0.56 kurt=  45.2 hit= 51.0% | fund=+56.25% px= -48.55% turn=77x crashSR=-1.01
+     top-50                             n= 968 ret= -10.10% vol= 51.55% SR=  0.05 DD= -49.50% wD=-23.45% wW=-20.50% skew= 0.17 kurt=  21.2 hit= 49.8% | fund=+64.13% px= -56.80% turn=71x crashSR=-1.00
+     top-100                            n= 968 ret=   3.83% vol= 34.03% SR=  0.28 DD= -37.03% wD=-12.49% wW=-13.30% skew= 0.21 kurt=  11.6 hit= 50.3% | fund=+52.44% px= -38.48% turn=68x crashSR=-0.58
+     top-200                            n= 968 ret=  -7.74% vol= 23.20% SR= -0.23 DD= -48.47% wD= -8.05% wW=-12.10% skew=-0.05 kurt=   6.7 hit= 50.3% | fund=+42.64% px= -43.86% turn=64x crashSR=-1.17

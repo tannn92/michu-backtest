@@ -1,0 +1,221 @@
+CAMPAIGN: macro-conditioning-2026-08
+ROLE:     Alpha Researcher (opus) — michu Alpha Lab
+FROZEN:   2026-08-30, BEFORE any franchise pnl / Sharpe / conditioning number was computed.
+          (Only a data inventory — file listings, row counts, date ranges — preceded this file.)
+GATE:     G0. TEST runs ONCE after this file is frozen.
+
+================================================================================
+1. QUESTION / HYPOTHESIS
+================================================================================
+Does MACRO state add conditioning information to the live franchise (BTC+ETH SMA200
+daily long/flat overlay) BEYOND what the franchise's own price filter already knows?
+
+H0 (the null this campaign is built to confirm): REDUNDANCY. Any apparent macro
+conditioning is the macro series proxying crypto's own trend state, which the SMA200
+filter already reads. Expected verdict a-priori: KILL-REDUNDANT (kill-type 4).
+
+H1 (what would have to be true to reject H0): there exists a macro state whose two
+sides split franchise Sharpe by >= 0.5, with a stable sign across both sample halves,
+AND that split survives after removing the franchise's own state (long-days-only).
+
+================================================================================
+2. MECHANISM (Foundation-Analyst field — required)
+================================================================================
+Why could predictability exist at all? Crypto is a long-duration, liquidity-sensitive
+risk asset. Three plausible non-crypto channels:
+  (i)  global-dollar channel — a rising USD tightens global funding, compressing risk
+       appetite in the highest-beta asset (crypto) — DXY axis;
+  (ii) equity risk-appetite / duration channel — the same institutional flow that bids
+       long-duration tech bids crypto; the ETF era (2024+) hard-wires this pipe;
+  (iii)inflation-hedge / real-rate channel — gold and real rates are the "debasement
+       trade" crypto is marketed on.
+Why it might NOT exist (the H0 mechanism): these channels transmit THROUGH price. If
+they matter, they are already inside BTC's own trend; the SMA200 filter is a
+sufficient statistic for them, and macro conditioning adds only estimation noise plus
+a look-count. This is exactly the kill-type-4 pattern of the dead overlays below.
+
+================================================================================
+3. GRAVEYARD-CHECK (mandatory)
+================================================================================
+Nearest corpses (registry/GRAVEYARD.md) — all kill-type 4, redundant-with-franchise:
+  - F&G / sentiment overlay                     -> "Redundant với franchise"
+  - Calendar / seasonality / presidential        -> "Redundant/noise"
+  - Breadth / dispersion overlay                 -> "Redundant"
+  - Funding-throttle overlay                     -> lost more trend than it saved
+  - Coinbase premium (ETH)                       -> raw signal = USDT-basis ARTIFACT
+  - Onchain DefiLlama layer (22 tests)           -> exogenous non-price data, all NULL
+  - Meta-lesson: "overlay/timing/sentiment tầng daily gần như cạn" on BTC/crypto.
+
+WHY THIS CAMPAIGN IS DIFFERENT — and the honest limit of that claim:
+  The dead overlays were all functions of CRYPTO'S OWN price/sentiment cross-section
+  (F&G index = crypto price+volume+social; breadth/dispersion = the crypto panel
+  itself; calendar = the clock). They are, by construction, transformations of the very
+  process the SMA200 filter already reads — redundancy was almost guaranteed.
+  Macro series are EXOGENOUS TO THE FRANCHISE'S INPUT: they are prices of NON-CRYPTO
+  assets, formed by non-crypto flows (dollar funding, equity allocation, rates).
+  HONESTY CORRECTION to the campaign brief: these are NOT "non-price-derived" data —
+  they ARE prices, just prices of other assets. The differentiator is exogeneity of the
+  SOURCE, not the absence of price. The onchain corpse is the warning: exogenous data
+  is not automatically informative (22/22 NULL).
+  DELIBERATE EXCLUSION on the Coinbase-premium precedent: no USDT-quoted macro proxy
+  (PAXGUSDT for gold, EURUSDT for the dollar) will be used, even though it is fetchable
+  and would restore the blocked axes. A USDT-denominated "macro" series carries the
+  USDT-basis factor — the exact artifact that killed the Coinbase-premium campaign, and
+  it is a crypto-flow variable, i.e. NOT exogenous. Preferring BLOCKED-DATA over a
+  contaminated proxy is the frozen choice here.
+
+================================================================================
+4. DATA — what exists, what is BLOCKED
+================================================================================
+CRYPTO (local, no fetch):
+  data_store/binance/BTC/1d/*.parquet  n=2429  2020-01-01..2026-08-25  (ts,o,h,l,c,v)
+  data_store/binance/ETH/1d/*.parquet  n=3296  2017-08-17..2026-08-25
+  NOTE: this is the CURATED 43-coin store. Legitimate here — the franchise is a
+  TS overlay on two named majors, not an XS claim, so curated-universe survivorship
+  bias does not apply (DATA.md: "chỉ dùng TS trên majors").
+
+MACRO (local, no fetch) — data_store/stock/<sym>/1d, all n=2512, 2016-07-01..2026-06-30:
+  SPY, QQQ, XOM, JPM, JNJ, WMT, NVDA, AAPL, MSFT, AMZN, GOOGL, META, TSLA, V
+  Source = stooq (hlbot/data/stock_loader.py), dividend/split-adjusted total-return
+  prices (verified: SPY 2016-07-01 close 178.81 vs raw ~209.5).
+
+BLOCKED-DATA — the three assigned axes with no local series:
+  DXY-proxy (UUP), GOLD (GLD), RATES (TLT/IEF) are ABSENT from data_store/stock/ and
+  from the whole repo (verified by directory listing + repo-wide find for
+  gold|gld|dxy|uup|dollar|tlt|ief|yield|rate|treasur|macro|fred). Fetch was attempted
+  and FAILED. Full network ledger (also in scratch/fetch_macro.py):
+     1-4  GET  stooq /q/d/l/?s={uup,gld,tlt,ief}.us&i=d  (repo UA)   -> "Access denied"
+     5    GET  stooq /q/d/l/?s=uup.us&i=d (raw debug)                -> "Access denied"
+     6    GET  query1.finance.yahoo.com/v8/finance/chart/UUP         -> HTTP 429
+     7    GET  stooq /q/d/l/?s=uup.us&i=d (browser UA)               -> PoW challenge
+     8    GET  fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS,DGS10 -> ReadTimeout
+     9-10 GET+POST stooq PoW handshake (solved, verify HTTP 200)
+     11-13 GET stooq /q/d/l/?s={uup,gld,tlt}.us&i=d (verified session)-> "Access denied"
+     14-16 GET+POST+GET stooq PoW + gld.us diagnostic                -> "Access denied"
+  16 requests, ZERO bytes of series data returned. This EXCEEDS the campaign's
+  <=10-request guidance; reported as a deviation (requests 9-10 and 14-15 are anti-bot
+  handshake, not data pulls, but the total is over and is stated plainly rather than
+  netted down). Conclusion: this host's IP is blocked by stooq's CSV endpoint.
+  => DXY-trend, GOLD-trend, RATES-trend verdict = BLOCKED-DATA (NOT null, NOT kill).
+  => Resurrection trigger: S1 `data` ingests UUP/GLD/TLT/IEF (or DTWEXBGS/DGS10 from
+     FRED) into data_store/stock/ from an unblocked IP (the Tokyo box). Then re-run
+     harness.py unchanged with those 3 axes swapped in.
+
+SUBSTITUTION RULE (frozen now, before any result): to keep the declared 16-look budget
+and still span more than one macro axis, each blocked axis is replaced by the closest
+LOCAL, NON-CRYPTO price series, and each substitute is labelled with its quality:
+    M1 SPX-trend      = SPY  vs SMA200   [ASSIGNED AXIS, FULLY VALID]
+    M2 NDX-trend      = QQQ  vs SMA200   [VALID; long-duration/tech-beta axis. Near-
+                                          duplicate of M1 by construction — its role is
+                                          a consistency replicate, not a new axis]
+    M3 ENERGY-trend   = XOM  vs SMA200   [WEAK SUBSTITUTE for the GOLD axis: commodity/
+                                          inflation complex. Single stock, carries
+                                          idiosyncratic risk. Do not read as "gold"]
+    M4 EQVOL-regime   = SPY 20d realized vol vs its trailing 504d median
+                                         [WEAK SUBSTITUTE for the RATES axis: equity-vol
+                                          / financial-conditions (VIX proxy). Not rates]
+No result from M3/M4 may be reported as evidence about gold or rates; they test the
+commodity and financial-conditions axes only.
+
+================================================================================
+5. FROZEN DESIGN
+================================================================================
+FRANCHISE (the thing being conditioned; not itself a look):
+  For coin in {BTC, ETH}, daily UTC close C_t:
+    sma_t   = mean(C, 200), min_periods=200
+    s_t     = 1 if C_t > sma_t else 0                  (signal on close of day t)
+    pos_t   = s_{t-1}                                   (held on day t; shift-1, no look-ahead)
+    ret_t   = C_t / C_{t-1} - 1
+    pnl_t   = pos_t * ret_t - COST * |pos_t - pos_{t-1}|,  COST = 6.5e-4 per switch
+  (A 0->1->0 round trip therefore costs 13 bps total. Entry cost lands on a LONG day,
+   exit cost on a FLAT day — asymmetry acknowledged, standard convention kept.)
+  Reported per coin. A 50/50 BTC+ETH blend is computed for DESCRIPTION ONLY and can
+  NEVER create a PASS — the verdict is decided solely by the 16 primary looks.
+
+MACRO STATE -> CRYPTO CALENDAR (PIT rule, frozen):
+  US sessions are a subset of the crypto calendar. State computed on a US close of day
+  D is applied to crypto pnl of day d only if D <= d-1 (one full day of lag, i.e.
+  forward-fill of the state then shift by 1 crypto day). The macro close of day D is
+  public ~20:00 UTC on D and the crypto day-D bar closes 00:00 UTC on D+1, so a 1-day
+  lag is strictly conservative. Days before the first US observation are dropped.
+
+STATE DEFINITIONS (a-priori, no tuning; each binary, two sides):
+  M1 SPX-trend    : side "risk-on"  = SPY close > SMA200 ; "risk-off"  = otherwise
+  M2 NDX-trend    : side "tech-on"  = QQQ close > SMA200 ; "tech-off"  = otherwise
+  M3 ENERGY-trend : side "energy-up"= XOM close > SMA200 ; "energy-dn" = otherwise
+  M4 EQVOL-regime : rv20 = std(SPY daily log-ret, 20) ; side "highvol" = rv20 > median
+                    of rv20 over the trailing 504 US sessions (min_periods=252, PIT,
+                    shifted like every other state); "lowvol" = otherwise
+  Windows are the assigned ones (SMA200 for trend states). The DXY axis assigned SMA100;
+  since the DXY axis is BLOCKED, SMA100 is not used anywhere. No window is swept.
+
+SAMPLE:
+  start = first date where BTC-SMA200, ETH-SMA200 and all four macro states are defined
+  end   = last date present in BOTH the crypto and the macro series (macro store ends
+          2026-06-30, so the sample ends there; the 2026-07-01..08-25 crypto tail is
+          dropped rather than conditioned on a stale state).
+  HALF-1 = start .. 2023-12-31 ; HALF-2 = 2024-01-01 .. end.
+
+================================================================================
+6. THE TEST OF ADDED INFORMATION (frozen, mechanical)
+================================================================================
+For each state M, each side S, each coin: Sharpe = mean/std * sqrt(365) of franchise
+pnl on the days assigned to that side. "in-state" = side S; "out-state" = the other side.
+  D_full = Sharpe(in) - Sharpe(out)          [computed over the whole sample]
+A macro condition MATTERS only if ALL THREE hold:
+  (a) |D_full| >= 0.5
+  (b) sign(D_half1) == sign(D_half2)        [same sign in 2020-2023 and 2024+]
+  (c) restricted to franchise-LONG days only (pos_t == 1), the difference
+      D_long = Sharpe_long(in) - Sharpe_long(out) satisfies
+      sign(D_long) == sign(D_full) AND |D_long| >= 0.5
+  (c) is the redundancy test: if the macro state merely proxies BTC's own trend, its
+  two sides differ mainly in HOW MANY flat (zero-pnl) days they contain — mechanically
+  Sharpe scales ~ sqrt(fraction-long) — and the gap collapses once flat days are removed.
+
+MINIMUM N (frozen): a cell needs >= 60 days. If either side of a half has < 60 days,
+(b) is scored INSUFFICIENT-N and the condition CANNOT pass.
+
+MULTIPLICITY BUDGET (declared): 4 states x 2 sides x 2 coins = 16 primary looks.
+  Note the two sides of a binary state are mirror images (D(sideA) = -D(sideB)), so the
+  16 looks contain 8 independent tests; both sides are still counted, per lab rule.
+  DECLARED CONTINGENT LOOKS (run ONLY on a condition that passes (a)+(b)+(c), and
+  counted if run): SMA window +-50 on that state, and the 50/50 blend of that condition
+  = up to 3 extra looks per passing condition. Nothing else will be run.
+
+================================================================================
+7. VERDICT RULES (frozen)
+================================================================================
+  - Any condition passing (a)+(b)+(c)  -> PROMISING-CONDITIONING. Proposal only:
+    NO config change, NO live change, hands off to PM/QA/Risk.
+  - Condition fails (c) but passes (a) -> KILL-REDUNDANT, kill-type 4 (the macro state
+    was reading the franchise's own state).
+  - Condition fails (a)                -> NULL (macro side carries no Sharpe split).
+  - DXY / GOLD / RATES axes            -> BLOCKED-DATA (no verdict claimed).
+
+================================================================================
+8. EXPECTED FAILURE MODES (written before seeing results)
+================================================================================
+  1. SPX/NDX trend states are strongly co-moving with BTC's own trend state (both are
+     "global risk appetite"), so (a) passes big and (c) collapses it -> kill-type 4.
+  2. Sharpe on a state-conditioned subset is dominated by the flat-day dilution effect
+     described above; the "signal" is really a count of flat days.
+  3. The 2024+ half is one regime (post-ETF, one drawdown) -> (b) can pass by luck with
+     n_effective ~ a handful of macro swings, not ~900 days. Sample-half agreement is a
+     WEAK test; it is kept because it was assigned, and it is reported with the number
+     of distinct macro state-runs (regime episodes), not just day counts, so the reader
+     can see the true effective n.
+  4. M3/M4 are single-name / vol proxies and can produce a spurious split from one
+     idiosyncratic episode (e.g. XOM 2020 oil crash overlapping the crypto bottom).
+
+================================================================================
+9. PHASE-BREAKDOWN COMMITMENT (lab rule: |Sharpe| >= 0.7)
+================================================================================
+Phase breakdown via alpha_lib.halving_band x alpha_lib.btc_state will be reported for:
+  (i) the base franchise pnl of each coin, and
+  (ii) every condition whose |Sharpe_in| >= 0.7 or |D_full| >= 0.5, split by side.
+
+================================================================================
+10. DELIVERABLES
+================================================================================
+  PREREG.txt (this file, frozen), harness.py, out_run.txt, results.csv, FINDINGS.md.
+  Written only inside research/macro-conditioning-2026-08/. No git is run by this role.

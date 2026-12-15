@@ -1,0 +1,21 @@
+{
+  "P": {
+    "P1_test_money": true,
+    "P2_train_money": false,
+    "P3_dd_both_halves": false,
+    "P4_ex_2020_21": false,
+    "P5_cost_x2": true,
+    "P6_zstrip_ge_0": true,
+    "P7_dsr_n12": false,
+    "P8_not_lowvol": true
+  },
+  "overlay_helps": false,
+  "verdict": "KILL",
+  "z_strip": 3.1229653103846986,
+  "keep_frac": 0.9482481984688171,
+  "dsr": {
+    "4": 0.49823315701319243,
+    "12": 0.38723481628689416,
+    "21": 0.34273826594692225
+  }
+}
